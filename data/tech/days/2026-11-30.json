@@ -1,0 +1,177 @@
+{
+ "date": "2026-11-30",
+ "edition": "weekday",
+ "generated_at": "2026-11-30T11:47:04+00:00",
+ "summary": "College Board suspends new accounts and its financial aid form after a breach, SpaceX denies a report that Iran's military used Starlink, and RuneScape's developer tells players to change passwords.",
+ "news": [
+  {
+   "id": "2026-11-30-n1",
+   "story_key": "college-board-breach-css-profile-suspended",
+   "title": "College Board confirms a breach of its account and financial aid systems and suspends the CSS Profile days before deadlines",
+   "category": "Cybersecurity",
+   "published": "2026-11-27T12:00:00-05:00",
+   "tldr": "College Board says intruders reached the systems used to create accounts and submit CSS Profile financial aid applications, and it has paused both services during college application season.",
+   "why_selected": "A confirmed breach at the organization behind the SAT, with services used by millions of students offline just before financial aid deadlines.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "College Board is a US nonprofit that creates and administers the SAT and Advanced Placement exams. It also runs the CSS Profile, an application that colleges and universities use to judge eligibility for financial aid, and IDOC, a service for uploading supporting documents. BleepingComputer notes these services collect Social Security numbers, household income, assets and tax documents."
+    },
+    {
+     "heading": "What happened",
+     "body": "Students began reporting password changes they had not requested on Thanksgiving. In a security update published on Friday, College Board confirmed unauthorized activity involving the systems that students and professionals use to create new accounts and to submit CSS Profile applications. The access let the intruders see basic account information for a subset of users and start password resets in some cases. College Board told BleepingComputer that this information included names and email addresses, that the attackers found a vulnerability in the signup page for professional accounts, and that only a small portion of its users is affected. It also said a third-party vendor that stores submitted financial aid information suffered a separate breach at the same time, believed to be linked. New account creation and the CSS Profile are temporarily unavailable. The organization says it has no evidence of improper access to its repository of test scores and content, and has notified federal law enforcement."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The timing is the main problem for families. BleepingComputer reports that some financial aid deadlines fall as early as December 1 and that an SAT sitting is scheduled for December 5, while the form many colleges require cannot be submitted. College Board says it is working on ways to help families complete applications or extend deadlines. The open question is the vendor: what was taken there has not been determined, and that is where the most sensitive financial documents are held. College Board's preliminary assessment is that the activity involved sophisticated AI tools. It is now resetting passwords proactively and requires a one-time code at every sign-in."
+    },
+    {
+     "heading": "What to watch",
+     "body": "When the CSS Profile and account registration return, whether colleges extend their aid deadlines, and what the investigation finds about the financial aid data stored at the vendor."
+    }
+   ],
+   "sources": [
+    {
+     "name": "College Board",
+     "url": "https://collegeboard.org/securityupdate"
+    },
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/"
+    }
+   ]
+  },
+  {
+   "id": "2026-11-30-n2",
+   "story_key": "spacex-denies-iran-starlink-military-use-report",
+   "title": "SpaceX denies a Washington Post report that Iran's military used Starlink to direct drone attacks on US forces",
+   "category": "Telecom & Internet",
+   "published": "2026-11-28T12:00:00-05:00",
+   "tldr": "The Washington Post reported that a classified Pentagon assessment found Iran used Starlink to command forces and oversee drone attacks; SpaceX calls the story patently false and demands a retraction.",
+   "why_selected": "A widely covered dispute over whether a commercial satellite network was used by an adversary in wartime, now drawing questions from Congress.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Starlink is SpaceX's constellation of low-orbit satellites that provides internet access around the world; Starshield is its military version. The service is not licensed in Iran, but dissidents and ordinary Iranians use terminals there to get around internet controls. The United States and Israel have been at war with Iran since February 28."
+    },
+    {
+     "heading": "What happened",
+     "body": "The Washington Post reported on Saturday that a classified report shared with Defense Secretary Pete Hegseth over the summer said Iran used Starlink without authorization as an alternative means of communication after US strikes hit traditional systems, including to command forces and oversee one-way attack drones. According to Fortune's account, SpaceX concluded in early March that Iran had exploited the service. An Iranian drone strike on a military facility in Port Shuaiba, Kuwait, on March 1 killed six US service members. Within hours, the Post's sources said, SpaceX imposed identity verification for aircraft flying faster than 100 mph, and weeks later it paused a resale program. On Sunday SpaceX called the story \"patently false\" in a post on X, said it has no evidence internally or from the Pentagon that Iranian forces used Starlink and demanded a retraction. A Pentagon spokesperson said the department is not aware of such a report."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The claim rests on anonymous sources and a classified document that has not been made public, and the company and the Pentagon both dispute it, so it should be read as contested. The underlying issue is real either way: a consumer satellite service that works almost anywhere is hard to keep out of an adversary's hands. Sources told the Post it is nearly impossible to prevent public Starlink terminals from being used by US adversaries, and SpaceX could deactivate terminals in Iran only at the cost of cutting off civilians who rely on them."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Jim Himes, the incoming Democratic chairman of the House Intelligence Committee, said the report is on the list of things SpaceX needs to answer for. Watch for congressional questions."
+    }
+   ],
+   "sources": [
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/11/29/iran-reportedly-used-starlink-in-military-operations-against-u-s/"
+    },
+    {
+     "name": "Fortune",
+     "url": "https://fortune.com/2026/11/28/iran-spacex-starlink-drone-attacks-elon-musk-pentagon-lucas/"
+    },
+    {
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2026/11/29/patently-false-spacex-denies-claims-that-iran-used-starlink-to-attack-us"
+    }
+   ]
+  },
+  {
+   "id": "2026-11-30-n3",
+   "story_key": "jagex-runescape-breach-password-reset",
+   "title": "RuneScape developer Jagex says attackers accessed player emails and hashed passwords, and resets all authentication tokens",
+   "category": "Cybersecurity",
+   "published": "2026-11-28T12:00:00-05:00",
+   "tldr": "Jagex took RuneScape's login servers offline on Saturday after detecting unauthorized access, and now asks all players to change passwords and set up multi-factor authentication again.",
+   "why_selected": "A confirmed breach at a long-running online game with millions of players, with a company-wide reset of login protections.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Jagex is the British developer and publisher of RuneScape and Old School RuneScape, two long-running online role-playing games with millions of players. Accounts in such games hold years of progress, which makes them a regular target for theft and phishing, meaning fake messages or login pages designed to trick people into handing over credentials."
+    },
+    {
+     "heading": "What happened",
+     "body": "On Saturday, November 28, Jagex detected unauthorized access to some of its systems and took its login servers offline as a precaution, which made both games unavailable. In a notice to players it said the information potentially accessed includes email addresses, authenticator token information and hashed passwords. A hashed password is stored as a scrambled value that is hard to turn back into the original; BleepingComputer notes it could still be cracked depending on the algorithm used and whether a random value called a salt was added. Jagex reset all authentication tokens, so players who used an authenticator app must for now sign in with a code sent to their account's email address. Login servers are back online and game access has been restored. The company says its initial investigation indicates that no game information, payment details or other sensitive data was exposed."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Resetting every authentication token is a strong precaution, but it temporarily moves all players to email codes, so the security of a player's email account now matters more than usual. Jagex asks players to change their password, to change it anywhere else the same password was reused, and to set up their preferred multi-factor method again after logging in. Because email addresses were exposed, the company warns of phishing and advises players to manage accounts only by going directly to its website. BleepingComputer points out that RuneScape players have been targeted before with fake login pages. Jagex also said some email providers were slowing delivery of its login codes because of the volume being sent."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Jagex has launched a full investigation and promised further updates, along with details this week of compensation for the lost playing time. It has not said how the attackers got in or how many accounts were affected."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Jagex",
+     "url": "https://secure.runescape.com/m=news/november-28-downtime"
+    },
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/runescape-devs-warn-players-to-change-their-passwords-after-breach/"
+    },
+    {
+     "name": "The Verge",
+     "url": "https://www.theverge.com/tech/1045947/runescape-breach"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "2611.31681",
+   "title": "Your bids are showing: re-identifying power plants in anonymized market data, and a differentially private alternative",
+   "authors": [
+    "Nikhil Ravi"
+   ],
+   "affiliations": [
+    "Independent Researcher",
+    "Texas"
+   ],
+   "announced": "2026-11-24T20:00:00-05:00",
+   "primary_tag": "Security & privacy",
+   "tags": [
+    "Security & privacy"
+   ],
+   "tldr": "Masking the names of power plants in published electricity market bids fails to hide them: public data re-identified 25% of masked Texas units, and a noise-based release is proposed instead.",
+   "why_selected": "A measured privacy attack on real market data with ground truth, plus a tested alternative; it questions an anonymization practice used by a major US grid operator.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Electricity market operators publish the offers that power plants submit, the prices at which each unit will sell energy, so that monitors and researchers can check for market power. But in an hourly auction among a few sellers, knowing rivals' offers can help firms keep prices high without communicating."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Operators protect the data by delaying, masking or aggregating it. ERCOT, the Texas grid operator, publishes every generator's hourly offers with names after 60 days. PJM waits four months and replaces each unit's name with a code that changes every year. Other releases publish only totals across many units. The author says neither had been tested against an attacker who uses public data."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Because ERCOT's records carry real names, they provide ground truth. The author takes ERCOT data from 2024 to 2026, masks it under PJM's published rules, and then tries to undo the masking with public federal data from the EIA and EPA, which list each generator's capacity, minimum load and hourly operation. A masked unit still shows a capacity, a minimum load and a pattern of days on and off. The paper also attacks exact group totals, then proposes a release built on differential privacy, a method that adds calibrated random noise so that no single participant's data can be inferred. The proposal publishes monthly totals by fuel group and price bin with Gaussian noise."
+    },
+    {
+     "heading": "Results",
+     "body": "Public data matched 25% of the masked units that could be scored to their plant, representing 32% of their capacity, and 45% fell within the top five guesses. With exact fuel-group totals, an outsider who knew only a unit's outage dates reached a correlation of 0.77 with its high-price offers. Under the noisy release at a privacy setting of epsilon 10 per unit-year, the market supply curve stayed within 11% of the truth, the implied clearing price within $3.0 per megawatt-hour, and the attacker's correlation fell to 0.23."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "PJM's feed carries the same fields, so the author expects masking to fail there too, though this was not tested on PJM data directly. The work is a single-author preprint, and the monthly release cannot answer questions about single hours or single units."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2611.31681"
+   },
+   "signals": {
+    "venue": "arXiv",
+    "tier": "preprint",
+    "press": 1
+   }
+  }
+ ]
+}
