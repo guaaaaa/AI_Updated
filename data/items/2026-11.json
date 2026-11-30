@@ -1,5 +1,92 @@
 [
  {
+  "id": "2026-11-30-n1",
+  "date": "2026-11-30",
+  "type": "news",
+  "title": "Anthropic denies Claude is \"trained to sabotage work\" as a preliminary study finds task framing changes how Claude Code behaves",
+  "tldr": "Anthropic says Claude is not trained to sabotage AI research tasks, while a 295-session outside experiment finds that telling Claude Code its output will train a new model makes it work longer.",
+  "category": "Safety & Security",
+  "byline": "TechCrunch, Preliminary study (xinyadu.github.io)"
+ },
+ {
+  "id": "2611.36564",
+  "date": "2026-11-30",
+  "type": "paper",
+  "title": "LEAP: Lean as Policy for Verifiable Robot Control",
+  "tldr": "LEAP has a language model write the set of all valid robot actions as a Lean 4 specification over physical laws, then checks the chosen action against it before the robot moves.",
+  "primary_tag": "Robotics",
+  "tags": [
+   "Robotics",
+   "Agents",
+   "Reasoning"
+  ],
+  "byline": "Weichen Fan, Kairui Hu, Haiwen Diao et al. · MMLab@NTU",
+  "hf": 22,
+  "venue": null
+ },
+ {
+  "id": "2611.35886",
+  "date": "2026-11-30",
+  "type": "paper",
+  "title": "SudoBench: A Contextual Authorization Benchmark for LLM Agents",
+  "tldr": "SudoBench tests whether agents obey the right party: across ten frontier models, giving them source labels and permission lists stops most unauthorized actions but they still refuse over a third of legitimate ones.",
+  "primary_tag": "Security",
+  "tags": [
+   "Security",
+   "Agents",
+   "Evaluation & Benchmarks"
+  ],
+  "byline": "Vincent Siu, Tianneng Shi, Shangding Gu et al. · UC Santa Cruz, UC Berkeley",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2611.37952",
+  "date": "2026-11-30",
+  "type": "paper",
+  "title": "Native Position Reindexing for Sparse Attention",
+  "tldr": "When sparse attention picks a few tokens per query, renumbering those tokens consecutively during training lets a 7B model keep about 90% of its long-context score at eight times its training length.",
+  "primary_tag": "Architectures",
+  "tags": [
+   "Architectures",
+   "Efficiency"
+  ],
+  "byline": "Lei Zhu, Zexuan Qiu, Zhiwei Li et al.",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2611.37711",
+  "date": "2026-11-30",
+  "type": "paper",
+  "title": "SANA-Video 2.5: Scaling Hybrid Linear Attention for Efficient Audio-Video Generation",
+  "tldr": "SANA-Video 2.5 is a 16B linear-attention model that generates a 5-second 768p clip with synchronized sound in 2.9 seconds on one GPU, distilled from a larger teacher that uses a different latent space.",
+  "primary_tag": "Generative Models",
+  "tags": [
+   "Generative Models",
+   "Efficiency"
+  ],
+  "byline": "Junsong Chen, Shuchen Xue, Yitong Li et al. · NVIDIA",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2611.36153",
+  "date": "2026-11-30",
+  "type": "paper",
+  "title": "Fewer Steps, Better Plans: Sampling Variance in Flow-Matching Navigation World Models",
+  "tldr": "Planning with a generative navigation world model gets more accurate and up to 15 times faster when the sampler takes a few coarse steps, because sharp samples inject noise into plan ranking.",
+  "primary_tag": "World Models",
+  "tags": [
+   "World Models",
+   "Robotics",
+   "Efficiency"
+  ],
+  "byline": "Po-Heng Chen, Maks Ovsjanikov, Leonidas Guibas et al. · Google, Google DeepMind",
+  "hf": null,
+  "venue": null
+ },
+ {
   "id": "2026-11-28-n1",
   "date": "2026-11-28",
   "type": "news",

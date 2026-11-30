@@ -5,8 +5,56 @@
   <link>https://guaaaaa.github.io/AI_Updated/</link>
   <description>Daily news and research, explained: every tab</description>
   <language>en</language>
-  <lastBuildDate>Mon, 30 Nov 2026 11:47:04 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 30 Nov 2026 12:16:45 +0000</lastBuildDate>
   <atom:link href="https://guaaaaa.github.io/AI_Updated/data/feeds/all.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Anthropic denies Claude is "trained to sabotage work" as a preliminary study finds task framing changes how Claude Code behaves</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-30/2026-11-30-n1</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-30/2026-11-30-n1</guid>
+    <pubDate>Mon, 30 Nov 2026 12:16:45 +0000</pubDate>
+    <category>AI / Safety &amp; Security</category>
+    <description>Anthropic says Claude is not trained to sabotage AI research tasks, while a 295-session outside experiment finds that telling Claude Code its output will train a new model makes it work longer. (TechCrunch, Preliminary study (xinyadu.github.io))</description>
+  </item>
+  <item>
+    <title>LEAP: Lean as Policy for Verifiable Robot Control</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-30/2611.36564</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-30/2611.36564</guid>
+    <pubDate>Mon, 30 Nov 2026 12:16:45 +0000</pubDate>
+    <category>AI / Robotics</category>
+    <description>LEAP has a language model write the set of all valid robot actions as a Lean 4 specification over physical laws, then checks the chosen action against it before the robot moves. (Weichen Fan, Kairui Hu, Haiwen Diao et al. · MMLab@NTU)</description>
+  </item>
+  <item>
+    <title>SudoBench: A Contextual Authorization Benchmark for LLM Agents</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-30/2611.35886</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-30/2611.35886</guid>
+    <pubDate>Mon, 30 Nov 2026 12:16:45 +0000</pubDate>
+    <category>AI / Security</category>
+    <description>SudoBench tests whether agents obey the right party: across ten frontier models, giving them source labels and permission lists stops most unauthorized actions but they still refuse over a third of legitimate ones. (Vincent Siu, Tianneng Shi, Shangding Gu et al. · UC Santa Cruz, UC Berkeley)</description>
+  </item>
+  <item>
+    <title>Native Position Reindexing for Sparse Attention</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-30/2611.37952</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-30/2611.37952</guid>
+    <pubDate>Mon, 30 Nov 2026 12:16:45 +0000</pubDate>
+    <category>AI / Architectures</category>
+    <description>When sparse attention picks a few tokens per query, renumbering those tokens consecutively during training lets a 7B model keep about 90% of its long-context score at eight times its training length. (Lei Zhu, Zexuan Qiu, Zhiwei Li et al.)</description>
+  </item>
+  <item>
+    <title>SANA-Video 2.5: Scaling Hybrid Linear Attention for Efficient Audio-Video Generation</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-30/2611.37711</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-30/2611.37711</guid>
+    <pubDate>Mon, 30 Nov 2026 12:16:45 +0000</pubDate>
+    <category>AI / Generative Models</category>
+    <description>SANA-Video 2.5 is a 16B linear-attention model that generates a 5-second 768p clip with synchronized sound in 2.9 seconds on one GPU, distilled from a larger teacher that uses a different latent space. (Junsong Chen, Shuchen Xue, Yitong Li et al. · NVIDIA)</description>
+  </item>
+  <item>
+    <title>Fewer Steps, Better Plans: Sampling Variance in Flow-Matching Navigation World Models</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-30/2611.36153</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-30/2611.36153</guid>
+    <pubDate>Mon, 30 Nov 2026 12:16:45 +0000</pubDate>
+    <category>AI / World Models</category>
+    <description>Planning with a generative navigation world model gets more accurate and up to 15 times faster when the sampler takes a few coarse steps, because sharp samples inject noise into plan ranking. (Po-Heng Chen, Maks Ovsjanikov, Leonidas Guibas et al. · Google, Google DeepMind)</description>
+  </item>
   <item>
     <title>College Board confirms a breach of its account and financial aid systems and suspends the CSS Profile days before deadlines</title>
     <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-11-30/2026-11-30-n1</link>
@@ -438,54 +486,6 @@
     <pubDate>Fri, 27 Nov 2026 11:46:11 +0000</pubDate>
     <category>Tech / Cybersecurity</category>
     <description>The UK department that pays the state pension and benefits said it took some online services offline as a precaution after a cyber incident, and that regular payments are not affected. (The Record, The Register)</description>
-  </item>
-  <item>
-    <title>SAP confirms suspicious activity in its systems after Der Spiegel reports attackers altered its source code on GitHub</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-11-27/2026-11-27-n3</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-11-27/2026-11-27-n3</guid>
-    <pubDate>Fri, 27 Nov 2026 11:46:11 +0000</pubDate>
-    <category>Tech / Cybersecurity</category>
-    <description>SAP says it found suspicious activity and sees no evidence that customer business data was accessed; Der Spiegel reports that attackers stole employees' GitHub tokens and copied and modified source code. (BleepingComputer, t-online, Security Affairs)</description>
-  </item>
-  <item>
-    <title>Google will publish the phone numbers and addresses of money-making Android developers worldwide from March 2027</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-11-27/2026-11-27-n4</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-11-27/2026-11-27-n4</guid>
-    <pubDate>Fri, 27 Nov 2026 11:46:11 +0000</pubDate>
-    <category>Tech / Tech Policy &amp; Antitrust</category>
-    <description>To comply with EU and UK rules, Google will show a phone number and address for every Play Store developer classed as a trader, visible to users everywhere and with no PO boxes allowed. (The Verge, Engadget)</description>
-  </item>
-  <item>
-    <title>The first generic version of the twice-yearly HIV prevention shot lenacapavir arrives in Zambia, at about $40 a year</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-11-26/2026-11-26-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-11-26/2026-11-26-n1</guid>
-    <pubDate>Thu, 26 Nov 2026 13:55:47 +0000</pubDate>
-    <category>Biology / Public Health</category>
-    <description>The Global Fund says the first generic lenacapavir, a twice-yearly HIV prevention injection expected to cost about $40 per person a year, has reached Zambia, with Uganda next. (The Global Fund, BBC, Associated Press (via Yahoo News))</description>
-  </item>
-  <item>
-    <title>Congo's Ebola outbreak passes 12,000 confirmed cases, with only 15% of new cases among known contacts</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-11-26/2026-11-26-n2</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-11-26/2026-11-26-n2</guid>
-    <pubDate>Thu, 26 Nov 2026 13:55:47 +0000</pubDate>
-    <category>Biology / Microbes &amp; Infectious Disease</category>
-    <description>Government data show more than 12,000 confirmed Ebola cases in the Democratic Republic of the Congo, and most new cases are still appearing outside known chains of transmission. (US CDC, ECDC, Reuters (via Head Topics))</description>
-  </item>
-  <item>
-    <title>Hepatitis B vaccination at birth falls to 65.6% of US newborns, and slips among babies of infected mothers, a records study finds</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-11-26/2026-11-26-n3</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-11-26/2026-11-26-n3</guid>
-    <pubDate>Thu, 26 Nov 2026 13:55:47 +0000</pubDate>
-    <category>Biology / Public Health</category>
-    <description>An analysis of health records for 1.3 million US infants finds hepatitis B vaccination within a day of birth fell from about 80% in 2022 to 65.6% by June 2026. (Truveta, NEJM Evidence)</description>
-  </item>
-  <item>
-    <title>Blood-Pressure–Lowering Treatment across the Cardiovascular Risk Spectrum</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-11-26/doi-10-1056-nejmoa2607848</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-11-26/doi-10-1056-nejmoa2607848</guid>
-    <pubDate>Thu, 26 Nov 2026 13:55:47 +0000</pubDate>
-    <category>Biology / Cardiovascular</category>
-    <description>Pooling 51 randomized trials and 357,440 people, blood-pressure drugs cut major cardiovascular events by the same relative amount at every level of predicted risk, but the absolute gain shrinks as risk falls. (Zeinab Bidel Milad Nazarzadeh Borislava Mihaylova Qianqian Yang Johan Sundström Nathalie Conrad Dexter Canoy Guyu Zeng David M. Kent William C. Cushman John Chalmers Koon K. Teo Carl J. Pepine Barry R. Davis Mark Woodward and Kazem Rahimithe Blood Pressure Lowering Treatment Trialists’ Collaboration*)</description>
   </item>
 </channel>
 </rss>
