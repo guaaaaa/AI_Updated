@@ -1,0 +1,52 @@
+[
+ {
+  "id": "2026-12-01-n1",
+  "date": "2026-12-01",
+  "type": "news",
+  "title": "Anthropic publishes a theoretical quantum attack on post-quantum encryption standards that reviewers say is far from practical",
+  "tldr": "Papers produced with unreleased Claude models describe a new quantum method against the ML-KEM and ML-DSA standards, but a review panel says it needs far more computation than existing attacks.",
+  "category": "Cybersecurity",
+  "byline": "The Record, The Register"
+ },
+ {
+  "id": "2026-12-01-n2",
+  "date": "2026-12-01",
+  "type": "news",
+  "title": "Nvidia will require non-US neocloud customers to run GPU tracking software and creates new compliance and security posts",
+  "tldr": "Nvidia says non-US neocloud providers must deploy its Fleet Intelligence service, which can attest to where GPUs are, and it will hire a chief compliance officer and chief security officer.",
+  "category": "Chips & Hardware",
+  "byline": "TechCrunch, The Register"
+ },
+ {
+  "id": "2026-12-01-n3",
+  "date": "2026-12-01",
+  "type": "news",
+  "title": "Attackers exploit a critical flaw in the WP Rocket caching plugin to run code on WordPress sites",
+  "tldr": "A flaw in WP Rocket versions before 3.24.2 lets attackers without an account run code on sites with either of two optional features enabled; automated attacks are under way.",
+  "category": "Cybersecurity",
+  "byline": "BleepingComputer, WP Rocket"
+ },
+ {
+  "id": "2026-12-01-n4",
+  "date": "2026-12-01",
+  "type": "news",
+  "title": "China will require export licences for advanced legged robots, their joints and software from December 29",
+  "tldr": "China's Commerce Ministry added certain legged and wheel-legged robots, high-torque integrated joints and robot software to its dual-use export control list, effective December 29.",
+  "category": "Tech Policy & Antitrust",
+  "byline": "Ars Technica, SOFX"
+ },
+ {
+  "id": "2611.30621",
+  "date": "2026-12-01",
+  "type": "paper",
+  "title": "AgentBouncer: Defending Software Engineering Agents via Dynamic System-Call Mediation",
+  "tldr": "AgentBouncer checks the operating system calls a coding agent triggers before they run, cutting attack success from 99.41% to 10.59% in tests while failing 0.25% of benign tool calls.",
+  "primary_tag": "Security & privacy",
+  "tags": [
+   "Security & privacy"
+  ],
+  "byline": "Pascal Joos, Michael Pradel · CISPA Helmholtz Center for Information Security",
+  "hf": null,
+  "venue": "arXiv"
+ }
+]

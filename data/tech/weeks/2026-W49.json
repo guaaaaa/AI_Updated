@@ -3,19 +3,25 @@
  "start": "2026-11-30",
  "end": "2026-12-05",
  "complete": false,
- "digests": 1,
+ "digests": 2,
  "papers": [],
  "stories": [
   {
    "title": "The best Black Friday deals Ars could find",
-   "outlets": 7,
+   "outlets": 13,
    "date": "2026-11-27",
    "covered": null
   },
   {
    "title": "Department for Work and Pensions confirms cyber-attack on its systems",
-   "outlets": 6,
+   "outlets": 13,
    "date": "2026-11-28",
+   "covered": null
+  },
+  {
+   "title": "Malwarebytes Antivirus: Get 50% off during Black Friday 2026",
+   "outlets": 5,
+   "date": "2026-11-27",
    "covered": null
   },
   {
@@ -25,21 +31,27 @@
    "covered": "2026-11-30-n2"
   },
   {
-   "title": "Malwarebytes Antivirus: Get 50% off during Black Friday 2026",
+   "title": "US Air Force cloud platform reportedly hacked in latest federal breach",
    "outlets": 4,
    "date": "2026-11-27",
    "covered": null
   },
   {
-   "title": "US Air Force cloud platform reportedly hacked in latest federal breach",
-   "outlets": 4,
+   "title": "iOS 27.3 Release—3 Things To Expect In Apple’s New iPhone Update",
+   "outlets": 3,
    "date": "2026-11-27",
+   "covered": null
+  },
+  {
+   "title": "Jensen Huang scheduled to testify before Congress this week",
+   "outlets": 3,
+   "date": "2026-11-29",
    "covered": null
   }
  ],
  "featured": {
-  "news": 3,
-  "papers": 1
+  "news": 7,
+  "papers": 2
  },
  "items": [
   {
@@ -65,6 +77,36 @@
    "date": "2026-11-30",
    "type": "paper",
    "title": "Your bids are showing: re-identifying power plants in anonymized market data, and a differentially private alternative"
+  },
+  {
+   "id": "2026-12-01-n1",
+   "date": "2026-12-01",
+   "type": "news",
+   "title": "Anthropic publishes a theoretical quantum attack on post-quantum encryption standards that reviewers say is far from practical"
+  },
+  {
+   "id": "2026-12-01-n2",
+   "date": "2026-12-01",
+   "type": "news",
+   "title": "Nvidia will require non-US neocloud customers to run GPU tracking software and creates new compliance and security posts"
+  },
+  {
+   "id": "2026-12-01-n3",
+   "date": "2026-12-01",
+   "type": "news",
+   "title": "Attackers exploit a critical flaw in the WP Rocket caching plugin to run code on WordPress sites"
+  },
+  {
+   "id": "2026-12-01-n4",
+   "date": "2026-12-01",
+   "type": "news",
+   "title": "China will require export licences for advanced legged robots, their joints and software from December 29"
+  },
+  {
+   "id": "2611.30621",
+   "date": "2026-12-01",
+   "type": "paper",
+   "title": "AgentBouncer: Defending Software Engineering Agents via Dynamic System-Call Mediation"
   }
  ]
 }

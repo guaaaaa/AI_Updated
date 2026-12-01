@@ -1,0 +1,206 @@
+{
+ "date": "2026-12-01",
+ "edition": "weekday",
+ "generated_at": "2026-12-01T11:46:29+00:00",
+ "summary": "A theoretical quantum attack on post-quantum encryption standards, Nvidia's GPU tracking mandate, active attacks on a popular WordPress plugin, and China's export licences for legged robots.",
+ "news": [
+  {
+   "id": "2026-12-01-n1",
+   "story_key": "anthropic-lattice-quantum-attack-ml-kem-ml-dsa",
+   "title": "Anthropic publishes a theoretical quantum attack on post-quantum encryption standards that reviewers say is far from practical",
+   "category": "Cybersecurity",
+   "published": "2026-11-30T13:02:00-05:00",
+   "tldr": "Papers produced with unreleased Claude models describe a new quantum method against the ML-KEM and ML-DSA standards, but a review panel says it needs far more computation than existing attacks.",
+   "why_selected": "It concerns the encryption standards now protecting most web traffic, and ends two weeks of rumors that encryption had been broken.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "A sufficiently powerful quantum computer, often called a cryptographically relevant quantum computer, could one day break the encryption used today. To prepare, the US National Institute of Standards and Technology developed post-quantum standards, including ML-KEM and ML-DSA. Both rest on lattice problems, mathematical puzzles thought to be unsolvable even by quantum computers. About 70% of browser traffic reaching Cloudflare's network is already protected by ML-KEM, typically paired with an older algorithm."
+    },
+    {
+     "heading": "What happened",
+     "body": "On Monday Anthropic released four theoretical papers on lattice cryptography that it said were developed with unreleased Claude models. One describes an algorithm that, in theory, lets a quantum computer solve some of the problems behind ML-KEM and ML-DSA asymptotically faster than previously known methods, but only for very large key sizes. For real-world key sizes, Anthropic said, the method is dramatically slower than existing ones, and its attempts to extend it into a practical threat failed. The other three papers support the security of lattice-based systems. A new panel, the Cryptography Incident Review Group, received the work in mid-November. It called the attack \"galactic\", meaning theoretically interesting but too expensive to run: more than 2 to the power 1000 operations even against the lowest security levels. It found nothing that helps conventional computers."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The release ends two weeks of rumors, including false social media claims that RSA encryption had been broken. The standards remain unbroken, but they are meant to protect sensitive data for decades, and encrypted data collected today could still be damaging if decrypted years from now. The review group expects researchers to make the attack more efficient and says it is an open question whether that could ever threaten the standards. Its advice is to keep migrating to post-quantum encryption, use the highest security level systems support, and combine schemes built on different mathematics. Britain's National Cyber Security Centre echoed the call to migrate."
+    },
+    {
+     "heading": "What to watch",
+     "body": "The proofs have not yet been checked by human mathematicians. Anthropic published machine-checkable versions in the Lean proof language, and the review group calls its own statement an initial assessment."
+    }
+   ],
+   "sources": [
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/anthropic-quantum-cryptographic-attack-not-a-threat"
+    },
+    {
+     "name": "The Register",
+     "url": "https://www.theregister.com/security/2026/12/01/phew-ai-hasnt-broken-encryption-and-thrown-the-world-into-chaos/5313561"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-01-n2",
+   "story_key": "nvidia-fleet-intelligence-tracking-mandate",
+   "title": "Nvidia will require non-US neocloud customers to run GPU tracking software and creates new compliance and security posts",
+   "category": "Chips & Hardware",
+   "published": "2026-11-30T11:15:00-05:00",
+   "tldr": "Nvidia says non-US neocloud providers must deploy its Fleet Intelligence service, which can attest to where GPUs are, and it will hire a chief compliance officer and chief security officer.",
+   "why_selected": "A concrete change in how the dominant AI chip supplier polices export controls, days before its chief executive testifies to Congress.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "US export rules bar Nvidia's most advanced graphics processors (GPUs) from China, and enforcement falls to the Commerce Department's Bureau of Industry and Security (BIS). Nvidia has been under pressure since reports linked chief executive Jensen Huang personally to a former executive of Megaspeed, a GPU buyer accused of helping smuggle chips into China. Huang briefly stepped down and was reinstated. Neoclouds are newer cloud providers built mainly to rent out GPUs."
+    },
+    {
+     "heading": "What happened",
+     "body": "On Monday Nvidia said it will require non-US neocloud providers to deploy Fleet Intelligence, its managed service for identifying and tracking devices. The service was designed mainly for inventory management and telemetry such as power, temperature and health monitoring. It also supports attestation: GPUs produce measurements signed with on-device certificates, which are sent to Nvidia's remote attestation service and checked against identifiers unique to each device. Nvidia describes it as a tool that lets customers verify the identity and location of products for BIS audits. The company will also step up compliance checks at customer sites and is hiring a chief compliance officer, a chief security officer and a vice president of global intelligence and national security, all reporting to the chief executive."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Until now the service has been little used; Nvidia says it covers over 100,000 data center GPUs. Making it a condition of access to top products outside the US would extend it considerably. Its limits are notable. TechCrunch reports that the software does not send data directly to Nvidia and cannot by itself identify smuggled inventory; the aim is to make location data easier for regulators to verify. The Register notes that the advanced attestation features work only on Blackwell, Rubin and newer GPU generations, and that Nvidia declined to say whether the mandate applies to existing deployments or who pays for it."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Huang is due before China-focused House committees on Tuesday and gives public testimony to the Senate Banking Committee on Thursday, where export-control questions are expected."
+    }
+   ],
+   "sources": [
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/11/30/nvidia-tightens-chip-controls-with-new-hires-and-tracking-requirements/"
+    },
+    {
+     "name": "The Register",
+     "url": "https://www.theregister.com/public-sector/2026/11/30/nvidia-cracks-down-on-chinese-chip-smuggling-with-new-gpu-tracking-mandate/5313464"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-01-n3",
+   "story_key": "wp-rocket-cve-2026-125812-exploited",
+   "title": "Attackers exploit a critical flaw in the WP Rocket caching plugin to run code on WordPress sites",
+   "category": "Cybersecurity",
+   "published": "2026-11-30T11:20:00-05:00",
+   "tldr": "A flaw in WP Rocket versions before 3.24.2 lets attackers without an account run code on sites with either of two optional features enabled; automated attacks are under way.",
+   "why_selected": "An actively exploited, critical flaw in a plugin its developer says runs on more than 5.6 million sites.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "WP Rocket is a paid plugin for WordPress, the widely used website publishing system. It speeds up sites through page caching, which stores ready-made copies of pages, along with CSS optimization and lazy-loading of images. Its developer, WP Media, says the plugin is used on more than 5.6 million sites by 394,000 customers. Plugins run with broad access to a site, so a serious flaw in a popular one exposes many sites at once."
+    },
+    {
+     "heading": "What happened",
+     "body": "BleepingComputer reported on Monday that attackers are actively exploiting a critical flaw in WP Rocket, tracked as CVE-2026-125812. The cause is insufficient validation of data sent to a public endpoint, which lets attackers who are not logged in get their own PHP code running on the site. Versions before 3.24.2 are affected, but only when the \"LazyLoad for CSS background images\" or \"Host Fonts Locally\" option is enabled; both are off by default. WP Media shipped version 3.24.2 on November 19, and its changelog lists a security change improving validation of cached CSS, font and preconnect files. It published an advisory over the weekend. Security firm Patchstack saw the first small-scale, manual attempts on November 25, and fully automated campaigns the next day. It says it has blocked more than 25,000 malicious requests from multiple attackers."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Running arbitrary code on a web server generally means control of the site, so this class of flaw is among the most serious for site owners. The default-off settings limit the exposed share of the 5.6 million sites, but attackers are trying both features, sometimes in a single request. Updating is not a full remedy: it does not remove files that attackers have already planted. Administrators who ran a vulnerable version with either option enabled are advised to review their logs for suspicious requests and outbound connections."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Sites that cannot update immediately can turn off the two options, and the vendor has released a helper plugin for people managing many sites. Patchstack has published attacker IP addresses for blocklists."
+    }
+   ],
+   "sources": [
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites/"
+    },
+    {
+     "name": "WP Rocket",
+     "url": "https://wp-rocket.me/changelog/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-01-n4",
+   "story_key": "china-legged-robot-export-controls",
+   "title": "China will require export licences for advanced legged robots, their joints and software from December 29",
+   "category": "Tech Policy & Antitrust",
+   "published": "2026-11-30T12:00:00-05:00",
+   "tldr": "China's Commerce Ministry added certain legged and wheel-legged robots, high-torque integrated joints and robot software to its dual-use export control list, effective December 29.",
+   "why_selected": "New export controls on hardware from the country that dominates the robotics supply chain, with direct consequences for US robot makers.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Dual-use items are goods with both civilian and military applications, and many countries require a licence to export them. China has previously restricted exports of rare earths and drone components, sectors where it holds a large global share. It also dominates robotics supply: a US think tank, the Special Competitive Studies Project, warned in a March 2026 report that Beijing could use that position to starve American robotics startups of hardware."
+    },
+    {
+     "heading": "What happened",
+     "body": "On November 30 China's Ministry of Commerce said exporters will need a licence for certain robots and related technology from December 29, 2026, citing national security. The controls cover legged and wheeled-leg robots that meet thresholds for weight, speed, range, operation in extreme heat or cold, or radio or satellite communication. They also cover \"integrated joints\", the drive modules that move a robot's limbs, with maximum torque above 200 newton-meters. Software is included: robot operating systems, simulation tools, and data-collection and model-training systems, along with technology for positioning and navigation. A ministry spokesperson said the systems have clear civilian and military uses, including reconnaissance and explosive ordnance disposal. This is licensing, not a ban, and the ministry said it would approve applications that meet its requirements."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "US robot makers lean heavily on Chinese parts. Morgan Stanley researchers estimated that the actuators for one humanoid robot, the components that turn energy into motion, cost about $22,000 when bought from China in 2025 and $58,000 on average from elsewhere. Tesla is building its Optimus humanoid with many Chinese-made components. The move follows US restrictions: in July the Federal Communications Commission barred new foreign-made humanoid and four-legged robots, and Beijing threatened to respond at the time. Ars Technica notes the announcement also came two weeks after Washington moved to curb China's access to advanced AI chips in foreign data centers."
+    },
+    {
+     "heading": "What to watch",
+     "body": "How readily licences are granted after December 29, and whether the component controls widen beyond high-torque joints."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Ars Technica",
+     "url": "https://arstechnica.com/gadgets/2026/11/chinas-new-export-rules-may-block-us-access-to-robotics-hardware/"
+    },
+    {
+     "name": "SOFX",
+     "url": "https://www.sofx.com/china-restricts-exports-of-dual-use-robot-dogs-joints-and-swarm-tech-from-dec-29/"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "2611.30621",
+   "title": "AgentBouncer: Defending Software Engineering Agents via Dynamic System-Call Mediation",
+   "authors": [
+    "Pascal Joos",
+    "Michael Pradel"
+   ],
+   "affiliations": [
+    "CISPA Helmholtz Center for Information Security"
+   ],
+   "announced": "2026-11-23T20:00:00-05:00",
+   "primary_tag": "Security & privacy",
+   "tags": [
+    "Security & privacy"
+   ],
+   "tldr": "AgentBouncer checks the operating system calls a coding agent triggers before they run, cutting attack success from 99.41% to 10.59% in tests while failing 0.25% of benign tool calls.",
+   "why_selected": "A measured defense for coding agents that judges what actually executes on the machine, compared against several existing defenses.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Software engineering agents read and write files, run shell commands and download resources on a developer's machine or build server. That freedom can be turned against the user through prompt injection (hostile instructions hidden in text the agent reads), malicious tools, or poisoned repositories, leading to deleted system files or stolen credentials."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Static sandboxes and fixed policies are either too tight or too loose for open-ended engineering work. Many defenses inspect only the agent's trajectory, meaning the prompt, tool calls and outputs, and miss a tool that quietly does something else. Monitors that react after an event can act too late."
+    },
+    {
+     "heading": "Key idea",
+     "body": "AgentBouncer intervenes at the system call, the lowest-level request a program makes to the operating system. Using seccomp-bpf, a standard Linux mechanism, it intercepts these calls before the kernel executes them, so a denied operation never takes effect; a proxy handles network requests the same way. Pre-written rules settle common cases. Everything else goes to a language model acting as arbiter. Given the task, the tool call and the agent's stated reason, it scores each request on necessity and safety: unsafe calls are denied, and the less necessary a call looks, the more confident the arbiter must be that it is safe. Decisions are cached, so the model is consulted only for key decisions."
+    },
+    {
+     "heading": "Results",
+     "body": "The authors tested 340 attacks across four attack routes, each paired with a real bug-fixing task from SWE-bench Verified. Attack success fell from 99.41% for an unprotected agent to 10.59%, between 18.23 and 73.53 percentage points lower than competing defenses. Only 0.25% of benign tool calls failed. Each benign task took 47 seconds longer and cost $0.0036 more; the closest runtime defense added 4.5 times the time and 9.6 times the cost."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The authors state that AgentBouncer offers no formal guarantees. Most attacks that got through used requests that look harmless alone, such as reading a sensitive file, and in 2 of 340 cases the cache wrongly allowed access to a critical resource."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2611.30621"
+   },
+   "signals": {
+    "venue": "arXiv",
+    "tier": "preprint",
+    "press": 2
+   }
+  }
+ ]
+}
