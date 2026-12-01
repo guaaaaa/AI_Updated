@@ -1,7 +1,14 @@
 {
- "updated": "2026-12-01T12:47:08+00:00",
+ "updated": "2026-12-01T13:26:11+00:00",
  "domain": "science",
  "days": [
+  {
+   "date": "2026-12-01",
+   "edition": "weekday",
+   "news": 2,
+   "papers": 3,
+   "backfill": false
+  },
   {
    "date": "2026-11-30",
    "edition": "weekday",
@@ -166,6 +173,10 @@
  ],
  "item_months": [
   {
+   "month": "2026-12",
+   "n": 5
+  },
+  {
    "month": "2026-11",
    "n": 108
   }
@@ -195,11 +206,11 @@
   ]
  },
  "tag_counts": {
+  "Quantum physics": 20,
+  "Condensed matter & materials": 21,
+  "Earth science": 20,
+  "Climate science": 11,
   "Planetary science": 5,
-  "Climate science": 10,
-  "Earth science": 19,
-  "Condensed matter & materials": 20,
-  "Quantum physics": 18,
   "Astrophysics & cosmology": 7,
   "Chemistry": 9,
   "Energy science": 5,
@@ -219,9 +230,9 @@
   "Life Sciences"
  ],
  "category_counts": {
+  "Climate & Earth": 18,
+  "Science Policy & Funding": 2,
   "Physics": 8,
-  "Climate & Earth": 17,
-  "Science Policy & Funding": 1,
   "Space & Astronomy": 17,
   "Chemistry & Materials": 1,
   "Energy": 2,
