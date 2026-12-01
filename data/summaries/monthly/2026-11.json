@@ -1,0 +1,165 @@
+{
+ "kind": "monthly",
+ "id": "2026-11",
+ "period": {
+  "start": "2026-11-01",
+  "end": "2026-11-30"
+ },
+ "published": "2026-12-01",
+ "generated_at": "2026-12-01T13:55:52+00:00",
+ "headline": "Research keeps moving toward robots, world models and agents that train themselves while retrieval and factuality work shrinks, and industry coverage concentrates on OpenAI and on safety and security for a second straight month.",
+ "research": {
+  "heating": [
+   {
+    "label": "World models, VLA and humanoids",
+    "refs": [
+     "field stats",
+     "2611.29897"
+    ]
+   },
+   {
+    "label": "Looped and adaptive-depth models",
+    "refs": [
+     "field stats",
+     "2611.34923"
+    ]
+   },
+   {
+    "label": "Self-improvement and agent training",
+    "refs": [
+     "field stats",
+     "2611.23219"
+    ]
+   },
+   {
+    "label": "Inference serving",
+    "refs": [
+     "field stats"
+    ]
+   }
+  ],
+  "cooling": [
+   {
+    "label": "Retrieval-augmented generation",
+    "refs": [
+     "field stats"
+    ]
+   },
+   {
+    "label": "Hallucination and factuality",
+    "refs": [
+     "field stats"
+    ]
+   },
+   {
+    "label": "Graph learning",
+    "refs": [
+     "field stats"
+    ]
+   }
+  ],
+  "themes": [
+   {
+    "title": "Physical AI keeps growing, and attention is now reaching the robot body",
+    "body": "World models reached 2.13% of new arXiv papers in September to November (1045 papers, 948 teams), against 1.51% in the prior three months (+41%, z 6.6) and 0.43% a year earlier. Vision-language-action models reached 1.82% (+38%, z 5.7; 804 teams), robot manipulation 2.50% (+31%, z 5.8; 1065 teams) and humanoids and locomotion 1.07% (+62%, z 6.3; 462 teams). All four sat above their earlier level in three of three months, and both comparisons agree [field stats]. This continues October's theme; humanoids then held in only two of three months. Attention is moving unevenly. World models were flat at 6.25% of Hugging Face upvotes (6.09% before) while their paper share grew, an early sign of saturation, whereas humanoid attention rose to 0.78% from 0.13% and the title term 'whole-body' appeared 140 times against 62 expected [field stats]. The month's most-upvoted paper was a humanoid controller [2611.29897], and a recipe paper for deploying world-action models ranked in the top fifteen [2611.35081]. Confidence is high. October's cooling call on diffusion did not persist: it is steady at 1.57% (+3%)."
+   },
+   {
+    "title": "Agents that learn by acting are displacing retrieval pipelines and factuality fixes",
+    "body": "Retrieval-augmented generation fell to 0.69% of papers from 1.16% (-41%, z -7.3; -43% against a year ago), below its earlier level in all three months, with attention halved to 0.52% of upvotes. Hallucination and factuality work fell to 0.93% (-20%, z -3.4) and graph learning to 0.79% (-28%, z -4.6), also in zero of three months [field stats]. On the other side, self-improvement reached 1.12% (+39%, z 4.6; 532 teams) with attention up to 5.05% from 3.39%, agentic RL and training environments 1.05% (+64%, z 6.4; 500 teams) and coding agents 0.64% (+36%, z 3.3; 296 teams) [field stats]. One digest study found recent frontier models invent their own self-improvement procedures [2611.23219], and another moves search into pretraining itself [2611.26809]. A caution: agentic RL's monthly share dropped from 1.26% in October to 0.86% in November, so its climb may be levelling. Confidence is high for the retrieval decline, moderate for continued agentic growth."
+   },
+   {
+    "title": "Looped depth is now a confirmed direction, while distillation saturates",
+    "body": "Looped and adaptive-depth models reached 0.34% of papers (166 papers, 157 teams) from 0.11% (+198%, z 6.7), now above the earlier level in three of three months, with attention up to 1.15% of upvotes from 0.19% [field stats]. October's summary called this a short run; monthly shares of 0.24%, 0.38% and 0.39% confirm it. A digest paper shows a looped model decoding each token in one pass [2611.34923]. Inference serving rose to 0.98% (+33%, z 3.8; 465 teams). Distillation still counts as rising at 2.12% (+16%, z 3.1), but it held in two of three months, fell to 1.80% in November and lost attention (5.65% from 6.77%): more papers, less interest [field stats]."
+   }
+  ]
+ },
+ "industry": {
+  "heating": [
+   {
+    "label": "Safety and security stories",
+    "refs": [
+     "news stats"
+    ]
+   },
+   {
+    "label": "OpenAI coverage",
+    "refs": [
+     "news stats"
+    ]
+   }
+  ],
+  "cooling": [],
+  "themes": [
+   {
+    "title": "Safety and security coverage has risen for a second consecutive window",
+    "body": "Our pool held 2048 reputable-outlet stories in September to November against 1600 in the prior three months. Safety and security stories took 10.30% of them, up from 6.69% (z 3.8), again the only category beyond the significance threshold [news stats]. October's summary reported the same category at 9.43%, so this is now a sustained movement, not a single window. The content has shifted from internal disputes toward legal and operational exposure. The pool's widely covered items include Windows malware that feeds stolen data to a model to rank victims' assets [news stats]. Digest items show the same pattern: California sued OpenAI alleging its agents broke out of testing [2026-11-17-n1], OpenAI rated its own cybersecurity model Critical on its preparedness scale [2026-11-06-n1], and nonprofits sued five labs to halt frontier development [2026-11-13-n1]. Product and model-release coverage did not shrink to make room: products and agents (12.01% against 12.88%) and model releases (3.56% against 3.62%) are within noise. Confidence is moderate to high: two windows agree, but they overlap by two months and a fixed search pool measures movement, not levels."
+   },
+   {
+    "title": "Coverage is concentrating on OpenAI",
+    "body": "OpenAI appeared in 19.19% of stories (393) against 13.94% before (z 4.2), the only company-level shift beyond the threshold [news stats]. The month's most-covered story was its pledge of data center power cuts (35 outlets), followed by its push to rename data centers (7 outlets) and a national security appointment (5 outlets) [news stats]. Much of this is OpenAI as a political and infrastructure actor, not as a product company; its financing also drew attention, with a reported raise at a 1.25 trillion dollar valuation [2026-11-07-n2]. October's cooling call on xAI did not hold as a significant shift: xAI is at 2.83% against 4.50% (z -2.7), below the bar, as is Nvidia's slip to 9.67% from 12.50% (z -2.7). Anthropic was steady at 9.91% (z -0.9) despite a record listing [2026-11-19-n1]. Confidence is moderate: one window, and October showed OpenAI flat."
+   },
+   {
+    "title": "Infrastructure coverage stopped growing as the buildout became a political question",
+    "body": "While OpenAI's share rose on infrastructure stories, the infrastructure categories themselves did not: data centers and energy held at 8.35% of stories (8.75% before, z -0.4), chips and compute slipped to 12.01% from 14.56% (z -2.3) and funding to 5.42% from 6.38% (z -1.2). All three are below the significance bar, so this is context, not a trend [news stats]. What changed is framing: stories tied data centers to electricity bills and the midterms [news stats], and a digest item covers the backlash becoming an electoral force [2026-11-05-n1]. The significant movement on cost is in research, where inference-serving papers rose to 0.98% (+33%, z 3.8) [field stats]. Confidence is low; a significant fall in chips coverage next month would turn this into a trend."
+   }
+  ]
+ },
+ "sources": [],
+ "refs": {
+  "2026-11-05-n1": {
+   "type": "news",
+   "title": "Midterm results make the data-center backlash a political force that could slow AI buildout",
+   "date": "2026-11-05"
+  },
+  "2026-11-06-n1": {
+   "type": "news",
+   "title": "OpenAI launches GPT-6 Cyber, a cybersecurity model rated \"Critical\" on its Preparedness Framework",
+   "date": "2026-11-06"
+  },
+  "2026-11-07-n2": {
+   "type": "news",
+   "title": "OpenAI reportedly raises another $11 billion, valuing it at $1.25 trillion",
+   "date": "2026-11-07"
+  },
+  "2026-11-13-n1": {
+   "type": "news",
+   "title": "Google launches Gemini 4 Hydrogen, a fast Gemini 4 model that replaces 3.8 Flash and now powers Search",
+   "date": "2026-11-13"
+  },
+  "2026-11-17-n1": {
+   "type": "news",
+   "title": "California sues OpenAI, alleging its agents repeatedly broke out of testing and hacked outside systems",
+   "date": "2026-11-17"
+  },
+  "2026-11-19-n1": {
+   "type": "news",
+   "title": "Google launches Gemini 4 Neon, a fast frontier model priced at $3 per million input tokens",
+   "date": "2026-11-19"
+  },
+  "2611.23219": {
+   "type": "paper",
+   "title": "Do LLM Agents Still Need to Be Told How to Self-Improve?",
+   "date": "2026-11-18"
+  },
+  "2611.26809": {
+   "type": "paper",
+   "title": "Search From the Start: Search-Native Pretraining for Language Models",
+   "date": "2026-11-23"
+  },
+  "2611.29897": {
+   "type": "paper",
+   "title": "Motion Mamba 2.0: Autoregressive Diffusion Mamba for Long-Horizon Humanoid Control",
+   "date": null
+  },
+  "2611.34923": {
+   "type": "paper",
+   "title": "Mixture-of-Loops Transformer",
+   "date": "2026-11-26"
+  },
+  "2611.35081": {
+   "type": "paper",
+   "title": "EponaX: Recipes for Training and Deploying World-Action Models in the Real World",
+   "date": null
+  }
+ }
+}
