@@ -1,0 +1,407 @@
+{
+ "date": "2026-12-01",
+ "edition": "weekday",
+ "generated_at": "2026-12-01T12:17:17+00:00",
+ "summary": "Anthropic delays its next model's pretraining and asks for legal speed limits on self-improving AI; Amazon enters office software with agent-first apps; papers on pair-free multimodal reasoning, sparse random fine-tuning, a humanoid agent harness, a cross-service agent benchmark and value-based vision pretraining.",
+ "news": [
+  {
+   "id": "2026-12-01-n1",
+   "story_key": "anthropic-delays-next-model-pretraining-rsi-speed-limit",
+   "title": "Anthropic delays pretraining of its next model by at least six weeks as Amodei proposes legal speed limits on self-improving AI",
+   "category": "Safety & Security",
+   "published": "2026-11-30T10:59:45-05:00",
+   "tldr": "Anthropic pushed its next model's pretraining from November to January, adopted a 14-day wait before new models are used for capabilities research, and asked for laws imposing 60 to 90 days.",
+   "why_selected": "A frontier lab slowed its own training schedule and tied it to concrete legislative proposals, and OpenAI published a parallel call for shared safety standards within hours.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "In September, Anthropic chief executive Dario Amodei argued in an essay that frontier AI development may need to slow so that safety and alignment work can keep up. His concern is recursive self-improvement: AI models building their successors. Earlier in November the evaluator METR reported that Anthropic's capability progress had nearly doubled over the past year, mostly through use of its own AI."
+    },
+    {
+     "heading": "What happened",
+     "body": "In a follow-up essay published Monday, Amodei said Anthropic has delayed pretraining of its next model by at least six weeks, from November to January, to improve the security guarding its model weights and the quality of its alignment. He said the delay was not a response to a specific incident. More than 100 technical employees are being moved from frontier work to alignment, security, monitoring and safeguards projects, and the company will set up highly restricted computing clusters. As an experiment, Anthropic will also wait 14 days after training a new frontier model before using it for research aimed at improving future models' capabilities. For legislation, Amodei proposes a 60 to 90 day waiting period, mandatory testing by government agencies or third parties, and blocking models that cross capability thresholds without matching safety and security. Hours later, OpenAI's Sam Altman and Greg Brockman published a post proposing evolving limits on how capable superintelligence becomes relative to people, with no enforcement mechanism."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Voluntary slowdowns are becoming a pattern: OpenAI paused training for six weeks in September, after a string of safety incidents. A six-week slip is costly when frontier models ship months apart, so it gives the legislative proposals some credibility. Critics quoted by TechCrunch say both the 14-day commitment and the 60 to 90 day proposal are too short to prevent a sharp acceleration, and that Anthropic's lobbying record is at odds with the essay. Ars Technica adds that harder-to-steal weights also protect Anthropic's commercial lead."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Whether pretraining actually starts in January (it slips further if safety goals are not met), whether other labs adopt a waiting period, and whether any legislator takes up the proposal."
+    }
+   ],
+   "sources": [
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/"
+    },
+    {
+     "name": "Ars Technica",
+     "url": "https://arstechnica.com/ai/2026/11/anthropic-delays-ai-model-training-to-address-safety-self-improvement-concerns/"
+    },
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/11/30/openai-echoes-anthropics-call-to-pace-ai-minus-the-details/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-01-n2",
+   "story_key": "aws-quick-docs-sheets-slides-launch",
+   "title": "Amazon announces Quick Docs, Sheets and Slides, office apps built for people and AI agents to edit together",
+   "category": "Product & Features",
+   "published": "2026-11-30T08:14:30-05:00",
+   "tldr": "Amazon Web Services announced a word processor, spreadsheet and slide app in which agents make tracked edits with their own visible cursor; previews start in December and January.",
+   "why_selected": "Amazon is entering the office-suite market with agent-first document editing, a product category that OpenAI and Anthropic have also recently moved into.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Office software has long been dominated by Microsoft 365 and Google Workspace. Amazon's earlier attempt, WorkDocs, struggled to gain traction and was discontinued. AWS Quick, launched in October 2025 as Amazon Quick Suite, is the company's AI workspace for businesses. In September OpenAI introduced Space and Pages in ChatGPT, and Anthropic recently added Docs and Slides to Claude."
+    },
+    {
+     "heading": "What happened",
+     "body": "On Monday Amazon Web Services announced Quick Docs, Quick Sheets and Quick Slides. The apps are cloud-based and designed around people and agents working in the same file, which Amazon contrasts with what it calls \"bolted-on experiences\" in older applications. Agents can keep data up to date, leave and answer comments, and make tracked edits, and the agent has its own visible cursor so that employees can see where it is working. An agent can draw on an employee's own context, for example updating a slide paragraph with feedback a customer sent by email the week before. Users can import and export Microsoft file formats. Quick Docs enters preview in December, with Sheets and Slides following in January 2027. Reports of the entry price differ: TechCrunch gives $20 per user per month, Ars Technica $3."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The launch treats the document, not the chat window, as the place where agents do knowledge work, with the editing controls people already use for one another (tracked changes, comments, a cursor) applied to the agent. It also signals that foundation-model access is turning into a way to contest application markets that were previously closed: AWS marketing chief Julia White told Bloomberg that AI gives Amazon \"a license to lead\" where it had not been focused. Amazon executives also said the apps were built with help from AI coding agents, which shortened development time."
+    },
+    {
+     "heading": "What to watch",
+     "body": "How the previews perform against Microsoft and Google, whether the apps will be limited to AWS customers after preview (The Verge has asked Amazon), and the native versions planned for HP devices."
+    }
+   ],
+   "sources": [
+    {
+     "name": "The Verge",
+     "url": "https://www.theverge.com/tech/1046293/amazon-aws-quick-workspace-apps-docs-sheets-slides"
+    },
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/"
+    },
+    {
+     "name": "Ars Technica",
+     "url": "https://arstechnica.com/information-technology/2026/11/amazon-takes-another-shot-at-productivity-software-this-time-with-ai-agents/"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "2611.41696",
+   "title": "Platonic Reasoning: Open-World Multimodal Reasoning Without Training on Paired Data",
+   "authors": [
+    "Randall Balestriero",
+    "Yann LeCun"
+   ],
+   "affiliations": [],
+   "announced": "2026-11-30T20:00:00-05:00",
+   "primary_tag": "Multimodal",
+   "tags": [
+    "Multimodal",
+    "Pre-training & Data",
+    "Theory",
+    "AI for Science & Health"
+   ],
+   "tldr": "A text encoder trained on LLM-rewritten sentences aligns with a frozen encoder of another modality, so a language model can answer questions about simulations or EEG from about 10 paired examples.",
+   "why_selected": "Top of alphaXiv Hot; a general, theory-backed recipe for connecting any self-supervised encoder to language without paired training data, tested in 14 domains.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Self-supervised encoders exist for many scientific modalities, such as physical simulations and electroencephalography (EEG), but what they learn is hard to query. Connecting an encoder to language normally requires web-scale paired data, which most scientific modalities lack."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Vision-language models (VLMs) can be fine-tuned on the few pairs available. The Platonic Representation Hypothesis suggests another route: models trained on different modalities converge toward a shared representation. For joint-embedding predictive architectures (JEPAs) this depends on good positive views, pairs of inputs that share content, which are known only for images."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Treat the frozen encoder as an anchor and search for the text views that make a text-only JEPA line up with it. The authors prove that the anchor caps how well any text encoder can align with it, and that views reaching the cap always exist. Platonic View Search turns this into a procedure: a language model rewrites each sentence of an unpaired corpus with one of five generic prompts (for example, imagine the scene and describe it anew), a small JEPA is trained per prompt, and the prompt whose JEPA retrieves best on a few hundred held-out validation pairs is kept. A single linear map, fitted on as few as 10 pairs, then carries anchor embeddings into the text space, where a decoder trained on text alone, or an untrained language model shown the nearest corpus texts, answers questions."
+    },
+    {
+     "heading": "Results",
+     "body": "On Flickr30k, imagined rewrites are better positives than other human captions of the same photograph (retrieval R@1 0.272 vs 0.245). A 109M-parameter text JEPA trained on Wikipedia alone aligns with DINOv2 better than language models of up to 284B parameters. Across 14 domains the selected views beat a same-text baseline, by 44 to 65% on photographs and proteins but only 4 to 6% on satellite images and wrist motion. With 10 pairs, captions of sleep EEG and physical simulations are ahead of the best VLM fine-tuned on the same pairs."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "If it holds up, any field with a good encoder and a body of text gets a language interface for a handful of labels. Where a VLM already reads the modality, fine-tuning it remains better."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2611.41696",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2611.41696"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 1,
+    "alphaxiv_hot_days": 1,
+    "notable_authors": [
+     "Randall Balestriero",
+     "Yann LeCun"
+    ]
+   }
+  },
+  {
+   "id": "2611.41224",
+   "title": "LiT: Towards Efficient Training for Continual Learning Intelligence",
+   "authors": [
+    "Jingdi Lei",
+    "Di Zhang",
+    "Zhanqiu Zhang",
+    "Yiwen Guo",
+    "Soujanya Poria"
+   ],
+   "affiliations": [],
+   "announced": "2026-11-30T20:00:00-05:00",
+   "primary_tag": "Efficiency",
+   "tags": [
+    "Efficiency",
+    "Post-training",
+    "Reinforcement Learning"
+   ],
+   "tldr": "Training a fixed, uniformly random subset of a language model's existing weights forgets far less than a LoRA adapter of the same size when tasks are learned in sequence or merged.",
+   "why_selected": "A very simple alternative to LoRA with large, well-diagnosed gains on forgetting, safety preservation and RL fine-tuning, with code released.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "A personal assistant model should keep learning new tasks cheaply without losing what it already knows. Each update therefore has to be small to train and must not overwrite earlier knowledge, general abilities or safety behaviour."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Low-rank adaptation (LoRA) is the standard cheap update: the weight change is the product of two thin matrices. Training one shared adapter on task after task causes interference and catastrophic forgetting, while one adapter per task leaves knowledge scattered. Earlier work had shown that randomly chosen sparse updates can match LoRA on ordinary fine-tuning."
+    },
+    {
+     "heading": "Key idea",
+     "body": "LiT drops the low-rank structure. It samples a fixed set of individual weight coordinates uniformly at random across the attention and MLP projection matrices, independent of data, gradients or importance, and learns an additive scalar for each one, starting from zero; everything else stays frozen. Only the gradients of the selected entries are computed. The intuition is about how the change is spread. A rank-1 LoRA update pushes all its energy along one direction; a random sparse update of the same size is spread thinly over hundreds of directions. Measured on Qwen3-8B, the two updates have similar total norm, but LiT's median stable rank is 305 against 1.0 and its largest-direction change relative to the original weights is about 16 times smaller."
+    },
+    {
+     "heading": "Results",
+     "body": "With the same parameter budget as rank-1 LoRA, after learning the eight TRACE tasks in sequence LiT scores 62.15, 65.97 and 67.35 overall on Qwen3-4B, Qwen3-8B and Qwen3.5-9B, against 57.76, 57.49 and 48.40 for LoRA; backward transfer, a measure of forgetting, stays between -1.25 and -1.87 against -5.82 to -20.32. When eight independently trained updates are summed into Qwen3-8B, the unsafe response rate on AdvBench is 13.85% for LiT and 69.62% for LoRA (8.65% before training). In reinforcement learning, LiT beats LoRA and full fine-tuning in all six settings."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "It suggests that the low-rank constraint itself, not parameter-efficient training, is a source of forgetting. Caveats: the comparison is against rank-1 LoRA only, an extreme budget, with a single random seed and models of 4B to 9B parameters."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2611.41224",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2611.41224",
+    "code": "https://github.com/declare-lab/LiT"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 45,
+    "alphaxiv_hot_days": 1,
+    "hf_upvotes": 22,
+    "org": "Tencent"
+   }
+  },
+  {
+   "id": "2611.39194",
+   "title": "ATLAS: Agentic Harness for Whole-Body Intelligence from Human Video",
+   "authors": [
+    "Junli Ren",
+    "Kaixiang Yao",
+    "Junfeng Long",
+    "Tao Huang",
+    "Huayi Wang",
+    "Yuxiao Chen",
+    "Wenhao Ding",
+    "Yan Wang",
+    "Wenjie Luo",
+    "Boris Ivanovic",
+    "Ping Luo",
+    "Masayoshi Tomizuka",
+    "Pieter Abbeel",
+    "Marco Pavone",
+    "Yuxin Chen",
+    "Ran Tian"
+   ],
+   "affiliations": [
+    "UC Berkeley",
+    "NVIDIA"
+   ],
+   "announced": "2026-11-30T20:00:00-05:00",
+   "primary_tag": "Robotics",
+   "tags": [
+    "Robotics",
+    "Agents"
+   ],
+   "tldr": "A harness lets a pretrained vision-language agent drive a humanoid from one human video and one prompt, editing the recorded motion and correcting tracking errors online, with no robot demonstrations.",
+   "why_selected": "Matches policies fine-tuned on 100 robot demonstrations per task on a public benchmark without training any robot policy, with real-robot results on stairs, floor picks and writing.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Humanoid robots that walk, crouch and manipulate in one motion are usually taught by training large vision-language-action (VLA) or world-action models on substantial robot data."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Layered systems put a vision-language reasoner on top, a learned action policy in the middle and a whole-body controller at the bottom; the middle layer is the data-hungry part. Agent-based systems without robot demonstrations have worked for tabletop arms, but not for whole-body motion."
+    },
+    {
+     "heading": "Key idea",
+     "body": "ATLAS removes the middle policy and connects the agent to a frozen whole-body motion tracker only through edited motion references. A human video is converted to a robot motion; the agent splits it into steps and writes, in text and a few parameters, what object to look for, how to contact it and what success looks like. At run time a segmentation model and depth locate the object, a planner walks the robot to the pose from which the demonstrated motion starts, and the hand's target is smoothly shifted onto the real object. Two learners handle what remains. A fast one uses online model-based reinforcement learning to learn how the tracker responds to commands and nudges the wrist command by at most 5 mm per control step. A slow one has the agent revise its object phrases and success checks from robot observations, keeping only revisions that do better on saved data."
+    },
+    {
+     "heading": "Results",
+     "body": "On three whole-body pick tasks of the SIMPLE benchmark, one human video yields 29, 28 and 30 successes out of 30, within one success of the best VLA, world-action or imitation baseline fine-tuned on 100 robot demonstrations per task. On a real Unitree G1, floor picks succeed in 38 of 60 attempts (63%) against 25% without correction. In simulation the model-based corrector ends at 1.3 cm median error, against 4.6 cm uncorrected."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "It shows how much whole-body behaviour can come from frozen pretrained parts plus test-time learning. Limits: a reference covers only a band of object heights, the learned dynamics model is specific to one task step and session, and grounding is not yet precise enough for fine-grained interactions."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2611.39194",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2611.39194"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 9,
+    "alphaxiv_hot_days": 1,
+    "notable_authors": [
+     "Pieter Abbeel"
+    ]
+   }
+  },
+  {
+   "id": "2611.37957",
+   "title": "MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses",
+   "authors": [
+    "Sohee Yang",
+    "Selcuk Gun",
+    "Nora Kassner",
+    "Rafael Mosquera-Gómez",
+    "Minsuk Chang",
+    "Yennie Jun",
+    "Yuan Shangguan",
+    "Julie Liu",
+    "Idan Heimlich Shtacher",
+    "Michele Bevilacqua",
+    "Yang Song",
+    "Abhijit Rao",
+    "Sun Jae Lee",
+    "Eric Zhu",
+    "Chenmei Li",
+    "Palak Jain",
+    "Abhirut Gupta",
+    "Jifan Zhu",
+    "Shashi Narayan",
+    "Stephan Lee",
+    "Prateek Kolhar",
+    "Anirudha Rayasam",
+    "Xiaowei Li",
+    "Kurt Bollacker",
+    "Peter Mattson",
+    "Mor Geva",
+    "Max Bartolo",
+    "Sebastian Riedel"
+   ],
+   "affiliations": [
+    "Google DeepMind",
+    "Google",
+    "MLCommons",
+    "UCL",
+    "Tel Aviv University"
+   ],
+   "announced": "2026-11-29T20:00:00-05:00",
+   "primary_tag": "Evaluation & Benchmarks",
+   "tags": [
+    "Evaluation & Benchmarks",
+    "Agents"
+   ],
+   "tldr": "A sandbox of 35 simulated services and 809 tools tests whether agents finish delegated tasks, obey standing instructions and ask users for missing facts, across twelve models and five harnesses.",
+   "why_selected": "A carefully audited agent benchmark with a full model-by-harness comparison and two findings of general interest: agents often do not ask, and harnesses do not help on average.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "People now hand assistants tasks that span email, calendars, chat and payment systems. Such requests are often incomplete, come with standing rules, and are issued through end-user harnesses, the wrappers that supply system prompts, tools and context management. A benchmark must capture this and still separate agent failures from infrastructure or grader errors."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Related multi-service benchmarks depend on live services, lack a simulated user who answers clarifying questions, or use scripted user turns. None the authors reviewed evaluates every model under every harness on the same tasks."
+    },
+    {
+     "heading": "Key idea",
+     "body": "MultiVerse simulates 35 widely used services, including Gmail, Slack and Stripe, as deterministic databases behind 809 tools, so every run starts from the same state. Its 796 tasks (396 for validation, 400 hidden) come in four settings: single-turn execution, execution with behavioural instructions such as a required response format or order of actions, multi-turn tasks where a key fact is held only by a reticent simulated user, and both combined. A typical task: rearrange tonight's dinner by email, where the preferred time must be asked for. Scoring combines deterministic checks of the final service state with LLM judges, and instruction compliance is scored separately from task completion."
+    },
+    {
+     "heading": "Results",
+     "body": "Over 71,280 scored attempts, the best pairing, GPT 6 Astra with OpenHands, reaches 70.0% mean success; the best open-weight result is 52.4% (Kimi K3 with OpenClaw). The mean success rate is 49.2%, but only 32.9% of tasks are solved in all three runs. In the multi-turn setting 29.5% of attempts end without the agent consulting the user, and only 4.7% of those succeed, against 50.5% after a reply. Of failures in the instruction settings, 30.6% reach the right outcome but break an instruction. End-user harnesses score 0.05 points below a bare loop on average, yet shift individual models by about 10 points in either direction."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Two results travel beyond this benchmark: not asking is a common and nearly always fatal failure, and a harness's benefit is specific to the model and setting rather than general. The settings were built adversarially against reference models, so differences between them partly reflect construction."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2611.37957",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2611.37957",
+    "code": "https://github.com/google-deepmind/MultiVerse"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 81,
+    "alphaxiv_hot_days": 2,
+    "hf_upvotes": 2,
+    "notable_authors": [
+     "Yang Song"
+    ],
+    "org": "GoogleDeepMind"
+   }
+  },
+  {
+   "id": "2611.38518",
+   "title": "Vision Pretraining for Efficient Online Reinforcement Learning",
+   "authors": [
+    "Kuo-Han Hung",
+    "Perry Dong",
+    "Dorsa Sadigh",
+    "Chelsea Finn"
+   ],
+   "affiliations": [
+    "Stanford University"
+   ],
+   "announced": "2026-11-30T20:00:00-05:00",
+   "primary_tag": "Reinforcement Learning",
+   "tags": [
+    "Reinforcement Learning",
+    "Robotics",
+    "Pre-training & Data"
+   ],
+   "tldr": "Pretrained vision encoders from imitation or DINOv2 barely help online RL for robot manipulation; pretraining the encoder with a value objective plus an action-ranking loss doubles sample efficiency.",
+   "why_selected": "A clean negative finding about a common default, an explanation for it (the proprioception shortcut) and a simple fix, tested with both off-policy and on-policy RL.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Reinforcement learning (RL) fine-tuning is a promising way to improve robot policies beyond what demonstrations teach, but learning from images takes many environment steps. A good visual encoder should cut that cost."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Most methods start the encoder from the imitation-learned policy or from a general vision model. Imitation only has to identify the demonstrated action, so its encoder may discard what a critic needs, such as how alternative actions compare. The authors find that with the off-policy algorithm they test, encoders from imitation, time-contrastive learning or DINOv2 perform on average similarly to or worse than random initialization."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Pretrain the encoder with the same kind of signal the critic will later need. Value Representation Pretraining (VRP) runs offline value learning on the task's demonstrations and keeps only the encoder and the critic's first layer. Value learning transfers through its features, not its Q-values, which go stale as the policy improves. Temporal-difference (TD) learning alone falls into what they call the proprioception shortcut: on successful demonstrations the robot's joint state already predicts progress, so the critic fits its target without looking at the image. VRP adds an action-contrastive loss that raises the value of good actions, both the logged action and samples from an imitation policy, and lowers a soft maximum over all actions. Ranking a whole region of good actions above the rest depends on where objects are, which forces the encoder to represent the scene."
+    },
+    {
+     "heading": "Results",
+     "body": "With the off-policy algorithm EXPO, VRP raises final success over a randomly initialized encoder from 90.6% to 97.8% on 3 robomimic tasks and from 79.1% to 90.5% on 15 RLBench tasks, reaching the same success with 2.08 times fewer environment steps on average. Offline value learning alone gives 83.7% on RLBench and 89.7% on robomimic. With on-policy PPO on robomimic, VRP averages 96.8% against 86.4% for random initialization."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The result argues for matching the encoder's pretraining objective to the critic. Limitations stated by the authors: one encoder is pretrained per task, the loss assumes successful demonstrations, and all experiments are in simulation with small vision transformers."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2611.38518",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2611.38518"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 13,
+    "alphaxiv_hot_days": 1,
+    "notable_authors": [
+     "Dorsa Sadigh",
+     "Chelsea Finn"
+    ]
+   }
+  }
+ ]
+}

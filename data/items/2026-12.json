@@ -1,0 +1,99 @@
+[
+ {
+  "id": "2026-12-01-n1",
+  "date": "2026-12-01",
+  "type": "news",
+  "title": "Anthropic delays pretraining of its next model by at least six weeks as Amodei proposes legal speed limits on self-improving AI",
+  "tldr": "Anthropic pushed its next model's pretraining from November to January, adopted a 14-day wait before new models are used for capabilities research, and asked for laws imposing 60 to 90 days.",
+  "category": "Safety & Security",
+  "byline": "TechCrunch, Ars Technica, TechCrunch"
+ },
+ {
+  "id": "2026-12-01-n2",
+  "date": "2026-12-01",
+  "type": "news",
+  "title": "Amazon announces Quick Docs, Sheets and Slides, office apps built for people and AI agents to edit together",
+  "tldr": "Amazon Web Services announced a word processor, spreadsheet and slide app in which agents make tracked edits with their own visible cursor; previews start in December and January.",
+  "category": "Product & Features",
+  "byline": "The Verge, TechCrunch, Ars Technica"
+ },
+ {
+  "id": "2611.41696",
+  "date": "2026-12-01",
+  "type": "paper",
+  "title": "Platonic Reasoning: Open-World Multimodal Reasoning Without Training on Paired Data",
+  "tldr": "A text encoder trained on LLM-rewritten sentences aligns with a frozen encoder of another modality, so a language model can answer questions about simulations or EEG from about 10 paired examples.",
+  "primary_tag": "Multimodal",
+  "tags": [
+   "Multimodal",
+   "Pre-training & Data",
+   "Theory",
+   "AI for Science & Health"
+  ],
+  "byline": "Randall Balestriero, Yann LeCun",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2611.41224",
+  "date": "2026-12-01",
+  "type": "paper",
+  "title": "LiT: Towards Efficient Training for Continual Learning Intelligence",
+  "tldr": "Training a fixed, uniformly random subset of a language model's existing weights forgets far less than a LoRA adapter of the same size when tasks are learned in sequence or merged.",
+  "primary_tag": "Efficiency",
+  "tags": [
+   "Efficiency",
+   "Post-training",
+   "Reinforcement Learning"
+  ],
+  "byline": "Jingdi Lei, Di Zhang, Zhanqiu Zhang et al.",
+  "hf": 22,
+  "venue": null
+ },
+ {
+  "id": "2611.39194",
+  "date": "2026-12-01",
+  "type": "paper",
+  "title": "ATLAS: Agentic Harness for Whole-Body Intelligence from Human Video",
+  "tldr": "A harness lets a pretrained vision-language agent drive a humanoid from one human video and one prompt, editing the recorded motion and correcting tracking errors online, with no robot demonstrations.",
+  "primary_tag": "Robotics",
+  "tags": [
+   "Robotics",
+   "Agents"
+  ],
+  "byline": "Junli Ren, Kaixiang Yao, Junfeng Long et al. · UC Berkeley, NVIDIA",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2611.37957",
+  "date": "2026-12-01",
+  "type": "paper",
+  "title": "MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses",
+  "tldr": "A sandbox of 35 simulated services and 809 tools tests whether agents finish delegated tasks, obey standing instructions and ask users for missing facts, across twelve models and five harnesses.",
+  "primary_tag": "Evaluation & Benchmarks",
+  "tags": [
+   "Evaluation & Benchmarks",
+   "Agents"
+  ],
+  "byline": "Sohee Yang, Selcuk Gun, Nora Kassner et al. · Google DeepMind, Google, MLCommons",
+  "hf": 2,
+  "venue": null
+ },
+ {
+  "id": "2611.38518",
+  "date": "2026-12-01",
+  "type": "paper",
+  "title": "Vision Pretraining for Efficient Online Reinforcement Learning",
+  "tldr": "Pretrained vision encoders from imitation or DINOv2 barely help online RL for robot manipulation; pretraining the encoder with a value objective plus an action-ranking loss doubles sample efficiency.",
+  "primary_tag": "Reinforcement Learning",
+  "tags": [
+   "Reinforcement Learning",
+   "Robotics",
+   "Pre-training & Data"
+  ],
+  "byline": "Kuo-Han Hung, Perry Dong, Dorsa Sadigh et al. · Stanford University",
+  "hf": null,
+  "venue": null
+ }
+]

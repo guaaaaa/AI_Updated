@@ -5,8 +5,64 @@
   <link>https://guaaaaa.github.io/AI_Updated/#/ai</link>
   <description>AI research and industry</description>
   <language>en</language>
-  <lastBuildDate>Mon, 30 Nov 2026 12:16:45 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 01 Dec 2026 12:17:17 +0000</lastBuildDate>
   <atom:link href="https://guaaaaa.github.io/AI_Updated/data/feeds/ai.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Anthropic delays pretraining of its next model by at least six weeks as Amodei proposes legal speed limits on self-improving AI</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-01/2026-12-01-n1</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-01/2026-12-01-n1</guid>
+    <pubDate>Tue, 01 Dec 2026 12:17:17 +0000</pubDate>
+    <category>AI / Safety &amp; Security</category>
+    <description>Anthropic pushed its next model's pretraining from November to January, adopted a 14-day wait before new models are used for capabilities research, and asked for laws imposing 60 to 90 days. (TechCrunch, Ars Technica, TechCrunch)</description>
+  </item>
+  <item>
+    <title>Amazon announces Quick Docs, Sheets and Slides, office apps built for people and AI agents to edit together</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-01/2026-12-01-n2</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-01/2026-12-01-n2</guid>
+    <pubDate>Tue, 01 Dec 2026 12:17:17 +0000</pubDate>
+    <category>AI / Product &amp; Features</category>
+    <description>Amazon Web Services announced a word processor, spreadsheet and slide app in which agents make tracked edits with their own visible cursor; previews start in December and January. (The Verge, TechCrunch, Ars Technica)</description>
+  </item>
+  <item>
+    <title>Platonic Reasoning: Open-World Multimodal Reasoning Without Training on Paired Data</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-01/2611.41696</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-01/2611.41696</guid>
+    <pubDate>Tue, 01 Dec 2026 12:17:17 +0000</pubDate>
+    <category>AI / Multimodal</category>
+    <description>A text encoder trained on LLM-rewritten sentences aligns with a frozen encoder of another modality, so a language model can answer questions about simulations or EEG from about 10 paired examples. (Randall Balestriero, Yann LeCun)</description>
+  </item>
+  <item>
+    <title>LiT: Towards Efficient Training for Continual Learning Intelligence</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-01/2611.41224</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-01/2611.41224</guid>
+    <pubDate>Tue, 01 Dec 2026 12:17:17 +0000</pubDate>
+    <category>AI / Efficiency</category>
+    <description>Training a fixed, uniformly random subset of a language model's existing weights forgets far less than a LoRA adapter of the same size when tasks are learned in sequence or merged. (Jingdi Lei, Di Zhang, Zhanqiu Zhang et al.)</description>
+  </item>
+  <item>
+    <title>ATLAS: Agentic Harness for Whole-Body Intelligence from Human Video</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-01/2611.39194</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-01/2611.39194</guid>
+    <pubDate>Tue, 01 Dec 2026 12:17:17 +0000</pubDate>
+    <category>AI / Robotics</category>
+    <description>A harness lets a pretrained vision-language agent drive a humanoid from one human video and one prompt, editing the recorded motion and correcting tracking errors online, with no robot demonstrations. (Junli Ren, Kaixiang Yao, Junfeng Long et al. · UC Berkeley, NVIDIA)</description>
+  </item>
+  <item>
+    <title>MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-01/2611.37957</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-01/2611.37957</guid>
+    <pubDate>Tue, 01 Dec 2026 12:17:17 +0000</pubDate>
+    <category>AI / Evaluation &amp; Benchmarks</category>
+    <description>A sandbox of 35 simulated services and 809 tools tests whether agents finish delegated tasks, obey standing instructions and ask users for missing facts, across twelve models and five harnesses. (Sohee Yang, Selcuk Gun, Nora Kassner et al. · Google DeepMind, Google, MLCommons)</description>
+  </item>
+  <item>
+    <title>Vision Pretraining for Efficient Online Reinforcement Learning</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-01/2611.38518</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-01/2611.38518</guid>
+    <pubDate>Tue, 01 Dec 2026 12:17:17 +0000</pubDate>
+    <category>AI / Reinforcement Learning</category>
+    <description>Pretrained vision encoders from imitation or DINOv2 barely help online RL for robot manipulation; pretraining the encoder with a value objective plus an action-ranking loss doubles sample efficiency. (Kuo-Han Hung, Perry Dong, Dorsa Sadigh et al. · Stanford University)</description>
+  </item>
   <item>
     <title>Anthropic denies Claude is "trained to sabotage work" as a preliminary study finds task framing changes how Claude Code behaves</title>
     <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-30/2026-11-30-n1</link>
@@ -270,62 +326,6 @@
     <pubDate>Tue, 24 Nov 2026 12:16:04 +0000</pubDate>
     <category>AI / Product &amp; Features</category>
     <description>Anthropic's Claude Ship bundles Code Review with two beta agents: PR Steward, which repairs pull requests, and Claude Approvals, which approves routine changes under a policy the team writes. (The Verge, TechCrunch)</description>
-  </item>
-  <item>
-    <title>Oregon and Virginia sue SpaceX, alleging Grok still generates sexualized deepfakes of real people despite safety claims</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-24/2026-11-24-n2</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-24/2026-11-24-n2</guid>
-    <pubDate>Tue, 24 Nov 2026 12:16:04 +0000</pubDate>
-    <category>AI / Policy &amp; Legal</category>
-    <description>The attorneys general of Oregon and Virginia filed the first state lawsuits against SpaceX over Grok, alleging weak image safeguards and misleading safety statements in violation of consumer protection laws. (The Verge, Ars Technica)</description>
-  </item>
-  <item>
-    <title>Language Model Harnesses can be Compositional Generalizers</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-24/2611.28298</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-24/2611.28298</guid>
-    <pubDate>Tue, 24 Nov 2026 12:16:04 +0000</pubDate>
-    <category>AI / Agents</category>
-    <description>Harnesses that keep context outside the model and call sub-models through code can be trained on short tasks and then solve tasks up to 64 times longer, because every individual call stays familiar. (Alex L. Zhang, Souradip Chakraborty, Omar Khattab · MIT CSAIL)</description>
-  </item>
-  <item>
-    <title>The Temporal Residual: Fast and Effective Retrofitting of Latent Feedback into Pretrained Language Models</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-24/2611.29843</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-24/2611.29843</guid>
-    <pubDate>Tue, 24 Nov 2026 12:16:04 +0000</pubDate>
-    <category>AI / Architectures</category>
-    <description>A second residual stream carried from each token to the next turns a pretrained transformer into a recurrent model with 2,752 new parameters, raising competition-math accuracy and enabling reasoning hidden from the text. (Ziyang Cai, Xingyu Zhu, Sanjeev Arora · Princeton University)</description>
-  </item>
-  <item>
-    <title>OWE-Bench: A long-horizon benchmark for measuring real-world engineering</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-24/2611.30017</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-24/2611.30017</guid>
-    <pubDate>Tue, 24 Nov 2026 12:16:04 +0000</pubDate>
-    <category>AI / Evaluation &amp; Benchmarks</category>
-    <description>OWE-Bench gives agents 26 expert-written engineering tasks lasting hours and scores them on hidden cases, where every model does worse than on the cases it could test against, and worse than it predicts. (Jacob Cole, Martin Dimakis, Victor Barres et al.)</description>
-  </item>
-  <item>
-    <title>RoboThink: Let the Agent Think, Let the Policy Act</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-24/2611.30111</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-24/2611.30111</guid>
-    <pubDate>Tue, 24 Nov 2026 12:16:04 +0000</pubDate>
-    <category>AI / Robotics</category>
-    <description>RoboThink has a slow reasoning model watch a fast robot policy and pass corrections through a channel the policy is trained to read, recovering from motion drift and misheard requests. (Yunbei Zhang, Zijian Jin, Janet Wang et al. · Tulane University, NYU, Northeastern University)</description>
-  </item>
-  <item>
-    <title>Self-WSP: Can Language Models Improve Themselves Through Weight-Space Programming?</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-24/2611.28833</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-24/2611.28833</guid>
-    <pubDate>Tue, 24 Nov 2026 12:16:04 +0000</pubDate>
-    <category>AI / RSI</category>
-    <description>A 0.8B-parameter model that edits its own weights raises its GSM8K accuracy from 11.8% to 62.2%, but the authors show it does not understand its edits and random search sometimes does as well. (Guoming Ling, Shanshan Zhong, Kaixuan Zhang et al. · Carnegie Mellon University, MilkThink)</description>
-  </item>
-  <item>
-    <title>OpenAI's chief scientist proposes perplexity as a shared metric for industry limits on AI development, and publishes OpenAI's own numbers</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-23/2026-11-23-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-23/2026-11-23-n1</guid>
-    <pubDate>Mon, 23 Nov 2026 12:23:22 +0000</pubDate>
-    <category>AI / Safety &amp; Security</category>
-    <description>Jakub Pachocki argues that held-out perplexity should become a cross-lab measure of progress, discloses OpenAI's internal figures, and proposes limits that labs would not cross until monitoring improves. (OpenAI, TechCrunch)</description>
   </item>
 </channel>
 </rss>
