@@ -1,7 +1,14 @@
 {
- "updated": "2026-12-01T12:17:18+00:00",
+ "updated": "2026-12-01T12:47:08+00:00",
  "domain": "business",
  "days": [
+  {
+   "date": "2026-12-01",
+   "edition": "weekday",
+   "news": 5,
+   "papers": 1,
+   "backfill": false
+  },
   {
    "date": "2026-11-30",
    "edition": "weekday",
@@ -166,6 +173,10 @@
  ],
  "item_months": [
   {
+   "month": "2026-12",
+   "n": 6
+  },
+  {
    "month": "2026-11",
    "n": 113
   }
@@ -199,15 +210,15 @@
   ]
  },
  "tag_counts": {
+  "Public finance": 3,
+  "Banking & credit": 4,
   "Households & housing": 3,
   "Inflation": 4,
   "Innovation & technology": 9,
   "Industrial organization": 5,
-  "Public finance": 2,
   "Growth & productivity": 3,
   "Corporate finance": 4,
   "Management & organizations": 1,
-  "Banking & credit": 3,
   "Regulation": 2,
   "Asset pricing": 4,
   "Inequality & mobility": 3,
@@ -230,14 +241,14 @@
   "Real Estate"
  ],
  "category_counts": {
+  "Economy & Data": 22,
+  "Deals & M&A": 9,
+  "Startups & VC": 3,
+  "Earnings & Companies": 10,
   "Energy & Commodities": 3,
-  "Economy & Data": 20,
-  "Deals & M&A": 8,
   "Markets": 7,
-  "Startups & VC": 2,
   "Banking & Finance": 5,
   "Trade & Policy": 11,
-  "Earnings & Companies": 9,
   "Central Banks & Rates": 10,
   "Consumer & Retail": 8,
   "Tech & AI Business": 4,
