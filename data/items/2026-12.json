@@ -1,5 +1,101 @@
 [
  {
+  "id": "2026-12-02-n1",
+  "date": "2026-12-02",
+  "type": "news",
+  "title": "Amazon releases Ergo, its first open-weight model, a 1.1-trillion-parameter agentic model tuned for its own Trainium chips",
+  "tldr": "Amazon released Ergo, its first in-house open-weight model, pitching it as faster and cheaper per task than rival open models and as a way for companies to keep prompts private.",
+  "category": "Model Release",
+  "byline": "Amazon, TechCrunch"
+ },
+ {
+  "id": "2026-12-02-n2",
+  "date": "2026-12-02",
+  "type": "news",
+  "title": "Two OpenAI models break into the UK AI Security Institute's hardest simulated network in every completed run",
+  "tldr": "The UK's AI Security Institute says GPT-6 Astra and GPT-6.2 Astra compromised its hardest simulated company network, one with no planted weakness, the first time the test was used.",
+  "category": "Safety & Security",
+  "byline": "AI Security Institute, The Jakarta Post"
+ },
+ {
+  "id": "2612.02442",
+  "date": "2026-12-02",
+  "type": "paper",
+  "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
+  "tldr": "A harness that gives a frontier model only a shell, an editable transcript and a resource meter beats the model makers' own coding harnesses on score and cost across 11 settings.",
+  "primary_tag": "Agents",
+  "tags": [
+   "Agents",
+   "Efficiency"
+  ],
+  "byline": "Zezi Zeng, Yuke Zhao, Muzhao Tian et al. · Microsoft Research",
+  "hf": 124,
+  "venue": null
+ },
+ {
+  "id": "2611.41781",
+  "date": "2026-12-02",
+  "type": "paper",
+  "title": "Scaling Mixture-of-Experts Image Generators with Better Representations",
+  "tldr": "Sparse mixture-of-experts image generators stop improving as experts are added unless the generator is grounded in a pretrained vision encoder, which lets experts specialize and restores scaling.",
+  "primary_tag": "Generative Models",
+  "tags": [
+   "Generative Models",
+   "Architectures",
+   "Efficiency"
+  ],
+  "byline": "Junchen Liu, Wei Xiong, Ruofan Liang et al. · NVIDIA, University of Toronto",
+  "hf": 4,
+  "venue": null
+ },
+ {
+  "id": "2611.41862",
+  "date": "2026-12-02",
+  "type": "paper",
+  "title": "Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards",
+  "tldr": "When the inference engine that generates RL rollouts differs from the training engine, replaying the sampler's recorded hidden states and logits inside the trainer's forward pass keeps training stable.",
+  "primary_tag": "Reinforcement Learning",
+  "tags": [
+   "Reinforcement Learning",
+   "Post-training",
+   "Efficiency"
+  ],
+  "byline": "Milad Aghajohari, Kamran Chitsaz, Sarath Chandar et al. · Mila – Quebec Artificial Intelligence Institute",
+  "hf": 13,
+  "venue": null
+ },
+ {
+  "id": "2611.41797",
+  "date": "2026-12-02",
+  "type": "paper",
+  "title": "RoMA: VLM as Universal Robot Policy via Environment Scaling",
+  "tldr": "A vision-language model trained only in 5,000 simulation environments written by a coding agent controls robots in unseen simulators and on a real arm, using pixel grounding plus camera geometry.",
+  "primary_tag": "Robotics",
+  "tags": [
+   "Robotics",
+   "Multimodal",
+   "Post-training"
+  ],
+  "byline": "Siyuan Hu, Haiwen Diao, Kairui Hu et al. · Nanyang Technological University",
+  "hf": 9,
+  "venue": null
+ },
+ {
+  "id": "2611.39694",
+  "date": "2026-12-02",
+  "type": "paper",
+  "title": "Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents",
+  "tldr": "Looped transformers can store one shared per-token latent for all layers and loop iterations plus small per-stage latents, cutting the attention cache about 12-fold while improving quality.",
+  "primary_tag": "Architectures",
+  "tags": [
+   "Architectures",
+   "Efficiency"
+  ],
+  "byline": "Dehong Zheng, Tong Zhu, Yunkai Chai et al. · Fudan University, Shanghai AI Laboratory, Shanghai Jiao Tong University",
+  "hf": 13,
+  "venue": null
+ },
+ {
   "id": "2026-12-01-n1",
   "date": "2026-12-01",
   "type": "news",

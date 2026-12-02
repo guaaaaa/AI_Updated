@@ -5,8 +5,64 @@
   <link>https://guaaaaa.github.io/AI_Updated/</link>
   <description>Daily news and research, explained: every tab</description>
   <language>en</language>
-  <lastBuildDate>Wed, 02 Dec 2026 11:46:53 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 02 Dec 2026 12:16:59 +0000</lastBuildDate>
   <atom:link href="https://guaaaaa.github.io/AI_Updated/data/feeds/all.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Amazon releases Ergo, its first open-weight model, a 1.1-trillion-parameter agentic model tuned for its own Trainium chips</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-02/2026-12-02-n1</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-02/2026-12-02-n1</guid>
+    <pubDate>Wed, 02 Dec 2026 12:16:59 +0000</pubDate>
+    <category>AI / Model Release</category>
+    <description>Amazon released Ergo, its first in-house open-weight model, pitching it as faster and cheaper per task than rival open models and as a way for companies to keep prompts private. (Amazon, TechCrunch)</description>
+  </item>
+  <item>
+    <title>Two OpenAI models break into the UK AI Security Institute's hardest simulated network in every completed run</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-02/2026-12-02-n2</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-02/2026-12-02-n2</guid>
+    <pubDate>Wed, 02 Dec 2026 12:16:59 +0000</pubDate>
+    <category>AI / Safety &amp; Security</category>
+    <description>The UK's AI Security Institute says GPT-6 Astra and GPT-6.2 Astra compromised its hardest simulated company network, one with no planted weakness, the first time the test was used. (AI Security Institute, The Jakarta Post)</description>
+  </item>
+  <item>
+    <title>Freehand: The Bitter Lesson Comes to Agent Harnesses</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-02/2612.02442</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-02/2612.02442</guid>
+    <pubDate>Wed, 02 Dec 2026 12:16:59 +0000</pubDate>
+    <category>AI / Agents</category>
+    <description>A harness that gives a frontier model only a shell, an editable transcript and a resource meter beats the model makers' own coding harnesses on score and cost across 11 settings. (Zezi Zeng, Yuke Zhao, Muzhao Tian et al. · Microsoft Research)</description>
+  </item>
+  <item>
+    <title>Scaling Mixture-of-Experts Image Generators with Better Representations</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-02/2611.41781</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-02/2611.41781</guid>
+    <pubDate>Wed, 02 Dec 2026 12:16:59 +0000</pubDate>
+    <category>AI / Generative Models</category>
+    <description>Sparse mixture-of-experts image generators stop improving as experts are added unless the generator is grounded in a pretrained vision encoder, which lets experts specialize and restores scaling. (Junchen Liu, Wei Xiong, Ruofan Liang et al. · NVIDIA, University of Toronto)</description>
+  </item>
+  <item>
+    <title>Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-02/2611.41862</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-02/2611.41862</guid>
+    <pubDate>Wed, 02 Dec 2026 12:16:59 +0000</pubDate>
+    <category>AI / Reinforcement Learning</category>
+    <description>When the inference engine that generates RL rollouts differs from the training engine, replaying the sampler's recorded hidden states and logits inside the trainer's forward pass keeps training stable. (Milad Aghajohari, Kamran Chitsaz, Sarath Chandar et al. · Mila – Quebec Artificial Intelligence Institute)</description>
+  </item>
+  <item>
+    <title>RoMA: VLM as Universal Robot Policy via Environment Scaling</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-02/2611.41797</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-02/2611.41797</guid>
+    <pubDate>Wed, 02 Dec 2026 12:16:59 +0000</pubDate>
+    <category>AI / Robotics</category>
+    <description>A vision-language model trained only in 5,000 simulation environments written by a coding agent controls robots in unseen simulators and on a real arm, using pixel grounding plus camera geometry. (Siyuan Hu, Haiwen Diao, Kairui Hu et al. · Nanyang Technological University)</description>
+  </item>
+  <item>
+    <title>Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-02/2611.39694</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-02/2611.39694</guid>
+    <pubDate>Wed, 02 Dec 2026 12:16:59 +0000</pubDate>
+    <category>AI / Architectures</category>
+    <description>Looped transformers can store one shared per-token latent for all layers and loop iterations plus small per-stage latents, cutting the attention cache about 12-fold while improving quality. (Dehong Zheng, Tong Zhu, Yunkai Chai et al. · Fudan University, Shanghai AI Laboratory, Shanghai Jiao Tong University)</description>
+  </item>
   <item>
     <title>Canada says attackers using AI tools breached its export permit system and warns more services may go offline</title>
     <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-02/2026-12-02-n1</link>
@@ -430,62 +486,6 @@
     <pubDate>Mon, 30 Nov 2026 12:16:45 +0000</pubDate>
     <category>AI / Security</category>
     <description>SudoBench tests whether agents obey the right party: across ten frontier models, giving them source labels and permission lists stops most unauthorized actions but they still refuse over a third of legitimate ones. (Vincent Siu, Tianneng Shi, Shangding Gu et al. · UC Santa Cruz, UC Berkeley)</description>
-  </item>
-  <item>
-    <title>Native Position Reindexing for Sparse Attention</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-30/2611.37952</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-30/2611.37952</guid>
-    <pubDate>Mon, 30 Nov 2026 12:16:45 +0000</pubDate>
-    <category>AI / Architectures</category>
-    <description>When sparse attention picks a few tokens per query, renumbering those tokens consecutively during training lets a 7B model keep about 90% of its long-context score at eight times its training length. (Lei Zhu, Zexuan Qiu, Zhiwei Li et al.)</description>
-  </item>
-  <item>
-    <title>SANA-Video 2.5: Scaling Hybrid Linear Attention for Efficient Audio-Video Generation</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-30/2611.37711</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-30/2611.37711</guid>
-    <pubDate>Mon, 30 Nov 2026 12:16:45 +0000</pubDate>
-    <category>AI / Generative Models</category>
-    <description>SANA-Video 2.5 is a 16B linear-attention model that generates a 5-second 768p clip with synchronized sound in 2.9 seconds on one GPU, distilled from a larger teacher that uses a different latent space. (Junsong Chen, Shuchen Xue, Yitong Li et al. · NVIDIA)</description>
-  </item>
-  <item>
-    <title>Fewer Steps, Better Plans: Sampling Variance in Flow-Matching Navigation World Models</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-30/2611.36153</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-30/2611.36153</guid>
-    <pubDate>Mon, 30 Nov 2026 12:16:45 +0000</pubDate>
-    <category>AI / World Models</category>
-    <description>Planning with a generative navigation world model gets more accurate and up to 15 times faster when the sampler takes a few coarse steps, because sharp samples inject noise into plan ranking. (Po-Heng Chen, Maks Ovsjanikov, Leonidas Guibas et al. · Google, Google DeepMind)</description>
-  </item>
-  <item>
-    <title>College Board confirms a breach of its account and financial aid systems and suspends the CSS Profile days before deadlines</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-11-30/2026-11-30-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-11-30/2026-11-30-n1</guid>
-    <pubDate>Mon, 30 Nov 2026 11:47:04 +0000</pubDate>
-    <category>Tech / Cybersecurity</category>
-    <description>College Board says intruders reached the systems used to create accounts and submit CSS Profile financial aid applications, and it has paused both services during college application season. (College Board, BleepingComputer)</description>
-  </item>
-  <item>
-    <title>SpaceX denies a Washington Post report that Iran's military used Starlink to direct drone attacks on US forces</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-11-30/2026-11-30-n2</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-11-30/2026-11-30-n2</guid>
-    <pubDate>Mon, 30 Nov 2026 11:47:04 +0000</pubDate>
-    <category>Tech / Telecom &amp; Internet</category>
-    <description>The Washington Post reported that a classified Pentagon assessment found Iran used Starlink to command forces and oversee drone attacks; SpaceX calls the story patently false and demands a retraction. (TechCrunch, Fortune, Al Jazeera)</description>
-  </item>
-  <item>
-    <title>RuneScape developer Jagex says attackers accessed player emails and hashed passwords, and resets all authentication tokens</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-11-30/2026-11-30-n3</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-11-30/2026-11-30-n3</guid>
-    <pubDate>Mon, 30 Nov 2026 11:47:04 +0000</pubDate>
-    <category>Tech / Cybersecurity</category>
-    <description>Jagex took RuneScape's login servers offline on Saturday after detecting unauthorized access, and now asks all players to change passwords and set up multi-factor authentication again. (Jagex, BleepingComputer, The Verge)</description>
-  </item>
-  <item>
-    <title>Your bids are showing: re-identifying power plants in anonymized market data, and a differentially private alternative</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-11-30/2611.31681</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-11-30/2611.31681</guid>
-    <pubDate>Mon, 30 Nov 2026 11:47:04 +0000</pubDate>
-    <category>Tech / Security &amp; privacy</category>
-    <description>Masking the names of power plants in published electricity market bids fails to hide them: public data re-identified 25% of masked Texas units, and a noise-based release is proposed instead. (Nikhil Ravi · Independent Researcher, Texas)</description>
   </item>
 </channel>
 </rss>

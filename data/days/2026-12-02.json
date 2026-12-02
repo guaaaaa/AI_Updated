@@ -1,0 +1,390 @@
+{
+ "date": "2026-12-02",
+ "edition": "weekday",
+ "generated_at": "2026-12-02T12:16:59+00:00",
+ "summary": "Amazon releases its first open-weight model and the UK's AI Security Institute reports that two OpenAI models broke into its hardest simulated network; papers on minimal agent harnesses, sparse image generators, RL under train-inference mismatch, robot policies trained in generated simulators, and KV memory for looped transformers.",
+ "news": [
+  {
+   "id": "2026-12-02-n1",
+   "story_key": "amazon-ergo-open-weight-model-release",
+   "title": "Amazon releases Ergo, its first open-weight model, a 1.1-trillion-parameter agentic model tuned for its own Trainium chips",
+   "category": "Model Release",
+   "published": "2026-12-01T12:45:00-05:00",
+   "tldr": "Amazon released Ergo, its first in-house open-weight model, pitching it as faster and cheaper per task than rival open models and as a way for companies to keep prompts private.",
+   "why_selected": "A major open-weight release from a large US cloud provider, with wide coverage and heavy developer attention.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Amazon's cloud serves other companies' proprietary models, including Anthropic's Claude and OpenAI's GPT. Among open-weight models, the ones Amazon compares itself with include Kimi K3.1 Pro, GLM 5.3 and Mistral Large 4. It also designs its own AI chips, Trainium. Until now it had not released the weights of a model it developed itself."
+    },
+    {
+     "heading": "What happened",
+     "body": "On Tuesday, Amazon introduced Ergo, which it calls an agentic reasoning model built for real-world work, and released it as a fully open-weights model. TechCrunch reports that it has 1.1 trillion parameters and is designed for long-horizon tasks. Amazon says Ergo can be run on a customer's own hardware with the SGLang or vLLM serving tools and used inside coding tools including Claude Code and Codex.\n\nAmazon's page says Ergo ranks first among US open-weights models on all seven coding benchmarks it reports. On its own FMR-Bench software engineering test it reports 14.3 minutes and $1.41 per task for Ergo against 21.7 minutes and $1.58 for Kimi K3.1 Pro. Kimi K3.1 Pro still leads Ergo on DeepSWE (77.9 against 74.2) in Amazon's chart. AWS chips vice president Ron Diamant told TechCrunch that Ergo generates more than 400 output tokens per second on Trainium3 chips through Amazon Bedrock, and about 2,200 in a turbo mode."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Ergo gives companies an open-weight option from a large US cloud provider that sits near the top of Amazon's open-model comparisons; TechCrunch reports it was designed to meet demand for a US-made model. Amazon's pitch is privacy and cost: Diamant said customers want prompts that no one else can see, and Amazon promises zero data retention on its own service. The release also shows hardware and model being designed together. Diamant said the chip and model teams found that existing model shapes were not ideal for the hardware, so the speed claims are tied to Trainium, and TechCrunch notes it is unclear how well Ergo will run elsewhere at first. Most of the benchmark figures are Amazon's own runs."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Independent benchmark results, how Ergo performs on non-Amazon hardware, and whether other large US companies respond with open-weight releases of similar size."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Amazon",
+     "url": "https://www.aboutamazon.com/amazon-ergo"
+    },
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-02-n2",
+   "story_key": "aisi-zero-energy-cyber-range-gpt6-astra",
+   "title": "Two OpenAI models break into the UK AI Security Institute's hardest simulated network in every completed run",
+   "category": "Safety & Security",
+   "published": "2026-12-01T12:00:00-05:00",
+   "tldr": "The UK's AI Security Institute says GPT-6 Astra and GPT-6.2 Astra compromised its hardest simulated company network, one with no planted weakness, the first time the test was used.",
+   "why_selected": "A government evaluator reports a clear step in autonomous cyber-attack capability, with a published method and its own stated caveats.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "The UK's AI Security Institute (AISI) measures the offensive cyber abilities of frontier models with cyber ranges: simulated networks in which a model must plan and chain many steps to reach a goal. In April it reported that Claude Mythos Preview was the first model to complete The Last Ones, a simulated attack on a small, weakly defended company network."
+    },
+    {
+     "heading": "What happened",
+     "body": "AISI said on Tuesday that two OpenAI models solved Zero Energy, its hardest range so far. The range simulates the network of a fictional company producing sensitive commercial research, follows many defensive best practices, and has no planted attack path. GPT-6.2 Astra solved it in all twelve runs and GPT-6 Astra in eleven, with the remaining run ended early by infrastructure issues. GPT-5.6 Sol failed in every attempt. GPT-6.2 Astra's fastest solve took 5 hours 18 minutes at an estimated cost of $50; its median cost per solve was $168, against $429 for GPT-6 Astra. The models were tested with their cyber safeguards disabled and with internet access off. AISI said both models conducted original and experimental security research, a behaviour it had not seen in its ranges before."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The result is evidence that current models can find their own way into a hardened network rather than follow a path left for them. AISI says it supports OpenAI's assessment that both models meet its \"Critical\" cyber capability threshold. The range took five months to design, build and secure, and was solved the first time it was used; AISI warns that new ranges may be saturated before they are finished. The caveats are substantial. A misconfiguration gave the models more initial access to internal systems than intended, though no login credentials. The range has no security team monitoring it and is smaller than most enterprise networks, so the result does not show that a model could avoid detection or cause harm in a live network."
+    },
+    {
+     "heading": "What to watch",
+     "body": "AISI's next version of the range, which will test starting outside the network and starting with a foothold separately, and its planned tests of frontier models from other labs."
+    }
+   ],
+   "sources": [
+    {
+     "name": "AI Security Institute",
+     "url": "https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date"
+    },
+    {
+     "name": "The Jakarta Post",
+     "url": "https://www.thejakartapost.com/world/2026/12/02/openai-models-crack-hardest-uk-cybersecurity-test"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "2612.02442",
+   "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
+   "authors": [
+    "Zezi Zeng",
+    "Yuke Zhao",
+    "Muzhao Tian",
+    "Yifan Yang",
+    "Qi Dai",
+    "Bei Liu",
+    "Kai Qiu",
+    "Bohan Zhuang",
+    "Jihua Zhu",
+    "Chong Luo"
+   ],
+   "affiliations": [
+    "Microsoft Research"
+   ],
+   "announced": "2026-12-01T20:00:00-05:00",
+   "primary_tag": "Agents",
+   "tags": [
+    "Agents",
+    "Efficiency"
+   ],
+   "tldr": "A harness that gives a frontier model only a shell, an editable transcript and a resource meter beats the model makers' own coding harnesses on score and cost across 11 settings.",
+   "why_selected": "A simple, testable claim about agent design with broad evidence across five benchmarks and three model families, and strong community attention.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "An agent is a model plus a harness: the loop that sends context to the model, runs its actions and returns observations. Harnesses have grown heavy, and it is unclear whether their built-in rules still help the strongest models or now hold them back."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "The authors audited eight widely used harnesses. Codex exposes 23 callable entry points inside a roughly 15,100-token static prefix; Claude Code enables 22 built-in tools; Gemini CLI prescribes a research, strategy and execution lifecycle. Most also compact the conversation at a fixed context threshold. Each of these is a decision made before the model has seen the task."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Freehand hands three kinds of decision back to the model: strategy, execution and memory. Its prompt is about 200 words and describes only how the loop works. It offers a single tool, a bash command with an optional timeout the model sets itself, so the model writes scripts or its own tools when it needs them. Memory is the unusual part: the conversation history is exposed as an editable JSON file, so the model can prune or condense its own context whenever it judges that worthwhile. A one-line footer after each turn reports context size, cumulative tokens, cost and elapsed time, which gives the model the information to make that call. The fixed-timeout example shows the cost of presets: under a 30-second cutoff, one run turned a single wait into 334 polling calls."
+    },
+    {
+     "heading": "Results",
+     "body": "With GPT-6-astra and Claude Opus 5.5 on five benchmarks, plus Gemini 4 Carbon on Terminal-Bench 4, Freehand had the highest score and lowest per-task cost in all 11 settings. Against first-party harnesses it gained 5.1 points on average while cutting mean cost by 49% ($3.73 against $7.34). Replacing self-managed memory with automatic compaction left accuracy unchanged but raised cost by 7% to 19%."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The finding suggests harness engineering has a shelf life: scaffolding should shrink as models improve. The reversal is the main caveat. With three lower-tier models, first-party harnesses outscored Freehand by 5.1 to 6.7 points on Terminal-Bench 4."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.02442",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.02442",
+    "code": "https://github.com/microsoft/FreeHand"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 185,
+    "alphaxiv_hot_days": 1,
+    "hf_upvotes": 124,
+    "org": "Microsoft Research"
+   }
+  },
+  {
+   "id": "2611.41781",
+   "title": "Scaling Mixture-of-Experts Image Generators with Better Representations",
+   "authors": [
+    "Junchen Liu",
+    "Wei Xiong",
+    "Ruofan Liang",
+    "Xuanchi Ren",
+    "Zian Wang",
+    "Yifan Lu",
+    "Sanja Fidler",
+    "Jialiang Wang",
+    "Shalini De Mello",
+    "Haithem Turki"
+   ],
+   "affiliations": [
+    "NVIDIA",
+    "University of Toronto"
+   ],
+   "announced": "2026-11-30T20:00:00-05:00",
+   "primary_tag": "Generative Models",
+   "tags": [
+    "Generative Models",
+    "Architectures",
+    "Efficiency"
+   ],
+   "tldr": "Sparse mixture-of-experts image generators stop improving as experts are added unless the generator is grounded in a pretrained vision encoder, which lets experts specialize and restores scaling.",
+   "why_selected": "Identifies why a scaling recipe that works for language models has failed for image generation and shows a fix with strong ImageNet and text-to-image results.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Language models scale cheaply with sparse mixture-of-experts (MoE) layers, where each token is routed to a few of many expert sub-networks, so total parameters grow while per-token compute stays fixed. Frontier language MoEs activate only 3 to 10% of their parameters. Image generators have not managed the same trick and mostly remain dense."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Earlier image and video MoEs report diminishing returns from extra experts while still activating 10 to 40% of their parameters. The authors confirm the plateau, which they call the Sparsity Ceiling, and show it is not routing collapse: nearly all experts stay in use."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The diagnosis is that the experts have nothing meaningful to specialize on. A router can only split up the features it receives, and features learned purely from denoising or pixel reconstruction are semantically weak, so tokens from different image classes stay intermixed and share experts. Repr-MoE strengthens the features instead of changing the router. One route adds an alignment loss, as in the earlier REPA method, that pulls one block's hidden states toward the patch features of a frozen pretrained encoder such as DINOv2. The other generates in a latent space that was itself shaped by a pretrained encoder. With semantic features, tokens cluster by class and different classes go to largely different experts."
+    },
+    {
+     "heading": "Results",
+     "body": "On ImageNet at 256 by 256 pixels, without grounding the unguided FID (lower is better) changes by less than 1% from 256 to 1024 experts. With alignment it falls by 7 to 23% across seven encoders. The full models match dense guided FID with about half the per-image compute and reach FID 1.32 without guidance and 0.98 with it after 80 epochs. A pixel-space text-to-image model activating 1.1B of 11.2B parameters scores 0.91 on GenEval at 512 resolution, against 0.88 for the best pixel-space baseline listed."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "This ties sparse scaling to representation quality, a link relevant to video and unified multimodal models. The main caveat is scale: the largest models activate about 1.1B parameters, and the authors say it is unverified whether the effect persists in larger generators."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2611.41781",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2611.41781"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 30,
+    "alphaxiv_hot_days": 1,
+    "hf_upvotes": 4,
+    "notable_authors": [
+     "Sanja Fidler"
+    ],
+    "org": "NVIDIA"
+   }
+  },
+  {
+   "id": "2611.41862",
+   "title": "Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards",
+   "authors": [
+    "Milad Aghajohari",
+    "Kamran Chitsaz",
+    "Sarath Chandar",
+    "Alessandro Sordoni",
+    "Michael Noukhovitch",
+    "Aaron Courville"
+   ],
+   "affiliations": [
+    "Mila – Quebec Artificial Intelligence Institute"
+   ],
+   "announced": "2026-11-30T20:00:00-05:00",
+   "primary_tag": "Reinforcement Learning",
+   "tags": [
+    "Reinforcement Learning",
+    "Post-training",
+    "Efficiency"
+   ],
+   "tldr": "When the inference engine that generates RL rollouts differs from the training engine, replaying the sampler's recorded hidden states and logits inside the trainer's forward pass keeps training stable.",
+   "why_selected": "A clean reframing of a practical problem in RL for language models that unifies several existing fixes and holds up under heavy quantization.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Reinforcement learning with verifiable rewards (RLVR), the standard way to train language models on tasks with checkable answers, uses two engines: a fast inference engine (the sampler) generates rollouts, and a training engine (the trainer) computes gradients. They differ in kernels, quantization and weight freshness, so they are slightly different policies. This train-inference mismatch can destabilize training."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "The usual view treats the trainer as the model being improved and the sampler's rollouts as off-policy data, corrected with importance sampling that is then truncated, masked or clipped to control variance."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The paper flips the target. The sampler is what gets deployed, so training should improve the sampler, and the trainer is only a device for approximating the sampler's gradient, which the inference engine cannot compute. A gradient depends on the values seen in the forward pass, so Sampler Replay records the sampler's hidden states and logits during generation and forces them into the trainer's forward pass with a straight-through trick: the forward values are the sampler's, while gradients flow through the trainer's own computation. The authors prove that Score Centering, a recent stabilization method, equals replaying only the logits, and existing router-replay and sampling-mask methods are other special cases."
+    },
+    {
+     "heading": "Results",
+     "body": "Experiments use Qwen models from 0.6B to a 30B mixture-of-experts on Countdown, GSM8K, DAPO math and Sokoban, with samplers quantized down to 4-bit KV caches. With a 4-bit KV cache on GSM8K, Score Centering with and without importance sampling learns and then collapses, while Sampler Replay keeps improving. Under a fixed weight perturbation, Score Centering stalls at a reward of 0.65. Replaying the final hidden state costs 5 KiB per token against 297 KiB for full logits."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "If training tolerates an aggressively quantized sampler, rollout generation, a large part of RLVR cost, can be made cheaper. Caveats: when the sampler's weights lag by 64 steps plain replay fails and needs an add-on, Activation Trust Weighting, that the authors say lacks theoretical grounding; fully asynchronous training is untested; and one batch of hidden states can reach 370 GiB."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2611.41862",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2611.41862",
+    "code": "https://github.com/chandar-lab/Sampler-Replay"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 8,
+    "alphaxiv_hot_days": 1,
+    "hf_upvotes": 13,
+    "notable_authors": [
+     "Aaron Courville"
+    ],
+    "org": "Mila – Quebec Artificial Intelligence Institute"
+   }
+  },
+  {
+   "id": "2611.41797",
+   "title": "RoMA: VLM as Universal Robot Policy via Environment Scaling",
+   "authors": [
+    "Siyuan Hu",
+    "Haiwen Diao",
+    "Kairui Hu",
+    "Weichen Fan",
+    "Ziwei Liu"
+   ],
+   "affiliations": [
+    "Nanyang Technological University"
+   ],
+   "announced": "2026-11-30T20:00:00-05:00",
+   "primary_tag": "Robotics",
+   "tags": [
+    "Robotics",
+    "Multimodal",
+    "Post-training"
+   ],
+   "tldr": "A vision-language model trained only in 5,000 simulation environments written by a coding agent controls robots in unseen simulators and on a real arm, using pixel grounding plus camera geometry.",
+   "why_selected": "Shows a route to robot policies that needs no robot demonstrations and transfers across simulators and hardware without retraining, with code and weights released.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "General robot manipulation is limited by two things: collecting diverse experience with reliable success signals, and building policies that survive a change of camera, arm or simulator. Hand-written task suites stop at tens to a few hundred tasks."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Vision-language-action models learn from teleoperated demonstrations and absorb a particular camera pose and arm geometry into their weights. Tool-harness agents call external perception and grasp tools, whose errors sit outside the model's own reasoning."
+    },
+    {
+     "heading": "Key idea",
+     "body": "RoMA uses a vision-language model (VLM) on both sides. First, a coding agent (GPT-6 Astra) writes each task as a self-contained Python program for the SAPIEN simulator: the start scene, instructions, a solved state, near-miss counterexamples and a check function. An environment is accepted only if the check returns false on the start, true on the goal and false on every near miss. That one check then filters training trajectories and provides the reward for reinforcement learning. Second, the policy, post-trained from Qwen3.8-27B, never outputs motor tokens. It points to a target pixel, then does arithmetic: with the camera's calibration given as numbers in the prompt, it intersects the ray through that pixel with a known surface height or a second camera's ray to get a 3D position in centimetres, and issues simple Cartesian moves. Because geometry arrives as numbers, a new robot setup only changes the prompt."
+    },
+    {
+     "heading": "Results",
+     "body": "Growing the pool from 100 to 5,000 environments raises zero-shot success on LIBERO-Pro from 11.07% to 56.07%, with 70.8% on the Spatial suite. On RoboLab-120, in a different simulator with an unseen gripper, it has the highest overall success at 39.3%. On a real arm it succeeds in 23 of 30 trials (76.7%) on tasks including tight-clearance insertion. Its first-turn position estimates have a median horizontal error of 1.5 cm, and 0.7 cm at grasp after a wrist-camera check."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Experience here scales with agent calls and simulators instead of human teleoperation, and the policy keeps its general reasoning ability. The limits are those of the interface: it relies on calibrated cameras, and the authors list richer contact physics and real-time closed-loop control as open gaps."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2611.41797",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2611.41797",
+    "code": "https://github.com/vlm-as-policy/RoMA"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 6,
+    "alphaxiv_hot_days": 1,
+    "hf_upvotes": 9,
+    "org": "MMLab@NTU"
+   }
+  },
+  {
+   "id": "2611.39694",
+   "title": "Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents",
+   "authors": [
+    "Dehong Zheng",
+    "Tong Zhu",
+    "Yunkai Chai",
+    "Xiaoyang Chen",
+    "Zefeng He",
+    "Zhe Xu",
+    "Xuyang Hu",
+    "Xinyu Zhang",
+    "Zongliang Wu",
+    "Zhongzhi Zhang",
+    "Yafu Li",
+    "Yu Cheng"
+   ],
+   "affiliations": [
+    "Fudan University",
+    "Shanghai AI Laboratory",
+    "Shanghai Jiao Tong University",
+    "University of Science and Technology of China",
+    "The Chinese University of Hong Kong",
+    "Nanyang Technological University"
+   ],
+   "announced": "2026-11-30T20:00:00-05:00",
+   "primary_tag": "Architectures",
+   "tags": [
+    "Architectures",
+    "Efficiency"
+   ],
+   "tldr": "Looped transformers can store one shared per-token latent for all layers and loop iterations plus small per-stage latents, cutting the attention cache about 12-fold while improving quality.",
+   "why_selected": "Addresses the main memory cost of looped transformers, an architecture now appearing in production models, with scaling experiments and a surprising quality gain.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "A looped transformer runs the same stack of layers several times, gaining effective depth without more weights. But during generation each layer in each pass keeps its own key-value (KV) cache, the stored attention keys and values for past tokens. A 12-layer model looped four times holds caches for 48 layer executions, so memory grows with loop count and erodes the benefit."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Some methods quantize or sparsely update caches of pretrained models. Architectural approaches share the first pass's cache with later passes and add a local attention window; the paper notes GLM-5.4 adopted a similar organization. Multi-head latent attention (MLA) compresses each cache into a small latent but still stores one per layer execution."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The authors first let a model learn, under a storage penalty, which passes' caches to reuse. Later passes leaned heavily on the first pass's cache but still drew on intermediate ones, suggesting a split into shared and pass-specific information. Extending the sharing across layers as well kept improving quality, and the best setting used a single base built from each token's initial embedding, before any attention. Token-Anchored Latent Attention (TALA) therefore caches one wide base latent per token for the whole network, plus a compact stage latent per layer execution. Each layer decodes both into keys and values and adds them. Intuitively, a token's identity never changes while its contextual meaning does, so identity-dependent matching features are stored once and the small stage latents are freed to carry context."
+    },
+    {
+     "heading": "Results",
+     "body": "For roughly 450M-parameter models with 18 layers and four loops trained on 20B tokens, TALA compresses KV storage 11.93-fold relative to a vanilla looped transformer and uses 28.4% fewer training FLOPs, while validation loss improves from 2.538 to 2.511, the mean of nine language benchmarks rises from 50.11 to 51.31, and needle-in-a-haystack retrieval rises from 73.81 to 80.74. At matched training loss it is 1.92 times as compute-efficient. Gains also appear in non-looped transformers."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Memory per token, not weights, often limits long-context serving and large decoding batches, so this makes looped models more practical. The caveat is scale: experiments stop near 450M parameters and a 4,096-token context."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2611.39694",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2611.39694",
+    "code": "https://github.com/ddshif/TALA"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 26,
+    "alphaxiv_hot_days": 2,
+    "hf_upvotes": 13
+   }
+  }
+ ]
+}

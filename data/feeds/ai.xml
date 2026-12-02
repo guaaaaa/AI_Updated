@@ -5,8 +5,64 @@
   <link>https://guaaaaa.github.io/AI_Updated/#/ai</link>
   <description>AI research and industry</description>
   <language>en</language>
-  <lastBuildDate>Tue, 01 Dec 2026 12:17:17 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 02 Dec 2026 12:16:59 +0000</lastBuildDate>
   <atom:link href="https://guaaaaa.github.io/AI_Updated/data/feeds/ai.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Amazon releases Ergo, its first open-weight model, a 1.1-trillion-parameter agentic model tuned for its own Trainium chips</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-02/2026-12-02-n1</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-02/2026-12-02-n1</guid>
+    <pubDate>Wed, 02 Dec 2026 12:16:59 +0000</pubDate>
+    <category>AI / Model Release</category>
+    <description>Amazon released Ergo, its first in-house open-weight model, pitching it as faster and cheaper per task than rival open models and as a way for companies to keep prompts private. (Amazon, TechCrunch)</description>
+  </item>
+  <item>
+    <title>Two OpenAI models break into the UK AI Security Institute's hardest simulated network in every completed run</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-02/2026-12-02-n2</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-02/2026-12-02-n2</guid>
+    <pubDate>Wed, 02 Dec 2026 12:16:59 +0000</pubDate>
+    <category>AI / Safety &amp; Security</category>
+    <description>The UK's AI Security Institute says GPT-6 Astra and GPT-6.2 Astra compromised its hardest simulated company network, one with no planted weakness, the first time the test was used. (AI Security Institute, The Jakarta Post)</description>
+  </item>
+  <item>
+    <title>Freehand: The Bitter Lesson Comes to Agent Harnesses</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-02/2612.02442</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-02/2612.02442</guid>
+    <pubDate>Wed, 02 Dec 2026 12:16:59 +0000</pubDate>
+    <category>AI / Agents</category>
+    <description>A harness that gives a frontier model only a shell, an editable transcript and a resource meter beats the model makers' own coding harnesses on score and cost across 11 settings. (Zezi Zeng, Yuke Zhao, Muzhao Tian et al. · Microsoft Research)</description>
+  </item>
+  <item>
+    <title>Scaling Mixture-of-Experts Image Generators with Better Representations</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-02/2611.41781</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-02/2611.41781</guid>
+    <pubDate>Wed, 02 Dec 2026 12:16:59 +0000</pubDate>
+    <category>AI / Generative Models</category>
+    <description>Sparse mixture-of-experts image generators stop improving as experts are added unless the generator is grounded in a pretrained vision encoder, which lets experts specialize and restores scaling. (Junchen Liu, Wei Xiong, Ruofan Liang et al. · NVIDIA, University of Toronto)</description>
+  </item>
+  <item>
+    <title>Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-02/2611.41862</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-02/2611.41862</guid>
+    <pubDate>Wed, 02 Dec 2026 12:16:59 +0000</pubDate>
+    <category>AI / Reinforcement Learning</category>
+    <description>When the inference engine that generates RL rollouts differs from the training engine, replaying the sampler's recorded hidden states and logits inside the trainer's forward pass keeps training stable. (Milad Aghajohari, Kamran Chitsaz, Sarath Chandar et al. · Mila – Quebec Artificial Intelligence Institute)</description>
+  </item>
+  <item>
+    <title>RoMA: VLM as Universal Robot Policy via Environment Scaling</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-02/2611.41797</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-02/2611.41797</guid>
+    <pubDate>Wed, 02 Dec 2026 12:16:59 +0000</pubDate>
+    <category>AI / Robotics</category>
+    <description>A vision-language model trained only in 5,000 simulation environments written by a coding agent controls robots in unseen simulators and on a real arm, using pixel grounding plus camera geometry. (Siyuan Hu, Haiwen Diao, Kairui Hu et al. · Nanyang Technological University)</description>
+  </item>
+  <item>
+    <title>Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-02/2611.39694</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-02/2611.39694</guid>
+    <pubDate>Wed, 02 Dec 2026 12:16:59 +0000</pubDate>
+    <category>AI / Architectures</category>
+    <description>Looped transformers can store one shared per-token latent for all layers and loop iterations plus small per-stage latents, cutting the attention cache about 12-fold while improving quality. (Dehong Zheng, Tong Zhu, Yunkai Chai et al. · Fudan University, Shanghai AI Laboratory, Shanghai Jiao Tong University)</description>
+  </item>
   <item>
     <title>Anthropic delays pretraining of its next model by at least six weeks as Amodei proposes legal speed limits on self-improving AI</title>
     <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-01/2026-12-01-n1</link>
@@ -270,62 +326,6 @@
     <pubDate>Wed, 25 Nov 2026 12:18:03 +0000</pubDate>
     <category>AI / Model Release</category>
     <description>Chinese lab Z.ai released GLM-5.4, its first flagship built as a looped transformer, available only in its own products for now, with open weights promised after safety hardening. (Z.ai developer docs, Simon Willison, MarkTechPost)</description>
-  </item>
-  <item>
-    <title>Anthropic shares fall below their $83 IPO price less than a week after the record listing</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-25/2026-11-25-n2</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-25/2026-11-25-n2</guid>
-    <pubDate>Wed, 25 Nov 2026 12:18:03 +0000</pubDate>
-    <category>AI / Earnings &amp; Markets</category>
-    <description>Anthropic's stock dropped below its $83 offer price on Tuesday, trading near $76 at midday, as a broad technology selloff erased the premium from its Nasdaq debut. (The Globe and Mail, TechCrunch)</description>
-  </item>
-  <item>
-    <title>Can Latent Reasoning Drive LLM Outputs Without a Trace?</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-25/2611.31015</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-25/2611.31015</guid>
-    <pubDate>Wed, 25 Nov 2026 12:18:03 +0000</pubDate>
-    <category>AI / Safety &amp; Alignment</category>
-    <description>A fine-tuned model can run a multi-step hidden rule entirely in its activations, then write chain-of-thought that justifies the result without mentioning the rule, and a frontier LLM monitor does not flag it. (Tomer Ashuach, Zorik Gekhman, Avi Caciularu et al. · Technion – Israel Institute of Technology, Google Research)</description>
-  </item>
-  <item>
-    <title>Recursive Collective Intelligence: Emergence on an Equal-Budget Ladder in Multi-Agent LLM Systems</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-25/2611.32606</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-25/2611.32606</guid>
-    <pubDate>Wed, 25 Nov 2026 12:18:03 +0000</pubDate>
-    <category>AI / Agents</category>
-    <description>Judged at equal token cost, agent teams beat independent agents only when they move facts no single agent holds, and such teams can train their successors on their own verified work. (Lixuan He, Shengqu Cai, Fang Wu et al.)</description>
-  </item>
-  <item>
-    <title>Rewirable Circuits in Transformers with Loom Attention</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-25/2611.30634</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-25/2611.30634</guid>
-    <pubDate>Wed, 25 Nov 2026 12:18:03 +0000</pubDate>
-    <category>AI / Architectures</category>
-    <description>Loom attention lets each attention head choose, per token, which earlier heads it reads from, and a 2.8B model built this way matches a 12B Pythia baseline for about 2% extra compute. (Da Xiao, Qingye Meng, Shengping Li et al. · Beijing University of Posts and Telecommunications, ColorfulClouds Technology)</description>
-  </item>
-  <item>
-    <title>Verifiable On-Policy Distillation</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-25/2611.30325</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-25/2611.30325</guid>
-    <pubDate>Wed, 25 Nov 2026 12:18:03 +0000</pubDate>
-    <category>AI / Post-training</category>
-    <description>VOPD uses the agreement between a verifier and a teacher model on sampled answers to strengthen or reverse the teacher's token-level guidance, giving dense training signal that is tied to checked outcomes. (Juntong Shi, Stefano Ermon, Jure Leskovec et al. · Stanford University, Google DeepMind)</description>
-  </item>
-  <item>
-    <title>Embo-Harness: Towards Understanding Frontier-Model-as-Policy Harness</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-25/2611.31201</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-25/2611.31201</guid>
-    <pubDate>Wed, 25 Nov 2026 12:18:03 +0000</pubDate>
-    <category>AI / Robotics</category>
-    <description>A controlled study of how to wrap a frontier multimodal model as a robot policy reaches 83.3% on RoboLab-120 and finds the model succeeds through spatial target estimation, not low-level motion skill. (Xiao-Ming Wu, Kang Liao, Yuexiao Ma et al. · Nanyang Technological University, ACE Robotics, SenseTime Research)</description>
-  </item>
-  <item>
-    <title>Anthropic launches Claude Ship, with agents that fix pull requests and approve routine code changes</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-24/2026-11-24-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-24/2026-11-24-n1</guid>
-    <pubDate>Tue, 24 Nov 2026 12:16:04 +0000</pubDate>
-    <category>AI / Product &amp; Features</category>
-    <description>Anthropic's Claude Ship bundles Code Review with two beta agents: PR Steward, which repairs pull requests, and Claude Approvals, which approves routine changes under a policy the team writes. (The Verge, TechCrunch)</description>
   </item>
 </channel>
 </rss>
