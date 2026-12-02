@@ -3,20 +3,20 @@
  "start": "2026-11-30",
  "end": "2026-12-05",
  "complete": false,
- "digests": 2,
+ "digests": 3,
  "papers": [],
  "stories": [
   {
    "title": "The best Black Friday deals Ars could find",
-   "outlets": 13,
+   "outlets": 18,
    "date": "2026-11-27",
    "covered": null
   },
   {
    "title": "Department for Work and Pensions confirms cyber-attack on its systems",
-   "outlets": 13,
+   "outlets": 14,
    "date": "2026-11-28",
-   "covered": null
+   "covered": "2026-12-02-n1"
   },
   {
    "title": "Malwarebytes Antivirus: Get 50% off during Black Friday 2026",
@@ -37,6 +37,12 @@
    "covered": null
   },
   {
+   "title": "Google is adding a new way to opt out of its AI training programs",
+   "outlets": 4,
+   "date": "2026-11-30",
+   "covered": null
+  },
+  {
    "title": "iOS 27.3 Release—3 Things To Expect In Apple’s New iPhone Update",
    "outlets": 3,
    "date": "2026-11-27",
@@ -50,8 +56,8 @@
   }
  ],
  "featured": {
-  "news": 7,
-  "papers": 2
+  "news": 11,
+  "papers": 3
  },
  "items": [
   {
@@ -107,6 +113,36 @@
    "date": "2026-12-01",
    "type": "paper",
    "title": "AgentBouncer: Defending Software Engineering Agents via Dynamic System-Call Mediation"
+  },
+  {
+   "id": "2026-12-02-n1",
+   "date": "2026-12-02",
+   "type": "news",
+   "title": "Canada says attackers using AI tools breached its export permit system and warns more services may go offline"
+  },
+  {
+   "id": "2026-12-02-n2",
+   "date": "2026-12-02",
+   "type": "news",
+   "title": "Nvidia's Jensen Huang tells House committee leaders that some chips were diverted to China, a lawmaker says"
+  },
+  {
+   "id": "2026-12-02-n3",
+   "date": "2026-12-02",
+   "type": "news",
+   "title": "Nvidia details Kyber Galaxy, a 72-GPU computer built with SpaceX for orbital data centers"
+  },
+  {
+   "id": "2026-12-02-n4",
+   "date": "2026-12-02",
+   "type": "news",
+   "title": "FAA blames a misconfigured router at a remote Arkansas site for November's nationwide ground stop"
+  },
+  {
+   "id": "2611.39602",
+   "date": "2026-12-02",
+   "type": "paper",
+   "title": "ZKCache: Cache Side-Channel Attacks on Zero-Knowledge Machine Learning Systems"
   }
  ]
 }

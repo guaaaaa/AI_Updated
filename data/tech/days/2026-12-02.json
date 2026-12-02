@@ -1,0 +1,222 @@
+{
+ "date": "2026-12-02",
+ "edition": "weekday",
+ "generated_at": "2026-12-02T11:46:53+00:00",
+ "summary": "Canada confirms a breach of its export permit system by attackers using AI tools, Nvidia's chief executive faces Congress over chips that reached China, Nvidia and SpaceX detail a computer for orbit, and the FAA names the cause of November's ground stop.",
+ "news": [
+  {
+   "id": "2026-12-02-n1",
+   "story_key": "canada-nexcol-export-permit-breach-ai-tools",
+   "title": "Canada says attackers using AI tools breached its export permit system and warns more services may go offline",
+   "category": "Cybersecurity",
+   "published": "2026-11-30T21:38:00-05:00",
+   "tldr": "Canada confirmed that attackers using AI-enabled tools breached its export permit portal and said other public services may go offline for patching, as the US agency CISA reported numerous similar incidents.",
+   "why_selected": "A confirmed breach of a national government system handling controlled-goods permits, with a possible wider service shutdown and a matching US government warning the same week.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Governments have spent recent weeks warning about open-source penetration-testing frameworks that use AI agents to automate the stages of an intrusion. The FBI, Microsoft and Amazon have named tools such as Artex and Cairn, which turn a goal described in words into commands carried out with little human input. Britain disclosed an attack on its Department for Work and Pensions last week."
+    },
+    {
+     "heading": "What happened",
+     "body": "Canada's government said it had detected unauthorized activity in its networks over the past several weeks that appears to come from attackers using AI-enabled tools. Global Affairs Canada discovered a breach of its New Export Controls Online system, known as NEXCOL, on November 25. Exporters use the portal to apply for permits and certificates, and it is used in part for firearms import permits and certificates for controlled and military goods. The department took the system offline and restored it on November 28. Foreign Affairs Minister Anita Anand said she had directed officials to contact affected users. The statements do not name the attackers or say whether data was stolen from NEXCOL. The office of the chief information officer said it may temporarily take other public-facing services offline to apply security patches, and will notify people if their information was taken."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The official description is notable for what it does not claim. Canada said the techniques and vulnerabilities involved are mostly well known; the tools link, automate and repeat attack stages across many targets, leaving defenders less time to respond. The US Cybersecurity and Infrastructure Security Agency made the same point in an advisory this week, saying it has responded to numerous incidents involving such frameworks at federal civilian agencies, state and local governments and critical infrastructure organizations. Its advice is basic hygiene done quickly: limit internet-facing systems, patch promptly, use phishing-resistant multi-factor authentication, segment networks and restrict account privileges."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Whether Canada confirms data theft from NEXCOL, which other federal services go offline for patching, and whether CISA says how many US agencies were affected, which a spokesperson declined to do."
+    }
+   ],
+   "sources": [
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/canada-says-ai-driven-attack-breached-its-export-permit-system/"
+    },
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/01/canada-may-take-some-public-services-offline-following-ai-powered-hacks-on-government-departments/"
+    },
+    {
+     "name": "The Register",
+     "url": "https://www.theregister.com/security/2026/12/01/canada-joins-uk-european-commission-fesses-up-to-being-pwned-by-ai-enabled-attackers/5313677"
+    },
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/cisa-says-numerous-attacks-on-govs-artex-cairn-aofs"
+    },
+    {
+     "name": "The Register",
+     "url": "https://www.theregister.com/security/2026/12/01/cisa-warns-of-numerous-ai-attacks-on-us-government-critical-infrastructure-systems/5313752"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-02-n2",
+   "story_key": "jensen-huang-house-transcribed-interview-chip-diversion",
+   "title": "Nvidia's Jensen Huang tells House committee leaders that some chips were diverted to China, a lawmaker says",
+   "category": "Tech Policy & Antitrust",
+   "published": "2026-12-01T13:40:54-05:00",
+   "tldr": "In an 11-hour closed-door interview with House committee leaders, Nvidia chief executive Jensen Huang reportedly agreed under oath that some Nvidia chips were diverted to China, reversing earlier denials.",
+   "why_selected": "Sworn testimony from the head of the leading AI chip maker on whether US export controls were evaded, with a public Senate hearing to follow on Thursday.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Nvidia's AI accelerator chips have been subject to US Commerce Department export controls since 2022. Chief executive Jensen Huang had maintained that there was no evidence of chips being smuggled or diverted into China through nearby countries such as Singapore. Lawmakers are now examining Megaspeed, a Singapore firm at the center of a chip-smuggling scandal that was once controlled by Alice Huang, with whom Jensen Huang had a relationship. The two are not related."
+    },
+    {
+     "heading": "What happened",
+     "body": "On Tuesday Huang sat for a closed-door transcribed interview with the Republican chair and top Democrat of the House Foreign Affairs Committee and the Select Committee on China. It lasted 11 hours, Engadget reported. In an opening statement given to news organizations, Huang said he believed Nvidia had complied with all export control laws, had not sold restricted chips to any customer it believed would divert them, and that Megaspeed had not diverted chips to China to the best of his knowledge. He also said he did not believe he had ever given Alice Huang confidential information. Representative Gregory Meeks said afterwards that Huang \"admitted under oath that he now agrees that some NVIDIA chips had been diverted to China.\""
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Export controls on advanced chips work only if suppliers can tell where their hardware ends up. Reuters, cited by Ars Technica, reported that Megaspeed's internal documents record $13.3 billion in contracts for Nvidia AI hardware covered by the controls, though the documents do not show whether any of it reached China. Acknowledging that some chips were diverted moves the debate from whether the rules leaked to how much, and how a supplier should have known. Huang used his statement to argue against stricter limits, saying that restricting US suppliers can hand companies such as Huawei a protected home market."
+    },
+    {
+     "heading": "What to watch",
+     "body": "A transcript of the interview could be released after Huang's team reviews it. Nvidia general counsel Tim Teter is due to be interviewed on Wednesday, and Huang testifies publicly before the Senate Banking Committee on Thursday."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Ars Technica",
+     "url": "https://arstechnica.com/tech-policy/2026/12/jensen-huang-doesnt-think-he-gave-secret-info-to-chinese-spy-he-tells-congress/"
+    },
+    {
+     "name": "Engadget",
+     "url": "https://www.engadget.com/2333270/jensen-huang-admits-nvidia-ai-chips-were-shipped-to-china/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-02-n3",
+   "story_key": "nvidia-kyber-galaxy-spacex-space-computing",
+   "title": "Nvidia details Kyber Galaxy, a 72-GPU computer built with SpaceX for orbital data centers",
+   "category": "Chips & Hardware",
+   "published": "2026-12-01T05:00:00-05:00",
+   "tldr": "Nvidia announced Kyber Galaxy, a radiation-tolerant system with 72 Rubin GPUs designed with SpaceX for its planned Starmind satellites, with the first units expected to launch in the second half of 2027.",
+   "why_selected": "The first concrete hardware design for orbital data centers from the dominant AI chip supplier, with specifications that allow the cost and practicality of the idea to be estimated.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "SpaceX wants to build data centers in orbit. Last week the Federal Communications Commission granted it a licence for a constellation of up to one million satellites called Starmind, each a solar-powered spacecraft carrying computing hardware. Elon Musk said in August that SpaceX intended to launch an Nvidia rack in 2027, but few details followed. The engineering obstacle is heat: in a vacuum there is no air to carry it away, so a spacecraft can shed heat only by radiating it."
+    },
+    {
+     "heading": "What happened",
+     "body": "Nvidia on Tuesday announced a Space Computing program built around a system called Kyber Galaxy, co-designed with SpaceX. It is based on Nvidia's Vera Rubin NVL72 design, with 72 Rubin graphics processors and 36 Vera central processors, in a compact form with added radiation shielding and fault tolerance. Liquid cooling loops and deployable radiators remove heat. The chips need about 220 kilowatts, close to what a Starmind spacecraft is designed to produce, TechCrunch reported. The system replaces the Vera Rubin Space-1 chips that Nvidia revealed last spring but never released. Nvidia told The Register it plans to launch the first units in the second half of 2027."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "A specification makes the economics checkable. TechCrunch estimated, from market research, that the chips in one unit cost about $4 million. If SpaceX meets Musk's stated goal of deploying 1 gigawatt of computing a year, roughly 4,500 satellites annually, chips alone would cost about $19 billion a year. The licence requires half the constellation to be launched by 2038. Analysts doubt the plan. Gartner's Bill Ray told The Register that building on Earth is much cheaper, and that a million satellites with five-year lifespans would need about 200,000 replacements a year, with the burned-up spacecraft adding dust to the upper atmosphere. Hewlett Packard Enterprise's Mark Fernandez, who has managed computers on the International Space Station, said power, cooling, storage and networking are problems that sustained investment can solve."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Whether a Kyber Galaxy unit flies in 2027, and how SpaceX handles disposal: the FCC declined to waive its requirement that the satellites be deorbited at the end of their lives."
+    }
+   ],
+   "sources": [
+    {
+     "name": "The Register",
+     "url": "https://www.theregister.com/off-prem/2026/12/01/nvidia-signs-on-to-elon-musks-space-datacenter-pipe-dream/5313789"
+    },
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/01/spacex-is-planning-to-launch-19-billion-of-chips-into-space-every-year/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-02-n4",
+   "story_key": "faa-ground-stop-root-cause-router-misconfiguration",
+   "title": "FAA blames a misconfigured router at a remote Arkansas site for November's nationwide ground stop",
+   "category": "Telecom & Internet",
+   "published": "2026-12-01T17:51:08-05:00",
+   "tldr": "The FAA's administrator told Congress that a badly installed and configured router at a contractor-run radio site flooded the agency's network on November 13, but he declined to restore FAA oversight of such work.",
+   "why_selected": "An official root cause for an outage that grounded flights across the United States, and a clear case of how one configuration error at a \"low risk\" site can take down a national network.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "On November 13 the US Federal Aviation Administration imposed a nationwide ground stop that led to widespread cancellations and days of delays for millions of passengers. The FAA's telecommunications network is maintained by the contractor L3Harris, which is replacing old copper circuits with fibre. In its statement on the ground stop, L3Harris said it had completed more than 70% of the planned conversion together with its telecom partners and the FAA."
+    },
+    {
+     "heading": "What happened",
+     "body": "FAA Administrator Bryan Bedford told a congressional hearing on December 1 that a preliminary root cause analysis points to the \"bad installation\" and \"bad configuration\" of a router, not a faulty device. The work took place, largely unsupervised, at a remote radio communications site in El Dorado, Arkansas, which the agency had rated \"non-critical\" and \"low risk.\" The result was a flood of data across the FAA Telecommunications Infrastructure network, which Bedford compared to a self-inflicted denial-of-service attack, meaning a network overwhelmed by traffic. According to Ars Technica, L3Harris said on November 30 that it found an incompatibility between two types of router, compounded by a recent copper-to-fibre upgrade; a contractor was replacing a 25-year-old Cisco router with a Juniper Networks model made by Hewlett Packard Enterprise. HPE chief executive Antonio Neri told CRN the device operated as configured, but a multicasting feature was enabled that the job did not need."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The accounts agree on the mechanism: one setting on one device at the edge of the network disrupted the whole system. That makes the FAA's risk ratings the larger question, since the site involved was judged unimportant. Bedford promised better surveillance of contractor work and a fix for what he called a design flaw in the network, but when asked whether experienced FAA technicians would regain a monitoring role, he answered, \"That is not our plan,\" saying they are not trained on L3Harris equipment."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Whether Congress grants the additional $50 billion Bedford requested for modernization, and whether the router maker delivers the software change L3Harris has asked for."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Ars Technica",
+     "url": "https://arstechnica.com/gadgets/2026/12/us-plan-to-fix-root-cause-of-air-traffic-ground-stop-misses-need-for-oversight/"
+    },
+    {
+     "name": "L3Harris",
+     "url": "https://l3harris.com/newsroom/press-release/2026/11/l3harris-statement-nov-13-ground-stop"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "2611.39602",
+   "title": "ZKCache: Cache Side-Channel Attacks on Zero-Knowledge Machine Learning Systems",
+   "authors": [
+    "Sen Deng",
+    "Zhibo Liu",
+    "Yuanyuan Yuan",
+    "Zheng Zhang",
+    "Shuai Wang"
+   ],
+   "affiliations": [
+    "The Hong Kong University of Science and Technology; Nanjing University; Tsinghua University; Southern University of Science and Technology"
+   ],
+   "announced": "2026-11-30T20:00:00-05:00",
+   "primary_tag": "Security & privacy",
+   "tags": [
+    "Security & privacy",
+    "Cryptography"
+   ],
+   "tldr": "A program sharing a processor with a zero-knowledge machine learning prover can reconstruct the hidden model's architecture from cache timing alone, with 98.6% accuracy on layer types in tests on two open-source systems.",
+   "why_selected": "A measured attack on real open-source systems showing that a cryptographic privacy guarantee does not cover the software that implements it, together with a tested defense.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Zero-knowledge machine learning lets a service prove that a neural network was run correctly without revealing the network. Such a proof shows a computation was done properly while disclosing nothing else. One use is a hosted service that keeps a proprietary model's architecture, meaning its sequence of layers and their settings, confidential. Does that secrecy survive when the prover shares a processor with other programs?"
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "The guarantee of zero knowledge covers only the messages exchanged between prover and verifier. Earlier side-channel attacks, which infer secrets from a program's physical behaviour, recovered network architectures only from ordinary inference, and relied on shared software libraries, physical access or privileged measurement interfaces."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Generating a proof is ordinary software, and the amount and pattern of memory it touches depend on the shape of the model being proved. The attack, ZKCache, runs as an unprivileged process on the same processor and uses a known timing technique, Prime+Probe, to observe how the prover competes for cache, the small fast memory inside a processor. It needs no shared memory and never sees the model.\n\nThe authors studied the source code of the open-source prover EZKL to work out how a layer's type and settings determine the prover's memory work. The attacker profiles its own models in advance, matches observed traces against those profiles, and uses the source-derived relations as constraints to reject architectures that cannot fit."
+    },
+    {
+     "heading": "Results",
+     "body": "The team tested two systems built on the Halo2 proof framework, EZKL and TeleSparse, with the image models VGG16 and ResNet-18, running 30 trials per pairing, each from a single trace. ZKCache identified operator types with 98.6% accuracy and their hyperparameters with 93.2% accuracy. For ResNet-18 it recovered the exact topology, including all skip connections, in 83.3% of trials."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "A proof that leaks nothing can still come from software that leaks. The authors' defense, a compiler change that groups compatible layers so they look alike, hides per-layer settings at a cost of 53% in end-to-end overhead. The main caveat is scope: two systems, two models, and an attacker who must share the processor."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2611.39602"
+   },
+   "signals": {
+    "venue": "arXiv",
+    "tier": "preprint",
+    "press": 1
+   }
+  }
+ ]
+}
