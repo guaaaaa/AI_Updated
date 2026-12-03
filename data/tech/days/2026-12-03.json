@@ -1,0 +1,209 @@
+{
+ "date": "2026-12-03",
+ "edition": "weekday",
+ "generated_at": "2026-12-03T11:48:53+00:00",
+ "summary": "US agencies urge a faster move to post-quantum encryption after AI firms disclose cryptography findings; Foxconn and Accenture confirm breaches; Britain plans a ransom payment ban; Amazon books 120 New Glenn launches.",
+ "news": [
+  {
+   "id": "2026-12-03-n1",
+   "story_key": "nsa-cisa-oncd-accelerate-pqc-ai-cryptanalysis",
+   "title": "NSA tells operators of classified networks to speed up the move to post-quantum encryption after AI firms disclose cryptography findings",
+   "category": "Cybersecurity",
+   "published": "2026-12-02T12:55:00-05:00",
+   "tldr": "US cyber agencies said AI companies disclosed discoveries affecting some cryptography in use, called the threat not immediate, and the NSA urged national security systems to accelerate post-quantum migration.",
+   "why_selected": "A government-wide warning that changes the stated reason and pace for replacing the encryption that protects most networks, covered by several outlets and backed by eight large technology companies.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Post-quantum cryptography (PQC) is a set of encryption and signature methods designed to resist attack by future quantum computers. The US standards body NIST has published PQC standards, and an executive order signed in June gives federal agencies until 2035 to finish migrating, with high-value systems moving by 2030 for key exchange and 2031 for digital signatures. Days ago, Anthropic published theoretical research on quantum attacks against lattice cryptography, the mathematics behind those standards."
+    },
+    {
+     "heading": "What happened",
+     "body": "On Wednesday the NSA, the Cybersecurity and Infrastructure Security Agency and the Office of the National Cyber Director issued a joint statement saying AI companies had disclosed \"recent discoveries that impact the security of some cryptographic systems currently in use\". The agencies said their current assessment is that these advances \"do not present an immediate and widespread threat\". Separately, an NSA advisory urged owners, operators and vendors of national security systems to \"immediately accelerate\" the move to quantum-resistant encryption and to prioritise its CNSA 2.0 algorithm suite. Accompanying guidance tells operators to find and remove several encryption methods not approved for government use, and suggests larger versions of established algorithms, such as 3,072-bit RSA, as a stopgap. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle then said they \"strongly support\" the call to adopt NIST's standards."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Until now the argument for PQC rested on quantum hardware that is still limited by error correction. The agencies now cite a second driver: frontier AI models that can solve hard, previously unsolved mathematical problems, which bears on the security of cryptographic systems. The statements leave gaps. Neither the agencies nor the companies said which firms made the disclosures or what was found, and The Record reports it is unclear whether the warning refers to Anthropic's work. The guidance does not say any algorithm has been broken, and it leaves the lattice-based standards unchanged. The NSA also repeated that adversaries are already collecting encrypted data to decrypt later."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Whether the agencies or companies describe the disclosed findings, and whether the 2030, 2031 and 2035 federal migration deadlines are brought forward."
+    }
+   ],
+   "sources": [
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance"
+    },
+    {
+     "name": "The Register",
+     "url": "https://www.theregister.com/security/2026/12/02/nsa-pushes-post-quantum-cryptography-but-quantum-computers-not-the-cause/5314095"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-03-n2",
+   "story_key": "foxconn-accenture-ransomware-breaches-confirmed",
+   "title": "Foxconn and Accenture confirm separate breaches after two ransomware groups claim to have stolen their data",
+   "category": "Cybersecurity",
+   "published": "2026-12-02T13:30:00-05:00",
+   "tldr": "Foxconn confirmed compromised servers after the WhiteArmor group demanded $15 million, and Accenture confirmed an incident limited to one environment after a claim by the INC ransomware group.",
+   "why_selected": "Two of the largest companies in electronics manufacturing and technology consulting confirmed breaches on the same day, each reported by two outlets with company statements.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Ransomware groups now often steal data and threaten to publish it on \"leak sites\" on the dark web, with or without encrypting the victim's systems. Foxconn, officially Hon Hai Precision Industry, is the world's largest contract electronics manufacturer, assembling devices for Apple and other technology companies and building AI servers. Accenture is a consulting firm that helps corporations adopt new technology."
+    },
+    {
+     "heading": "What happened",
+     "body": "Both companies confirmed separate breaches on Wednesday. WhiteArmor, a group that emerged last month, listed Foxconn on its leak site and demanded a $15 million ransom. Reports differ on the size of the claim: The Record cites 12 gigabytes, while BleepingComputer reports 55 GB and 30,120 files. The group says the files hold recruitment and employee records, including Chinese national identification numbers, phone numbers and home addresses, plus supplier information, factory access records and bidding data, and it threatens to release them on December 19. Foxconn said it had become aware of group data appearing on the dark web, that it had secured the compromised servers and patched the relevant vulnerabilities, and that it detected no malicious encryption. It said operations are normal with no material financial impact. Accenture said it is investigating claims by the INC ransomware gang, which says it took 35 gigabytes of data about employees and network infrastructure. Accenture said the matter is limited to a single environment, with no evidence of widespread impact on its own or client systems."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Both firms sit inside other companies' operations: Foxconn through supplier and factory records, Accenture through client projects. Foxconn confirmed the compromise but not the type or volume of data taken, so the exposure of employees and suppliers remains unverified. WhiteArmor claimed an attack on shipping company Maersk last month, and Maersk later confirmed a breach at a previously acquired company. Research firm Comparitech counted 1,122 ransomware incidents in November, which it calls an all-time monthly high."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Whether WhiteArmor publishes the files on December 19, and whether either company notifies employees, suppliers or clients."
+    }
+   ],
+   "sources": [
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/accenture-foxconn-ransomware-cyber"
+    },
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/foxconn-confirms-security-breach-after-hackers-demand-15-million/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-03-n3",
+   "story_key": "uk-ransomware-payment-ban-national-cyber-action-plan",
+   "title": "Britain will ban schools, hospitals, councils and critical infrastructure operators from paying ransomware demands",
+   "category": "Tech Policy & Antitrust",
+   "published": "2026-12-02T19:52:00-05:00",
+   "tldr": "The UK government said it will ban ransomware payments by public sector bodies and critical national infrastructure providers and require medium and large businesses to report attacks.",
+   "why_selected": "A national ban on ransom payments by public bodies and infrastructure operators is a significant cyber policy step, confirmed by the government's own announcement.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Ransomware is malicious software used to encrypt or steal a victim's data, usually holding it hostage until a ransom is paid. Britain's National Crime Agency and National Cyber Security Centre (NCSC) consider it the greatest cybercrime threat to the country. Victims in recent years include the National Health Service, the British Library and the retailers Marks & Spencer, Co-op and Harrods. The government proposed a targeted payment ban in July 2025 after a public consultation."
+    },
+    {
+     "heading": "What happened",
+     "body": "The government announced that schools, councils and hospitals will be banned from paying ransomware demands, under plans Security Minister Dan Jarvis will set out later this month in a National Cyber Action Plan. Critical national infrastructure providers, \"from power stations to transport hubs\", will face the same outright ban. Medium and large private businesses will be required to report ransomware attacks to the government, and smaller firms will be encouraged to report voluntarily, as more than 300 did in the past year through the Report Fraud service. The measures will be taken forward in the National Security Bill. The government also promised £90 million so that small and medium-sized businesses can access NCSC services, on top of £154 million for cyber defences allocated in the Budget."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The policy tries to change attackers' incentives rather than defenders' technology: if organisations in these sectors cannot legally pay, the government argues, they become less attractive targets. Mandatory reporting addresses a second problem, that significant cases are thought to go unreported, which limits what law enforcement and intelligence agencies can investigate. The government says cyber attacks cost UK organisations almost £15 billion a year, and the statement came days after the Department for Work and Pensions disclosed a cyber incident, which is not thought to be ransomware."
+    },
+    {
+     "heading": "What to watch",
+     "body": "The text of the National Cyber Action Plan later this month, and how the National Security Bill defines penalties, exemptions and reporting deadlines."
+    }
+   ],
+   "sources": [
+    {
+     "name": "GOV.UK",
+     "url": "https://www.gov.uk/government/news/government-to-make-uk-hardest-place-in-the-world-to-conduct-ransomware-cyber-attacks-by-introducing-first-of-its-kind-ban"
+    },
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/uk-will-ban-public-sector-orgs-from-paying-ransomware-gangs/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-03-n4",
+   "story_key": "amazon-leo-blue-origin-120-new-glenn-launches",
+   "title": "Amazon books 120 more New Glenn launches from Blue Origin for its next-generation Leo satellites",
+   "category": "Space Industry",
+   "published": "2026-12-03T05:31:00-05:00",
+   "tldr": "Amazon agreed to buy 120 New Glenn flights from Blue Origin, starting in 2029, to carry more than 5,000 second-generation and direct-to-device Leo broadband satellites.",
+   "why_selected": "Ars Technica describes it as the largest one-time purchase of launch services to date, and it shifts Amazon's satellite internet plans toward one reusable rocket.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Amazon Leo is Amazon's satellite internet network in low Earth orbit and SpaceX is its primary competitor in that market. Its first-generation constellation of more than 3,200 satellites is being deployed on rockets from United Launch Alliance (ULA), Arianespace, Blue Origin and SpaceX. Blue Origin's New Glenn rocket has a reusable first stage."
+    },
+    {
+     "heading": "What happened",
+     "body": "Amazon announced on Thursday that it has secured an additional 120 New Glenn launches, enough to carry more than 5,000 Gen 2 and Direct-to-Device (D2D) satellites, with flights beginning in 2029. According to Ars Technica, 50 flights will use the existing New Glenn 7x2 and 70 will use the larger New Glenn 9x4, which has not yet flown and has nine booster engines and four upper-stage engines. Amazon says a 9x4 can lift the equivalent of more than 70 first-generation Leo satellites. The agreement also includes dedicated launch and manufacturing infrastructure for Amazon Leo; Ars Technica reports this covers a launch pad at Cape Canaveral, more New Glenn production capacity and more transport and landing vessels. Neither company disclosed the price. Ars Technica says it could exceed $10 billion, the estimated value of Amazon's 2022 order for 68 launches."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Launch capacity has been the main constraint on Amazon's network. Ars Technica reports the fleet stands at 432 satellites, with initial service expected in the coming weeks. A Vulcan failure earlier this month destroyed 40 Leo satellites and is likely to ground ULA well into next year, and Blue Origin is rebuilding a launch pad damaged by a rocket explosion in May. The new order concentrates the second generation on a single provider whose larger rocket variant is unproven. Blue Origin aims to fly New Glenn once a week by the end of the decade."
+    },
+    {
+     "heading": "What to watch",
+     "body": "New Glenn's return to flight, the first launch of the 9x4 variant, and the start of Amazon Leo's initial service."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Amazon",
+     "url": "https://www.aboutamazon.com/news/amazon-leo/amazon-leo-blue-origin-launch-deal"
+    },
+    {
+     "name": "Ars Technica",
+     "url": "https://arstechnica.com/space/2026/12/amazon-just-broke-its-own-record-for-the-largest-launch-contract-in-history/"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "2612.01099",
+   "title": "Canopy: Automatic Symbolic Verification for Large-Scale Security Protocols",
+   "authors": [
+    "Ziyu Mao",
+    "Minghao Li",
+    "Daqian Ding",
+    "Xudong Sun",
+    "Yiming Qiu"
+   ],
+   "affiliations": [
+    "The University of Hong Kong ; University of Toronto"
+   ],
+   "announced": "2026-12-01T20:00:00-05:00",
+   "primary_tag": "Security & privacy",
+   "tags": [
+    "Security & privacy"
+   ],
+   "tldr": "Canopy lets a coding agent drive the Tamarin protocol verifier step by step and produced machine-checked proofs for all 141 target properties across 22 security protocols in 41.2 hours.",
+   "why_selected": "It automates a proof process for protocols such as 5G AKA, WPA2 and iMessage PQ3 that the authors say has taken experts weeks to months, and every result is checked by the verifier.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Security protocols protect messaging and payments, so their correctness must be verified. Tamarin is a widely used symbolic verifier: given a formal model of a protocol and a property, it searches for a proof or a counterexample. That problem is undecidable in general, so the automatic search often stalls on real protocols."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "When Tamarin stalls, experts inspect the proof state in its graphical interface and supply guidance: search heuristics and helper lemmas, which are intermediate facts that keep the search from looping. The paper says this can take person-weeks or person-months for complex protocols. Earlier research automated single pieces, such as learning search strategies, but not the whole workflow."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Canopy treats Tamarin's interactive mode, normally a debugging aid, as the main way to build a proof, with a coding agent playing the expert. Tamarin's command line shows only final results and its graphical interface is built for human eyes, so Canopy adds a text interface that exposes the proof as a tree of structured data. Through a compact query language the agent lists open goals, sees which proof methods apply to each, applies one, or rolls back. When a goal keeps reopening, the agent can state a helper lemma, prove it in a separate session and return to the target. A coordinator runs independent proof actions concurrently, and a journal records every committed change so the proof can be reproduced. The verdict the agent reports is the one returned by the Tamarin backend."
+    },
+    {
+     "heading": "Results",
+     "body": "The benchmark has 22 protocol models and 141 target properties, including 5G AKA, 5G Handover, SPDM, WPA2 and Apple's iMessage PQ3, with the original helper lemmas and heuristics removed. Using one agent on a 16-vCPU cloud machine, Canopy verified all 141 properties in 41.2 hours in total. On six simple protocols, a prior reinforcement-learning search was faster, finishing in 18 seconds to about 3 minutes against roughly 1 to 5 minutes for Canopy."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Protocol designers could spend their effort on modelling a protocol faithfully instead of completing proofs by hand. The main caveat is scope: the benchmark consists of protocols that experts had already modelled and proved, so it does not show performance on a new design."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.01099"
+   },
+   "signals": {
+    "venue": "arXiv",
+    "tier": "preprint",
+    "press": 1
+   }
+  }
+ ]
+}
