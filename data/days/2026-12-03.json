@@ -1,0 +1,467 @@
+{
+ "date": "2026-12-03",
+ "edition": "weekday",
+ "generated_at": "2026-12-03T12:18:09+00:00",
+ "summary": "Google moves its voice models to Gemini 4 and OpenAI brings Dots agents to the $20 tier; papers on an open agent that finishes full AAA games, an expert-built benchmark where agents beat published ML methods, 2-bit KV caches, RL-trained robot-use LLMs and per-modality depth.",
+ "news": [
+  {
+   "id": "2026-12-03-n1",
+   "story_key": "google-gemini-4-live-and-live-translate",
+   "title": "Google releases Gemini 4 Live and Gemini 4 Live Translate, cutting voice response latency to 0.39 seconds",
+   "category": "Model Release",
+   "published": "2026-12-02T12:16:34-05:00",
+   "tldr": "Google's new real-time audio models answer in 0.39 seconds, add adjustable thinking and proactive video, and start live translation in under two seconds across more than 70 languages.",
+   "why_selected": "A model release from a frontier lab that changes the speed-versus-reasoning trade-off for voice agents, with a primary source and broad coverage.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Real-time voice models have to answer quickly and still reason well. Google describes the usual trade-off this way: fast models struggle with complex requests, while smarter ones leave callers waiting in silence. The previous audio models were Gemini 3.8 Live and Gemini 3.5 Live Translate."
+    },
+    {
+     "heading": "What happened",
+     "body": "On December 2 Google announced Gemini 4 Live and Gemini 4 Live Translate. Google says Gemini 4 Live cuts time to first audio to 0.39 seconds, more than three times faster than Gemini 3.8 Live, which took over a second. Developers can adjust its thinking level, and when a request needs multi-step tool calls the model acknowledges the user immediately and completes the work in parallel. At high thinking it scores 79.6% on Tau Voice v2, up from 65.1%. Developers also get more than 2,000 preset voices, custom voice replication, and \"proactive video\", in which the model watches a camera feed or screen and speaks up when something changes.\n\nGemini 4 Live Translate covers more than 70 languages and cuts the initial wait from over three seconds to under two. Ars Technica reports that in Google's testing it scores 0.64 on the S2S AutoMQM translation-quality benchmark, against 0.54 for its predecessor and 0.66 for Qwen 3.8, which has almost twice the latency. Both are rolling out in Google AI Studio and the Gemini Live API, and in Google's consumer apps."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "A sub-half-second first response removes the pause that makes voice agents feel mechanical, and the acknowledge-then-work pattern lets a spoken interface sit on top of slow tool calls. Proactive video is a different interaction model: the system decides when to speak instead of waiting for a question. Both models will run on Google's smart glasses, which launch on December 10. All figures are Google's own measurements, and the translation comparison is Google's own benchmark run of 1,500 speech segments across 12 language pairs."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Independent latency and quality measurements, how the models behave on the glasses after December 10, and how Google controls custom voice replication."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Google",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+    },
+    {
+     "name": "Ars Technica",
+     "url": "https://arstechnica.com/ai/2026/12/google-reveals-gemini-4-live-and-gemini-4-live-translate-with-a-major-speed-boost/"
+    },
+    {
+     "name": "The Verge",
+     "url": "https://www.theverge.com/tech/1048977/google-gemini-4-live-launch"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-03-n2",
+   "story_key": "openai-dots-agents-chatgpt-plus-rollout",
+   "title": "OpenAI brings its always-on Dots agents to the $20 ChatGPT Plus tier and to Europe",
+   "category": "Product & Features",
+   "published": "2026-12-02T09:30:00-05:00",
+   "tldr": "OpenAI's Dots personal agents, previously limited to plans starting at $100 a month, are now available to ChatGPT Plus subscribers and in the EEA, the UK and Switzerland.",
+   "why_selected": "A major expansion of a persistent consumer agent to a mass-market tier, confirmed by several independent outlets.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Dots are OpenAI's personal agents, designed to be always on and to take over tasks a user hands them. OpenAI launched them in September, first for ChatGPT Pro tiers, which start at $100 per month, and for Business Premium and Enterprise customers. According to TechCrunch, a Dot has its own virtual computer, draws on a user's earlier ChatGPT and Codex conversations to remember preferences, and can use more than 10,000 plug-ins, including Slack, Gmail, Google Drive, OpenTable and Instacart."
+    },
+    {
+     "heading": "What happened",
+     "body": "On Wednesday, December 2, OpenAI said Dots are available on the $20-per-month ChatGPT Plus tier starting that day. Dots are also coming to the European Economic Area, the United Kingdom and Switzerland. OpenAI announced several product changes alongside the rollout. An activity view lets users follow what a Dot is doing and stop tasks. A Dot can obtain a user's password through password managers such as 1Password to sign in to websites, and Plus subscribers in the United States can let Dots make purchases with ChatGPT's Wallet function. Dots will soon have their own email addresses, so they can read forwarded mail and take part in threads. TechCrunch reports OpenAI said ChatGPT has 1.2 billion weekly active users and more than 100 million paying subscribers."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The move cuts the entry price for a persistent agent by $80 a month and moves it from premium plans to OpenAI's mainstream paid tier. For researchers, the notable part is what the agent is trusted with at that scale: saved credentials, payment authority, and standing tasks such as monitoring pages or accounts. Those are the conditions under which agent reliability and security failures stop being rare edge cases and become product-level concerns. It also sharpens the competition with Meta's Muse agent, which The Verge notes is free for everyone and already has email addresses for its agents."
+    },
+    {
+     "heading": "What to watch",
+     "body": "OpenAI gave no timeline for bringing Dots to free users. Texting a Dot remains limited to some Pro users in the United States, Canada and Mexico."
+    }
+   ],
+   "sources": [
+    {
+     "name": "The Verge",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1048500/openai-chatgpt-dots-plus-mobile-redesign"
+    },
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "2612.02332",
+   "title": "Lumine 2: An Open Generalist Agent for Completing Full-Length AAA Games",
+   "authors": [
+    "Weihao Tan",
+    "Zhiyuan Hu",
+    "Bairen Yi",
+    "Longtao Zheng",
+    "Yuze Ma",
+    "Wentao Zhang",
+    "Liyuan Tan",
+    "Rundong Wang",
+    "Huihui Li",
+    "Qi Xiong",
+    "Rui Huang",
+    "Hongnan Ma",
+    "Siyuan Li",
+    "Xinrun Wang",
+    "Bo An",
+    "Mengyue Yang",
+    "Yingtian Zou"
+   ],
+   "affiliations": [
+    "Nanyang Technological University",
+    "National University of Singapore",
+    "Shanghai Jiao Tong University",
+    "University of Bristol",
+    "ETH Zurich",
+    "Singapore Management University"
+   ],
+   "announced": "2026-12-01T20:00:00-05:00",
+   "primary_tag": "Agents",
+   "tags": [
+    "Agents",
+    "Multimodal",
+    "Retrieval & Memory"
+   ],
+   "tldr": "An open agent built on Qwen3.5-9B plays from raw pixels to keyboard and mouse and completes the main storylines of Cyberpunk 2077 and Marvel's Spider-Man 2 in about 23 hours each.",
+   "why_selected": "A large jump in long-horizon autonomy for an open model, with weights, data and inference engine released and a clear analysis of what still fails.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Commercial AAA video games are visually rich, mechanically complex, long-horizon and played in real time. The predecessor system, Lumine 1, reached hours of continuous play in open-world games, but finishing a full game from start to end remained out of reach."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Systems trained from scratch reached expert or superhuman play in Dota 2 and StarCraft II, but those policies are specialised to one game and a few fixed maps. Lumine 1 used a general perceive-reason-act loop over pixels, but its context held only 32K tokens and 4 seconds of consecutive frames."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Lumine 2 gives the agent memory at two timescales inside a fixed 128K-token context. The recent history is up to 120 screenshots at 5 Hz, or 24 seconds, used for immediate control. The episodic history is up to 15 earlier moments, each stored as image, thought and action. An episode is saved whenever the model chooses to reason explicitly before acting, so thinking doubles as note-taking.\n\nTheir context manager, called SASH, treats the two memories differently. The dense recent history grows with each frame and is cleared at the next reasoning step, tracing a sawtooth, while the sparse episodes slide forward. Training uses over 10,000 hours of human gameplay across 134 games; the released primary dataset holds 8,788 hours."
+    },
+    {
+     "heading": "Results",
+     "body": "The agent completes the main storyline of Cyberpunk 2077 in 23.7 hours and of Marvel's Spider-Man 2 in about 23 hours, and the Mondstadt storyline of Genshin Impact in 14.3 hours. It also finishes the Phantom Liberty expansion, which was excluded from training. On controlled boss fights in Black Myth: Wukong, a single-game specialist wins 28% while the multi-game models win 48% to 84% depending on training stage."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The authors report that low-level control is no longer the main bottleneck. Failures come from losing track of an objective after interruptions such as calls or new quest notifications. That points to multimodal memory and in-context learning as the open problems. The long playthroughs are presented as qualitative evaluations."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.02332",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.02332"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 7,
+    "alphaxiv_hot_days": 2
+   }
+  },
+  {
+   "id": "2612.03329",
+   "title": "Fantastic ML Discoveries and Where to Find Them: Expert-Verified Evaluation of Agents at the Frontier of ML Research",
+   "authors": [
+    "Bohan Lyu",
+    "Hengyu Fu",
+    "Zhifei Li",
+    "Siqiao Huang",
+    "Jiaru Zhang",
+    "Fang Wu",
+    "Wenduo Cheng",
+    "Wenkun He",
+    "Zichen Wang",
+    "Ji Xie",
+    "Shuaike Shen",
+    "Bingda Tang",
+    "Qixin Xu",
+    "Haozhe Jiang",
+    "Zixuan Wang",
+    "Xingyu Dang",
+    "Jingxu Xie",
+    "Zhining Zhang",
+    "Yucheng Yang",
+    "Haixu Wu",
+    "Kazusato Oko",
+    "Gan Luo",
+    "Ruogu Chen",
+    "Ming Liu",
+    "Jayden Teoh",
+    "Kunjun Li",
+    "Zirui Wang",
+    "Zeyun Deng",
+    "Benhao Huang",
+    "Sumanth Varambally",
+    "Salva Rühling Cachay",
+    "Kun Wang",
+    "Hantao Lou",
+    "Yihan Geng",
+    "Hermann Kumbong",
+    "Yichuan Wang",
+    "Wenhao Chai",
+    "Xingyang Li",
+    "Runhan Huang",
+    "Xiangcheng Zhang",
+    "Yanay Rosen",
+    "Xinyue Ai",
+    "Zeyuan Hu",
+    "Evan Trop",
+    "Fan Nie",
+    "Haotian Ye",
+    "Yiran Zhang",
+    "Rushi Qiang",
+    "Yunjia He",
+    "Xinghan Li",
+    "Yuetai Li",
+    "Xinyang Han",
+    "Chengshuai Shi",
+    "Yadi Cao",
+    "Ruqi Zhang",
+    "Ziran Wang",
+    "Chao Beyond Zhou",
+    "Rose Yu",
+    "Serina Chang",
+    "Max Simchowitz",
+    "Louis-Philippe Morency",
+    "Jian Ma",
+    "Yilun Du",
+    "Kannan Ramchandran",
+    "Trevor Darrell",
+    "Pieter Abbeel",
+    "Jason D. Lee",
+    "Jose Blanchet",
+    "Jure Leskovec",
+    "Ravi Netravali",
+    "Tri Dao",
+    "Danqi Chen",
+    "Jiantao Jiao",
+    "Ion Stoica",
+    "Dawn Song"
+   ],
+   "affiliations": [],
+   "announced": "2026-12-02T20:00:00-05:00",
+   "primary_tag": "Evaluation & Benchmarks",
+   "tags": [
+    "Evaluation & Benchmarks",
+    "RSI",
+    "Agents"
+   ],
+   "tldr": "On an expert-built benchmark of 48 open machine learning research questions, at least one frontier coding agent beats the reproduced human state of the art on 45, mostly by recombining known techniques.",
+   "why_selected": "Carefully verified evidence on how far agents have come in automating ML research, with a new scoring rule and a 75-author expert effort behind it.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Language models have advanced open problems in mathematics, where a proof can be checked. In empirical machine learning there has been no comparable result, and the authors argue the reason is that progress is hard to verify."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Most benchmarks build each task from a single paper and ask an agent to reproduce or beat it, often against numbers copied from the paper, at one small scale. Scores are usually anchored to a reference method and many stop rising at the state of the art."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Each of the 48 FantasticML tasks is a research question studied by a line of competing papers. At least two experts from the subfield build each task. Every competing method is reproduced under one protocol, and the agent receives them all as code. The agent submits an algorithm, not a trained model. A verifier in a separate container runs it on hidden settings that vary model, data and scale, with unscored decoy settings to conceal which ones count.\n\nThe scoring rule comes from history. Across 812 series of state-of-the-art records, the authors find that each new record closes a roughly constant share of the remaining gap to a metric's limit. So a result is scored by how much it lowers the logarithm of that gap."
+    },
+    {
+     "heading": "Results",
+     "body": "Seven frontier models ran as coding agents in their developers' harnesses. On 45 of 48 tasks at least one agent scored above the human state of the art, and Claude Fable 5.2 did so on 34. Expert reviewers found breadth more than depth: most leading methods are well-chosen integrations of existing techniques, a few introduce a new core idea. The human state of the art stays below 50 on 44 tasks and the best agent on 37, so headroom is large."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "This is controlled evidence that agents can already improve on published methods for active research questions. The tasks fix the codebase, editable lines and time budget, so they cannot measure advances that change the problem itself. The authors acknowledge that measuring this capability could also hasten it."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.03329",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.03329"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 4,
+    "alphaxiv_hot_days": 1,
+    "notable_authors": [
+     "Ming Liu",
+     "Trevor Darrell",
+     "Pieter Abbeel",
+     "Jure Leskovec",
+     "Tri Dao",
+     "Danqi Chen",
+     "Ion Stoica",
+     "Dawn Song"
+    ]
+   }
+  },
+  {
+   "id": "2612.02036",
+   "title": "SealKV: Accurate Low-Bit KV Compression for Faster LLM Inference",
+   "authors": [
+    "Lijie Yang",
+    "Tri Dao",
+    "Ravi Netravali",
+    "Rajarshi Saha",
+    "Muhammed Fatih Balın"
+   ],
+   "affiliations": [
+    "Princeton University",
+    "Amazon Annapurna Labs"
+   ],
+   "announced": "2026-12-01T20:00:00-05:00",
+   "primary_tag": "Efficiency",
+   "tags": [
+    "Efficiency"
+   ],
+   "tldr": "SealKV compresses the attention key-value cache to 2 to 4 bits per value with trellis coding applied to completed blocks, cutting memory up to 6.6x while decoding up to 3.44x faster.",
+   "why_selected": "A calibration-free method that improves quality, memory and measured serving speed together on the main cost of long-context and agentic inference.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "During generation a transformer stores keys and values for every past token in the key-value (KV) cache. It has become the dominant cost of serving long reasoning and agent workloads. It is read in full at every decoding step, so memory bandwidth limits speed, and its size caps how many requests fit on a GPU."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Scalar quantization codes each number independently and wastes precision at low bit widths: on a Gaussian source, 4-bit integers are only as accurate as an ideal 3.15-bit code. Trellis codes, which quantize a vector jointly, come much closer to the limit and work well for weights, but encoding was considered too slow to run on a cache that grows every step."
+    },
+    {
+     "heading": "Key idea",
+     "body": "SealKV waits. Instead of compressing each token on arrival, it keeps the first positions and a recent window in full precision and compresses the middle of the cache in blocks, each \"sealed\" once after all its tokens have arrived. Think of filing a page only when it is full. Encoding then never waits on the newest token and can be batched across layers.\n\nSealing also exposes structure. Neighbouring tokens share a per-channel offset that rotation spreads around but cannot remove, so SealKV subtracts each block's mean and spends its bits on what differs between tokens. The authors further show that shortening the trellis window from 16 to 10 bits loses only 0.14 effective bits while cutting search work 64x. Custom kernels decode values inside the attention computation without writing them back to memory."
+    },
+    {
+     "heading": "Results",
+     "body": "On Qwen3 models with 4B, 8B and 14B parameters, the 3- and 4-bit settings stay within 0.7 points of the uncompressed baseline on a six-task mean. At 2 bits, a 6.6x memory reduction, the loss is 3.81, 2.35 and 0.37 points. Inside the vLLM serving system at 64K context, peak decode throughput is 2.81x the baseline at 4 bits and 3.44x at 2 bits."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Cheaper long contexts directly lower the cost of reasoning and agent workloads. Caveats: the code will be released only upon publication, and software table lookups cap further speedups."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.02036",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.02036"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 6,
+    "alphaxiv_hot_days": 2,
+    "notable_authors": [
+     "Tri Dao"
+    ]
+   }
+  },
+  {
+   "id": "2612.02557",
+   "title": "Neso: Unlocking Robot-Use Capability in LLMs Efficiently via Reinforcement Learning",
+   "authors": [
+    "Kehan Li",
+    "Kun Xiang",
+    "Zesen Cheng",
+    "Pengchong Qiao",
+    "Minghao Zhu",
+    "Bohan Hou",
+    "Xin Li",
+    "Minghua Zeng",
+    "Siteng Huang",
+    "Yaxi Zhao",
+    "Xu Wang",
+    "Siheng Li",
+    "Chengju Liu",
+    "Jianfei Yang",
+    "Deli Zhao",
+    "Mingxiu Chen"
+   ],
+   "affiliations": [
+    "MolinX"
+   ],
+   "announced": "2026-12-02T20:00:00-05:00",
+   "primary_tag": "Robotics",
+   "tags": [
+    "Robotics",
+    "Reinforcement Learning",
+    "Post-training"
+   ],
+   "tldr": "Reinforcement learning in simulation, with no demonstrations, turns a general 27B language model into a direct robot controller that goes from 0.2% to 70.6% success on LIBERO-Spatial and transfers to a real robot.",
+   "why_selected": "Shows that an open-weight general LLM can learn closed-loop manipulation purely from simulated RL for about 1,000 GPU-hours, with honest comparisons against specialists and a closed model.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Can a general-purpose language model control a robot arm directly, reading camera images and robot state and issuing gripper and end-effector commands turn by turn? The authors note that large closed models such as GPT-6 Astra have shown this is possible, but their weights are unavailable for robot-specific training or self-hosting."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Vision-language-action (VLA) models learn from large sets of robot demonstrations, which are costly to collect, and they degrade under distribution shift. Hierarchical systems let a language model plan while a specialised low-level policy acts, so their skill is bounded by that policy. Plain reinforcement learning (RL) struggles because rewards are sparse and episodes are long."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Neso-RL makes RL workable for a language model policy with three devices. First, a progress signal computed from simulator state divides a pick-and-place task into approaching, grasping, lifting and placing, so a rollout that lifts the object but fails to place it earns more than one that never grasps. Each turn is rewarded for the progress gained during it.\n\nSecond, a tree-structured curriculum has the policy practise grasping and placement separately and unlocks full tasks once those are mastered. Third, the context budget is tightened across stages and stalled episodes are stopped early. About 18,000 successful rollouts from the 27B model are then reused to train a 4B model, which is refined with more RL."
+    },
+    {
+     "heading": "Results",
+     "body": "Starting from Qwen3.8-27B, success on LIBERO-Spatial rises from 0.2% to 70.6% with roughly 1,000 H100-equivalent GPU-hours; the 4B model reaches 71.6%. Under perturbations the 27B model holds 67.8% and 68.2% on LIBERO-Plus and LIBERO-PRO. The specialist VLA pi-0.5 scores 98.2% on the original tasks but 68.0% on LIBERO-PRO. Trained on a simulated single arm, Neso-27B gets 60.0% zero-shot on a dual-arm pick-up task in RoboDojo and succeeds in 12 of 40 trials on a physical robot."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The result suggests robot use can be post-trained into general models much as tool use is. The limits are plain: training covered one task suite, success on new goals in LIBERO-Goal is 30.4%, specialists remain far better in-domain, and multi-turn reasoning is slow for contact-rich control."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.02557",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.02557",
+    "code": "https://github.com/molinx-ai/Neso"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 20,
+    "alphaxiv_hot_days": 1,
+    "hf_upvotes": 40,
+    "org": "MolinX"
+   }
+  },
+  {
+   "id": "2611.41582",
+   "title": "Mixture of Looped Modalities",
+   "authors": [
+    "Pedro M. P. Curvo",
+    "Mohammad Mahdi Derakhshani",
+    "Gertjan J. Burghouts",
+    "Jan-Willem van de Meent",
+    "Cees G. M. Snoek"
+   ],
+   "affiliations": [
+    "University of Amsterdam",
+    "TNO"
+   ],
+   "announced": "2026-11-30T20:00:00-05:00",
+   "primary_tag": "Architectures",
+   "tags": [
+    "Architectures",
+    "Generative Models",
+    "Multimodal"
+   ],
+   "tldr": "MoLo lets each modality in a multimodal generator loop through its own weights a different number of times, and finds the generated modality benefits from depth while the conditioning one needs at most one pass.",
+   "why_selected": "A simple architectural idea that makes depth a per-modality setting chosen at inference, with a 188M-parameter model competitive with far larger image generators on prompt following.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "A model that reads text and generates images, or the reverse, must divide its computation between modalities. In most multimodal transformers that division is fixed: every token passes through the same blocks the same number of times, whether it belongs to the output being generated or to the prompt that merely conditions it."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Mixture-of-Transformers gives each modality its own weights while attention stays shared, but every modality still passes through every layer. Looped transformers reuse the same blocks several times, so depth can be chosen at inference, yet in multimodal versions such as Looped-DiT a single loop count governs both modalities."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Mixture of Looped Modalities (MoLo) combines the two and unties depth. Each modality has its own small recurrent core and its own \"depth grid\", a list of points between 0 and 1 at which it takes another pass. Passes are executed in order of depth. At each one, only the active modality updates, while all modalities supply keys and values from their latest state. Picture an illustrator revising a drawing many times while glancing at a writer's notes that were finished after one pass.\n\nTraining samples the two grids independently and supervises every pass of the generated modality, so a single checkpoint can run any allocation of loops without retraining. The model generates 512 by 512 images directly in pixels and text as encoder states of a frozen FLAN-T5-Large, with 188M trainable parameters."
+    },
+    {
+     "heading": "Results",
+     "body": "In both text-to-image and captioning, quality of the generated modality keeps improving with more loops, including beyond the four used in training. The conditioning modality needs at most one loop: one text loop gives the best images, and captioning needs no image loops. Averaged over five prompt-following benchmarks, MoLo scores higher than 13 of 15 published text-to-image generators, while using under 3% of the parameters of the largest of them."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Depth becomes a runtime setting per modality, which suits compact models that adapt compute to a device. The evidence covers two modalities at small scale, and with strong guidance extra image loops no longer lower the FID image-quality metric."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2611.41582",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2611.41582"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 7,
+    "alphaxiv_hot_days": 3,
+    "hf_upvotes": 2,
+    "org": "Video & Image Sense Lab"
+   }
+  }
+ ]
+}

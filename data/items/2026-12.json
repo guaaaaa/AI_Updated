@@ -1,5 +1,101 @@
 [
  {
+  "id": "2026-12-03-n1",
+  "date": "2026-12-03",
+  "type": "news",
+  "title": "Google releases Gemini 4 Live and Gemini 4 Live Translate, cutting voice response latency to 0.39 seconds",
+  "tldr": "Google's new real-time audio models answer in 0.39 seconds, add adjustable thinking and proactive video, and start live translation in under two seconds across more than 70 languages.",
+  "category": "Model Release",
+  "byline": "Google, Ars Technica, The Verge"
+ },
+ {
+  "id": "2026-12-03-n2",
+  "date": "2026-12-03",
+  "type": "news",
+  "title": "OpenAI brings its always-on Dots agents to the $20 ChatGPT Plus tier and to Europe",
+  "tldr": "OpenAI's Dots personal agents, previously limited to plans starting at $100 a month, are now available to ChatGPT Plus subscribers and in the EEA, the UK and Switzerland.",
+  "category": "Product & Features",
+  "byline": "The Verge, TechCrunch"
+ },
+ {
+  "id": "2612.02332",
+  "date": "2026-12-03",
+  "type": "paper",
+  "title": "Lumine 2: An Open Generalist Agent for Completing Full-Length AAA Games",
+  "tldr": "An open agent built on Qwen3.5-9B plays from raw pixels to keyboard and mouse and completes the main storylines of Cyberpunk 2077 and Marvel's Spider-Man 2 in about 23 hours each.",
+  "primary_tag": "Agents",
+  "tags": [
+   "Agents",
+   "Multimodal",
+   "Retrieval & Memory"
+  ],
+  "byline": "Weihao Tan, Zhiyuan Hu, Bairen Yi et al. · Nanyang Technological University, National University of Singapore, Shanghai Jiao Tong University",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.03329",
+  "date": "2026-12-03",
+  "type": "paper",
+  "title": "Fantastic ML Discoveries and Where to Find Them: Expert-Verified Evaluation of Agents at the Frontier of ML Research",
+  "tldr": "On an expert-built benchmark of 48 open machine learning research questions, at least one frontier coding agent beats the reproduced human state of the art on 45, mostly by recombining known techniques.",
+  "primary_tag": "Evaluation & Benchmarks",
+  "tags": [
+   "Evaluation & Benchmarks",
+   "RSI",
+   "Agents"
+  ],
+  "byline": "Bohan Lyu, Hengyu Fu, Zhifei Li et al.",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.02036",
+  "date": "2026-12-03",
+  "type": "paper",
+  "title": "SealKV: Accurate Low-Bit KV Compression for Faster LLM Inference",
+  "tldr": "SealKV compresses the attention key-value cache to 2 to 4 bits per value with trellis coding applied to completed blocks, cutting memory up to 6.6x while decoding up to 3.44x faster.",
+  "primary_tag": "Efficiency",
+  "tags": [
+   "Efficiency"
+  ],
+  "byline": "Lijie Yang, Tri Dao, Ravi Netravali et al. · Princeton University, Amazon Annapurna Labs",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.02557",
+  "date": "2026-12-03",
+  "type": "paper",
+  "title": "Neso: Unlocking Robot-Use Capability in LLMs Efficiently via Reinforcement Learning",
+  "tldr": "Reinforcement learning in simulation, with no demonstrations, turns a general 27B language model into a direct robot controller that goes from 0.2% to 70.6% success on LIBERO-Spatial and transfers to a real robot.",
+  "primary_tag": "Robotics",
+  "tags": [
+   "Robotics",
+   "Reinforcement Learning",
+   "Post-training"
+  ],
+  "byline": "Kehan Li, Kun Xiang, Zesen Cheng et al. · MolinX",
+  "hf": 40,
+  "venue": null
+ },
+ {
+  "id": "2611.41582",
+  "date": "2026-12-03",
+  "type": "paper",
+  "title": "Mixture of Looped Modalities",
+  "tldr": "MoLo lets each modality in a multimodal generator loop through its own weights a different number of times, and finds the generated modality benefits from depth while the conditioning one needs at most one pass.",
+  "primary_tag": "Architectures",
+  "tags": [
+   "Architectures",
+   "Generative Models",
+   "Multimodal"
+  ],
+  "byline": "Pedro M. P. Curvo, Mohammad Mahdi Derakhshani, Gertjan J. Burghouts et al. · University of Amsterdam, TNO",
+  "hf": 2,
+  "venue": null
+ },
+ {
   "id": "2026-12-02-n1",
   "date": "2026-12-02",
   "type": "news",

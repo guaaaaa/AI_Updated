@@ -5,8 +5,64 @@
   <link>https://guaaaaa.github.io/AI_Updated/#/ai</link>
   <description>AI research and industry</description>
   <language>en</language>
-  <lastBuildDate>Wed, 02 Dec 2026 12:16:59 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 03 Dec 2026 12:18:09 +0000</lastBuildDate>
   <atom:link href="https://guaaaaa.github.io/AI_Updated/data/feeds/ai.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Google releases Gemini 4 Live and Gemini 4 Live Translate, cutting voice response latency to 0.39 seconds</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-03/2026-12-03-n1</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-03/2026-12-03-n1</guid>
+    <pubDate>Thu, 03 Dec 2026 12:18:09 +0000</pubDate>
+    <category>AI / Model Release</category>
+    <description>Google's new real-time audio models answer in 0.39 seconds, add adjustable thinking and proactive video, and start live translation in under two seconds across more than 70 languages. (Google, Ars Technica, The Verge)</description>
+  </item>
+  <item>
+    <title>OpenAI brings its always-on Dots agents to the $20 ChatGPT Plus tier and to Europe</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-03/2026-12-03-n2</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-03/2026-12-03-n2</guid>
+    <pubDate>Thu, 03 Dec 2026 12:18:09 +0000</pubDate>
+    <category>AI / Product &amp; Features</category>
+    <description>OpenAI's Dots personal agents, previously limited to plans starting at $100 a month, are now available to ChatGPT Plus subscribers and in the EEA, the UK and Switzerland. (The Verge, TechCrunch)</description>
+  </item>
+  <item>
+    <title>Lumine 2: An Open Generalist Agent for Completing Full-Length AAA Games</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-03/2612.02332</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-03/2612.02332</guid>
+    <pubDate>Thu, 03 Dec 2026 12:18:09 +0000</pubDate>
+    <category>AI / Agents</category>
+    <description>An open agent built on Qwen3.5-9B plays from raw pixels to keyboard and mouse and completes the main storylines of Cyberpunk 2077 and Marvel's Spider-Man 2 in about 23 hours each. (Weihao Tan, Zhiyuan Hu, Bairen Yi et al. · Nanyang Technological University, National University of Singapore, Shanghai Jiao Tong University)</description>
+  </item>
+  <item>
+    <title>Fantastic ML Discoveries and Where to Find Them: Expert-Verified Evaluation of Agents at the Frontier of ML Research</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-03/2612.03329</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-03/2612.03329</guid>
+    <pubDate>Thu, 03 Dec 2026 12:18:09 +0000</pubDate>
+    <category>AI / Evaluation &amp; Benchmarks</category>
+    <description>On an expert-built benchmark of 48 open machine learning research questions, at least one frontier coding agent beats the reproduced human state of the art on 45, mostly by recombining known techniques. (Bohan Lyu, Hengyu Fu, Zhifei Li et al.)</description>
+  </item>
+  <item>
+    <title>SealKV: Accurate Low-Bit KV Compression for Faster LLM Inference</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-03/2612.02036</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-03/2612.02036</guid>
+    <pubDate>Thu, 03 Dec 2026 12:18:09 +0000</pubDate>
+    <category>AI / Efficiency</category>
+    <description>SealKV compresses the attention key-value cache to 2 to 4 bits per value with trellis coding applied to completed blocks, cutting memory up to 6.6x while decoding up to 3.44x faster. (Lijie Yang, Tri Dao, Ravi Netravali et al. · Princeton University, Amazon Annapurna Labs)</description>
+  </item>
+  <item>
+    <title>Neso: Unlocking Robot-Use Capability in LLMs Efficiently via Reinforcement Learning</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-03/2612.02557</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-03/2612.02557</guid>
+    <pubDate>Thu, 03 Dec 2026 12:18:09 +0000</pubDate>
+    <category>AI / Robotics</category>
+    <description>Reinforcement learning in simulation, with no demonstrations, turns a general 27B language model into a direct robot controller that goes from 0.2% to 70.6% success on LIBERO-Spatial and transfers to a real robot. (Kehan Li, Kun Xiang, Zesen Cheng et al. · MolinX)</description>
+  </item>
+  <item>
+    <title>Mixture of Looped Modalities</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-03/2611.41582</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-03/2611.41582</guid>
+    <pubDate>Thu, 03 Dec 2026 12:18:09 +0000</pubDate>
+    <category>AI / Architectures</category>
+    <description>MoLo lets each modality in a multimodal generator loop through its own weights a different number of times, and finds the generated modality benefits from depth while the conditioning one needs at most one pass. (Pedro M. P. Curvo, Mohammad Mahdi Derakhshani, Gertjan J. Burghouts et al. · University of Amsterdam, TNO)</description>
+  </item>
   <item>
     <title>Amazon releases Ergo, its first open-weight model, a 1.1-trillion-parameter agentic model tuned for its own Trainium chips</title>
     <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-02/2026-12-02-n1</link>
@@ -270,62 +326,6 @@
     <pubDate>Thu, 26 Nov 2026 12:17:54 +0000</pubDate>
     <category>AI / Compute &amp; Infrastructure</category>
     <description>The Financial Times reports that Nvidia told server makers to stop shipping to Malaysia, Singapore, Thailand and Indonesia after a US rule made advanced-chip exports to those countries subject to licences. (The Star (Reuters), Al Jazeera)</description>
-  </item>
-  <item>
-    <title>42 state attorneys general move to stop bankrupt Character.AI from auctioning users' private chats</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-26/2026-11-26-n2</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-26/2026-11-26-n2</guid>
-    <pubDate>Thu, 26 Nov 2026 12:17:54 +0000</pubDate>
-    <category>AI / Policy &amp; Legal</category>
-    <description>A bipartisan coalition of 42 attorneys general is intervening in Character.AI's bankruptcy to block a 1 December auction of chat histories from more than 21 million US accounts. (TechCrunch, The Verge)</description>
-  </item>
-  <item>
-    <title>Reinforcement Learning Can Be Recovered From Its Own Rollouts</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-26/2611.33102</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-26/2611.33102</guid>
-    <pubDate>Thu, 26 Nov 2026 12:17:54 +0000</pubDate>
-    <category>AI / Reinforcement Learning</category>
-    <description>Plain supervised fine-tuning on the saved rollouts of a reinforcement learning run, in order and without reward labels, reproduces the run's learning curve, and one late batch can recover its final score. (Jiayi Sheng, Jingwen Gu, Guanning Zeng et al. · Carnegie Mellon University, University of Illinois Urbana-Champaign, Harvard University)</description>
-  </item>
-  <item>
-    <title>Mixture-of-Loops Transformer</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-26/2611.34923</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-26/2611.34923</guid>
-    <pubDate>Thu, 26 Nov 2026 12:17:54 +0000</pubDate>
-    <category>AI / Architectures</category>
-    <description>The Mixture-of-Loops Transformer passes attention keys and values between loops instead of only the residual stream, so a looped model can decode each new token in a single pass. (Lianghui Zhu, Shijie Wang, Xinggang Wang et al. · Huazhong University of Science &amp; Technology, ByteDance Seed, University of Toronto)</description>
-  </item>
-  <item>
-    <title>OmniAct: One Policy, One Million Embodiments</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-26/2611.33158</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-26/2611.33158</guid>
-    <pubDate>Thu, 26 Nov 2026 12:17:54 +0000</pubDate>
-    <category>AI / Robotics</category>
-    <description>OmniAct trains one 400M-parameter manipulation policy on about a million procedurally generated robot arms, feeding it each robot's joint geometry in camera coordinates so it can control bodies it has never seen. (Xiang Fan, Yuheng Wang, Jiayuan Yan et al. · University of Washington, Allen Institute for Artificial Intelligence, University of North Carolina at Chapel Hill)</description>
-  </item>
-  <item>
-    <title>Lazy Agents Answer Against Their Own Beliefs: Reinforcement Learning with Verifiable Beliefs Teaches Them to Act on What They Believe</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-26/2611.32884</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-26/2611.32884</guid>
-    <pubDate>Thu, 26 Nov 2026 12:17:54 +0000</pubDate>
-    <category>AI / Agents</category>
-    <description>Agents often answer while their own stated belief still lists several possibilities; rewarding each step against the simulator's exact posterior teaches them to keep gathering evidence until it settles the answer. (Richmond Sin Jing Xuan, Peilin Feng, Wenbin Wang et al. · Nanyang Technological University)</description>
-  </item>
-  <item>
-    <title>ThinkMorph-SSL: Scaling Interleaved Multimodal Reasoning with Pretext Tasks</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-26/2611.32183</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-26/2611.32183</guid>
-    <pubDate>Thu, 26 Nov 2026 12:17:54 +0000</pubDate>
-    <category>AI / Multimodal</category>
-    <description>ThinkMorph-SSL turns classic self-supervised image tasks such as jigsaw and denoising into practice for models that reason by generating intermediate images, raising accuracy by 11.33 points across twelve benchmarks. (Jiawei Gu, Linjie Li, Yiming Liu et al. · University of Washington, Tsinghua University, Zhejiang University)</description>
-  </item>
-  <item>
-    <title>Z.ai releases GLM-5.4, a 750B-scale flagship that runs 28 shared layers twice per forward pass</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-25/2026-11-25-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-25/2026-11-25-n1</guid>
-    <pubDate>Wed, 25 Nov 2026 12:18:03 +0000</pubDate>
-    <category>AI / Model Release</category>
-    <description>Chinese lab Z.ai released GLM-5.4, its first flagship built as a looped transformer, available only in its own products for now, with open weights promised after safety hardening. (Z.ai developer docs, Simon Willison, MarkTechPost)</description>
   </item>
 </channel>
 </rss>
