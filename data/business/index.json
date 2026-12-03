@@ -1,7 +1,14 @@
 {
- "updated": "2026-12-03T12:18:09+00:00",
+ "updated": "2026-12-03T12:47:41+00:00",
  "domain": "business",
  "days": [
+  {
+   "date": "2026-12-03",
+   "edition": "weekday",
+   "news": 3,
+   "papers": 1,
+   "backfill": false
+  },
   {
    "date": "2026-12-02",
    "edition": "weekday",
@@ -181,7 +188,7 @@
  "item_months": [
   {
    "month": "2026-12",
-   "n": 11
+   "n": 15
   },
   {
    "month": "2026-11",
@@ -217,6 +224,8 @@
   ]
  },
  "tag_counts": {
+  "Labor markets": 3,
+  "Inequality & mobility": 4,
   "International trade": 1,
   "Public finance": 3,
   "Banking & credit": 4,
@@ -229,8 +238,6 @@
   "Management & organizations": 1,
   "Regulation": 2,
   "Asset pricing": 4,
-  "Inequality & mobility": 3,
-  "Labor markets": 2,
   "Monetary policy": 6
  },
  "news_categories": [
@@ -249,12 +256,12 @@
   "Real Estate"
  ],
  "category_counts": {
-  "Earnings & Companies": 12,
+  "Earnings & Companies": 13,
+  "Deals & M&A": 10,
+  "Energy & Commodities": 4,
   "Economy & Data": 23,
   "Banking & Finance": 6,
-  "Deals & M&A": 9,
   "Startups & VC": 3,
-  "Energy & Commodities": 3,
   "Markets": 7,
   "Trade & Policy": 11,
   "Central Banks & Rates": 10,

@@ -3,7 +3,7 @@
  "start": "2026-11-30",
  "end": "2026-12-05",
  "complete": false,
- "digests": 3,
+ "digests": 4,
  "papers": [],
  "stories": [
   {
@@ -25,10 +25,22 @@
    "covered": null
   },
   {
+   "title": "Oil Prices Mixed; May Be Buoyed by Supply Concerns",
+   "outlets": 4,
+   "date": "2026-11-30",
+   "covered": null
+  },
+  {
    "title": "If a Stock Market Crash Is Coming, Warren Buffett Says This Is the Mistake to Avoid",
    "outlets": 4,
    "date": "2026-12-01",
    "covered": null
+  },
+  {
+   "title": "Legendary investor Warren Buffett dies at 96, Berkshire Hathaway says",
+   "outlets": 4,
+   "date": "2026-12-01",
+   "covered": "2026-12-02-n1"
   },
   {
    "title": "Bond Traders Look to Jobs Data for Clues on Fed’s Rate-Hike Path",
@@ -41,23 +53,11 @@
    "outlets": 3,
    "date": "2026-11-30",
    "covered": null
-  },
-  {
-   "title": "Stock Market Forecast for December 2026: Wall Street Weighs Fed Rate Hikes Against AI Turmoil",
-   "outlets": 3,
-   "date": "2026-11-30",
-   "covered": null
-  },
-  {
-   "title": "Anthropic’s Stock Soars 16% In Tech Rally",
-   "outlets": 3,
-   "date": "2026-11-30",
-   "covered": null
   }
  ],
  "featured": {
-  "news": 14,
-  "papers": 3
+  "news": 17,
+  "papers": 4
  },
  "items": [
   {
@@ -161,6 +161,30 @@
    "date": "2026-12-02",
    "type": "paper",
    "title": "Trade Dynamics When Tariffs are not Tariffs"
+  },
+  {
+   "id": "2026-12-03-n1",
+   "date": "2026-12-03",
+   "type": "news",
+   "title": "RBC, TD and CIBC end fiscal 2026 with higher profits and bigger dividends"
+  },
+  {
+   "id": "2026-12-03-n2",
+   "date": "2026-12-03",
+   "type": "news",
+   "title": "Lundin Mining and BHP approve an $8.7 billion first stage of the Vicuña copper project in Argentina"
+  },
+  {
+   "id": "2026-12-03-n3",
+   "date": "2026-12-03",
+   "type": "news",
+   "title": "UK petrol prices fall a record 16p a litre in November as oil drops below $100"
+  },
+  {
+   "id": "nber-w36072",
+   "date": "2026-12-03",
+   "type": "paper",
+   "title": "Union Earnings Gaps and Membership Dynamics"
   }
  ]
 }
