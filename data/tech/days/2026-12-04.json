@@ -1,0 +1,124 @@
+{
+ "date": "2026-12-04",
+ "edition": "weekday",
+ "generated_at": "2026-12-04T11:46:12+00:00",
+ "summary": "Woolworths says a customer database with about 14 million Australian records was breached; Jensen Huang tells senators chip smuggling happens but denies knowingly selling to diverters; the EU says Meta likely broke the DSA over scam ads.",
+ "news": [
+  {
+   "id": "2026-12-04-n1",
+   "story_key": "woolworths-14-million-customer-database-breach",
+   "title": "Woolworths says attackers accessed a database of about 14 million Australian customer records and suspends its rewards app",
+   "category": "Cybersecurity",
+   "published": "2026-12-04T00:27:00-05:00",
+   "tldr": "Australia's largest supermarket chain says cyber criminals reached a customer database of about 14 million records holding names, birth dates, addresses and contact details, but no card, bank or password data.",
+   "why_selected": "A breach of a database of about 14 million records at Australia's largest supermarket chain, confirmed by the company and reported by two independent security outlets.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Woolworths Group is the largest supermarket chain in Australia and New Zealand, with more than 190,000 employees and nearly 1,900 stores that 24 million customers visit each week. Its Everyday Rewards loyalty program ties purchases to a card number and an online account. Australia has had several large breaches in recent years, including at telco Optus, airline Qantas and the Medicare health insurance scheme."
+    },
+    {
+     "heading": "What happened",
+     "body": "In a statement on Friday, Woolworths said it had identified unauthorised access by cyber criminals to its customer database, which holds about 14 million Australian member and customer records. The data accessed included first name and surname, date of birth, address, email, phone number and Everyday Rewards card number. The company said credit card information, bank details and passwords were not affected, nor were New Zealand customers, and that it is still assessing how many people are actually affected. As a precaution for customer data and points balances, it restricted access to the Everyday Rewards app and website; the database has been contained and will stay offline until investigations conclude. Stores and online shopping remain open. Woolworths has notified the Australian Cyber Security Centre and the Office of the Australian Information Commissioner."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "A combination of name, birth date, address, email and phone number is useful for identity fraud and for convincing phishing messages that appear to come from the retailer. Woolworths urged customers to watch for unusual messages and said it will never ask for passwords or ask people to click links to share data. Suspending the loyalty program weeks before Christmas also affects how millions of shoppers earn and spend points. The incident follows a separate security incident at Coles, Australia's second-largest retailer; it is not known whether the two are connected."
+    },
+    {
+     "heading": "What to watch",
+     "body": "How many records were actually taken, when the breach was discovered, whether attackers demand a ransom, and when Everyday Rewards access returns."
+    }
+   ],
+   "sources": [
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/woolworths-discloses-data-breach-affecting-14-million-australians/"
+    },
+    {
+     "name": "The Register",
+     "url": "https://www.theregister.com/cyber-crime/2026/12/04/woolworths-suspends-loyalty-program-as-14-million-members-pii-compromised/5314540"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-04-n2",
+   "story_key": "jensen-huang-senate-banking-hearing-chip-smuggling",
+   "title": "Jensen Huang tells a Senate committee that Nvidia chips are smuggled to China but denies knowingly selling to diverters",
+   "category": "Chips & Hardware",
+   "published": "2026-12-03T14:52:11-05:00",
+   "tldr": "In more than three hours of public Senate testimony, Nvidia's CEO acknowledged that chip smuggling to China occurs, blamed supply-chain \"leakages\" and faced bipartisan accusations that his earlier denials were false.",
+   "why_selected": "Sworn public testimony from the largest AI chip supplier on whether US export controls work, following this week's House questioning, covered by several outlets.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "US export rules bar sales of Nvidia's most powerful chips, such as its Blackwell line, to China. Megaspeed, a Singaporean neocloud (a company that rents out GPU computing), reportedly bought $4.6 billion in Nvidia chips, was put on Nvidia's \"no sell\" list in 2025 and is under federal investigation for suspected diversion to China. Huang has faced scrutiny since his affair with Alice Huang, a former Megaspeed executive and alleged Chinese spy, became public."
+    },
+    {
+     "heading": "What happened",
+     "body": "On Thursday Huang testified for more than three hours before the Senate Banking, Housing and Urban Affairs Committee, two days after nearly 12 hours of questioning by House committee members. He acknowledged that smuggling occurs but said: \"It is my belief that Nvidia has not sold restricted chips to any customer it believed was diverting or would divert chips to China.\" He blamed \"leakages\" in a supply chain where computer makers resell to data centers and cloud providers. He said general counsel Tim Teter put Megaspeed on a no-ship list in June 2025 after it appeared not to want Nvidia to inspect some boxes, but he could not recall when he learned of it. Senator Elizabeth Warren said he had lied to the public and investors and should be prosecuted if crimes are found; Senator Pete Ricketts said he did not believe \"a single word\" Huang said."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Export controls on advanced chips are a central US tool in its technology competition with China, and they depend on knowing where chips end up. Huang's testimony amounts to an acknowledgement from Nvidia that it cannot fully track products after resale. The New York Times reported this week that Blackwell chips were found in 28 servers with ties to Alice Huang and her family. Nvidia pointed to new security and governance executive roles, a board oversight committee and a requirement that non-US neocloud customers run its Fleet Intelligence tracking software."
+    },
+    {
+     "heading": "What to watch",
+     "body": "The outcome of Nvidia's continuing review of reports about Megaspeed and its affiliates, and whether lawmakers seek tighter chip curbs or a criminal referral."
+    }
+   ],
+   "sources": [
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huang-blamed-supply-chain-leakages-for-chip-smuggling/"
+    },
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huangs-credibility-takes-a-beating-in-the-senate/"
+    },
+    {
+     "name": "Engadget",
+     "url": "https://www.engadget.com/2335404/6-key-takeaways-from-jensen-huangs-senate-banking-committee-testimony/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-04-n3",
+   "story_key": "eu-dsa-meta-scam-ads-preliminary-findings",
+   "title": "European Commission preliminarily finds Meta broke EU law by failing to curb scam ads on Facebook and Instagram",
+   "category": "Tech Policy & Antitrust",
+   "published": "2026-12-03T15:18:00-05:00",
+   "tldr": "The Commission's initial assessment says Meta failed to assess and reduce the risk from scam ads with billions of EU impressions, exposing it to a possible fine of up to 6% of global turnover.",
+   "why_selected": "A significant step in a Digital Services Act probe opened in April 2024 that targets how Meta handles fraud on its platforms, reported by two independent outlets.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "The Digital Services Act (DSA), adopted in 2022, requires the largest online platforms to assess and reduce systemic risks to users, including harm from fraudulent content. The Commission opened its investigation of Meta in April 2024. Confirmed breaches can bring fines of up to 6% of a company's total worldwide annual turnover. A year ago the Commission fined X 120 million euros under the same law for transparency failures."
+    },
+    {
+     "heading": "What happened",
+     "body": "On Thursday the Commission said its initial assessment is that Meta's repeated failures to protect Facebook and Instagram users from scam ads violate the DSA. It said the fraudulent ads gained billions of impressions in the EU and that Meta did not properly assess the severity and probability of the risk, including ads with AI-generated or manipulated public figures who falsely appear to have profited from investments and that lead to fake sites asking for payment details. It also said Meta failed to block scam ads after identifying them, did not try to detect and disable accounts flooding users with them, and lacked adequate reporting tools, and that the risk \"remained largely unchanged\" across Meta's first four annual risk assessments. The finding carries no immediate fine. Meta \"firmly\" rejected it, saying it took down more than 159 million scam ads in 2025, 92% before anyone reported them."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Investment scam ads cause direct financial losses, and the finding targets the processes behind them rather than individual posts. The Commission said Meta should identify who is behind ads, let users easily report large volumes of suspect ads, exchange information with trusted third parties such as banks, and give human reviewers adequate training and resources. A November 2025 Reuters report said Meta projected that 10% of its 2024 revenue would come from ads for scams and banned goods."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Meta's formal reply, any commitments it offers, and whether the Commission issues a final decision with a fine."
+    }
+   ],
+   "sources": [
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/ec-says-meta-likely-broke-law-scam-ads"
+    },
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/meta-faces-massive-eu-fine-over-facebook-instagram-scam-ads/"
+    }
+   ]
+  }
+ ],
+ "papers": []
+}

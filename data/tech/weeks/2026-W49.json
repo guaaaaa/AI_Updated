@@ -3,14 +3,14 @@
  "start": "2026-11-30",
  "end": "2026-12-05",
  "complete": false,
- "digests": 4,
+ "digests": 5,
  "papers": [],
  "stories": [
   {
    "title": "The best Black Friday deals Ars could find",
-   "outlets": 25,
+   "outlets": 32,
    "date": "2026-11-27",
-   "covered": null
+   "covered": "2026-12-01-n1"
   },
   {
    "title": "Department for Work and Pensions confirms cyber-attack on its systems",
@@ -43,20 +43,20 @@
    "covered": null
   },
   {
+   "title": "Amazon Buys 120 More Rocket Launches From Bezos’ Blue Origin",
+   "outlets": 4,
+   "date": "2026-12-03",
+   "covered": "2026-12-03-n4"
+  },
+  {
    "title": "iOS 27.3 Release—3 Things To Expect In Apple’s New iPhone Update",
    "outlets": 3,
    "date": "2026-11-27",
    "covered": null
-  },
-  {
-   "title": "Jensen Huang scheduled to testify before Congress this week",
-   "outlets": 3,
-   "date": "2026-11-29",
-   "covered": null
   }
  ],
  "featured": {
-  "news": 15,
+  "news": 18,
   "papers": 4
  },
  "items": [
@@ -173,6 +173,24 @@
    "date": "2026-12-03",
    "type": "paper",
    "title": "Canopy: Automatic Symbolic Verification for Large-Scale Security Protocols"
+  },
+  {
+   "id": "2026-12-04-n1",
+   "date": "2026-12-04",
+   "type": "news",
+   "title": "Woolworths says attackers accessed a database of about 14 million Australian customer records and suspends its rewards app"
+  },
+  {
+   "id": "2026-12-04-n2",
+   "date": "2026-12-04",
+   "type": "news",
+   "title": "Jensen Huang tells a Senate committee that Nvidia chips are smuggled to China but denies knowingly selling to diverters"
+  },
+  {
+   "id": "2026-12-04-n3",
+   "date": "2026-12-04",
+   "type": "news",
+   "title": "European Commission preliminarily finds Meta broke EU law by failing to curb scam ads on Facebook and Instagram"
   }
  ]
 }
