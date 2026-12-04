@@ -1,7 +1,14 @@
 {
- "updated": "2026-12-04T13:21:47+00:00",
+ "updated": "2026-12-04T13:53:04+00:00",
  "domain": "biology",
  "days": [
+  {
+   "date": "2026-12-04",
+   "edition": "weekday",
+   "news": 2,
+   "papers": 2,
+   "backfill": false
+  },
   {
    "date": "2026-12-03",
    "edition": "weekday",
@@ -181,7 +188,7 @@
  "item_months": [
   {
    "month": "2026-12",
-   "n": 17
+   "n": 21
   },
   {
    "month": "2026-11",
@@ -219,9 +226,10 @@
   ]
  },
  "tag_counts": {
+  "Neuroscience": 12,
+  "Evolution & ecology": 13,
   "Gene & cell therapy": 2,
   "Genetics & genomics": 16,
-  "Neuroscience": 11,
   "Molecular & cell biology": 11,
   "Neurology & mental health": 7,
   "Cardiovascular": 12,
@@ -233,7 +241,6 @@
   "Epidemiology": 8,
   "Maternal & child health": 3,
   "Development & aging": 5,
-  "Evolution & ecology": 11,
   "Microbiology": 5,
   "Devices & diagnostics": 4,
   "Infectious disease": 4,
@@ -253,11 +260,11 @@
   "Global Health"
  ],
  "category_counts": {
-  "Drugs & Approvals": 19,
+  "Drugs & Approvals": 20,
+  "Clinical Research": 11,
   "Microbes & Infectious Disease": 6,
   "Evolution & Ecology": 6,
   "Public Health": 11,
-  "Clinical Research": 10,
   "Genetics & Genomics": 3,
   "Devices & Diagnostics": 2,
   "Neuroscience & Mental Health": 3,
