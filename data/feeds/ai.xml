@@ -5,8 +5,64 @@
   <link>https://guaaaaa.github.io/AI_Updated/#/ai</link>
   <description>AI research and industry</description>
   <language>en</language>
-  <lastBuildDate>Thu, 03 Dec 2026 12:18:09 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 04 Dec 2026 12:16:16 +0000</lastBuildDate>
   <atom:link href="https://guaaaaa.github.io/AI_Updated/data/feeds/ai.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Alibaba releases Qwen4-35B-A3B, the first open-weight Qwen 4 model, with a 1-million-token context and hybrid sparse attention</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2026-12-04-n1</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2026-12-04-n1</guid>
+    <pubDate>Fri, 04 Dec 2026 12:16:16 +0000</pubDate>
+    <category>AI / Model Release</category>
+    <description>Alibaba's Qwen team released Qwen4-35B-A3B under Apache-2.0: a multimodal mixture-of-experts model with about 3B active parameters, a native 1M-token context and day-0 support in the main open-source inference tools. (Hugging Face (Qwen model card), Hugging Face Blog)</description>
+  </item>
+  <item>
+    <title>DeepSeek says it may keep its most capable future models closed, under a new risk policy that gates open-weight releases</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2026-12-04-n2</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2026-12-04-n2</guid>
+    <pubDate>Fri, 04 Dec 2026 12:16:16 +0000</pubDate>
+    <category>AI / Safety &amp; Security</category>
+    <description>DeepSeek published a systemic-risk policy under which a model at or above frontier capability in cyber-offense, chemical or biological risk, manipulation or loss of control may not have its weights released. (Bloomberg (via Yahoo Finance), N Globe)</description>
+  </item>
+  <item>
+    <title>Recurloop Transformer: Superposition Across Depth and Tokens</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2612.03907</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2612.03907</guid>
+    <pubDate>Fri, 04 Dec 2026 12:16:16 +0000</pubDate>
+    <category>AI / Architectures</category>
+    <description>Recurloop reuses the same transformer weights both repeatedly in depth and across tokens, carrying each position's final state forward; at 113M-1.3B parameters it beats standard and looped models at matched compute. (Wenjun Feng, Yifei Shen, Hao Liu et al. · ZGCAGI)</description>
+  </item>
+  <item>
+    <title>DR Tulu 2: Scaling Simulated Environments for Deep Research Agents</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2612.02821</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2612.02821</guid>
+    <pubDate>Fri, 04 Dec 2026 12:16:16 +0000</pubDate>
+    <category>AI / Agents</category>
+    <description>A research agent builds training tasks and local search corpora for other research agents; a 4B model trained only with RL in them leads open Deep Research agents on 9 of 10 benchmarks. (Zijian Chen, Gonçalo Faria, Jingming Zhuo et al. · Ai2)</description>
+  </item>
+  <item>
+    <title>LongContextVLA: Scaling Robot Memory to Hundreds of Images via Reasoning</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2612.03534</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2612.03534</guid>
+    <pubDate>Fri, 04 Dec 2026 12:16:16 +0000</pubDate>
+    <category>AI / Robotics</category>
+    <description>LongContextVLA lets a robot policy reason over hundreds to thousands of past camera frames in real time, by caching the visual history and decoding its reasoning in parallel. (Ji Woong Kim, Ke Wang, Ajay Sridhar et al. · Stanford University)</description>
+  </item>
+  <item>
+    <title>Crashtral: A Foundation Model for Full-Vehicle Crash Simulation</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2612.04257</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2612.04257</guid>
+    <pubDate>Fri, 04 Dec 2026 12:16:16 +0000</pubDate>
+    <category>AI / AI for Science &amp; Health</category>
+    <description>Crashtral, an open-weight model trained on 55,000 full-vehicle crash simulations, predicts how a car deforms in a frontal crash and shows foundation-model behaviour: one large model beats per-vehicle specialists. (Benjamin Holzschuh, Cristiana Diaconu, Yann Dreze et al. · Mistral AI)</description>
+  </item>
+  <item>
+    <title>Fast and Adaptive Visual Memory for Video and World Models</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2612.04174</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2612.04174</guid>
+    <pubDate>Fri, 04 Dec 2026 12:16:16 +0000</pubDate>
+    <category>AI / World Models</category>
+    <description>CodecMem gives video and world models a long-term visual memory that works like a video codec, storing only image patches that motion cannot predict, with 18 times fewer inference FLOPs than dense attention. (Liyuan Zhu, Chao Liu, Julius Berner et al. · NVIDIA, Stanford University)</description>
+  </item>
   <item>
     <title>Google releases Gemini 4 Live and Gemini 4 Live Translate, cutting voice response latency to 0.39 seconds</title>
     <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-03/2026-12-03-n1</link>
@@ -270,62 +326,6 @@
     <pubDate>Sat, 28 Nov 2026 12:15:48 +0000</pubDate>
     <category>AI / Generative Models</category>
     <description>I2VT teaches video editors new kinds of edits using only single images, by having the video model edit one-frame videos while an image editor corrects every denoising step. (Ji Xie, Yanhao Jia, Xiangpeng Yang et al. · Carnegie Mellon University, Nanyang Technological University, University of Technology Sydney)</description>
-  </item>
-  <item>
-    <title>OpenAI says its GPT-6 models design binding proteins without specialized biology models</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-27/2026-11-27-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-27/2026-11-27-n1</guid>
-    <pubDate>Fri, 27 Nov 2026 12:18:14 +0000</pubDate>
-    <category>AI / Research</category>
-    <description>OpenAI reports that GPT-6 models design protein structures and sequences using reasoning and code alone, with 35 of 322 lab-made minibinders binding their intended targets across five targets. (OpenAI)</description>
-  </item>
-  <item>
-    <title>Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-27/2611.34051</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-27/2611.34051</guid>
-    <pubDate>Fri, 27 Nov 2026 12:18:14 +0000</pubDate>
-    <category>AI / Architectures</category>
-    <description>The authors trace long-context training crashes in Gated DeltaNet-2 to an asymmetric erase operation that inflates the recurrent state, and fix it by making erasure symmetric. (Xichong Zhang, Xixuan Hao, Zhichen Liu et al. · MemTensor)</description>
-  </item>
-  <item>
-    <title>CoT-Proxy: Cross-Format Transfer for Distilling Long-Horizon Policies</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-27/2611.33148</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-27/2611.33148</guid>
-    <pubDate>Fri, 27 Nov 2026 12:18:14 +0000</pubDate>
-    <category>AI / Post-training</category>
-    <description>A small reasoning model can absorb a stronger teacher's agent policy from the teacher's actions alone, with its own reasoning block left empty during training, and still think at inference. (Dawid J. Kopiczko, Tijmen Blankevoort, Yuki M. Asano · University of Technology Nuremberg, NVIDIA)</description>
-  </item>
-  <item>
-    <title>Letting Models Manage Their Own Context: Where We Stand</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-27/2611.34147</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-27/2611.34147</guid>
-    <pubDate>Fri, 27 Nov 2026 12:18:14 +0000</pubDate>
-    <category>AI / Agents</category>
-    <description>Letting models decide when and what to compact in their own context beats harness-triggered compaction at tight budgets, but only for models that actually use the interface. (Alessio Devoto, Avinash Vem, Tara Safavi et al. · NVIDIA)</description>
-  </item>
-  <item>
-    <title>Agentic LongLive: Asynchronous Agentic Memory for Long Video Generation</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-27/2611.34907</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-27/2611.34907</guid>
-    <pubDate>Fri, 27 Nov 2026 12:18:14 +0000</pubDate>
-    <category>AI / Generative Models</category>
-    <description>A memory agent running on separate GPUs prepares text and image memory for the next shot before its prompt arrives, giving a real-time video generator long-term consistency at about 1% extra time. (Shaoteng Liu, Shuai Yang, Wei Huang et al. · NVIDIA, MIT, CUHK)</description>
-  </item>
-  <item>
-    <title>Embodied AI Fails the Mirror Test: How a Simple Mirror Breaks Robot Policies</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-27/2611.33010</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-27/2611.33010</guid>
-    <pubDate>Fri, 27 Nov 2026 12:18:14 +0000</pubDate>
-    <category>AI / Robotics</category>
-    <description>Putting a mirror in the scene cuts success rates of five generalist robot policies by 10.8 to 56.7 percentage points, and most failures happen without the robot ever touching the mirror. (Xuanchen Liu, Hejun Zhang, Boxuan Dong et al. · Peking University)</description>
-  </item>
-  <item>
-    <title>Nvidia reportedly halts server shipments to four Southeast Asian countries after new US chip export rule</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-26/2026-11-26-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-26/2026-11-26-n1</guid>
-    <pubDate>Thu, 26 Nov 2026 12:17:54 +0000</pubDate>
-    <category>AI / Compute &amp; Infrastructure</category>
-    <description>The Financial Times reports that Nvidia told server makers to stop shipping to Malaysia, Singapore, Thailand and Indonesia after a US rule made advanced-chip exports to those countries subject to licences. (The Star (Reuters), Al Jazeera)</description>
   </item>
 </channel>
 </rss>

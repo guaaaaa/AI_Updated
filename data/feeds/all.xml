@@ -5,8 +5,64 @@
   <link>https://guaaaaa.github.io/AI_Updated/</link>
   <description>Daily news and research, explained: every tab</description>
   <language>en</language>
-  <lastBuildDate>Fri, 04 Dec 2026 11:46:12 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 04 Dec 2026 12:16:16 +0000</lastBuildDate>
   <atom:link href="https://guaaaaa.github.io/AI_Updated/data/feeds/all.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Alibaba releases Qwen4-35B-A3B, the first open-weight Qwen 4 model, with a 1-million-token context and hybrid sparse attention</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2026-12-04-n1</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2026-12-04-n1</guid>
+    <pubDate>Fri, 04 Dec 2026 12:16:16 +0000</pubDate>
+    <category>AI / Model Release</category>
+    <description>Alibaba's Qwen team released Qwen4-35B-A3B under Apache-2.0: a multimodal mixture-of-experts model with about 3B active parameters, a native 1M-token context and day-0 support in the main open-source inference tools. (Hugging Face (Qwen model card), Hugging Face Blog)</description>
+  </item>
+  <item>
+    <title>DeepSeek says it may keep its most capable future models closed, under a new risk policy that gates open-weight releases</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2026-12-04-n2</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2026-12-04-n2</guid>
+    <pubDate>Fri, 04 Dec 2026 12:16:16 +0000</pubDate>
+    <category>AI / Safety &amp; Security</category>
+    <description>DeepSeek published a systemic-risk policy under which a model at or above frontier capability in cyber-offense, chemical or biological risk, manipulation or loss of control may not have its weights released. (Bloomberg (via Yahoo Finance), N Globe)</description>
+  </item>
+  <item>
+    <title>Recurloop Transformer: Superposition Across Depth and Tokens</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2612.03907</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2612.03907</guid>
+    <pubDate>Fri, 04 Dec 2026 12:16:16 +0000</pubDate>
+    <category>AI / Architectures</category>
+    <description>Recurloop reuses the same transformer weights both repeatedly in depth and across tokens, carrying each position's final state forward; at 113M-1.3B parameters it beats standard and looped models at matched compute. (Wenjun Feng, Yifei Shen, Hao Liu et al. · ZGCAGI)</description>
+  </item>
+  <item>
+    <title>DR Tulu 2: Scaling Simulated Environments for Deep Research Agents</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2612.02821</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2612.02821</guid>
+    <pubDate>Fri, 04 Dec 2026 12:16:16 +0000</pubDate>
+    <category>AI / Agents</category>
+    <description>A research agent builds training tasks and local search corpora for other research agents; a 4B model trained only with RL in them leads open Deep Research agents on 9 of 10 benchmarks. (Zijian Chen, Gonçalo Faria, Jingming Zhuo et al. · Ai2)</description>
+  </item>
+  <item>
+    <title>LongContextVLA: Scaling Robot Memory to Hundreds of Images via Reasoning</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2612.03534</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2612.03534</guid>
+    <pubDate>Fri, 04 Dec 2026 12:16:16 +0000</pubDate>
+    <category>AI / Robotics</category>
+    <description>LongContextVLA lets a robot policy reason over hundreds to thousands of past camera frames in real time, by caching the visual history and decoding its reasoning in parallel. (Ji Woong Kim, Ke Wang, Ajay Sridhar et al. · Stanford University)</description>
+  </item>
+  <item>
+    <title>Crashtral: A Foundation Model for Full-Vehicle Crash Simulation</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2612.04257</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2612.04257</guid>
+    <pubDate>Fri, 04 Dec 2026 12:16:16 +0000</pubDate>
+    <category>AI / AI for Science &amp; Health</category>
+    <description>Crashtral, an open-weight model trained on 55,000 full-vehicle crash simulations, predicts how a car deforms in a frontal crash and shows foundation-model behaviour: one large model beats per-vehicle specialists. (Benjamin Holzschuh, Cristiana Diaconu, Yann Dreze et al. · Mistral AI)</description>
+  </item>
+  <item>
+    <title>Fast and Adaptive Visual Memory for Video and World Models</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2612.04174</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2612.04174</guid>
+    <pubDate>Fri, 04 Dec 2026 12:16:16 +0000</pubDate>
+    <category>AI / World Models</category>
+    <description>CodecMem gives video and world models a long-term visual memory that works like a video codec, storing only image patches that motion cannot predict, with 18 times fewer inference FLOPs than dense attention. (Liyuan Zhu, Chao Liu, Julius Berner et al. · NVIDIA, Stanford University)</description>
+  </item>
   <item>
     <title>Woolworths says attackers accessed a database of about 14 million Australian customer records and suspends its rewards app</title>
     <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-04/2026-12-04-n1</link>
@@ -430,62 +486,6 @@
     <pubDate>Wed, 02 Dec 2026 12:16:59 +0000</pubDate>
     <category>AI / Architectures</category>
     <description>Looped transformers can store one shared per-token latent for all layers and loop iterations plus small per-stage latents, cutting the attention cache about 12-fold while improving quality. (Dehong Zheng, Tong Zhu, Yunkai Chai et al. · Fudan University, Shanghai AI Laboratory, Shanghai Jiao Tong University)</description>
-  </item>
-  <item>
-    <title>Canada says attackers using AI tools breached its export permit system and warns more services may go offline</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-02/2026-12-02-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-02/2026-12-02-n1</guid>
-    <pubDate>Wed, 02 Dec 2026 11:46:53 +0000</pubDate>
-    <category>Tech / Cybersecurity</category>
-    <description>Canada confirmed that attackers using AI-enabled tools breached its export permit portal and said other public services may go offline for patching, as the US agency CISA reported numerous similar incidents. (BleepingComputer, TechCrunch, The Register, The Record)</description>
-  </item>
-  <item>
-    <title>Nvidia's Jensen Huang tells House committee leaders that some chips were diverted to China, a lawmaker says</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-02/2026-12-02-n2</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-02/2026-12-02-n2</guid>
-    <pubDate>Wed, 02 Dec 2026 11:46:53 +0000</pubDate>
-    <category>Tech / Tech Policy &amp; Antitrust</category>
-    <description>In an 11-hour closed-door interview with House committee leaders, Nvidia chief executive Jensen Huang reportedly agreed under oath that some Nvidia chips were diverted to China, reversing earlier denials. (Ars Technica, Engadget)</description>
-  </item>
-  <item>
-    <title>Nvidia details Kyber Galaxy, a 72-GPU computer built with SpaceX for orbital data centers</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-02/2026-12-02-n3</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-02/2026-12-02-n3</guid>
-    <pubDate>Wed, 02 Dec 2026 11:46:53 +0000</pubDate>
-    <category>Tech / Chips &amp; Hardware</category>
-    <description>Nvidia announced Kyber Galaxy, a radiation-tolerant system with 72 Rubin GPUs designed with SpaceX for its planned Starmind satellites, with the first units expected to launch in the second half of 2027. (The Register, TechCrunch)</description>
-  </item>
-  <item>
-    <title>FAA blames a misconfigured router at a remote Arkansas site for November's nationwide ground stop</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-02/2026-12-02-n4</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-02/2026-12-02-n4</guid>
-    <pubDate>Wed, 02 Dec 2026 11:46:53 +0000</pubDate>
-    <category>Tech / Telecom &amp; Internet</category>
-    <description>The FAA's administrator told Congress that a badly installed and configured router at a contractor-run radio site flooded the agency's network on November 13, but he declined to restore FAA oversight of such work. (Ars Technica, L3Harris)</description>
-  </item>
-  <item>
-    <title>ZKCache: Cache Side-Channel Attacks on Zero-Knowledge Machine Learning Systems</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-02/2611.39602</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-02/2611.39602</guid>
-    <pubDate>Wed, 02 Dec 2026 11:46:53 +0000</pubDate>
-    <category>Tech / Security &amp; privacy</category>
-    <description>A program sharing a processor with a zero-knowledge machine learning prover can reconstruct the hidden model's architecture from cache timing alone, with 98.6% accuracy on layer types in tests on two open-source systems. (Sen Deng, Zhibo Liu, Yuanyuan Yuan et al. · The Hong Kong University of Science and Technology; Nanjing University; Tsinghua University; Southern University of Science and Technology)</description>
-  </item>
-  <item>
-    <title>Deaths in Congo's Ebola outbreak pass 6,000 as attacks and fighting disrupt the response</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-12-01/2026-12-01-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-12-01/2026-12-01-n1</guid>
-    <pubDate>Tue, 01 Dec 2026 13:56:05 +0000</pubDate>
-    <category>Biology / Microbes &amp; Infectious Disease</category>
-    <description>Congo's health ministry counts 12,254 Ebola cases and at least 6,025 deaths since mid-May, while a clinic attack in Beni and fighting in Ituri keep health teams from reaching patients. (PBS News (Associated Press), Médecins Sans Frontières, STAT (Associated Press))</description>
-  </item>
-  <item>
-    <title>A two-target antibody delays squamous lung cancer progression longer than the standard Keytruda regimen in a global trial</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-12-01/2026-12-01-n2</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-12-01/2026-12-01-n2</guid>
-    <pubDate>Tue, 01 Dec 2026 13:56:05 +0000</pubDate>
-    <category>Biology / Clinical Research</category>
-    <description>Summit Therapeutics reports that ivonescimab with chemotherapy cut the risk of progression or death by 30% against pembrolizumab with chemotherapy in 603 patients, but a survival benefit is not yet shown. (Summit Therapeutics, Medical Daily, STAT)</description>
   </item>
 </channel>
 </rss>

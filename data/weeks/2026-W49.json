@@ -3,8 +3,15 @@
  "start": "2026-11-30",
  "end": "2026-12-05",
  "complete": false,
- "digests": 4,
+ "digests": 5,
  "papers": [
+  {
+   "id": "2612.04362",
+   "title": "EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments",
+   "hf": 242,
+   "org": "MirroS",
+   "featured": null
+  },
   {
    "id": "2611.37432",
    "title": "Native Scalable Memory Models with Transformers",
@@ -15,7 +22,7 @@
   {
    "id": "2612.02428",
    "title": "Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond",
-   "hf": 127,
+   "hf": 130,
    "org": "The Chinese University of Hong Kong",
    "featured": null
   },
@@ -41,32 +48,31 @@
    "featured": null
   },
   {
+   "id": "2612.03216",
+   "title": "Beers: Unlocking Pixel-Space Generation in Pretrained Vision-Language Model",
+   "hf": 108,
+   "org": "ernie-research",
+   "featured": null
+  },
+  {
    "id": "2611.41434",
    "title": "AgentDoG2: An Efficient Alignment Framework for Emergent Risk in Long-Horizon Agent Tasks",
    "hf": 107,
    "org": "Shanghai AI Laboratory",
-   "featured": null
-  },
-  {
-   "id": "2612.04362",
-   "title": "EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments",
-   "hf": 94,
-   "org": "MirroS",
-   "featured": null
-  },
-  {
-   "id": "2611.38132",
-   "title": "Skill-Venus: Towards Agent-Oriented Skill Search",
-   "hf": 91,
-   "org": "inclusionAI",
    "featured": null
   }
  ],
  "stories": [
   {
    "title": "Why SpaceX Wants To Put AI Data Centers In Space",
-   "outlets": 12,
+   "outlets": 19,
    "date": "2026-12-01",
+   "covered": "2026-12-04-n2"
+  },
+  {
+   "title": "What's Next for AI Regulation After Jensen Huang Hearing",
+   "outlets": 9,
+   "date": "2026-12-02",
    "covered": null
   },
   {
@@ -76,16 +82,16 @@
    "covered": null
   },
   {
-   "title": "What's Next for AI Regulation After Jensen Huang Hearing",
-   "outlets": 8,
-   "date": "2026-12-02",
+   "title": "Anthropic delays next model to improve safety",
+   "outlets": 7,
+   "date": "2026-11-30",
    "covered": null
   },
   {
-   "title": "Anthropic delays next model to improve safety",
+   "title": "Amazon Challenges Microsoft With Document, Spreadsheet Apps",
    "outlets": 6,
    "date": "2026-11-30",
-   "covered": null
+   "covered": "2026-12-01-n2"
   },
   {
    "title": "Jensen Huang scheduled to testify before Congress this week",
@@ -94,26 +100,20 @@
    "covered": null
   },
   {
-   "title": "Amazon Challenges Microsoft With Document, Spreadsheet Apps",
+   "title": "Introducing Gemini 4 Live and Gemini 4 Live Translate",
    "outlets": 5,
-   "date": "2026-11-30",
-   "covered": "2026-12-01-n2"
+   "date": "2026-12-02",
+   "covered": null
   },
   {
    "title": "Amazon Says Its Open-Weight Ergo AI Model Is the ‘Most Capable’ to Date",
    "outlets": 4,
    "date": "2026-12-01",
    "covered": "2026-12-02-n1"
-  },
-  {
-   "title": "OpenAI just dropped the cost of Dots by $80 a month",
-   "outlets": 4,
-   "date": "2026-12-02",
-   "covered": "2026-12-03-n2"
   }
  ],
  "featured": {
-  "news": 7,
-  "papers": 20
+  "news": 9,
+  "papers": 25
  }
 }

@@ -1,0 +1,488 @@
+{
+ "date": "2026-12-04",
+ "edition": "weekday",
+ "generated_at": "2026-12-04T12:16:16+00:00",
+ "summary": "Alibaba opens the first Qwen 4 model while DeepSeek sets safety gates for its own open-weight releases; papers on looped transformers, simulated search environments, long-memory robots, crash simulation and codec-style video memory.",
+ "news": [
+  {
+   "id": "2026-12-04-n1",
+   "story_key": "alibaba-qwen4-35b-a3b-open-weight-release",
+   "title": "Alibaba releases Qwen4-35B-A3B, the first open-weight Qwen 4 model, with a 1-million-token context and hybrid sparse attention",
+   "category": "Model Release",
+   "published": "2026-12-03T21:12:00-05:00",
+   "tldr": "Alibaba's Qwen team released Qwen4-35B-A3B under Apache-2.0: a multimodal mixture-of-experts model with about 3B active parameters, a native 1M-token context and day-0 support in the main open-source inference tools.",
+   "why_selected": "The first open-weight model of a new generation from one of the most downloaded open model families, with an unusual architecture aimed at cheap long-context inference on local hardware.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Alibaba's Qwen models are among the most downloaded open-weight model families in the world. The Qwen team had previewed its next-generation architecture in Qwen3.8-Flash-Next and launched a closed flagship, Qwen4-Max, built for long-horizon agentic work. Until now, developers who download weights had no Qwen 4 model of their own; the model card says the Qwen4 open model series is \"now on its way\"."
+    },
+    {
+     "heading": "What happened",
+     "body": "On December 3 the team posted Qwen4-35B-A3B on Hugging Face under the permissive Apache-2.0 licence. According to the model card, it is a mixture-of-experts (MoE) model with 35 billion parameters, of which about 3 billion are active per token, plus a 20-billion-parameter n-gram embedding table and a 2-billion-parameter multi-token prediction (MTP) module. It reads text, images and video and has a native context of 1,048,576 tokens.\n\nThe 40 decoder layers repeat one pattern ten times: three Gated DeltaNet layers, a linear-attention design that keeps a fixed-size memory, then one Qwen Sparse Attention layer, in which a small indexer picks up to 2,048 earlier tokens to attend to. Each layer routes tokens to 8 of 256 experts plus a shared one. Users can set reasoning effort to xhigh, high, low or off. Hugging Face shipped day-0 support in transformers, llama.cpp, vLLM, SGLang and MLX, and reported that MTP speculative decoding raised generation speed 22% on an Apple Silicon M5 with a 4-bit quantization."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The design attacks the main cost of long contexts. Linear-attention layers keep memory constant as input grows, and the sparse layers read only a few thousand selected tokens, which is what makes a native million-token window affordable. The n-gram table adds capacity through cheap lookups rather than extra computation per token. With only about 3B active parameters and quantized versions published at launch, the release is pitched by Hugging Face as on-device intelligence, the setting where open weights matter most to developers. Hugging Face says it is comparable to the much larger Qwen 3.8 Flash Next, or better on some tasks."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Whether larger open Qwen 4 models follow, how it scores on independent long-context benchmarks, and whether other labs adopt the hybrid attention layout."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Hugging Face (Qwen model card)",
+     "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+    },
+    {
+     "name": "Hugging Face Blog",
+     "url": "https://huggingface.co/blog/qwen4"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-04-n2",
+   "story_key": "deepseek-open-weight-release-risk-policy",
+   "title": "DeepSeek says it may keep its most capable future models closed, under a new risk policy that gates open-weight releases",
+   "category": "Safety & Security",
+   "published": "2026-12-03T10:29:00-05:00",
+   "tldr": "DeepSeek published a systemic-risk policy under which a model at or above frontier capability in cyber-offense, chemical or biological risk, manipulation or loss of control may not have its weights released.",
+   "why_selected": "The best-known champion of free frontier-class downloads has, for the first time, written down conditions under which it would withhold weights, a shift for the whole open-model ecosystem.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "DeepSeek, the Hangzhou-based lab, built its reputation by releasing powerful models as free downloads. Open-weight models can be run locally and reconfigured, which makes them attractive to researchers and companies but also to attackers. Bloomberg reports that other leading Chinese developers, including Alibaba and Tencent, had already released advanced models with reduced offensive cyber capabilities."
+    },
+    {
+     "heading": "What happened",
+     "body": "DeepSeek published an \"AI Systemic Risk Management Policy Summary\" on its website on December 3. It rates each model separately in four areas of systemic risk: cyber-offense, chemical and biological risks, harmful manipulation, and loss of human control. There is no composite score.\n\nModels fall into three tiers per area. L1 models perform below the strongest existing open-weight model and may be released. L2 models match or beat the strongest open model but fall short of frontier systems; they need a red-line analysis, mitigations and approval from a new AI Technology Ethics Committee of at least seven members. For L3 models, which match or exceed the frontier reference set, Bloomberg quotes the policy: \"open-weight release may not proceed unless the red-line analysis concludes with an internally documented margin of safety.\" Every candidate for open release must be retested with its service-layer safeguards switched off, to reflect how downstream users would run it. DeepSeek says it remains committed to open weights."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "DeepSeek's policy puts a leading open-weight developer on record that some models may be too risky to release, and it ties the tiers to relative capability, measured against the strongest open model and the frontier rather than fixed scores. Testing with safeguards removed is a meaningful standard, since anyone who downloads weights can strip them. The caveat is that every judgment is internal; the policy says the red lines \"rest principally on expert judgment\", and outsiders cannot check the documented safety margins."
+    },
+    {
+     "heading": "What to watch",
+     "body": "How DeepSeek classifies its next major model, whether it publishes any evaluation evidence, and whether other Chinese open-weight labs adopt similar tiers."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Bloomberg (via Yahoo Finance)",
+     "url": "https://finance.yahoo.com/technology/ai/articles/deepseek-may-limit-open-source-152915648.html"
+    },
+    {
+     "name": "N Globe",
+     "url": "https://nglobenews.com/en/article/china-deepseek-open-weight-restrictions-safety-policy-2026-12-04"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "2612.03907",
+   "title": "Recurloop Transformer: Superposition Across Depth and Tokens",
+   "authors": [
+    "Wenjun Feng",
+    "Yifei Shen",
+    "Hao Liu",
+    "Jinbo Sun",
+    "Haoxiang Guan",
+    "Guang Liang",
+    "Xiaoqian Cheng",
+    "Zhouchen Lin",
+    "Bin Shao",
+    "Jiyan He"
+   ],
+   "affiliations": [
+    "ZGCAGI"
+   ],
+   "announced": "2026-12-02T20:00:00-05:00",
+   "primary_tag": "Architectures",
+   "tags": [
+    "Architectures",
+    "Efficiency",
+    "Pre-training & Data"
+   ],
+   "tldr": "Recurloop reuses the same transformer weights both repeatedly in depth and across tokens, carrying each position's final state forward; at 113M-1.3B parameters it beats standard and looped models at matched compute.",
+   "why_selected": "A clean, well-ablated answer to how far a fixed parameter count can be pushed, with open models, data and code, and a 1.3B model that beats Qwen3.5-2B-Base on the authors' ten-task mean.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Language models usually get better by growing parameters, data and compute together. But high-quality data is finite, and many deployments are limited by model size. The open question is how much more capability can be squeezed out of a fixed number of weights by spending more computation on them."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Looped Transformers run a shared block several times for each token, deepening computation without new parameters, but throw away the refined state once the next token is predicted. Cross-token feedback models pass each position's final state to the next token instead. The authors find that naively combining both falls below a plain looped model at matched compute."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Think of the model as reading with two notebooks: one holds the clean identity of the current token, the other holds what was carried over from the previous position's deep processing. Earlier hybrids mixed both into a single vector, so the carried history blurred what the current token was. Recurloop keeps an unperturbed token pathway. Its input has two streams: the raw token embedding, and the embedding plus a gated, rescaled projection of the previous position's final state (added with a small weight of 0.3). Learned mixing combines the streams around every layer, and the shared core block is iterated eight times. Training uses several right-shifted passes so carried states are available while keeping sequence parallelism, with a schedule alternating seven two-pass steps and one three-pass step."
+    },
+    {
+     "heading": "Results",
+     "body": "At 113M parameters, Recurloop reached lower validation loss than the looped baseline (2.080 vs 2.098) with half its training tokens. Across four scales it reports up to 2.39 times better FLOP efficiency and 1.64-1.85 times faster H100 training. At 1.3B, trained on 130B tokens, it scored a 55.65 ten-task mean against 53.60 for Qwen3.5-2B-Base, and on entity-tracking examples needing at least one update it scored 24.1% versus 4.9% for FLOP-matched transformer and looped models."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Recurrence over both depth and tokens looks like a practical path to parameter efficiency, relevant when data or memory is scarce. The main caveat is scale: results stop at 1.3B parameters, and training throughput per token is lower than for standard models."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.03907",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.03907",
+    "code": "https://github.com/zgcagi/Recurloop"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 35,
+    "alphaxiv_hot_days": 2,
+    "hf_upvotes": 105,
+    "org": "ZGCAGI"
+   }
+  },
+  {
+   "id": "2612.02821",
+   "title": "DR Tulu 2: Scaling Simulated Environments for Deep Research Agents",
+   "authors": [
+    "Zijian Chen",
+    "Gonçalo Faria",
+    "Jingming Zhuo",
+    "Rulin Shao",
+    "Shashank Gupta",
+    "Dongfu Jiang",
+    "Luke Zettlemoyer",
+    "Pang Wei Koh",
+    "Noah A. Smith",
+    "Faeze Brahman",
+    "Pradeep Dasigi",
+    "Akari Asai"
+   ],
+   "affiliations": [
+    "Ai2"
+   ],
+   "announced": "2026-12-02T20:00:00-05:00",
+   "primary_tag": "Agents",
+   "tags": [
+    "Agents",
+    "Reinforcement Learning",
+    "Retrieval & Memory"
+   ],
+   "tldr": "A research agent builds training tasks and local search corpora for other research agents; a 4B model trained only with RL in them leads open Deep Research agents on 9 of 10 benchmarks.",
+   "why_selected": "Removes the cost and rate-limit bottleneck of training search agents on the live web, shows no sim-to-real gap, and releases a small agent that beats open agents nearly ten times its size.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Deep Research agents answer questions by searching, reading and synthesizing over many steps. Training them with reinforcement learning (RL) needs hundreds of searches per rollout, so live web search APIs make training slow, expensive and rate-limited, and adding GPUs stops helping."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Some work trains against a third-party search API, accepting the cost. Others use fixed local indexes such as a Wikipedia snapshot or a pretraining web corpus, but agents trained that way often underperform web-trained ones, and their synthetic tasks are mostly short entity questions."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The approach borrows from coding agents, where pipelines turn a repository into tasks plus unit tests plus a runnable container. Here, given a document collection and as few as 100 seeds (entities or real user queries), a Deep Research agent explores the collection, writes a question and a verifier (a reference answer or a set of rubrics), and then predicts the queries a learner would issue and fetches those web pages once. The result is a self-contained search environment served locally with BM25 retrieval. The authors built three: general web (1,131 tasks from Wikipedia), finance (100 tasks from SEC filings) and science (100 tasks from papers). DR-Tulu2-4B starts from Qwen3.5-4B and is trained with RL only, with no supervised fine-tuning on a teacher model."
+    },
+    {
+     "heading": "Results",
+     "body": "Local retrieval cut search wait per rollout 233-fold and search costs about 260-fold. Agents trained in simulation matched web-trained agents when both were tested on the live web. DR-Tulu2-4B averaged 49.3 across ten benchmarks against 39.6 for the strongest prior open agent, with 44.6% on BrowseComp. Training with the weaker BM25 retriever transferred better to the web than a strong dense retriever (41.9% vs 22.7% on BrowseComp)."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Cheap, automatically built environments could do for search agents what synthetic repositories did for coding agents. The surprising lesson is that a harder training environment teaches more robust search. Proprietary systems such as GPT-6.1-sol still score far higher."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.02821",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.02821",
+    "code": "https://github.com/allenai/dr-tulu2"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 48,
+    "alphaxiv_hot_days": 2,
+    "hf_upvotes": 16,
+    "notable_authors": [
+     "Luke Zettlemoyer",
+     "Pang Wei Koh",
+     "Noah A. Smith"
+    ],
+    "org": "Ai2"
+   }
+  },
+  {
+   "id": "2612.03534",
+   "title": "LongContextVLA: Scaling Robot Memory to Hundreds of Images via Reasoning",
+   "authors": [
+    "Ji Woong Kim",
+    "Ke Wang",
+    "Ajay Sridhar",
+    "Aneesh Muppidi",
+    "Marcel Torne",
+    "Chelsea Finn"
+   ],
+   "affiliations": [
+    "Stanford University"
+   ],
+   "announced": "2026-12-02T20:00:00-05:00",
+   "primary_tag": "Robotics",
+   "tags": [
+    "Robotics",
+    "Retrieval & Memory",
+    "Efficiency"
+   ],
+   "tldr": "LongContextVLA lets a robot policy reason over hundreds to thousands of past camera frames in real time, by caching the visual history and decoding its reasoning in parallel.",
+   "why_selected": "Shows that dense visual memory, not just a few keyframes or text summaries, is practical for real-time robot control, with large gains on real-robot memory tasks.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Many robot tasks need memory, such as putting away tools that were taken out for a project an hour earlier. Most vision-language-action (VLA) models, which map camera images and instructions to robot actions, see only the current view or a few past frames, because long video is slow to process and hard to learn from."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Prior systems use a handful of strided frames or selected keyframes, or compress the past into tokens or text summaries. Short windows miss old events; summaries can drop details that only become relevant later. One strong baseline, pi 0.7, compresses history to 256 tokens per camera."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The model, built on the Qwen3.5-4B vision-language model, keeps every top-down camera frame from the start of an episode. Two tricks make that fast. First, consecutive decisions share almost all their history, so the model caches it like a streaming video: each step encodes only new frames and reuses stored attention keys and recurrent states. Second, training teaches the policy to describe the relevant past events before acting (for instance, where a block was hidden and how the cups moved), using reasoning labels written by another language model. At run time these reasoning tokens are predicted all at once from reserved slots rather than word by word, and action tokens are predicted in groups."
+    },
+    {
+     "heading": "Results",
+     "body": "On real-robot shell-game, drawer put-away and video-prompted sorting tasks in unseen configurations, the model averaged 74.4% success versus 44.4% for SimpleMemVLA, 33.3% for MemER and 24.4% for pi 0.7. Parallel reasoning added 23.3 points over subtask-only training. Decisions took 381 ms with 3,584 images in memory and 824 ms at one million tokens, about 450 times faster than recomputation."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "It suggests robot memory can simply be \"keep everything and cache it\", the way long-context language models work. Caveats: the tasks last minutes, far shorter than the context the model supports, and parallel-decoded reasoning text is often jumbled."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.03534",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.03534"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 4,
+    "alphaxiv_hot_days": 2,
+    "notable_authors": [
+     "Chelsea Finn"
+    ]
+   }
+  },
+  {
+   "id": "2612.04257",
+   "title": "Crashtral: A Foundation Model for Full-Vehicle Crash Simulation",
+   "authors": [
+    "Benjamin Holzschuh",
+    "Cristiana Diaconu",
+    "Yann Dreze",
+    "Louis Serrano",
+    "Maria Marchenko",
+    "Bernhard Stadlbauer",
+    "Quercus Hernández",
+    "Nathan Simpson",
+    "Léo Cotteleer",
+    "Colin Bonatti",
+    "Iván Cuevas Salazar",
+    "Aaron Abentheuer",
+    "Dennis Just",
+    "Félix Chrétien",
+    "Gabriel Mitchell",
+    "Hugo Puflett",
+    "Miks Mikelsons",
+    "Nikolay Nikolov",
+    "Sophia Escheu",
+    "Vedant Gurav",
+    "Abdelaziz Bounhar",
+    "Abhijeet Somani",
+    "Aditi Kabra",
+    "Adrian Valente",
+    "Adrien Petralia",
+    "Adrien Sadé",
+    "Alan Jeffares",
+    "Albert Jiang",
+    "Alberto Bietti",
+    "Aleksandr Timashov",
+    "Alexandre Cahill",
+    "Alexandre Gavaudan",
+    "Alexandre Laval",
+    "Alexandre Sablayrolles",
+    "Alexandros Sanchez Vassopoulos",
+    "Amelie Heliou",
+    "Amos You",
+    "André Jonasson",
+    "Andreas Fürst",
+    "Andrew Bai",
+    "Andrew Zhao",
+    "Andy Ehrenberg",
+    "Andy Lo",
+    "Angele Lenglemetz",
+    "Anmol Agarwal",
+    "Antonia Calvi",
+    "Antonio Tirone",
+    "Anupriya Singh",
+    "Arata Suzuki",
+    "Arjun Majumdar",
+    "Arthur Fournier",
+    "Artjom Joosen",
+    "Ash Kumar",
+    "Augustin Lombard",
+    "Avi Sooriyarachchi",
+    "Aylin Guliz Akkus",
+    "Aysenur Karaduman Utkur",
+    "Bachir Djermani",
+    "Baptiste Bout",
+    "Baptiste Rozière",
+    "Barna Pásztor",
+    "Baudouin De Monicault",
+    "Benjamin Tibi",
+    "Benno Stein",
+    "Bhargavi Bhaskar",
+    "Binbing Hou",
+    "Błażej Osiński",
+    "Boris van Breugel",
+    "Brennan Sprinkle",
+    "Camille Le Scao",
+    "Chaoran Yu",
+    "Charlotte Cronjäger",
+    "Chen-Yo Sun",
+    "Chris Bamford",
+    "Christian Wallenwein",
+    "Christophe Renaudin",
+    "Clémence Lanfranchi",
+    "Corentin Barreau",
+    "Corentin Sautier",
+    "Cyprien Courtot",
+    "Daniel Lopes",
+    "Daniel Marczak",
+    "Darius Dabert",
+    "David Pohl",
+    "Diba Hashemi",
+    "Dylan Rubini",
+    "Dzmitry Soupel",
+    "Elizaveta Demyanenko",
+    "Elliot Chane-Sane",
+    "Emilien Fugier",
+    "Emma Bou Hanna",
+    "Emmanuel Gottlob",
+    "Erik Aas",
+    "Etienne Duchesne",
+    "Etienne Goffinet",
+    "Fabian Paischer",
+    "Fabian Schlager",
+    "Faruk Ahmed",
+    "Federico Baldassarre",
+    "Félix Rosseeuw"
+   ],
+   "affiliations": [
+    "Mistral AI"
+   ],
+   "announced": "2026-12-02T20:00:00-05:00",
+   "primary_tag": "AI for Science & Health",
+   "tags": [
+    "AI for Science & Health",
+    "Pre-training & Data"
+   ],
+   "tldr": "Crashtral, an open-weight model trained on 55,000 full-vehicle crash simulations, predicts how a car deforms in a frontal crash and shows foundation-model behaviour: one large model beats per-vehicle specialists.",
+   "why_selected": "A rare, large-scale test of whether the pretraining-and-scaling recipe of language models transfers to engineering physics, with released weights and an 18-fold data saving on fine meshes.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Carmakers rely on finite-element simulations to check crash safety before building prototypes. One full-vehicle run takes hours or days on hundreds to thousands of CPU cores, and tens of thousands are needed per new vehicle. A model that predicts the result in seconds could let engineers test far more designs earlier."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Neural surrogates for mesh simulations exist, such as the Transolver family, but they are usually trained per vehicle. Each new car or finer mesh needs new expensive simulations, and it was unclear whether crash behaviour learned on one vehicle transfers to another."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The team built the largest crash dataset to date: public vehicle models released by the Center for Collision Safety and Analysis and the US National Highway Traffic Safety Administration (pickups, SUVs, large and small cars), varied by morphing their shape, scaling sheet thickness and material strength, and removing welds, then crashed into a rigid wall at 56 km/h in the open-source OpenRadioss solver. The Armadillo architecture mirrors how engineers describe a car: mesh elements are grouped into contiguous patches along the surface, one token per patch, so a million-element mesh becomes a manageable sequence. Attention then mixes information across patches, welds and parts, and the decoder predicts motion coarse to fine: each part's rigid motion first, then patch-level corrections. Outputs are displacements, stresses and plastic strains over time."
+    },
+    {
+     "heading": "Results",
+     "body": "On the eight pretraining vehicles, a single generalist model trailed specialists at small size, caught up at medium and beat them on their own vehicles at the largest size. On meshes ten times finer than in pretraining, fine-tuning reached 3% relative error with 18 times fewer simulations than training from scratch, and adaptation to held-out vehicles needed 6.8 to 27 times fewer."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "It is evidence that \"pretrain broadly, fine-tune cheaply\" works for structural physics, the stated route to manufacturers' proprietary designs. Caveats: only one load case, no crash-test dummies, and the model is meant for screening, not replacing certified solvers."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.04257",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.04257"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 7,
+    "alphaxiv_hot_days": 2,
+    "hf_upvotes": 8,
+    "org": "Mistral"
+   }
+  },
+  {
+   "id": "2612.04174",
+   "title": "Fast and Adaptive Visual Memory for Video and World Models",
+   "authors": [
+    "Liyuan Zhu",
+    "Chao Liu",
+    "Julius Berner",
+    "Tao Sun",
+    "Ying Shen",
+    "Shengyu Huang",
+    "Tianye Li",
+    "Amrita Mazumdar",
+    "Rafał Karp",
+    "Enting Liu",
+    "Haithem Turki",
+    "Gordon Wetzstein",
+    "Iro Armeni",
+    "Shalini De Mello",
+    "Alex Trevithick"
+   ],
+   "affiliations": [
+    "NVIDIA",
+    "Stanford University"
+   ],
+   "announced": "2026-12-02T20:00:00-05:00",
+   "primary_tag": "World Models",
+   "tags": [
+    "World Models",
+    "Generative Models",
+    "Efficiency"
+   ],
+   "tldr": "CodecMem gives video and world models a long-term visual memory that works like a video codec, storing only image patches that motion cannot predict, with 18 times fewer inference FLOPs than dense attention.",
+   "why_selected": "A simple, transferable idea from classic video compression that solves memory for long video generation and robot world models, with strong results across very different tasks.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Video generators and world models that drive robots must remember what they saw long ago: a character's face, an object that left the view. Attending to every token of every past frame is costly; in a 33B video model, one minute of history needs 334 GiB of attention cache, and every new frame slows each generation step."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Most methods keep a sliding window and forget older frames, compress history to a fixed size, fold it into a recurrent state, or retrieve a few past frames. None is at once fast, adaptive to how much is actually changing, and complete over the whole history."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Think of how video files are compressed: a codec predicts the next frame from the previous one using motion, and only stores what the prediction gets wrong. CodecMem does the same for model memory. For each new window of frames, it warps its own reconstruction of the previous frame with fast optical flow, finds where the warp fails, and greedily stores small image boxes (\"tubelets\") there, at four scales from 32 to 256 pixels; every tubelet is resized to 32x32 so all cost the same. A static scene costs almost nothing; a fast camera move costs more. The video model attends to these tubelets, which span the whole history, plus the first frame and recent chunks."
+    },
+    {
+     "heading": "Results",
+     "body": "On a new benchmark testing retrieval, tracking and spatial memory with up to 60 seconds of context, CodecMem ranked first among 12 compressed-memory methods with 18 times fewer inference FLOPs than dense attention. On the RoboMME robot-memory benchmark it reached 71.3% average success against 48.6% for the best prior world-action model. In a 33B model, a 10% budget cut cache from 334 to 33 GiB."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "It offers a drop-in memory for long video generation and robot world models. Caveats: content that leaves and returns is stored again, and tubelet selection ignores what the task will need."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.04174",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.04174"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 17,
+    "alphaxiv_hot_days": 2,
+    "hf_upvotes": 5,
+    "notable_authors": [
+     "Gordon Wetzstein"
+    ],
+    "org": "NVIDIA"
+   }
+  }
+ ]
+}

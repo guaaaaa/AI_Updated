@@ -1,5 +1,102 @@
 [
  {
+  "id": "2026-12-04-n1",
+  "date": "2026-12-04",
+  "type": "news",
+  "title": "Alibaba releases Qwen4-35B-A3B, the first open-weight Qwen 4 model, with a 1-million-token context and hybrid sparse attention",
+  "tldr": "Alibaba's Qwen team released Qwen4-35B-A3B under Apache-2.0: a multimodal mixture-of-experts model with about 3B active parameters, a native 1M-token context and day-0 support in the main open-source inference tools.",
+  "category": "Model Release",
+  "byline": "Hugging Face (Qwen model card), Hugging Face Blog"
+ },
+ {
+  "id": "2026-12-04-n2",
+  "date": "2026-12-04",
+  "type": "news",
+  "title": "DeepSeek says it may keep its most capable future models closed, under a new risk policy that gates open-weight releases",
+  "tldr": "DeepSeek published a systemic-risk policy under which a model at or above frontier capability in cyber-offense, chemical or biological risk, manipulation or loss of control may not have its weights released.",
+  "category": "Safety & Security",
+  "byline": "Bloomberg (via Yahoo Finance), N Globe"
+ },
+ {
+  "id": "2612.03907",
+  "date": "2026-12-04",
+  "type": "paper",
+  "title": "Recurloop Transformer: Superposition Across Depth and Tokens",
+  "tldr": "Recurloop reuses the same transformer weights both repeatedly in depth and across tokens, carrying each position's final state forward; at 113M-1.3B parameters it beats standard and looped models at matched compute.",
+  "primary_tag": "Architectures",
+  "tags": [
+   "Architectures",
+   "Efficiency",
+   "Pre-training & Data"
+  ],
+  "byline": "Wenjun Feng, Yifei Shen, Hao Liu et al. · ZGCAGI",
+  "hf": 105,
+  "venue": null
+ },
+ {
+  "id": "2612.02821",
+  "date": "2026-12-04",
+  "type": "paper",
+  "title": "DR Tulu 2: Scaling Simulated Environments for Deep Research Agents",
+  "tldr": "A research agent builds training tasks and local search corpora for other research agents; a 4B model trained only with RL in them leads open Deep Research agents on 9 of 10 benchmarks.",
+  "primary_tag": "Agents",
+  "tags": [
+   "Agents",
+   "Reinforcement Learning",
+   "Retrieval & Memory"
+  ],
+  "byline": "Zijian Chen, Gonçalo Faria, Jingming Zhuo et al. · Ai2",
+  "hf": 16,
+  "venue": null
+ },
+ {
+  "id": "2612.03534",
+  "date": "2026-12-04",
+  "type": "paper",
+  "title": "LongContextVLA: Scaling Robot Memory to Hundreds of Images via Reasoning",
+  "tldr": "LongContextVLA lets a robot policy reason over hundreds to thousands of past camera frames in real time, by caching the visual history and decoding its reasoning in parallel.",
+  "primary_tag": "Robotics",
+  "tags": [
+   "Robotics",
+   "Retrieval & Memory",
+   "Efficiency"
+  ],
+  "byline": "Ji Woong Kim, Ke Wang, Ajay Sridhar et al. · Stanford University",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.04257",
+  "date": "2026-12-04",
+  "type": "paper",
+  "title": "Crashtral: A Foundation Model for Full-Vehicle Crash Simulation",
+  "tldr": "Crashtral, an open-weight model trained on 55,000 full-vehicle crash simulations, predicts how a car deforms in a frontal crash and shows foundation-model behaviour: one large model beats per-vehicle specialists.",
+  "primary_tag": "AI for Science & Health",
+  "tags": [
+   "AI for Science & Health",
+   "Pre-training & Data"
+  ],
+  "byline": "Benjamin Holzschuh, Cristiana Diaconu, Yann Dreze et al. · Mistral AI",
+  "hf": 8,
+  "venue": null
+ },
+ {
+  "id": "2612.04174",
+  "date": "2026-12-04",
+  "type": "paper",
+  "title": "Fast and Adaptive Visual Memory for Video and World Models",
+  "tldr": "CodecMem gives video and world models a long-term visual memory that works like a video codec, storing only image patches that motion cannot predict, with 18 times fewer inference FLOPs than dense attention.",
+  "primary_tag": "World Models",
+  "tags": [
+   "World Models",
+   "Generative Models",
+   "Efficiency"
+  ],
+  "byline": "Liyuan Zhu, Chao Liu, Julius Berner et al. · NVIDIA, Stanford University",
+  "hf": 5,
+  "venue": null
+ },
+ {
   "id": "2026-12-03-n1",
   "date": "2026-12-03",
   "type": "news",
