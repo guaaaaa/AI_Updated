@@ -1,7 +1,14 @@
 {
- "updated": "2026-12-05T12:25:55+00:00",
+ "updated": "2026-12-05T12:46:23+00:00",
  "domain": "business",
  "days": [
+  {
+   "date": "2026-12-05",
+   "edition": "weekend",
+   "news": 4,
+   "papers": 1,
+   "backfill": false
+  },
   {
    "date": "2026-12-04",
    "edition": "weekday",
@@ -195,7 +202,7 @@
  "item_months": [
   {
    "month": "2026-12",
-   "n": 21
+   "n": 26
   },
   {
    "month": "2026-11",
@@ -231,18 +238,18 @@
   ]
  },
  "tag_counts": {
+  "Labor markets": 4,
+  "Management & organizations": 2,
+  "Growth & productivity": 4,
   "International trade": 2,
   "Public finance": 4,
-  "Labor markets": 3,
   "Inequality & mobility": 4,
   "Banking & credit": 4,
   "Households & housing": 3,
   "Inflation": 4,
   "Innovation & technology": 9,
   "Industrial organization": 5,
-  "Growth & productivity": 3,
   "Corporate finance": 4,
-  "Management & organizations": 1,
   "Regulation": 2,
   "Asset pricing": 4,
   "Monetary policy": 6
@@ -263,15 +270,15 @@
   "Real Estate"
  ],
  "category_counts": {
+  "Economy & Data": 27,
+  "Markets": 8,
+  "Deals & M&A": 12,
   "Central Banks & Rates": 11,
-  "Economy & Data": 25,
   "Trade & Policy": 12,
-  "Deals & M&A": 11,
   "Earnings & Companies": 13,
   "Energy & Commodities": 4,
   "Banking & Finance": 6,
   "Startups & VC": 3,
-  "Markets": 7,
   "Consumer & Retail": 8,
   "Tech & AI Business": 4,
   "Labor & Workplace": 3,
@@ -283,7 +290,7 @@
    "id": "2026-W49",
    "start": "2026-11-30",
    "end": "2026-12-05",
-   "complete": false
+   "complete": true
   },
   {
    "id": "2026-W48",

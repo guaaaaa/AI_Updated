@@ -2,15 +2,15 @@
  "week": "2026-W49",
  "start": "2026-11-30",
  "end": "2026-12-05",
- "complete": false,
- "digests": 5,
+ "complete": true,
+ "digests": 6,
  "papers": [],
  "stories": [
   {
    "title": "Oil Prices Mixed; May Be Buoyed by Supply Concerns",
-   "outlets": 14,
+   "outlets": 23,
    "date": "2026-11-30",
-   "covered": "2026-12-04-n2"
+   "covered": "2026-12-01-n1"
   },
   {
    "title": "United Fidelity Shut in Biggest US Bank Failure in Two Years",
@@ -23,6 +23,12 @@
    "outlets": 6,
    "date": "2026-12-03",
    "covered": null
+  },
+  {
+   "title": "Legendary investor Warren Buffett dies at 96, Berkshire Hathaway says",
+   "outlets": 5,
+   "date": "2026-12-01",
+   "covered": "2026-12-02-n1"
   },
   {
    "title": "Oil Prices Rebound as Shipping Risks Persist",
@@ -47,17 +53,11 @@
    "outlets": 4,
    "date": "2026-11-30",
    "covered": null
-  },
-  {
-   "title": "If a Stock Market Crash Is Coming, Warren Buffett Says This Is the Mistake to Avoid",
-   "outlets": 4,
-   "date": "2026-12-01",
-   "covered": null
   }
  ],
  "featured": {
-  "news": 22,
-  "papers": 5
+  "news": 26,
+  "papers": 6
  },
  "items": [
   {
@@ -221,6 +221,36 @@
    "date": "2026-12-04",
    "type": "paper",
    "title": "Middle Powers and a Rupturing Global Order"
+  },
+  {
+   "id": "2026-12-05-n1",
+   "date": "2026-12-05",
+   "type": "news",
+   "title": "The US unexpectedly loses 6,000 jobs in November as earlier months are revised down by 78,000"
+  },
+  {
+   "id": "2026-12-05-n2",
+   "date": "2026-12-05",
+   "type": "news",
+   "title": "Canada's unemployment rate falls to 6.4% in November as fewer people look for work"
+  },
+  {
+   "id": "2026-12-05-n3",
+   "date": "2026-12-05",
+   "type": "news",
+   "title": "Nvidia delays its quarterly filing and reports control weaknesses, and its shares fall nearly 8%"
+  },
+  {
+   "id": "2026-12-05-n4",
+   "date": "2026-12-05",
+   "type": "news",
+   "title": "Apollo funds and CPP Investments agree to buy Capital Power for C$85 a share in a C$14 billion deal"
+  },
+  {
+   "id": "nber-w36067",
+   "date": "2026-12-05",
+   "type": "paper",
+   "title": "Who Benefits from Remote Work?"
   }
  ]
 }
