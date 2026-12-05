@@ -2,13 +2,13 @@
  "week": "2026-W49",
  "start": "2026-11-30",
  "end": "2026-12-05",
- "complete": false,
- "digests": 5,
+ "complete": true,
+ "digests": 6,
  "papers": [],
  "stories": [
   {
    "title": "STAT+: GSK tests Shingrix in heart attack, stroke trial",
-   "outlets": 4,
+   "outlets": 5,
    "date": "2026-12-03",
    "covered": null
   },
@@ -25,6 +25,12 @@
    "covered": null
   },
   {
+   "title": "Flu is rising fast across the country",
+   "outlets": 3,
+   "date": "2026-11-30",
+   "covered": null
+  },
+  {
    "title": "CDC director says agency will release plan to regain U.S. measles elimination status",
    "outlets": 3,
    "date": "2026-12-02",
@@ -35,11 +41,17 @@
    "outlets": 3,
    "date": "2026-12-02",
    "covered": "2026-12-03-n3"
+  },
+  {
+   "title": "Child's Death in Gene Therapy Trial Prompts Safety Questions",
+   "outlets": 3,
+   "date": "2026-12-03",
+   "covered": null
   }
  ],
  "featured": {
-  "news": 13,
-  "papers": 13
+  "news": 16,
+  "papers": 16
  },
  "items": [
   {
@@ -197,6 +209,42 @@
    "date": "2026-12-04",
    "type": "paper",
    "title": "Deliberate translocation of two wallaby species to Wallacea 42,000 years ago"
+  },
+  {
+   "id": "2026-12-05-n1",
+   "date": "2026-12-05",
+   "type": "news",
+   "title": "FDA approves Roche's Gazyva for systemic lupus erythematosus, the most common form of lupus"
+  },
+  {
+   "id": "2026-12-05-n2",
+   "date": "2026-12-05",
+   "type": "news",
+   "title": "WHO's cancer agency classifies cannabis smoking as probably carcinogenic to humans"
+  },
+  {
+   "id": "2026-12-05-n3",
+   "date": "2026-12-05",
+   "type": "news",
+   "title": "CDC issues its first measles health alert since March 2025 as 2026 cases pass 6,900"
+  },
+  {
+   "id": "doi-10-1038-s41586-026-11365-y",
+   "date": "2026-12-05",
+   "type": "paper",
+   "title": "Pre-adapted translation-inert cytoplasm underlies tardigrade anhydrobiosis"
+  },
+  {
+   "id": "doi-10-1038-s41586-026-11340-7",
+   "date": "2026-12-05",
+   "type": "paper",
+   "title": "A cortical basis for perception of internal gut sensations"
+  },
+  {
+   "id": "doi-10-1038-s41586-026-11379-6",
+   "date": "2026-12-05",
+   "type": "paper",
+   "title": "PARP inhibitors induce centromeric DNA rearrangements"
   }
  ]
 }
