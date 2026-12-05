@@ -1,5 +1,56 @@
 [
  {
+  "id": "2026-12-05-n1",
+  "date": "2026-12-05",
+  "type": "news",
+  "title": "Chrome will stop trusting P-256 certificate authority keys on March 15, 2027, and Mozilla also moves away from the algorithm",
+  "tldr": "Google says Chrome will distrust certificate chains with P-256 certificate authority keys from March 15, 2027, and Mozilla is moving away from the algorithm after undisclosed cryptanalysis advances.",
+  "category": "Cybersecurity",
+  "byline": "Ars Technica, The Register"
+ },
+ {
+  "id": "2026-12-05-n2",
+  "date": "2026-12-05",
+  "type": "news",
+  "title": "DoorDash says attackers used AI tools to take customers' names, phone numbers and addresses over about five weeks",
+  "tldr": "DoorDash says unauthorized actors using AI tools accessed customer contact details and some worker information between October 22 and November 25, but no payment cards, bank details or passwords.",
+  "category": "Cybersecurity",
+  "byline": "The Record, Engadget"
+ },
+ {
+  "id": "2026-12-05-n3",
+  "date": "2026-12-05",
+  "type": "news",
+  "title": "Attackers try to exploit a critical TeamCity flaw that lets them impersonate build agents one day after JetBrains disclosed it",
+  "tldr": "A critical flaw in all TeamCity On-Premises versions lets unauthenticated attackers pose as trusted build agents; watchTowr saw exploitation attempts one day after JetBrains released fixes on December 2.",
+  "category": "Cybersecurity",
+  "byline": "JetBrains, BleepingComputer"
+ },
+ {
+  "id": "2026-12-05-n4",
+  "date": "2026-12-05",
+  "type": "news",
+  "title": "TSMC breaks ground on its fifth Arizona chip factory as it prepares to make 3-nanometer chips in the US",
+  "tldr": "TSMC broke ground on a fifth wafer factory in Phoenix with President Trump and the heads of Apple, AMD, Broadcom and Qualcomm attending, ahead of US production of 3-nanometer chips.",
+  "category": "Chips & Hardware",
+  "byline": "The Verge, TechCrunch"
+ },
+ {
+  "id": "2611.41023",
+  "date": "2026-12-05",
+  "type": "paper",
+  "title": "Post-Quantum Cryptography in Data Centres: Fat-tree and Jellyfish Case Studies",
+  "tldr": "Simulated post-quantum TLS handshakes on two data-centre networks show heavy key exchanges leave much demand unserved, and coordinated routing recovers more on Jellyfish than on a fat-tree.",
+  "primary_tag": "Networking",
+  "tags": [
+   "Networking",
+   "Cryptography"
+  ],
+  "byline": "Ignazio Pedone, Stefano Pirandola · nodeQ Limited; University of York",
+  "hf": null,
+  "venue": "arXiv"
+ },
+ {
   "id": "2026-12-04-n1",
   "date": "2026-12-04",
   "type": "news",

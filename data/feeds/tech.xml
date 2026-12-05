@@ -5,8 +5,48 @@
   <link>https://guaaaaa.github.io/AI_Updated/#/tech</link>
   <description>Chips, software, security, devices and space (beyond AI)</description>
   <language>en</language>
-  <lastBuildDate>Fri, 04 Dec 2026 11:46:12 +0000</lastBuildDate>
+  <lastBuildDate>Sat, 05 Dec 2026 11:47:16 +0000</lastBuildDate>
   <atom:link href="https://guaaaaa.github.io/AI_Updated/data/feeds/tech.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Chrome will stop trusting P-256 certificate authority keys on March 15, 2027, and Mozilla also moves away from the algorithm</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-05/2026-12-05-n1</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-05/2026-12-05-n1</guid>
+    <pubDate>Sat, 05 Dec 2026 11:47:16 +0000</pubDate>
+    <category>Tech / Cybersecurity</category>
+    <description>Google says Chrome will distrust certificate chains with P-256 certificate authority keys from March 15, 2027, and Mozilla is moving away from the algorithm after undisclosed cryptanalysis advances. (Ars Technica, The Register)</description>
+  </item>
+  <item>
+    <title>DoorDash says attackers used AI tools to take customers' names, phone numbers and addresses over about five weeks</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-05/2026-12-05-n2</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-05/2026-12-05-n2</guid>
+    <pubDate>Sat, 05 Dec 2026 11:47:16 +0000</pubDate>
+    <category>Tech / Cybersecurity</category>
+    <description>DoorDash says unauthorized actors using AI tools accessed customer contact details and some worker information between October 22 and November 25, but no payment cards, bank details or passwords. (The Record, Engadget)</description>
+  </item>
+  <item>
+    <title>Attackers try to exploit a critical TeamCity flaw that lets them impersonate build agents one day after JetBrains disclosed it</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-05/2026-12-05-n3</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-05/2026-12-05-n3</guid>
+    <pubDate>Sat, 05 Dec 2026 11:47:16 +0000</pubDate>
+    <category>Tech / Cybersecurity</category>
+    <description>A critical flaw in all TeamCity On-Premises versions lets unauthenticated attackers pose as trusted build agents; watchTowr saw exploitation attempts one day after JetBrains released fixes on December 2. (JetBrains, BleepingComputer)</description>
+  </item>
+  <item>
+    <title>TSMC breaks ground on its fifth Arizona chip factory as it prepares to make 3-nanometer chips in the US</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-05/2026-12-05-n4</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-05/2026-12-05-n4</guid>
+    <pubDate>Sat, 05 Dec 2026 11:47:16 +0000</pubDate>
+    <category>Tech / Chips &amp; Hardware</category>
+    <description>TSMC broke ground on a fifth wafer factory in Phoenix with President Trump and the heads of Apple, AMD, Broadcom and Qualcomm attending, ahead of US production of 3-nanometer chips. (The Verge, TechCrunch)</description>
+  </item>
+  <item>
+    <title>Post-Quantum Cryptography in Data Centres: Fat-tree and Jellyfish Case Studies</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-05/2611.41023</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-05/2611.41023</guid>
+    <pubDate>Sat, 05 Dec 2026 11:47:16 +0000</pubDate>
+    <category>Tech / Networking</category>
+    <description>Simulated post-quantum TLS handshakes on two data-centre networks show heavy key exchanges leave much demand unserved, and coordinated routing recovers more on Jellyfish than on a fat-tree. (Ignazio Pedone, Stefano Pirandola · nodeQ Limited; University of York)</description>
+  </item>
   <item>
     <title>Woolworths says attackers accessed a database of about 14 million Australian customer records and suspends its rewards app</title>
     <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-04/2026-12-04-n1</link>
@@ -286,46 +326,6 @@
     <pubDate>Thu, 26 Nov 2026 11:50:18 +0000</pubDate>
     <category>Tech / Cybersecurity</category>
     <description>Drupal says an installer flaw patched on November 18 has been exploited on live sites since November 19; CISA ordered US federal agencies to fix it by Friday. (BleepingComputer, Drupal.org)</description>
-  </item>
-  <item>
-    <title>Reducing RSA-2048 Factoring Resources Below One Billion Toffolis via LLM-Driven Verifiable Quantum Compilation</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-11-26/2611.31158</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-11-26/2611.31158</guid>
-    <pubDate>Thu, 26 Nov 2026 11:50:18 +0000</pubDate>
-    <category>Tech / Quantum computing</category>
-    <description>A redesigned circuit for factoring 2048-bit RSA numbers on a quantum computer needs fewer than one billion Toffoli gates, down from billions, at roughly 1,300 to 2,900 logical qubits. (Xiaodi Li, Yuqing Wang, Xue Chen et al. · Intelligent Quantum Inception Co., Ltd. ; Tsinghua University)</description>
-  </item>
-  <item>
-    <title>Hackers reportedly breach an unclassified intelligence analysis system used by the CIA and two other US spy agencies</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-11-25/2026-11-25-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-11-25/2026-11-25-n1</guid>
-    <pubDate>Wed, 25 Nov 2026 11:46:17 +0000</pubDate>
-    <category>Tech / Cybersecurity</category>
-    <description>Unknown attackers reportedly broke into an open-source intelligence system at the CIA, also affecting ODNI and the National Geospatial-Intelligence Agency; a source says no classified networks or data were involved. (BleepingComputer, The Verge, The Record)</description>
-  </item>
-  <item>
-    <title>The US Treasury's financial crimes bureau FinCEN takes systems offline after unauthorized access</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-11-25/2026-11-25-n2</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-11-25/2026-11-25-n2</guid>
-    <pubDate>Wed, 25 Nov 2026 11:46:17 +0000</pubDate>
-    <category>Tech / Cybersecurity</category>
-    <description>FinCEN, the Treasury bureau that receives banks' suspicious-activity reports, says intruders accessed a limited subset of its systems; it took some systems offline and extended filing deadlines. (The Verge, The Record, BleepingComputer)</description>
-  </item>
-  <item>
-    <title>A US jury convicts Huawei on 10 of 12 counts, including conspiracy to steal trade secrets, bank fraud and sanctions violations</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-11-25/2026-11-25-n3</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-11-25/2026-11-25-n3</guid>
-    <pubDate>Wed, 25 Nov 2026 11:46:17 +0000</pubDate>
-    <category>Tech / Tech Policy &amp; Antitrust</category>
-    <description>A federal jury in New York found Huawei and three subsidiaries guilty of stealing US companies' technology, defrauding banks and violating Iran sanctions, but acquitted it of racketeering; sentencing is set for September 2027. (The Verge, The Register)</description>
-  </item>
-  <item>
-    <title>Microsoft declares an internal "Code Red" after its November email outage and sets a one-hour target for resolving major incidents</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-11-25/2026-11-25-n4</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-11-25/2026-11-25-n4</guid>
-    <pubDate>Wed, 25 Nov 2026 11:46:17 +0000</pubDate>
-    <category>Tech / Software &amp; Platforms</category>
-    <description>Internal memos reviewed by Reuters show Microsoft has made reliability work on Microsoft 365 its top engineering priority after the November 12 outage, which a senior executive called the worst in Exchange Online's history. (Ars Technica, The Verge)</description>
   </item>
 </channel>
 </rss>

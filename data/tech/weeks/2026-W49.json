@@ -2,13 +2,13 @@
  "week": "2026-W49",
  "start": "2026-11-30",
  "end": "2026-12-05",
- "complete": false,
- "digests": 5,
+ "complete": true,
+ "digests": 6,
  "papers": [],
  "stories": [
   {
    "title": "The best Black Friday deals Ars could find",
-   "outlets": 32,
+   "outlets": 36,
    "date": "2026-11-27",
    "covered": "2026-12-01-n1"
   },
@@ -56,8 +56,8 @@
   }
  ],
  "featured": {
-  "news": 18,
-  "papers": 4
+  "news": 22,
+  "papers": 5
  },
  "items": [
   {
@@ -191,6 +191,36 @@
    "date": "2026-12-04",
    "type": "news",
    "title": "European Commission preliminarily finds Meta broke EU law by failing to curb scam ads on Facebook and Instagram"
+  },
+  {
+   "id": "2026-12-05-n1",
+   "date": "2026-12-05",
+   "type": "news",
+   "title": "Chrome will stop trusting P-256 certificate authority keys on March 15, 2027, and Mozilla also moves away from the algorithm"
+  },
+  {
+   "id": "2026-12-05-n2",
+   "date": "2026-12-05",
+   "type": "news",
+   "title": "DoorDash says attackers used AI tools to take customers' names, phone numbers and addresses over about five weeks"
+  },
+  {
+   "id": "2026-12-05-n3",
+   "date": "2026-12-05",
+   "type": "news",
+   "title": "Attackers try to exploit a critical TeamCity flaw that lets them impersonate build agents one day after JetBrains disclosed it"
+  },
+  {
+   "id": "2026-12-05-n4",
+   "date": "2026-12-05",
+   "type": "news",
+   "title": "TSMC breaks ground on its fifth Arizona chip factory as it prepares to make 3-nanometer chips in the US"
+  },
+  {
+   "id": "2611.41023",
+   "date": "2026-12-05",
+   "type": "paper",
+   "title": "Post-Quantum Cryptography in Data Centres: Fat-tree and Jellyfish Case Studies"
   }
  ]
 }

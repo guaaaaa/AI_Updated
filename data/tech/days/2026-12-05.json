@@ -1,0 +1,207 @@
+{
+ "date": "2026-12-05",
+ "edition": "weekend",
+ "generated_at": "2026-12-05T11:47:16+00:00",
+ "summary": "Chrome sets a March deadline to drop P-256 certificate keys, DoorDash discloses an AI-assisted breach, a TeamCity flaw is exploited a day after disclosure, and TSMC breaks ground on its fifth Arizona fab.",
+ "news": [
+  {
+   "id": "2026-12-05-n1",
+   "story_key": "chrome-mozilla-p256-distrust-march-2027",
+   "title": "Chrome will stop trusting P-256 certificate authority keys on March 15, 2027, and Mozilla also moves away from the algorithm",
+   "category": "Cybersecurity",
+   "published": "2026-12-03T12:00:00-05:00",
+   "tldr": "Google says Chrome will distrust certificate chains with P-256 certificate authority keys from March 15, 2027, and Mozilla is moving away from the algorithm after undisclosed cryptanalysis advances.",
+   "why_selected": "A browser-wide change to the web's certificate system with a three-month deadline affects a large share of HTTPS sites.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Every HTTPS site proves its identity with a certificate, signed in a chain that leads back to a certificate authority (CA) the browser trusts. Many of those signatures use ECDSA P-256, an elliptic curve algorithm. This week US agencies disclosed an unspecified cryptographic weakness and urged a faster move to post-quantum cryptography, which is designed to resist future quantum computers."
+    },
+    {
+     "heading": "What happened",
+     "body": "In statements issued on Thursday, Google said that from March 15, 2027, Chrome will stop trusting certificate chains containing root or intermediate CA keys that use P-256. Sites still using such chains will show a full-page warning. Google told operators to request certificates that comply with CNSA 1.0, which means P-384, RSA-3072 or stronger, and recommended the hybrid X25519MLKEM768 scheme for TLS key exchange. According to Ars Technica, an estimated 27.5 percent of new TLS certificates issued in November 2026 were directly signed by CAs using P-256 keys. Mozilla engineers Dennis Jackson and John Schanck wrote that they understand there has been \"a substantial advance in classical cryptanalysis of at least one widely deployed public-key cryptosystem\", though the details were not shared with Mozilla. Mozilla did not set a deadline like Google's."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Neither company explicitly tied its move to the agencies' disclosure, and the NSA-led statement says the advances do not present an immediate and widespread threat. Still, Mozilla's team assumes at least one widely deployed system may now be within reach of well-resourced state actors, a narrow threat to high-value targets. If P-256 were broken, an attacker could derive private keys from public ones and impersonate websites. Certificate authorities have just over three months to issue new keys, after which site operators must replace their certificates. Sites using HTTP Strict Transport Security that miss the deadline would become unreachable in Chrome rather than showing a warning that users can click through."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Whether certificate authorities reissue keys in time, whether Mozilla sets a firm date, and whether the nature of the cryptanalytic advance is disclosed."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Ars Technica",
+     "url": "https://arstechnica.com/security/2026/12/chrome-will-stop-trusting-popular-https-certificates-in-march/"
+    },
+    {
+     "name": "The Register",
+     "url": "https://www.theregister.com/security/2026/12/04/google-mozilla-kicking-out-p-256-in-wake-of-mystery-cryptographic-algo-weakness/5314707"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-05-n2",
+   "story_key": "doordash-ai-assisted-customer-data-breach",
+   "title": "DoorDash says attackers used AI tools to take customers' names, phone numbers and addresses over about five weeks",
+   "category": "Cybersecurity",
+   "published": "2026-12-03T12:00:00-05:00",
+   "tldr": "DoorDash says unauthorized actors using AI tools accessed customer contact details and some worker information between October 22 and November 25, but no payment cards, bank details or passwords.",
+   "why_selected": "The largest US food delivery app is the latest large company to disclose a breach carried out with AI tools.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "DoorDash is the largest food delivery app in the US, reporting $4.6 billion in revenue last quarter from 993 million orders. Federal agencies have issued urgent warnings over the past month about new AI-backed hacking platforms that let attackers launch more attacks in quicker succession, and several organizations have recently reported intrusions involving AI tools."
+    },
+    {
+     "heading": "What happened",
+     "body": "DoorDash disclosed on Thursday that \"unauthorized actors used AI tools to gain access to information about our users\", according to Engadget. The data was taken between October 22 and November 25 and included customers' names, phone numbers, email addresses and home addresses. The company said no government IDs, bank account details, payment card data or passwords were accessed. The Record reports that the attackers also reached information about DoorDash workers, such as the number of deliveries made or assigned, the date of their first delivery and referral bonus amounts. DoorDash said it shut down the access, patched the affected systems, notified law enforcement and contacted all affected users. It has not said how many accounts were affected, which AI tools were used, or who was responsible, and no group had claimed the attack as of Friday."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Names, phone numbers and home addresses are enough to make phishing messages and scam calls look convincing, and DoorDash itself advises users to watch for suspicious activity. The incident also adds to a pattern: the organization that runs college exams such as the SAT said on Monday it was dealing with an incident involving \"sophisticated AI tools\". DoorDash says it was already using AI to find and fix vulnerabilities and will expand that work, which reflects how defenders are adopting the same tools as attackers."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Whether DoorDash discloses the number of affected users, how the attackers got in, and whether regulators open inquiries."
+    }
+   ],
+   "sources": [
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/doordash-data-breach-used-ai-tools"
+    },
+    {
+     "name": "Engadget",
+     "url": "https://www.engadget.com/2335781/doordash-confirms-user-data-was-lost-in-ai-enabled-data-breach/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-05-n3",
+   "story_key": "teamcity-cve-2026-136858-build-agent-takeover",
+   "title": "Attackers try to exploit a critical TeamCity flaw that lets them impersonate build agents one day after JetBrains disclosed it",
+   "category": "Cybersecurity",
+   "published": "2026-12-02T12:00:00-05:00",
+   "tldr": "A critical flaw in all TeamCity On-Premises versions lets unauthenticated attackers pose as trusted build agents; watchTowr saw exploitation attempts one day after JetBrains released fixes on December 2.",
+   "why_selected": "A build-server takeover can expose secrets and poison software that downstream users install, and attacks began almost immediately.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "TeamCity is JetBrains' platform for automating software builds: it compiles code, runs tests and deploys releases. The server hands jobs to \"build agents\", worker programs that do the actual building and often receive passwords and keys needed for those jobs. Build systems are attractive targets because tampering there can spread into the software that others use."
+    },
+    {
+     "heading": "What happened",
+     "body": "JetBrains published a bulletin on December 2 for CVE-2026-136858, a critical vulnerability affecting all TeamCity On-Premises versions. It allows an unauthenticated attacker who can reach a server over HTTP(S) to impersonate an existing authorized build agent, intercept its builds, access build secrets and tamper with results and artifacts. A researcher, Jiawei Guo, reported it privately on November 24. Fixes are in versions 2026.1.7, 2026.2.3 and 2026.3, and a security patch plugin covers 2021.2 and later; TeamCity Cloud is already fixed. JetBrains said it was not aware of active exploitation when it published, but the security firm watchTowr said it observed attempted exploitation one day after disclosure, BleepingComputer reported on Friday."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Taking over a build agent can leak credentials and let attackers return modified files that later builds run, a route to compromising software supply chains. TeamCity has been targeted before: in September, CISA warned federal agencies that ransomware operators were exploiting another TeamCity flaw. JetBrains advises administrators who suspect compromise to preserve logs, patch, rotate credentials passed to affected builds and treat their artifacts as untrusted until verified."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Whether CISA adds the flaw to its list of exploited vulnerabilities and whether confirmed compromises of build pipelines are reported."
+    }
+   ],
+   "sources": [
+    {
+     "name": "JetBrains",
+     "url": "https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/"
+    },
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-05-n4",
+   "story_key": "tsmc-arizona-fifth-fab-groundbreaking",
+   "title": "TSMC breaks ground on its fifth Arizona chip factory as it prepares to make 3-nanometer chips in the US",
+   "category": "Chips & Hardware",
+   "published": "2026-12-04T17:07:00-05:00",
+   "tldr": "TSMC broke ground on a fifth wafer factory in Phoenix with President Trump and the heads of Apple, AMD, Broadcom and Qualcomm attending, ahead of US production of 3-nanometer chips.",
+   "why_selected": "The world's leading maker of advanced chips is expanding its Arizona campus and preparing its most advanced US production yet.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "TSMC, the Taiwanese company that is the world's leading maker of advanced chips, picked Phoenix for its first advanced US site in 2020 with a $12 billion investment. The company says that commitment has since grown to $265 billion. Its first Arizona factory came online in 2024. A \"3-nanometer\" process is TSMC's name for a newer manufacturing generation that yields more efficient chips."
+    },
+    {
+     "heading": "What happened",
+     "body": "On Friday TSMC held a groundbreaking ceremony in Phoenix for its fifth wafer factory in Arizona. President Donald Trump attended, as did former Apple CEO Tim Cook, AMD CEO Lisa Su, Broadcom CEO Hock Tan and Qualcomm CEO Cristiano Amon; Nvidia CEO Jensen Huang was absent. Cook said Apple is TSMC Arizona's first and largest customer and that the US facilities will produce over 100 million chips for Apple devices this year. Amon said Qualcomm plans to use US-made TSMC chips for a Snapdragon X series processor that Anduril will use in laptops. CEO C.C. Wei referred to adding $100 billion during his remarks; The Verge describes the $100 billion as the investment TSMC first announced in July."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Producing 3-nanometer chips outside Taiwan for the first time would put some of TSMC's most advanced manufacturing within the US. TSMC said in April that its second Arizona factory will use 3-nanometer technology, with production slated for the second half of 2027, earlier than its previous 2028 timeline. The customers on stage, Apple, AMD, Broadcom and Qualcomm, show which major chip designers are lining up for US-made supply."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Whether production at the second factory begins on the 2027 schedule, and how TSMC itself characterizes the size of its Arizona investment."
+    }
+   ],
+   "sources": [
+    {
+     "name": "The Verge",
+     "url": "https://www.theverge.com/gadgets/1050784/tsmc-us-chipmaking-groundbreaking-3nm"
+    },
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "2611.41023",
+   "title": "Post-Quantum Cryptography in Data Centres: Fat-tree and Jellyfish Case Studies",
+   "authors": [
+    "Ignazio Pedone",
+    "Stefano Pirandola"
+   ],
+   "affiliations": [
+    "nodeQ Limited; University of York"
+   ],
+   "announced": "2026-11-30T20:00:00-05:00",
+   "primary_tag": "Networking",
+   "tags": [
+    "Networking",
+    "Cryptography"
+   ],
+   "tldr": "Simulated post-quantum TLS handshakes on two data-centre networks show heavy key exchanges leave much demand unserved, and coordinated routing recovers more on Jellyfish than on a fat-tree.",
+   "why_selected": "As browsers and agencies push a faster move to post-quantum cryptography, this study asks what that costs at the scale of a whole data-centre network.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Post-quantum cryptography replaces today's public-key algorithms with ones designed to resist quantum computers, but its keys and signatures are often larger and slower to process. Benchmarks usually measure single operations or single connections. They do not show what happens in a data centre, where many secure connections compete for the same processors and network links."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Earlier work specified the sizes of NIST's new standards, ML-KEM for key establishment and ML-DSA for signatures, and measured handshake rates on TLS and SSH test setups. Separately, data-centre research showed that network layout and routing strongly affect throughput. A throughput model linked endpoint costs to sustainable handshake rates, but network-wide effects were not tested."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Ignazio Pedone and Stefano Pirandola simulate TLS 1.3 handshake traffic on two contrasting data-centre layouts: a fat-tree, a hierarchical design built from identical switches, and Jellyfish, which wires switches randomly for many alternative paths. They compare a light traffic class using ML-KEM and ML-DSA with a heavy class using Classic McEliece, a scheme with very large public keys, modelled as a stress case. Each is routed three ways: independent shortest-path routing, similar to the common OSPF protocol, and two coordinated \"fractional\" policies that split and allocate bandwidth across paths. They then measure coverage, the share of requested handshakes actually served, as connections grow from 50 to 150, averaged over 100 traffic patterns."
+    },
+    {
+     "heading": "Results",
+     "body": "Coordinated routing served almost all light-class demand. A heavy-class connection requested about seven times the bandwidth, and all policies fell below 0.95 coverage even at the lowest load. On Jellyfish, five-path fractional routing recovered about 70% of the heavy demand left unserved by shortest-path routing at the lowest load and about 35% at the highest, and raised the mean served heavy rate by about 92% from 50 to 150 connections, against 36% for fat-tree east–west traffic."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The results suggest operators should plan routing and bandwidth with cryptographic costs in mind, not just pick algorithms. The main caveat is that this is a model: one fixed instance of each network, simulated endpoints and a modelled McEliece case, not measurements on a real data centre."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2611.41023"
+   },
+   "signals": {
+    "venue": "arXiv",
+    "tier": "preprint",
+    "press": 3
+   }
+  }
+ ]
+}
