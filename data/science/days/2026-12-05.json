@@ -1,0 +1,302 @@
+{
+ "date": "2026-12-05",
+ "edition": "weekend",
+ "generated_at": "2026-12-05T13:21:42+00:00",
+ "summary": "Gaia finds a wobble that may be the disputed planet Proxima c, light is time-reflected at optical frequencies for the first time, and NASA's head of human spaceflight retires; papers on hole-doped infinite-layer cuprates, a wafer-scale quantum photonics platform and a giant artificial atom.",
+ "news": [
+  {
+   "id": "2026-12-05-n1",
+   "story_key": "gaia-dr4-proxima-c-astrometric-wobble",
+   "title": "Gaia data show a wobble in Proxima Centauri that matches the long-disputed planet Proxima c",
+   "category": "Space & Astronomy",
+   "published": "2026-12-02T20:00:00-05:00",
+   "tldr": "A Gaia Collaboration study of the nearest stars finds a tentative 5.8-year wobble in Proxima Centauri, implying a planet of about 5 Earth masses that matches the disputed candidate Proxima c.",
+   "why_selected": "An independent method revives the case for a third planet around the Sun's nearest stellar neighbour.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Proxima Centauri, a small red dwarf 4.24 light-years away, is the closest star to the Sun. Two planets, Proxima b (found in 2016) and the smaller Proxima d, have been detected with the radial-velocity method, which measures how a planet's pull shifts the colour of the star's light. In 2020 a third, more distant candidate, Proxima c, was proposed with a period of about 5.2 years and a mass of about 5.8 Earth masses, but later radial-velocity studies did not confirm it and one attributed the signal to a measurement artefact. \"A majority of astronomers were not really convinced that planet c is real,\" said Pierre Kervella of Paris Observatory."
+    },
+    {
+     "heading": "What happened",
+     "body": "A Gaia Collaboration paper led by Kervella, posted on 2 December and accepted by Astronomy & Astrophysics, analysed the fourth Gaia data release for 359 nearby sources. Gaia's epoch astrometry, repeated measurements of a star's position on the sky, shows Proxima moving in a small periodic loop with a period of 5.8 ± 2.0 years. Read as a planet, the signal implies a mass of 5.2 ± 3.9 Earth masses, compatible with the 2020 candidate. The authors call it a tentative detection. A separate analysis that also uses radial velocities, cited in the paper, finds about 6 Earth masses."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Astrometry tracks the star's position on the sky rather than the colour of its light, so it offers an independent check on the radial-velocity candidate. Outside experts were cautiously positive: Vincent Van Eylen of University College London said it is \"not yet a slam dunk\", while Paul Butler of Carnegie Science said the planet is \"likely real\". It would orbit roughly 150 million miles out, taking almost six years per orbit, and would be cold rather than habitable."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Further Gaia analysis could settle the question. If the planet is confirmed, astronomers hope the Roman Space Telescope, the Extremely Large Telescope and the planned Habitable Worlds Observatory can study it directly."
+    }
+   ],
+   "sources": [
+    {
+     "name": "arXiv (Gaia Collaboration, Kervella et al.)",
+     "url": "https://arxiv.org/abs/2612.03619"
+    },
+    {
+     "name": "The Seattle Times (The New York Times)",
+     "url": "https://www.seattletimes.com/nation-world/a-dead-telescope-may-have-spotted-a-hotly-debated-planet/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-05-n2",
+   "story_key": "optical-time-reflection-technion-science",
+   "title": "Physicists observe light reflecting off a boundary in time, rather than in space, for the first time at optical frequencies",
+   "category": "Physics",
+   "published": "2026-12-03T15:00:00-05:00",
+   "tldr": "A Technion-led team switched the refractive index of a thin film within a single cycle of infrared light, making part of the light reverse and retrace its path, a long-predicted \"time reflection\".",
+   "why_selected": "A decades-old prediction in wave physics is realised with light, opening a route toward photonic time crystals.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Ordinary reflection happens at a boundary in space, such as between air and glass. A time boundary is different: the whole material the light is already travelling through changes its optical properties at once. Theory says the wave then splits in two, with one part continuing forward (time refraction) and the other turning around and retracing its path (time reflection). This has been demonstrated for sound, water waves, cold atoms and microwaves, but light is much harder. The refractive index, which sets how fast light travels in a material, must change by a large amount, around 0.6 or more, in less than one oscillation of the wave; for the infrared light used here that is about 13 femtoseconds."
+    },
+    {
+     "heading": "What happened",
+     "body": "In a study published in Science, physicists led by Ohad Segal and Mordechai Segev of the Technion-Israel Institute of Technology used a 3-micrometre film of cadmium oxide with a little indium, made by collaborators at Penn State University. An ultrashort laser flash excited electrons in the film and changed its refractive index by about 0.65 in less than one cycle of a mid-infrared probe pulse. Part of the probe retraced its incoming path, with the circular polarization and frequency shift expected for time reflection rather than ordinary surface reflection. As a check, the team stretched the flash by a few femtoseconds, and the signal vanished."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The result fulfils a prediction made nearly 70 years ago and shows that light can be steered by changing a material in time, not only in space. The researchers stress that nothing travels back in time: \"What is reversed is the motion of the light wave.\""
+    },
+    {
+     "heading": "What to watch",
+     "body": "The team hopes the technique will contribute to the development of photonic time crystals, a long-sought optical goal."
+    }
+   ],
+   "sources": [
+    {
+     "name": "ScienceAlert",
+     "url": "https://www.sciencealert.com/for-the-first-time-physicists-have-observed-light-reflecting-backward-in-time"
+    },
+    {
+     "name": "Phys.org",
+     "url": "https://phys.org/news/2026-12-physicists-optical-lab.html"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-05-n3",
+   "story_key": "nasa-lori-glaze-retires-hsmd",
+   "title": "NASA's head of human spaceflight, Lori Glaze, will retire at the end of December after 19 years at the agency",
+   "category": "Science Policy & Funding",
+   "published": "2026-12-03T16:14:00-05:00",
+   "tldr": "Lori Glaze, who leads NASA's Human Spaceflight Mission Directorate, retires on 31 December, and deputy Joel Montalbano becomes acting associate administrator on 1 January 2027.",
+   "why_selected": "A leadership change at the top of NASA's human spaceflight programme as Artemis III and the Moon Base effort move forward.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "NASA's Human Spaceflight Mission Directorate runs the agency's crewed programmes, including the International Space Station and the Artemis lunar missions. Lori Glaze has led it as associate administrator during what NASA calls a pivotal period: the return of Americans to the lunar environment on Artemis II, the start of a Moon Base Program, and more than 25 years of continuous human presence on the space station. She also oversaw a reorganisation that brought NASA's human spaceflight programmes under one directorate."
+    },
+    {
+     "heading": "What happened",
+     "body": "NASA announced on 3 December that Glaze will retire effective 31 December, after more than 19 years at the agency. Joel Montalbano, currently deputy associate administrator of the directorate, will serve as acting associate administrator from 1 January 2027. NASA Administrator Jared Isaacman credited her with overseeing Artemis II, accelerating Artemis III, starting the Moon Base effort and consolidating operations and exploration into a single directorate.\n\nGlaze came to human spaceflight from science. For six years she directed NASA's Planetary Science Division, a period in which the agency landed InSight on Mars, operated the Perseverance rover and the Ingenuity helicopter, tested asteroid deflection with DART, launched Lucy and Psyche, and returned an asteroid sample with OSIRIS-REx. As a researcher she studied volcanology on Earth and other planets and was principal investigator of the DAVINCI Venus mission until she moved to headquarters."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The directorate is NASA's largest team, according to Isaacman, and it is preparing for crewed landings on the lunar surface. A change at its top, even with an experienced deputy stepping in, comes as the agency prepares for crewed missions to the lunar surface."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Whether NASA names a permanent successor or keeps an acting leader through the next Artemis milestones. NASA and Italy are due to give an update on Moon Base plans on 8 December."
+    }
+   ],
+   "sources": [
+    {
+     "name": "NASA",
+     "url": "https://www.nasa.gov/news-release/nasa-head-of-human-spaceflight-lori-glaze-to-retire-after-19-years/"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "doi-10-1038-s41586-026-11486-4",
+   "title": "Hole- and electron-doped infinite-layer cuprate superconductors",
+   "authors": [
+    "Fengzhe Wang",
+    "Yueying Li",
+    "Heng Wang",
+    "Lizhi Xu",
+    "Xianfeng Wu",
+    "Lixiang Xu",
+    "Guangdi Zhou",
+    "Jin-Feng Jia",
+    "Peng Li",
+    "Haoliang Huang",
+    "Qi-Kun Xue",
+    "Zhuoyu Chen"
+   ],
+   "affiliations": [
+    "Southern University of Science and Technology; Quantum Science Center of Guangdong-Hong Kong-Macao Greater Bay Area; Tsinghua University"
+   ],
+   "announced": "2026-12-01T00:00:00-05:00",
+   "primary_tag": "Condensed matter & materials",
+   "tags": [
+    "Condensed matter & materials",
+    "Quantum physics"
+   ],
+   "tldr": "Researchers grow both hole-doped and electron-doped thin films of the simplest copper-oxide superconductor structure, giving a clean platform to study high-temperature superconductivity in the copper-oxygen plane.",
+   "why_selected": "Achieves long-elusive hole doping of the simplest cuprate structure, in Nature.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Copper-oxide (cuprate) superconductors carry current without resistance at unusually high temperatures, and the action is believed to happen in their flat copper-oxygen (CuO2) planes. In most cuprates, however, these planes sit between thick \"charge-reservoir\" layers that supply the extra charge carriers. Separating the intrinsic physics of the CuO2 plane from the complications of those layers is a defining challenge in the field."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "The infinite-layer structure, in which CuO2 planes are separated only by single layers of metal atoms, offers the cleanest version of the problem. Superconducting infinite-layer cuprates doped with extra electrons had already been made. Controllable, uniform doping with holes (missing electrons) had remained elusive despite exploratory attempts, which limited spectroscopic studies."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The team grew single-crystal thin films of two infinite-layer materials: (Ca,Li)CuO2+δ, which is hole-doped, and (Sr,Eu)CuO2, which is electron-doped. They checked that the simple layered framework survived doping and that the holes were spread through the full thickness of the film rather than confined to a surface. They then used angle-resolved photoemission spectroscopy, which maps the energies and momenta of electrons by knocking them out with light, to see the electronic structure directly. The idea is to have the same bare plane available with both signs of charge, like testing one engine on two fuels."
+    },
+    {
+     "heading": "Results",
+     "body": "Films doped in both directions superconduct and show pronounced anisotropy in electrical resistance, indicating the quasi-two-dimensional character of the CuO2 layers. Spectroscopy shows band folding linked to antiferromagnetic order persisting alongside superconductivity. At a hole doping of about 0.07, the team sees a \"Fermi arc\", a partial electron surface typical of cuprates, with the superconducting transition beginning above 40 K and zero resistance reached at 24 K."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "A cuprate with no charge-reservoir layers that can be doped either way gives theorists and experimentalists a cleaner test bed for the mechanism of high-temperature superconductivity. The transition temperatures reported are modest compared with the best cuprates."
+    }
+   ],
+   "links": {
+    "paper": "https://www.nature.com/articles/s41586-026-11486-4",
+    "doi": "https://doi.org/10.1038/s41586-026-11486-4"
+   },
+   "signals": {
+    "venue": "Nature",
+    "tier": "flagship"
+   }
+  },
+  {
+   "id": "doi-10-1038-s41586-026-11355-0",
+   "title": "Wafer-scale III–V-on-silicon nitride quantum photonic platform",
+   "authors": [
+    "Lillian Thiel",
+    "Boqiang Shen",
+    "Jasper R. Venneberg",
+    "Melissa A. Guidry",
+    "Nic Arnaud",
+    "Adam Slater",
+    "Lucas Wang",
+    "Xuefeng Li",
+    "Joshua E. Castro",
+    "Yiming Pang",
+    "Max Meunier",
+    "Sahil D. Patel",
+    "Yang Shen",
+    "Theodore Morin",
+    "Igor Kudelin",
+    "Bowen Song",
+    "Kaustubh Asawa",
+    "John E. Bowers",
+    "Kerry Vahala",
+    "Nergis Mavalvala",
+    "Xinghui Yin",
+    "Steven M. Bowers",
+    "Minh A. Tran",
+    "Tin Komljenovic",
+    "Galan Moody"
+   ],
+   "affiliations": [],
+   "announced": "2026-12-02T00:00:00-05:00",
+   "primary_tag": "Quantum physics",
+   "tags": [
+    "Quantum physics",
+    "Condensed matter & materials"
+   ],
+   "tldr": "Bonding III–V semiconductors onto foundry-made silicon nitride wafers gives quantum photonic chips that combine very low loss with strong nonlinearity, bright entangled-photon sources, lasers and near-perfect detectors.",
+   "why_selected": "A manufacturable route to integrating every key quantum-optics component on one chip platform, in Nature.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Photonic integrated circuits route light through tiny waveguides on a chip, and they are a leading platform for quantum technologies. A useful quantum photonic chip needs waveguides that lose very little light, plus materials with strong nonlinearity (to convert colours and create entangled photon pairs) and optical gain (for lasers). No single material provides all of these."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Silicon nitride (SiN) waveguides lose less than a decibel of light per metre, are phase-stable and are made in commercial foundries, but SiN has no optical gain and only modest nonlinearity. III–V semiconductors such as InGaP offer gain and some of the largest nonlinearities of any integrated material. Earlier attempts to combine the two relied on adhesive layers or complex transfer steps that limit scale, add loss or restrict layout."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The authors take 200-millimetre SiN wafers from a foundry, planarize them, and directly bond a 105-nanometre InGaP layer about 50 nanometres above the 300-nanometre SiN waveguides. Gently tapered couplers then pass light between the two layers, much like a ramp linking two floors of a car park, so each component can use whichever material suits it: SiN for routing, InGaP for nonlinear optics, and III–V layers for lasers and InP photodetectors."
+    },
+    {
+     "heading": "Results",
+     "body": "Light crosses between layers with less than 25 millidecibels of loss, as low as 0.02 dB (99.5% transmission), across the telecom C band. InGaP waveguide loss falls to about 0.7 dB per centimetre, and resonators reach quality factors above one million. These give entangled-photon sources 5 to 10 times brighter than earlier ones on SiN and efficient frequency conversion. Integrated detectors reach up to 99% quantum efficiency with 3-GHz bandwidth."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "A wafer-scale process built on foundry chips is a step toward large, low-noise quantum photonic systems. The main caveat is that the components were demonstrated separately; combining several III–V materials on one wafer is left for future work."
+    }
+   ],
+   "links": {
+    "paper": "https://www.nature.com/articles/s41586-026-11355-0",
+    "doi": "https://doi.org/10.1038/s41586-026-11355-0"
+   },
+   "signals": {
+    "venue": "Nature",
+    "tier": "flagship"
+   }
+  },
+  {
+   "id": "doi-10-1038-s41567-026-03481-3",
+   "title": "Superstrong dynamics and directional emission of a giant atom in a structured bath",
+   "authors": [
+    "Vincent Jouanny",
+    "Léo Peyruchat",
+    "Marco Scigliuzzo",
+    "Alberto Mercurio",
+    "Enrico Di Benedetto",
+    "Daniele De Bernardis",
+    "Davide Sbroggiò",
+    "Simone Frasca",
+    "Vincenzo Savona",
+    "Francesco Ciccarello",
+    "Pasquale Scarlino"
+   ],
+   "affiliations": [],
+   "announced": "2026-12-03T00:00:00-05:00",
+   "primary_tag": "Quantum physics",
+   "tags": [
+    "Quantum physics"
+   ],
+   "tldr": "A superconducting qubit wired to several sites of a 44-cavity microwave lattice acts as a \"giant atom\", reaching superstrong coupling with some modes and emitting single photons in a chosen direction.",
+   "why_selected": "A first experimental giant atom in a structured photonic lattice, with a useful directional single-photon source, in Nature Physics.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "How an atom emits light depends on its surroundings. Engineered photonic lattices with band gaps let researchers prepare quantum states and send them into the lattice, but when a qubit couples strongly to such a lattice it opens large energy gaps at the band edges that trap it outside the band. That blocks access to the superstrong regime, where a qubit mixes with many modes at once."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "In earlier experiments artificial atoms were coupled to a single site of the lattice, behaving as point-like emitters. Coupling at many points, a so-called giant atom, had been studied in continuous waveguides but had not been realized in a structured, discrete lattice. Because of mirror symmetry, a single-site emitter couples equally to pairs of modes at opposite band edges."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The team coupled a tunable transmon qubit to more than seven neighbouring sites of a coupled cavity array: 44 compact superconducting resonators at 7.749 GHz with an unusually high impedance of 789 ohms, which strengthens coupling. Signals from the different contact points interfere, like several speakers in a room that cancel at some pitches and reinforce at others. This suppresses coupling to low-frequency edge modes and boosts it for a subset of high-frequency modes. Placing the contacts off-centre breaks mirror symmetry."
+    },
+    {
+     "heading": "Results",
+     "body": "The normalized coupling strength spans from about 0.1 to about 10 times the local mode spacing, crossing into the superstrong regime for a subset of modes. Spectroscopy and time-resolved measurements show strongly mixed qubit–photon modes and departures from single-mode behaviour, in agreement with theory. Broken symmetry yields modes confined to one side of the qubit, which the team used to emit single photons in a chosen direction."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Shaping how an emitter couples to many modes gives a new tool for quantum simulation and for routing photons in superconducting quantum circuits. The experiment uses one qubit; scaling to many emitters remains to be shown."
+    }
+   ],
+   "links": {
+    "paper": "https://www.nature.com/articles/s41567-026-03481-3",
+    "doi": "https://doi.org/10.1038/s41567-026-03481-3"
+   },
+   "signals": {
+    "venue": "Nature Physics",
+    "tier": "major",
+    "press": 1
+   }
+  }
+ ]
+}
