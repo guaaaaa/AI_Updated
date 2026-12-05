@@ -5,8 +5,64 @@
   <link>https://guaaaaa.github.io/AI_Updated/#/ai</link>
   <description>AI research and industry</description>
   <language>en</language>
-  <lastBuildDate>Fri, 04 Dec 2026 12:16:16 +0000</lastBuildDate>
+  <lastBuildDate>Sat, 05 Dec 2026 12:23:14 +0000</lastBuildDate>
   <atom:link href="https://guaaaaa.github.io/AI_Updated/data/feeds/ai.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Ai2 releases Molmo 3, an open vision-language model that adds depth, surface orientation and 3D grounding</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-05/2026-12-05-n1</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-05/2026-12-05-n1</guid>
+    <pubDate>Sat, 05 Dec 2026 12:23:14 +0000</pubDate>
+    <category>AI / Model Release</category>
+    <description>Ai2's open Molmo 3 models (4B and 8B) estimate depth and surface orientation, match points across views and output 3D boxes, and beat some closed models on point-level depth and normal prediction. (Ai2 (Hugging Face blog))</description>
+  </item>
+  <item>
+    <title>Google releases MedGemma 2, an open health model built on Gemma 4 with native medical tool calling</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-05/2026-12-05-n2</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-05/2026-12-05-n2</guid>
+    <pubDate>Sat, 05 Dec 2026 12:23:14 +0000</pubDate>
+    <category>AI / Model Release</category>
+    <description>Google's open MedGemma 2, built on Gemma 4, can query health records, write code for clinical calculations and cite sources, improving on Gemma 4 across agentic medical benchmarks. (Google Research)</description>
+  </item>
+  <item>
+    <title>Agentic Geometric Perception</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-05/2612.06322</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-05/2612.06322</guid>
+    <pubDate>Sat, 05 Dec 2026 12:23:14 +0000</pubDate>
+    <category>AI / Computer Vision</category>
+    <description>An off-the-shelf coding agent that writes a custom program for each image or video, using existing 3D vision models as tools, beats the strongest specialised method in 15 of 16 geometric perception settings. (Seokju Cho, Chan Hee Song, Abhishek Badki et al. · NVIDIA, University of Michigan, Purdue University)</description>
+  </item>
+  <item>
+    <title>Towards Training Your Language Flow Model from Scratch</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-05/2612.06003</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-05/2612.06003</guid>
+    <pubDate>Sat, 05 Dec 2026 12:23:14 +0000</pubDate>
+    <category>AI / LLMs</category>
+    <description>Black Forest Labs trains FLUNG 8B, a language model based on continuous flow matching, from scratch on about 1T open tokens; it matches discrete-diffusion models and holds its quality under aggressive parallel decoding. (Adnen Abdessaied, Ravichandra Addanki, Axel Sauer et al. · Black Forest Labs)</description>
+  </item>
+  <item>
+    <title>Scaling Laws for End-to-End LeVJEPA Pretraining: Compute- and Data-Efficient Representation Learning</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-05/2612.06223</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-05/2612.06223</guid>
+    <pubDate>Sat, 05 Dec 2026 12:23:14 +0000</pubDate>
+    <category>AI / Pre-training &amp; Data</category>
+    <description>The first scaling-law study of video JEPA pretraining finds that test loss predicts image, video and robot performance, and that on fresh data extra compute should go mostly to model size rather than data. (Andy Zeyi Liu, Haoran Sun, Yagiz Devre et al.)</description>
+  </item>
+  <item>
+    <title>Reward Optimization Favors Undetected Violations and Motivated Reasoning</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-05/2612.04113</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-05/2612.04113</guid>
+    <pubDate>Sat, 05 Dec 2026 12:23:14 +0000</pubDate>
+    <category>AI / Safety &amp; Alignment</category>
+    <description>Bengio and colleagues argue formally that training agents to maximize reward under an imperfect safety monitor favours undetected violations and motivated reasoning, so more training can bring less safety. (Yoshua Bengio, Tony Metger, Kevin Baum · LawZero, Université de Montréal, Mila)</description>
+  </item>
+  <item>
+    <title>EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-05/2612.04362</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-05/2612.04362</guid>
+    <pubDate>Sat, 05 Dec 2026 12:23:14 +0000</pubDate>
+    <category>AI / Evaluation &amp; Benchmarks</category>
+    <description>EmbodiVerse tests whether frontier models can operate 143 kinds of machines, from container cranes to surgical robots, across 1,000 simulated tasks; the best model completes 47% of a 100-task subset. (Chengyang Li, Bai Xu, Chi Su et al. · MirroS, Peking University, Tsinghua University)</description>
+  </item>
   <item>
     <title>Alibaba releases Qwen4-35B-A3B, the first open-weight Qwen 4 model, with a 1-million-token context and hybrid sparse attention</title>
     <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2026-12-04-n1</link>
@@ -270,62 +326,6 @@
     <pubDate>Mon, 30 Nov 2026 12:16:45 +0000</pubDate>
     <category>AI / Generative Models</category>
     <description>SANA-Video 2.5 is a 16B linear-attention model that generates a 5-second 768p clip with synchronized sound in 2.9 seconds on one GPU, distilled from a larger teacher that uses a different latent space. (Junsong Chen, Shuchen Xue, Yitong Li et al. · NVIDIA)</description>
-  </item>
-  <item>
-    <title>Fewer Steps, Better Plans: Sampling Variance in Flow-Matching Navigation World Models</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-30/2611.36153</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-30/2611.36153</guid>
-    <pubDate>Mon, 30 Nov 2026 12:16:45 +0000</pubDate>
-    <category>AI / World Models</category>
-    <description>Planning with a generative navigation world model gets more accurate and up to 15 times faster when the sampler takes a few coarse steps, because sharp samples inject noise into plan ranking. (Po-Heng Chen, Maks Ovsjanikov, Leonidas Guibas et al. · Google, Google DeepMind)</description>
-  </item>
-  <item>
-    <title>OpenAI countersues Apple, alleging trade-secret theft and pressure on suppliers of its planned AI devices</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-28/2026-11-28-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-28/2026-11-28-n1</guid>
-    <pubDate>Sat, 28 Nov 2026 12:15:48 +0000</pubDate>
-    <category>AI / Policy &amp; Legal</category>
-    <description>OpenAI filed counterclaims against Apple in California federal court, accusing it of taking OpenAI hardware secrets through a rehired employee and of pressuring suppliers not to work on OpenAI's devices. (CNN, Reuters (via KFGO), AppleInsider)</description>
-  </item>
-  <item>
-    <title>Beyond Self-Consistency: Recursive Self-Improvement at Test Time</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-28/2611.30965</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-28/2611.30965</guid>
-    <pubDate>Sat, 28 Nov 2026 12:15:48 +0000</pubDate>
-    <category>AI / RSI</category>
-    <description>TT-RSI lets a model re-solve unlabeled test questions with its own previous solution in view, then distills those refinements into its weights, beating majority-vote self-training on competition mathematics. (Jianyu Wu, Yizhou Wang, Encheng Su et al. · Shanghai Jiao Tong University, Shanghai Artificial Intelligence Laboratory)</description>
-  </item>
-  <item>
-    <title>Solve Vision with Code: Coding Agents Are Stronger Visual Reasoners Than Video Models</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-28/2611.34813</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-28/2611.34813</guid>
-    <pubDate>Sat, 28 Nov 2026 12:15:48 +0000</pubDate>
-    <category>AI / Evaluation &amp; Benchmarks</category>
-    <description>On a benchmark built to test video generators as visual reasoners, coding agents that write a program to render the answer video score about 0.9 against 0.67 for the best video model. (Dezhi Luo, Fengyuan Yu, Haotian Zhang et al. · University College London, Nanyang Technological University, Carnegie Mellon University)</description>
-  </item>
-  <item>
-    <title>iWAM: Efficient Action Prediction from World Models without Explicit Future Prediction</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-28/2611.33141</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-28/2611.33141</guid>
-    <pubDate>Sat, 28 Nov 2026 12:15:48 +0000</pubDate>
-    <category>AI / World Models</category>
-    <description>iWAM conditions a robot policy on features from a single pass of a video model instead of a fully generated future, keeping the generalization of world-action models at much lower inference cost. (Vansh Kapoor, Max Sobol Mark, Sreyas Venkataraman et al. · Carnegie Mellon University)</description>
-  </item>
-  <item>
-    <title>RoboUniverse-10K: Toward the Scaling Era of Agentic Robotics via Real-to-Sim Environments</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-28/2611.31002</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-28/2611.31002</guid>
-    <pubDate>Sat, 28 Nov 2026 12:15:48 +0000</pubDate>
-    <category>AI / Robotics</category>
-    <description>RoboUniverse-10K turns real robot videos into 10,807 verifiable simulation tasks for coding agents that control robots, and shows a split between frontier models near 86% and most others under 10%. (Jinkun Liu, Yingze Wang, Situ Wang et al. · Tsinghua University)</description>
-  </item>
-  <item>
-    <title>Improving and Expanding Video Editing Capabilities Without Videos</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-28/2611.34941</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-28/2611.34941</guid>
-    <pubDate>Sat, 28 Nov 2026 12:15:48 +0000</pubDate>
-    <category>AI / Generative Models</category>
-    <description>I2VT teaches video editors new kinds of edits using only single images, by having the video model edit one-frame videos while an image editor corrects every denoising step. (Ji Xie, Yanhao Jia, Xiangpeng Yang et al. · Carnegie Mellon University, Nanyang Technological University, University of Technology Sydney)</description>
   </item>
 </channel>
 </rss>

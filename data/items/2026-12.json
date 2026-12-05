@@ -1,5 +1,101 @@
 [
  {
+  "id": "2026-12-05-n1",
+  "date": "2026-12-05",
+  "type": "news",
+  "title": "Ai2 releases Molmo 3, an open vision-language model that adds depth, surface orientation and 3D grounding",
+  "tldr": "Ai2's open Molmo 3 models (4B and 8B) estimate depth and surface orientation, match points across views and output 3D boxes, and beat some closed models on point-level depth and normal prediction.",
+  "category": "Model Release",
+  "byline": "Ai2 (Hugging Face blog)"
+ },
+ {
+  "id": "2026-12-05-n2",
+  "date": "2026-12-05",
+  "type": "news",
+  "title": "Google releases MedGemma 2, an open health model built on Gemma 4 with native medical tool calling",
+  "tldr": "Google's open MedGemma 2, built on Gemma 4, can query health records, write code for clinical calculations and cite sources, improving on Gemma 4 across agentic medical benchmarks.",
+  "category": "Model Release",
+  "byline": "Google Research"
+ },
+ {
+  "id": "2612.06322",
+  "date": "2026-12-05",
+  "type": "paper",
+  "title": "Agentic Geometric Perception",
+  "tldr": "An off-the-shelf coding agent that writes a custom program for each image or video, using existing 3D vision models as tools, beats the strongest specialised method in 15 of 16 geometric perception settings.",
+  "primary_tag": "Computer Vision",
+  "tags": [
+   "Computer Vision",
+   "Agents"
+  ],
+  "byline": "Seokju Cho, Chan Hee Song, Abhishek Badki et al. · NVIDIA, University of Michigan, Purdue University",
+  "hf": 73,
+  "venue": null
+ },
+ {
+  "id": "2612.06003",
+  "date": "2026-12-05",
+  "type": "paper",
+  "title": "Towards Training Your Language Flow Model from Scratch",
+  "tldr": "Black Forest Labs trains FLUNG 8B, a language model based on continuous flow matching, from scratch on about 1T open tokens; it matches discrete-diffusion models and holds its quality under aggressive parallel decoding.",
+  "primary_tag": "LLMs",
+  "tags": [
+   "LLMs",
+   "Generative Models",
+   "Efficiency"
+  ],
+  "byline": "Adnen Abdessaied, Ravichandra Addanki, Axel Sauer et al. · Black Forest Labs",
+  "hf": 5,
+  "venue": null
+ },
+ {
+  "id": "2612.06223",
+  "date": "2026-12-05",
+  "type": "paper",
+  "title": "Scaling Laws for End-to-End LeVJEPA Pretraining: Compute- and Data-Efficient Representation Learning",
+  "tldr": "The first scaling-law study of video JEPA pretraining finds that test loss predicts image, video and robot performance, and that on fresh data extra compute should go mostly to model size rather than data.",
+  "primary_tag": "Pre-training & Data",
+  "tags": [
+   "Pre-training & Data",
+   "Computer Vision"
+  ],
+  "byline": "Andy Zeyi Liu, Haoran Sun, Yagiz Devre et al.",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.04113",
+  "date": "2026-12-05",
+  "type": "paper",
+  "title": "Reward Optimization Favors Undetected Violations and Motivated Reasoning",
+  "tldr": "Bengio and colleagues argue formally that training agents to maximize reward under an imperfect safety monitor favours undetected violations and motivated reasoning, so more training can bring less safety.",
+  "primary_tag": "Safety & Alignment",
+  "tags": [
+   "Safety & Alignment",
+   "Reinforcement Learning",
+   "Theory"
+  ],
+  "byline": "Yoshua Bengio, Tony Metger, Kevin Baum · LawZero, Université de Montréal, Mila",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.04362",
+  "date": "2026-12-05",
+  "type": "paper",
+  "title": "EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments",
+  "tldr": "EmbodiVerse tests whether frontier models can operate 143 kinds of machines, from container cranes to surgical robots, across 1,000 simulated tasks; the best model completes 47% of a 100-task subset.",
+  "primary_tag": "Evaluation & Benchmarks",
+  "tags": [
+   "Evaluation & Benchmarks",
+   "Robotics",
+   "Agents"
+  ],
+  "byline": "Chengyang Li, Bai Xu, Chi Su et al. · MirroS, Peking University, Tsinghua University",
+  "hf": 215,
+  "venue": null
+ },
+ {
   "id": "2026-12-04-n1",
   "date": "2026-12-04",
   "type": "news",

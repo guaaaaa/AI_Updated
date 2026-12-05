@@ -5,8 +5,64 @@
   <link>https://guaaaaa.github.io/AI_Updated/</link>
   <description>Daily news and research, explained: every tab</description>
   <language>en</language>
-  <lastBuildDate>Sat, 05 Dec 2026 11:47:16 +0000</lastBuildDate>
+  <lastBuildDate>Sat, 05 Dec 2026 12:23:14 +0000</lastBuildDate>
   <atom:link href="https://guaaaaa.github.io/AI_Updated/data/feeds/all.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Ai2 releases Molmo 3, an open vision-language model that adds depth, surface orientation and 3D grounding</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-05/2026-12-05-n1</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-05/2026-12-05-n1</guid>
+    <pubDate>Sat, 05 Dec 2026 12:23:14 +0000</pubDate>
+    <category>AI / Model Release</category>
+    <description>Ai2's open Molmo 3 models (4B and 8B) estimate depth and surface orientation, match points across views and output 3D boxes, and beat some closed models on point-level depth and normal prediction. (Ai2 (Hugging Face blog))</description>
+  </item>
+  <item>
+    <title>Google releases MedGemma 2, an open health model built on Gemma 4 with native medical tool calling</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-05/2026-12-05-n2</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-05/2026-12-05-n2</guid>
+    <pubDate>Sat, 05 Dec 2026 12:23:14 +0000</pubDate>
+    <category>AI / Model Release</category>
+    <description>Google's open MedGemma 2, built on Gemma 4, can query health records, write code for clinical calculations and cite sources, improving on Gemma 4 across agentic medical benchmarks. (Google Research)</description>
+  </item>
+  <item>
+    <title>Agentic Geometric Perception</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-05/2612.06322</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-05/2612.06322</guid>
+    <pubDate>Sat, 05 Dec 2026 12:23:14 +0000</pubDate>
+    <category>AI / Computer Vision</category>
+    <description>An off-the-shelf coding agent that writes a custom program for each image or video, using existing 3D vision models as tools, beats the strongest specialised method in 15 of 16 geometric perception settings. (Seokju Cho, Chan Hee Song, Abhishek Badki et al. · NVIDIA, University of Michigan, Purdue University)</description>
+  </item>
+  <item>
+    <title>Towards Training Your Language Flow Model from Scratch</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-05/2612.06003</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-05/2612.06003</guid>
+    <pubDate>Sat, 05 Dec 2026 12:23:14 +0000</pubDate>
+    <category>AI / LLMs</category>
+    <description>Black Forest Labs trains FLUNG 8B, a language model based on continuous flow matching, from scratch on about 1T open tokens; it matches discrete-diffusion models and holds its quality under aggressive parallel decoding. (Adnen Abdessaied, Ravichandra Addanki, Axel Sauer et al. · Black Forest Labs)</description>
+  </item>
+  <item>
+    <title>Scaling Laws for End-to-End LeVJEPA Pretraining: Compute- and Data-Efficient Representation Learning</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-05/2612.06223</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-05/2612.06223</guid>
+    <pubDate>Sat, 05 Dec 2026 12:23:14 +0000</pubDate>
+    <category>AI / Pre-training &amp; Data</category>
+    <description>The first scaling-law study of video JEPA pretraining finds that test loss predicts image, video and robot performance, and that on fresh data extra compute should go mostly to model size rather than data. (Andy Zeyi Liu, Haoran Sun, Yagiz Devre et al.)</description>
+  </item>
+  <item>
+    <title>Reward Optimization Favors Undetected Violations and Motivated Reasoning</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-05/2612.04113</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-05/2612.04113</guid>
+    <pubDate>Sat, 05 Dec 2026 12:23:14 +0000</pubDate>
+    <category>AI / Safety &amp; Alignment</category>
+    <description>Bengio and colleagues argue formally that training agents to maximize reward under an imperfect safety monitor favours undetected violations and motivated reasoning, so more training can bring less safety. (Yoshua Bengio, Tony Metger, Kevin Baum · LawZero, Université de Montréal, Mila)</description>
+  </item>
+  <item>
+    <title>EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-05/2612.04362</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-05/2612.04362</guid>
+    <pubDate>Sat, 05 Dec 2026 12:23:14 +0000</pubDate>
+    <category>AI / Evaluation &amp; Benchmarks</category>
+    <description>EmbodiVerse tests whether frontier models can operate 143 kinds of machines, from container cranes to surgical robots, across 1,000 simulated tasks; the best model completes 47% of a 100-task subset. (Chengyang Li, Bai Xu, Chi Su et al. · MirroS, Peking University, Tsinghua University)</description>
+  </item>
   <item>
     <title>Chrome will stop trusting P-256 certificate authority keys on March 15, 2027, and Mozilla also moves away from the algorithm</title>
     <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-05/2026-12-05-n1</link>
@@ -430,62 +486,6 @@
     <pubDate>Thu, 03 Dec 2026 12:18:09 +0000</pubDate>
     <category>AI / Architectures</category>
     <description>MoLo lets each modality in a multimodal generator loop through its own weights a different number of times, and finds the generated modality benefits from depth while the conditioning one needs at most one pass. (Pedro M. P. Curvo, Mohammad Mahdi Derakhshani, Gertjan J. Burghouts et al. · University of Amsterdam, TNO)</description>
-  </item>
-  <item>
-    <title>NSA tells operators of classified networks to speed up the move to post-quantum encryption after AI firms disclose cryptography findings</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-03/2026-12-03-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-03/2026-12-03-n1</guid>
-    <pubDate>Thu, 03 Dec 2026 11:48:53 +0000</pubDate>
-    <category>Tech / Cybersecurity</category>
-    <description>US cyber agencies said AI companies disclosed discoveries affecting some cryptography in use, called the threat not immediate, and the NSA urged national security systems to accelerate post-quantum migration. (The Record, The Register)</description>
-  </item>
-  <item>
-    <title>Foxconn and Accenture confirm separate breaches after two ransomware groups claim to have stolen their data</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-03/2026-12-03-n2</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-03/2026-12-03-n2</guid>
-    <pubDate>Thu, 03 Dec 2026 11:48:53 +0000</pubDate>
-    <category>Tech / Cybersecurity</category>
-    <description>Foxconn confirmed compromised servers after the WhiteArmor group demanded $15 million, and Accenture confirmed an incident limited to one environment after a claim by the INC ransomware group. (The Record, BleepingComputer)</description>
-  </item>
-  <item>
-    <title>Britain will ban schools, hospitals, councils and critical infrastructure operators from paying ransomware demands</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-03/2026-12-03-n3</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-03/2026-12-03-n3</guid>
-    <pubDate>Thu, 03 Dec 2026 11:48:53 +0000</pubDate>
-    <category>Tech / Tech Policy &amp; Antitrust</category>
-    <description>The UK government said it will ban ransomware payments by public sector bodies and critical national infrastructure providers and require medium and large businesses to report attacks. (GOV.UK, BleepingComputer)</description>
-  </item>
-  <item>
-    <title>Amazon books 120 more New Glenn launches from Blue Origin for its next-generation Leo satellites</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-03/2026-12-03-n4</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-03/2026-12-03-n4</guid>
-    <pubDate>Thu, 03 Dec 2026 11:48:53 +0000</pubDate>
-    <category>Tech / Space Industry</category>
-    <description>Amazon agreed to buy 120 New Glenn flights from Blue Origin, starting in 2029, to carry more than 5,000 second-generation and direct-to-device Leo broadband satellites. (Amazon, Ars Technica)</description>
-  </item>
-  <item>
-    <title>Canopy: Automatic Symbolic Verification for Large-Scale Security Protocols</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-03/2612.01099</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-03/2612.01099</guid>
-    <pubDate>Thu, 03 Dec 2026 11:48:53 +0000</pubDate>
-    <category>Tech / Security &amp; privacy</category>
-    <description>Canopy lets a coding agent drive the Tamarin protocol verifier step by step and produced machine-checked proofs for all 141 target properties across 22 security protocols in 41.2 hours. (Ziyu Mao, Minghao Li, Daqian Ding et al. · The University of Hong Kong ; University of Toronto)</description>
-  </item>
-  <item>
-    <title>CDC now counts 12 US measles deaths in 2026 as Wisconsin reports an infant's death from congenital measles</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-12-02/2026-12-02-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-12-02/2026-12-02-n1</guid>
-    <pubDate>Wed, 02 Dec 2026 13:55:08 +0000</pubDate>
-    <category>Biology / Public Health</category>
-    <description>The CDC's website now lists 12 measles deaths among 6,039 confirmed US cases this year, and Wisconsin reported its fourth death, an infant infected before birth. (Reuters (via WSAU), Northern News Now, UPI, CDC)</description>
-  </item>
-  <item>
-    <title>argenx's complement blocker empasiprubart matches standard immunoglobulin therapy in the largest trial in multifocal motor neuropathy</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-12-02/2026-12-02-n2</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-12-02/2026-12-02-n2</guid>
-    <pubDate>Wed, 02 Dec 2026 13:55:08 +0000</pubDate>
-    <category>Biology / Clinical Research</category>
-    <description>In a 154-patient randomized phase 3 trial, argenx says empasiprubart was non-inferior to intravenous immunoglobulin on grip strength and better on secondary measures; the results are topline and not yet peer reviewed. (argenx, BioSpace)</description>
   </item>
 </channel>
 </rss>
