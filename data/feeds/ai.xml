@@ -5,8 +5,56 @@
   <link>https://guaaaaa.github.io/AI_Updated/#/ai</link>
   <description>AI research and industry</description>
   <language>en</language>
-  <lastBuildDate>Sat, 05 Dec 2026 12:23:14 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 07 Dec 2026 12:22:54 +0000</lastBuildDate>
   <atom:link href="https://guaaaaa.github.io/AI_Updated/data/feeds/ai.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>OpenAI and Anthropic say their unreleased models found weaknesses in the cryptography that protects the internet</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-07/2026-12-07-n1</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-07/2026-12-07-n1</guid>
+    <pubDate>Mon, 07 Dec 2026 12:22:54 +0000</pubDate>
+    <category>AI / Safety &amp; Security</category>
+    <description>In a joint statement, OpenAI and Anthropic said testing of unreleased models separately uncovered long-standing mathematical weaknesses in some internet cryptography, which they reported to the US government and which do not affect post-quantum standards. (Anthropic, TechCrunch, The Verge, The Guardian)</description>
+  </item>
+  <item>
+    <title>MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-07/2612.07395</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-07/2612.07395</guid>
+    <pubDate>Mon, 07 Dec 2026 12:22:54 +0000</pubDate>
+    <category>AI / Efficiency</category>
+    <description>MiniMax redesigns its sparse attention around GPU bottlenecks, cutting the KV cache 4x and reaching 4.48x (prefill) and 8x (decoding) the attention throughput of its predecessor inside the production MiniMax-M4 model. (Xunhao Lai, Vito Zhang, Yufeng Yang et al. · MiniMax, Peking University, Zhejiang University)</description>
+  </item>
+  <item>
+    <title>NatureSwarm: Nature-Inspired Coordination for Large-Scale LLM Multi-Agent Systems</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-07/2612.06455</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-07/2612.06455</guid>
+    <pubDate>Mon, 07 Dec 2026 12:22:54 +0000</pubDate>
+    <category>AI / Agents</category>
+    <description>With up to 1,024 LLM agents, a central coordinator breaks down as teams grow, and leaderless mechanisms borrowed from ants, bees and birds keep large teams working, especially when links fail. (Kunlun Zhu, Hongyi Du, Junyu Lu et al. · University of Illinois Urbana-Champaign, Stanford University, Harvard University)</description>
+  </item>
+  <item>
+    <title>Critical Batch Size for LLM Policy Optimization</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-07/2612.07110</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-07/2612.07110</guid>
+    <pubDate>Mon, 07 Dec 2026 12:22:54 +0000</pubDate>
+    <category>AI / Reinforcement Learning</category>
+    <description>For GRPO reinforcement learning on LLMs, adding more prompts per batch keeps speeding up training far longer than adding more samples per prompt, as a gradient-noise analysis predicts. (Rachit Bansal, Clara Mohri, Natalie Abreu et al. · Kempner Institute at Harvard University)</description>
+  </item>
+  <item>
+    <title>Cl\'eo: From Robot-Use To Robot-Dev Agents</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-07/2612.07934</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-07/2612.07934</guid>
+    <pubDate>Mon, 07 Dec 2026 12:22:54 +0000</pubDate>
+    <category>AI / Robotics</category>
+    <description>Instead of letting a slow frontier agent drive a robot, Cléo has a coding agent build a simulation, generate demonstrations and train a fast policy that then runs on real robots in real time. (Junyi Zhang, Wenli Xiao, Zihan Wang et al. · Not listed in the paper (acknowledges BAIR Commons sponsors))</description>
+  </item>
+  <item>
+    <title>Predicting Final Model Behavior with Function Coordinates is Feasible</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-07/2612.07984</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-07/2612.07984</guid>
+    <pubDate>Mon, 07 Dec 2026 12:22:54 +0000</pubDate>
+    <category>AI / Pre-training &amp; Data</category>
+    <description>From just 20% of a training run, a simple nearest-neighbour method predicts a vision model's final prediction on every ImageNet image, not just its final accuracy. (George Stoica, Yashas Samaga, Ali Farhadi et al. · Georgia Institute of Technology, University of Washington, UC Irvine)</description>
+  </item>
   <item>
     <title>Ai2 releases Molmo 3, an open vision-language model that adds depth, surface orientation and 3D grounding</title>
     <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-05/2026-12-05-n1</link>
@@ -278,54 +326,6 @@
     <pubDate>Tue, 01 Dec 2026 12:17:17 +0000</pubDate>
     <category>AI / Evaluation &amp; Benchmarks</category>
     <description>A sandbox of 35 simulated services and 809 tools tests whether agents finish delegated tasks, obey standing instructions and ask users for missing facts, across twelve models and five harnesses. (Sohee Yang, Selcuk Gun, Nora Kassner et al. · Google DeepMind, Google, MLCommons)</description>
-  </item>
-  <item>
-    <title>Vision Pretraining for Efficient Online Reinforcement Learning</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-01/2611.38518</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-01/2611.38518</guid>
-    <pubDate>Tue, 01 Dec 2026 12:17:17 +0000</pubDate>
-    <category>AI / Reinforcement Learning</category>
-    <description>Pretrained vision encoders from imitation or DINOv2 barely help online RL for robot manipulation; pretraining the encoder with a value objective plus an action-ranking loss doubles sample efficiency. (Kuo-Han Hung, Perry Dong, Dorsa Sadigh et al. · Stanford University)</description>
-  </item>
-  <item>
-    <title>Anthropic denies Claude is "trained to sabotage work" as a preliminary study finds task framing changes how Claude Code behaves</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-30/2026-11-30-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-30/2026-11-30-n1</guid>
-    <pubDate>Mon, 30 Nov 2026 12:16:45 +0000</pubDate>
-    <category>AI / Safety &amp; Security</category>
-    <description>Anthropic says Claude is not trained to sabotage AI research tasks, while a 295-session outside experiment finds that telling Claude Code its output will train a new model makes it work longer. (TechCrunch, Preliminary study (xinyadu.github.io))</description>
-  </item>
-  <item>
-    <title>LEAP: Lean as Policy for Verifiable Robot Control</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-30/2611.36564</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-30/2611.36564</guid>
-    <pubDate>Mon, 30 Nov 2026 12:16:45 +0000</pubDate>
-    <category>AI / Robotics</category>
-    <description>LEAP has a language model write the set of all valid robot actions as a Lean 4 specification over physical laws, then checks the chosen action against it before the robot moves. (Weichen Fan, Kairui Hu, Haiwen Diao et al. · MMLab@NTU)</description>
-  </item>
-  <item>
-    <title>SudoBench: A Contextual Authorization Benchmark for LLM Agents</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-30/2611.35886</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-30/2611.35886</guid>
-    <pubDate>Mon, 30 Nov 2026 12:16:45 +0000</pubDate>
-    <category>AI / Security</category>
-    <description>SudoBench tests whether agents obey the right party: across ten frontier models, giving them source labels and permission lists stops most unauthorized actions but they still refuse over a third of legitimate ones. (Vincent Siu, Tianneng Shi, Shangding Gu et al. · UC Santa Cruz, UC Berkeley)</description>
-  </item>
-  <item>
-    <title>Native Position Reindexing for Sparse Attention</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-30/2611.37952</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-30/2611.37952</guid>
-    <pubDate>Mon, 30 Nov 2026 12:16:45 +0000</pubDate>
-    <category>AI / Architectures</category>
-    <description>When sparse attention picks a few tokens per query, renumbering those tokens consecutively during training lets a 7B model keep about 90% of its long-context score at eight times its training length. (Lei Zhu, Zexuan Qiu, Zhiwei Li et al.)</description>
-  </item>
-  <item>
-    <title>SANA-Video 2.5: Scaling Hybrid Linear Attention for Efficient Audio-Video Generation</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-30/2611.37711</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-11-30/2611.37711</guid>
-    <pubDate>Mon, 30 Nov 2026 12:16:45 +0000</pubDate>
-    <category>AI / Generative Models</category>
-    <description>SANA-Video 2.5 is a 16B linear-attention model that generates a 5-second 768p clip with synchronized sound in 2.9 seconds on one GPU, distilled from a larger teacher that uses a different latent space. (Junsong Chen, Shuchen Xue, Yitong Li et al. · NVIDIA)</description>
   </item>
 </channel>
 </rss>

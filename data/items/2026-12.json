@@ -1,5 +1,90 @@
 [
  {
+  "id": "2026-12-07-n1",
+  "date": "2026-12-07",
+  "type": "news",
+  "title": "OpenAI and Anthropic say their unreleased models found weaknesses in the cryptography that protects the internet",
+  "tldr": "In a joint statement, OpenAI and Anthropic said testing of unreleased models separately uncovered long-standing mathematical weaknesses in some internet cryptography, which they reported to the US government and which do not affect post-quantum standards.",
+  "category": "Safety & Security",
+  "byline": "Anthropic, TechCrunch, The Verge"
+ },
+ {
+  "id": "2612.07395",
+  "date": "2026-12-07",
+  "type": "paper",
+  "title": "MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale",
+  "tldr": "MiniMax redesigns its sparse attention around GPU bottlenecks, cutting the KV cache 4x and reaching 4.48x (prefill) and 8x (decoding) the attention throughput of its predecessor inside the production MiniMax-M4 model.",
+  "primary_tag": "Efficiency",
+  "tags": [
+   "Efficiency",
+   "Architectures"
+  ],
+  "byline": "Xunhao Lai, Vito Zhang, Yufeng Yang et al. · MiniMax, Peking University, Zhejiang University",
+  "hf": 40,
+  "venue": null
+ },
+ {
+  "id": "2612.06455",
+  "date": "2026-12-07",
+  "type": "paper",
+  "title": "NatureSwarm: Nature-Inspired Coordination for Large-Scale LLM Multi-Agent Systems",
+  "tldr": "With up to 1,024 LLM agents, a central coordinator breaks down as teams grow, and leaderless mechanisms borrowed from ants, bees and birds keep large teams working, especially when links fail.",
+  "primary_tag": "Agents",
+  "tags": [
+   "Agents",
+   "Evaluation & Benchmarks"
+  ],
+  "byline": "Kunlun Zhu, Hongyi Du, Junyu Lu et al. · University of Illinois Urbana-Champaign, Stanford University, Harvard University",
+  "hf": 11,
+  "venue": null
+ },
+ {
+  "id": "2612.07110",
+  "date": "2026-12-07",
+  "type": "paper",
+  "title": "Critical Batch Size for LLM Policy Optimization",
+  "tldr": "For GRPO reinforcement learning on LLMs, adding more prompts per batch keeps speeding up training far longer than adding more samples per prompt, as a gradient-noise analysis predicts.",
+  "primary_tag": "Reinforcement Learning",
+  "tags": [
+   "Reinforcement Learning",
+   "Post-training",
+   "Optimization"
+  ],
+  "byline": "Rachit Bansal, Clara Mohri, Natalie Abreu et al. · Kempner Institute at Harvard University",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.07934",
+  "date": "2026-12-07",
+  "type": "paper",
+  "title": "Cl\\'eo: From Robot-Use To Robot-Dev Agents",
+  "tldr": "Instead of letting a slow frontier agent drive a robot, Cléo has a coding agent build a simulation, generate demonstrations and train a fast policy that then runs on real robots in real time.",
+  "primary_tag": "Robotics",
+  "tags": [
+   "Robotics",
+   "Agents"
+  ],
+  "byline": "Junyi Zhang, Wenli Xiao, Zihan Wang et al. · Not listed in the paper (acknowledges BAIR Commons sponsors)",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.07984",
+  "date": "2026-12-07",
+  "type": "paper",
+  "title": "Predicting Final Model Behavior with Function Coordinates is Feasible",
+  "tldr": "From just 20% of a training run, a simple nearest-neighbour method predicts a vision model's final prediction on every ImageNet image, not just its final accuracy.",
+  "primary_tag": "Pre-training & Data",
+  "tags": [
+   "Pre-training & Data",
+   "Evaluation & Benchmarks"
+  ],
+  "byline": "George Stoica, Yashas Samaga, Ali Farhadi et al. · Georgia Institute of Technology, University of Washington, UC Irvine",
+  "hf": null,
+  "venue": null
+ },
+ {
   "id": "2026-12-05-n1",
   "date": "2026-12-05",
   "type": "news",

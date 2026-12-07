@@ -1,0 +1,380 @@
+{
+ "date": "2026-12-07",
+ "edition": "weekday",
+ "generated_at": "2026-12-07T12:22:54+00:00",
+ "summary": "OpenAI and Anthropic say their unreleased models found weaknesses in internet cryptography; papers on hardware-aware sparse attention, leaderless LLM swarms, batch scaling for GRPO, agents that build robot policies, and forecasting a model's final predictions early in training.",
+ "news": [
+  {
+   "id": "2026-12-07-n1",
+   "story_key": "openai-anthropic-joint-statement-cryptography-weaknesses",
+   "title": "OpenAI and Anthropic say their unreleased models found weaknesses in the cryptography that protects the internet",
+   "category": "Safety & Security",
+   "published": "2026-12-05T04:00:00-05:00",
+   "tldr": "In a joint statement, OpenAI and Anthropic said testing of unreleased models separately uncovered long-standing mathematical weaknesses in some internet cryptography, which they reported to the US government and which do not affect post-quantum standards.",
+   "why_selected": "The first time frontier labs have said their own models found weaknesses in widely used cryptography, explaining the government warning that rattled markets this week.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "On December 2 the US National Security Agency (NSA) and other security agencies issued a statement citing recent AI advances that \"do not present an immediate and widespread threat\" to existing cryptography, while urging industry and government to upgrade quickly to post-quantum cryptography. Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle then backed that guidance. Who had found what was not said, and bitcoin fell to its lowest level in two years."
+    },
+    {
+     "heading": "What happened",
+     "body": "On December 5 OpenAI and Anthropic published a joint statement saying that, in recent months, researchers at each company, while testing unreleased models, separately found weaknesses in some of the cryptography that protects the internet. The weaknesses lie in the underlying mathematics and have always existed; they do not affect the post-quantum standards of the US National Institute of Standards and Technology (NIST) and, the companies say, are not an immediate threat to the public. Both reported the findings to the US government, which referred to them in its December 2 announcement. The companies are moving their own migration to post-quantum cryptography forward from several years out to the first half of 2027, have restricted access to the findings, will not publish their methods or discovery timelines, and are adding safeguards so their models do not help develop new attacks on widely used cryptography."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "This is a concrete case of AI models producing a security-relevant discovery in mathematics, not only in software bugs. It also turns post-quantum migration, until now a slow project hedged against future quantum computers, into a near-term deadline for anyone running public-key cryptography. The labs argue that testing models for such capabilities before release gives defenders time, and cite cryptographer Shafi Goldwasser's view that slowing legitimate research will not stop adversaries. Critics such as sociologist Zeynep Tufekci called the panic overblown but asked for accountability, standards, monitoring and liability. The NSA has also warned that attackers may already be collecting encrypted data to decrypt later."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Which algorithms and key sizes are affected remains undisclosed. Watch for guidance naming them, for vendors' migration timelines, and for whether governments restrict AI-assisted cryptography research."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Anthropic",
+     "url": "https://www.anthropic.com/news/joint-statement-cryptography"
+    },
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/"
+    },
+    {
+     "name": "The Verge",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography"
+    },
+    {
+     "name": "The Guardian",
+     "url": "https://www.theguardian.com/technology/2026/dec/04/openai-missing-revenue-targets-tech-sell-off"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "2612.07395",
+   "title": "MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale",
+   "authors": [
+    "Xunhao Lai",
+    "Vito Zhang",
+    "Yufeng Yang",
+    "Weiqi Xu",
+    "Xiaoyu He",
+    "Xiaolong Li",
+    "Yanxi Wu",
+    "Haichao Zhu",
+    "Qingliang Zhang",
+    "Da Chen",
+    "Zihang Ma",
+    "Xingyi Han",
+    "Yulong Ao",
+    "Songquan Zhu",
+    "Jinkai Hu",
+    "Zhaowu Pan",
+    "Zekun Li",
+    "Jiayao Li",
+    "Ziyao Ren",
+    "Simin Xiong",
+    "Jingkai Zhou",
+    "Haohai Sun",
+    "Pengyu Zhao"
+   ],
+   "affiliations": [
+    "MiniMax",
+    "Peking University",
+    "Zhejiang University",
+    "Tsinghua University"
+   ],
+   "announced": "2026-12-06T20:00:00-05:00",
+   "primary_tag": "Efficiency",
+   "tags": [
+    "Efficiency",
+    "Architectures"
+   ],
+   "tldr": "MiniMax redesigns its sparse attention around GPU bottlenecks, cutting the KV cache 4x and reaching 4.48x (prefill) and 8x (decoding) the attention throughput of its predecessor inside the production MiniMax-M4 model.",
+   "why_selected": "A rare frontier-scale, production-deployed account of why sparse attention often fails to deliver real speedups and how to fix it, with HF and alphaXiv attention.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Long-horizon agents push language-model contexts to hundreds of thousands or millions of tokens, so attention dominates training and serving cost. Sparse attention lets each query read only a chosen subset of past tokens, but fewer theoretical operations do not automatically make models faster on real GPUs."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "MiniMax's earlier design, MSA, had a cheap \"index branch\" pick 128-token key-value (KV) blocks per head group and a \"main branch\" run exact attention on them. Its small query groups gave poor data reuse, forcing coarse blocks; softmax exponentials, computed on slow special-function units, became a bottleneck in low precision; and the indexer scanned the whole history on every layer."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Treat the GPU as the design constraint. Think of a delivery van: it only pays off if each trip carries a full load. MSA2 lets all 128 query heads share a single cached key-value vector (multi-query attention with wide heads), so every block fetched from memory is reused by many heads. This raises arithmetic intensity, permits fine 16-token blocks and shrinks the cache. The indexer drops exponentials entirely, scoring blocks by a simple maximum over multi-head logits using low-precision matrix multiplies, and compresses its keys with a learned softmax pooling. Finally, a 2-layer lookahead lets each layer's indexer read hidden states from two layers earlier, so block selection and loading from host memory happen in the background; the whole KV cache can therefore be offloaded off the GPU during decoding."
+    },
+    {
+     "heading": "Results",
+     "body": "Deployed in every attention layer of MiniMax-M4, MSA2 cuts per-token, per-layer KV cache 4x versus MiniMax-M3 and reaches 4.48x and 8.00x the FP8 sparse-attention TFLOP/s of MSA for prefill and decoding. In small-scale ablations, exponential-free scoring matched exact normalization (MMLU 47.7 vs 47.9) and selected nearly the same blocks (90.4% vs 90.7% score recall)."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "It shows that attention design for long contexts is now a hardware co-design problem. The caveat: quality evidence comes mostly from small ablations, and compressed index keys remain sensitive to where a single retrieval target falls."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.07395",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.07395"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 33,
+    "alphaxiv_hot_days": 1,
+    "hf_upvotes": 40,
+    "org": "MiniMax"
+   }
+  },
+  {
+   "id": "2612.06455",
+   "title": "NatureSwarm: Nature-Inspired Coordination for Large-Scale LLM Multi-Agent Systems",
+   "authors": [
+    "Kunlun Zhu",
+    "Hongyi Du",
+    "Junyu Lu",
+    "Zhenhailong Wang",
+    "Cheng Qian",
+    "Zhongzhu Zhou",
+    "Malavika Venu",
+    "Xiangru Tang",
+    "Xiaomin Li",
+    "Pan Lu",
+    "Shang Zhu",
+    "Jiaxuan You",
+    "James Zou",
+    "Heng Ji",
+    "Gene Robinson"
+   ],
+   "affiliations": [
+    "University of Illinois Urbana-Champaign",
+    "Stanford University",
+    "Harvard University",
+    "Google",
+    "Together AI",
+    "The University of Sydney"
+   ],
+   "announced": "2026-12-06T20:00:00-05:00",
+   "primary_tag": "Agents",
+   "tags": [
+    "Agents",
+    "Evaluation & Benchmarks"
+   ],
+   "tldr": "With up to 1,024 LLM agents, a central coordinator breaks down as teams grow, and leaderless mechanisms borrowed from ants, bees and birds keep large teams working, especially when links fail.",
+   "why_selected": "A large, pre-registered study that measures a concrete scaling limit of multi-agent LLM systems and offers a tested alternative, with code released.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Large multi-agent systems built from language models (LLMs) usually rely on one coordinator agent that reads every report and issues every order. Its workload grows with the team and its failure halts everything. How large a team can such a coordinator handle?"
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Most frameworks keep the central coordinator and scale it up with stronger models. Studies of multi-agent failures catalogue what goes wrong from traces, but do not say which failure grows with team size or how fast."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Animal groups coordinate without a boss. Birds watch a few neighbours, honeybee scouts only promote nest sites they have inspected, ants mark finished work with fading trails, and social insects split labour by response thresholds (each individual takes a task once its stimulus crosses a personal level). The authors build three test beds (animal collective decisions, a wildfire drone rescue and an epidemic response) and compare a coordinator with designs using one such mechanism each, and with NatureSwarm, which chooses mechanisms per task and follows a coordinator only while it answers promptly. In NatureSwarm each agent picks only its own next action from a local record, for example where neighbours have searched, which fades after 10 time steps. Control experiments show why coordinators fail: a smaller model must assign every drone across all districts in one reply and loses track of what it already assigned."
+    },
+    {
+     "heading": "Results",
+     "body": "With 128 drones, coordinators run by smaller models saved 41% of victims versus 79% for response-threshold drones. A span-of-control law fitted on small teams predicted the decline for six of seven models. With 1,024 drones, NatureSwarm on a smaller model came close to a frontier model's (Gemini 4 Argon) coordinator at under a third of the cost, and when radios or the base failed it rescued 9.9 to 46.9 points more victims than the strongest central designs."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Builders of agent swarms get a measured limit and a cheaper alternative. Caveat: all tests are simulations, and stronger models push the coordinator's limit further out."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.06455",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.06455",
+    "code": "https://github.com/NatureSwarm/NatureSwarm"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 32,
+    "alphaxiv_hot_days": 1,
+    "hf_upvotes": 11,
+    "notable_authors": [
+     "James Zou"
+    ],
+    "org": "University of Illinois at Urbana-Champaign"
+   }
+  },
+  {
+   "id": "2612.07110",
+   "title": "Critical Batch Size for LLM Policy Optimization",
+   "authors": [
+    "Rachit Bansal",
+    "Clara Mohri",
+    "Natalie Abreu",
+    "David Alvarez-Melis",
+    "Sham Kakade"
+   ],
+   "affiliations": [
+    "Kempner Institute at Harvard University"
+   ],
+   "announced": "2026-12-06T20:00:00-05:00",
+   "primary_tag": "Reinforcement Learning",
+   "tags": [
+    "Reinforcement Learning",
+    "Post-training",
+    "Optimization"
+   ],
+   "tldr": "For GRPO reinforcement learning on LLMs, adding more prompts per batch keeps speeding up training far longer than adding more samples per prompt, as a gradient-noise analysis predicts.",
+   "why_selected": "Gives practitioners a principled rule for spending parallel compute in RL post-training, a question every lab running GRPO at scale faces.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Policy optimization is now the main way to post-train language models, and it is expensive. Labs want to use more GPUs in parallel to finish faster, but past some batch size, bigger batches stop cutting the number of training steps and simply waste compute. Where is that point for reinforcement learning (RL) on language models?"
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "The critical batch size (CBS), the limit below which doubling the batch roughly halves the steps needed, is well studied for pretraining. In GRPO (group relative policy optimization), though, a batch has two dimensions, the number of prompts and the number of sampled answers (rollouts) per prompt, and practitioners choose between them by habit."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Split the gradient noise into two parts: noise between prompts (different questions pull the model in different directions) and noise within a prompt (different answers to the same question). Think of polling: interviewing more people per town reduces sampling error about that town, but only sampling more towns tells you about the country. More rollouts shrink only within-prompt noise; more prompts shrink both. The authors formalize this with a noise-scale model and show that doubling prompts allows an optimal step size at least as large as doubling rollouts."
+    },
+    {
+     "heading": "Results",
+     "body": "Training Qwen2.5-Math-1.5B-Instruct on DAPO and targeting 50% accuracy on AIME 1983–2024, the fitted CBS was about 3,600 prompts at 16 rollouts each (about 58K sequences per step), but only about 60 rollouts per prompt at 128 prompts (about 7.7K sequences). At a fixed 16,384 sequences, 1,024 prompts x 16 rollouts reached the target in 21 steps versus 62 for 128 x 128. The CBS grew from about 2.1K to 8.2K prompts as the target rose from 35% to 62%."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "It gives a simple rule: scale prompts, not rollouts. Caveat: one small model and one task, and the theory assumes plain SGD steps rather than AdamW."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.07110",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.07110"
+   },
+   "signals": {
+    "notable_authors": [
+     "Sham Kakade"
+    ]
+   }
+  },
+  {
+   "id": "2612.07934",
+   "title": "Cl\\'eo: From Robot-Use To Robot-Dev Agents",
+   "authors": [
+    "Junyi Zhang",
+    "Wenli Xiao",
+    "Zihan Wang",
+    "Jiaxin Ge",
+    "Chuyao Fu",
+    "Haozhe Jiang",
+    "Ken Zheng",
+    "Shaofeng Yin",
+    "Xiuyu Li",
+    "Pieter Abbeel",
+    "Guanya Shi",
+    "Trevor Darrell",
+    "Angjoo Kanazawa",
+    "Haiwen Feng"
+   ],
+   "affiliations": [
+    "Not listed in the paper (acknowledges BAIR Commons sponsors)"
+   ],
+   "announced": "2026-12-06T20:00:00-05:00",
+   "primary_tag": "Robotics",
+   "tags": [
+    "Robotics",
+    "Agents"
+   ],
+   "tldr": "Instead of letting a slow frontier agent drive a robot, Cléo has a coding agent build a simulation, generate demonstrations and train a fast policy that then runs on real robots in real time.",
+   "why_selected": "A new framing of how frontier agents reach the physical world, demonstrated on agile real-robot tasks with notable authors (Abbeel, Darrell, Kanazawa).",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Robots need fast, high-frequency control to react to the world. Agents built on frontier language models can reason about new tasks, but their deliberation is slow, so a robot they operate directly has to pause whenever the agent thinks."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "\"Robot-use\" agents put the frontier model in the control loop: it issues gripper poses or writes control programs (code as policy) that run between agent calls. Execution still stalls when the plan needs revising, and fast, forceful or precise skills remain out of reach."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Move the agent from operator to developer. A \"robot-dev\" agent does what a robotics engineer would: from a single observation it rebuilds the real scene in simulation, writes controllers or runs reinforcement learning there to produce successful demonstrations with zero task-specific human demos, trains a student policy on them, deploys it, and then iterates. In simulation the agent can read privileged state, pause, inspect failures and run many trials, so it succeeds far more often than on hardware. When real rollouts fail, the teacher takes over from those states in simulation to make corrective data, and the simulation is adjusted (for example widening the range of cup positions). The agent reasons during development; the robot runs a fast policy at deployment."
+    },
+    {
+     "heading": "Results",
+     "body": "With privileged simulator state, GPT-6 Astra's pickup success in simulation rose from 65.7% to 100%. The deployed post-trained pi-0.5 policy takes about 45 ms per inference, with a separate decision model choosing skills at about 140 ms. Demos include air hockey, ball juggling, pin insertion, writing on a whiteboard and a six-arm cup-stacking task too complex for human teleoperation."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "It suggests a path for frontier agents to scale robot learning without human demonstrations. Caveat: results are mostly demonstrations rather than benchmarked success rates, and policies for deformables like rope and paper may not transfer from simulation."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.07934",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.07934"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 37,
+    "alphaxiv_hot_days": 1,
+    "notable_authors": [
+     "Pieter Abbeel",
+     "Trevor Darrell"
+    ]
+   }
+  },
+  {
+   "id": "2612.07984",
+   "title": "Predicting Final Model Behavior with Function Coordinates is Feasible",
+   "authors": [
+    "George Stoica",
+    "Yashas Samaga",
+    "Ali Farhadi",
+    "Ranjay Krishna",
+    "Judy Hoffman"
+   ],
+   "affiliations": [
+    "Georgia Institute of Technology",
+    "University of Washington",
+    "UC Irvine"
+   ],
+   "announced": "2026-12-06T20:00:00-05:00",
+   "primary_tag": "Pre-training & Data",
+   "tags": [
+    "Pre-training & Data",
+    "Evaluation & Benchmarks"
+   ],
+   "tldr": "From just 20% of a training run, a simple nearest-neighbour method predicts a vision model's final prediction on every ImageNet image, not just its final accuracy.",
+   "why_selected": "Introduces a new forecasting problem with broad payoff for pretraining ablations, tested on over 1,000 complete training runs.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Pretraining ablations cost millions of GPU hours, so researchers want to know early whether a run is worth finishing. Final accuracy alone is a thin summary: two models with equal accuracy can disagree on many individual examples and hide failures on specific classes."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Learning-curve extrapolation and scaling laws forecast scalar metrics such as loss or accuracy. Studies of training dynamics show that models follow structured paths and learn examples in similar orders, but only in hindsight, not as forecasts for a new run."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Represent each checkpoint by its \"function coordinates\": its predicted class distribution on every example of a fixed evaluation set (here, log-probabilities centred per example). This puts any model, whatever its architecture, into the same space. Then forecast by analogy, like predicting tomorrow's weather from past days that looked like today: find completed runs whose coordinates at the same training fraction resemble the new run's, weight them by distance, and add their remaining changes to the new run's current coordinates. The authors call it the delta estimator and stress it is deliberately simple."
+    },
+    {
+     "heading": "Results",
+     "body": "On 1,061 CLIP vision-encoder pretraining runs (over 15,500 checkpoints, 13 ViT configurations, three datasets), probed on ImageNet-1K, observing 20% of a run gave forecasts 0.5 to 0.7 nats (KL divergence) from the final predictions, versus 1.8 to 2.1 for the latest checkpoint; that is as close as the run's own checkpoint at about 70% of training. It also forecast larger architectures from smaller ones, and derived accuracy estimates were within about a point of forecasting accuracy directly."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "It shows that per-example behaviour, including class-level failures, can be forecast early, which could make ablations cheaper. Caveat: one task, ViTs only, and a cosine schedule."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.07984",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.07984",
+    "code": "https://github.com/gstoica27/PredictingModelBehavior"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 92,
+    "alphaxiv_hot_days": 1,
+    "notable_authors": [
+     "Ali Farhadi"
+    ]
+   }
+  }
+ ]
+}

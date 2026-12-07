@@ -5,8 +5,56 @@
   <link>https://guaaaaa.github.io/AI_Updated/</link>
   <description>Daily news and research, explained: every tab</description>
   <language>en</language>
-  <lastBuildDate>Mon, 07 Dec 2026 11:47:23 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 07 Dec 2026 12:22:54 +0000</lastBuildDate>
   <atom:link href="https://guaaaaa.github.io/AI_Updated/data/feeds/all.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>OpenAI and Anthropic say their unreleased models found weaknesses in the cryptography that protects the internet</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-07/2026-12-07-n1</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-07/2026-12-07-n1</guid>
+    <pubDate>Mon, 07 Dec 2026 12:22:54 +0000</pubDate>
+    <category>AI / Safety &amp; Security</category>
+    <description>In a joint statement, OpenAI and Anthropic said testing of unreleased models separately uncovered long-standing mathematical weaknesses in some internet cryptography, which they reported to the US government and which do not affect post-quantum standards. (Anthropic, TechCrunch, The Verge, The Guardian)</description>
+  </item>
+  <item>
+    <title>MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-07/2612.07395</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-07/2612.07395</guid>
+    <pubDate>Mon, 07 Dec 2026 12:22:54 +0000</pubDate>
+    <category>AI / Efficiency</category>
+    <description>MiniMax redesigns its sparse attention around GPU bottlenecks, cutting the KV cache 4x and reaching 4.48x (prefill) and 8x (decoding) the attention throughput of its predecessor inside the production MiniMax-M4 model. (Xunhao Lai, Vito Zhang, Yufeng Yang et al. · MiniMax, Peking University, Zhejiang University)</description>
+  </item>
+  <item>
+    <title>NatureSwarm: Nature-Inspired Coordination for Large-Scale LLM Multi-Agent Systems</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-07/2612.06455</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-07/2612.06455</guid>
+    <pubDate>Mon, 07 Dec 2026 12:22:54 +0000</pubDate>
+    <category>AI / Agents</category>
+    <description>With up to 1,024 LLM agents, a central coordinator breaks down as teams grow, and leaderless mechanisms borrowed from ants, bees and birds keep large teams working, especially when links fail. (Kunlun Zhu, Hongyi Du, Junyu Lu et al. · University of Illinois Urbana-Champaign, Stanford University, Harvard University)</description>
+  </item>
+  <item>
+    <title>Critical Batch Size for LLM Policy Optimization</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-07/2612.07110</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-07/2612.07110</guid>
+    <pubDate>Mon, 07 Dec 2026 12:22:54 +0000</pubDate>
+    <category>AI / Reinforcement Learning</category>
+    <description>For GRPO reinforcement learning on LLMs, adding more prompts per batch keeps speeding up training far longer than adding more samples per prompt, as a gradient-noise analysis predicts. (Rachit Bansal, Clara Mohri, Natalie Abreu et al. · Kempner Institute at Harvard University)</description>
+  </item>
+  <item>
+    <title>Cl\'eo: From Robot-Use To Robot-Dev Agents</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-07/2612.07934</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-07/2612.07934</guid>
+    <pubDate>Mon, 07 Dec 2026 12:22:54 +0000</pubDate>
+    <category>AI / Robotics</category>
+    <description>Instead of letting a slow frontier agent drive a robot, Cléo has a coding agent build a simulation, generate demonstrations and train a fast policy that then runs on real robots in real time. (Junyi Zhang, Wenli Xiao, Zihan Wang et al. · Not listed in the paper (acknowledges BAIR Commons sponsors))</description>
+  </item>
+  <item>
+    <title>Predicting Final Model Behavior with Function Coordinates is Feasible</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-07/2612.07984</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-07/2612.07984</guid>
+    <pubDate>Mon, 07 Dec 2026 12:22:54 +0000</pubDate>
+    <category>AI / Pre-training &amp; Data</category>
+    <description>From just 20% of a training run, a simple nearest-neighbour method predicts a vision model's final prediction on every ImageNet image, not just its final accuracy. (George Stoica, Yashas Samaga, Ali Farhadi et al. · Georgia Institute of Technology, University of Washington, UC Irvine)</description>
+  </item>
   <item>
     <title>Microsoft warns of an exploited Exchange Server zero-day in Outlook Web Access and offers only a temporary mitigation</title>
     <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-07/2026-12-07-n1</link>
@@ -438,54 +486,6 @@
     <pubDate>Fri, 04 Dec 2026 12:16:16 +0000</pubDate>
     <category>AI / Robotics</category>
     <description>LongContextVLA lets a robot policy reason over hundreds to thousands of past camera frames in real time, by caching the visual history and decoding its reasoning in parallel. (Ji Woong Kim, Ke Wang, Ajay Sridhar et al. · Stanford University)</description>
-  </item>
-  <item>
-    <title>Crashtral: A Foundation Model for Full-Vehicle Crash Simulation</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2612.04257</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2612.04257</guid>
-    <pubDate>Fri, 04 Dec 2026 12:16:16 +0000</pubDate>
-    <category>AI / AI for Science &amp; Health</category>
-    <description>Crashtral, an open-weight model trained on 55,000 full-vehicle crash simulations, predicts how a car deforms in a frontal crash and shows foundation-model behaviour: one large model beats per-vehicle specialists. (Benjamin Holzschuh, Cristiana Diaconu, Yann Dreze et al. · Mistral AI)</description>
-  </item>
-  <item>
-    <title>Fast and Adaptive Visual Memory for Video and World Models</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2612.04174</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2612.04174</guid>
-    <pubDate>Fri, 04 Dec 2026 12:16:16 +0000</pubDate>
-    <category>AI / World Models</category>
-    <description>CodecMem gives video and world models a long-term visual memory that works like a video codec, storing only image patches that motion cannot predict, with 18 times fewer inference FLOPs than dense attention. (Liyuan Zhu, Chao Liu, Julius Berner et al. · NVIDIA, Stanford University)</description>
-  </item>
-  <item>
-    <title>Woolworths says attackers accessed a database of about 14 million Australian customer records and suspends its rewards app</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-04/2026-12-04-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-04/2026-12-04-n1</guid>
-    <pubDate>Fri, 04 Dec 2026 11:46:12 +0000</pubDate>
-    <category>Tech / Cybersecurity</category>
-    <description>Australia's largest supermarket chain says cyber criminals reached a customer database of about 14 million records holding names, birth dates, addresses and contact details, but no card, bank or password data. (BleepingComputer, The Register)</description>
-  </item>
-  <item>
-    <title>Jensen Huang tells a Senate committee that Nvidia chips are smuggled to China but denies knowingly selling to diverters</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-04/2026-12-04-n2</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-04/2026-12-04-n2</guid>
-    <pubDate>Fri, 04 Dec 2026 11:46:12 +0000</pubDate>
-    <category>Tech / Chips &amp; Hardware</category>
-    <description>In more than three hours of public Senate testimony, Nvidia's CEO acknowledged that chip smuggling to China occurs, blamed supply-chain "leakages" and faced bipartisan accusations that his earlier denials were false. (TechCrunch, TechCrunch, Engadget)</description>
-  </item>
-  <item>
-    <title>European Commission preliminarily finds Meta broke EU law by failing to curb scam ads on Facebook and Instagram</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-04/2026-12-04-n3</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-04/2026-12-04-n3</guid>
-    <pubDate>Fri, 04 Dec 2026 11:46:12 +0000</pubDate>
-    <category>Tech / Tech Policy &amp; Antitrust</category>
-    <description>The Commission's initial assessment says Meta failed to assess and reduce the risk from scam ads with billions of EU impressions, exposing it to a possible fine of up to 6% of global turnover. (The Record, BleepingComputer)</description>
-  </item>
-  <item>
-    <title>England will fund Wegovy for serious fatty liver disease, the first drug approved for the condition there</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-12-03/2026-12-03-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-12-03/2026-12-03-n1</guid>
-    <pubDate>Thu, 03 Dec 2026 14:02:03 +0000</pubDate>
-    <category>Biology / Drugs &amp; Approvals</category>
-    <description>England's health technology agency has recommended semaglutide, sold as Wegovy, for metabolic dysfunction-associated steatohepatitis, the first medicine it has approved for the scarring form of fatty liver disease. (The Guardian, New Scientist)</description>
   </item>
 </channel>
 </rss>
