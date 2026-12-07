@@ -1,0 +1,183 @@
+{
+ "date": "2026-12-07",
+ "edition": "weekday",
+ "generated_at": "2026-12-07T11:47:23+00:00",
+ "summary": "An exploited Exchange Server zero-day with no patch yet, a cyberattack that halts LG Energy Solution's battery plants worldwide, Principal Financial confirms the attack behind its outage, and a resource estimate for the first useful error-corrected quantum simulations.",
+ "news": [
+  {
+   "id": "2026-12-07-n1",
+   "story_key": "exchange-cve-2026-145693-owa-zero-day",
+   "title": "Microsoft warns of an exploited Exchange Server zero-day in Outlook Web Access and offers only a temporary mitigation",
+   "category": "Cybersecurity",
+   "published": "2026-12-06T12:00:00-05:00",
+   "tldr": "Attackers are exploiting CVE-2026-145693, a flaw rated 9.3 out of 10 in on-premises Exchange Server's web mail; Microsoft has issued an emergency mitigation but no patch yet.",
+   "why_selected": "An actively exploited, unpatched flaw in widely deployed corporate email servers, with older versions left permanently exposed.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Microsoft Exchange Server is the email system many organizations run on their own hardware, and Outlook Web Access (OWA) is its browser-based mail client. Exchange has long been a favoured target: over the last five years the US Cybersecurity and Infrastructure Security Agency (CISA) has flagged 20 Exchange vulnerabilities as actively exploited, 14 of which were also used by ransomware gangs."
+    },
+    {
+     "heading": "What happened",
+     "body": "On Sunday Microsoft warned that attackers are exploiting CVE-2026-145693, a flaw with a severity score of 9.3 out of 10. It is a cross-site scripting bug: a specially crafted email, opened in OWA under certain conditions, can run attacker-supplied JavaScript in the reader's browser, without the attacker needing to log in. All on-premises Exchange Server Subscription Edition (SE) deployments are affected. Exchange 2016 and 2019 are also vulnerable but are out of support, and Microsoft says they should be considered permanently vulnerable. Exchange Online, the cloud service, is not affected. Microsoft credited Gregory Lesnewich of Proofpoint with reporting the issue."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "There is no security update yet. Microsoft is re-enabling the same mitigation it used for CVE-2026-42897, a similar zero-day disclosed in May and patched in June, so servers that still have that mitigation are already covered. The Exchange Emergency Mitigation Service applies it automatically on SE servers running the June 2026 or later updates; others can apply it with Microsoft's on-premises mitigation tool. The workaround has costs: printing calendars from OWA may fail, inline images may not display, published calendars may return errors, and it does not protect sessions in Internet Explorer or Edge in Internet Explorer mode. Shadowserver tracks nearly 5,000 internet-exposed servers still vulnerable to the earlier flaw, 2,148 of them in Europe and 1,553 in North America."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Whether Microsoft ships a permanent patch for Exchange SE soon, and whether CISA adds the flaw to its list of exploited vulnerabilities with a deadline for federal agencies."
+    }
+   ],
+   "sources": [
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/"
+    },
+    {
+     "name": "SecurityWeek",
+     "url": "https://securityweek.com/microsoft-warns-of-exploited-exchange-zero-day"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-07-n2",
+   "story_key": "lg-energy-solution-cyberattack-global-production-halt",
+   "title": "LG Energy Solution halts battery production at its plants worldwide after a cyberattack, then restarts seven of 15",
+   "category": "Cybersecurity",
+   "published": "2026-12-06T22:29:00-05:00",
+   "tldr": "South Korea's largest battery maker took its global network offline after detecting an attack early Sunday, stopping factories that supply Tesla, Hyundai and GM; seven of 15 plants resumed Monday.",
+   "why_selected": "A cyberattack that stopped production across a major supplier of electric-vehicle and grid-storage batteries on several continents.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "LG Energy Solution is South Korea's largest battery maker and one of the world's biggest producers of lithium-ion batteries for electric vehicles, supplying Tesla, Hyundai and General Motors. It also makes energy storage systems, which store electricity for the grid. It has factories in Ochang, South Korea, and in the United States, Canada, China, Indonesia and Poland."
+    },
+    {
+     "heading": "What happened",
+     "body": "In a regulatory filing the company said it detected an \"external cyberattack\" early on Sunday and proactively took systems offline across its global operations, suspending production. The affected facilities accounted for nearly a third of its 23.6 trillion won ($17.9 billion) in revenue last year; the company did not say which sites were hit. Separately, LG CNS, which runs cloud-based computer systems for LG Group affiliates, detected a suspected intrusion into those systems, shut them down and suspended employee access; it did not say whether the two incidents were linked. LG Electronics said it could not confirm whether it was affected and was using local computers instead of cloud-based PCs while checks continued. By Monday morning, seven of the company's 15 production facilities had completed system inspections and resumed production, with the rest to restart in phases after safety checks."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The incident shows how a single intrusion into shared corporate IT can stop physical manufacturing across many countries at once. LG Energy Solution said a data breach was unlikely because it shut systems down immediately, and LG CNS said no leak of personal or customer information had been confirmed. Its shares fell as much as 5.5% on Monday, and South Korea's KOSPI index fell 1.3%. The attacker has not been identified."
+    },
+    {
+     "heading": "What to watch",
+     "body": "When the remaining eight plants restart, whether the company identifies the type of attack and attacker, and whether deliveries to carmakers are delayed."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2026/12/7/south-koreas-lg-battery-plants-hit-by-cyberattack-what-we-know"
+    },
+    {
+     "name": "Associated Press (via KSL)",
+     "url": "https://www.ksl.com/article/51650257/south-korean-battery-maker-lg-energy-solution-halts-global-production-following-a-cyberattack"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-07-n3",
+   "story_key": "principal-financial-cyberattack-systems-offline",
+   "title": "Principal Financial Group says suspicious activity forced it to take all systems offline for several days",
+   "category": "Cybersecurity",
+   "published": "2026-12-06T13:36:00-05:00",
+   "tldr": "The retirement and insurance provider, which serves about 83 million customers, confirms a security incident behind a multi-day outage of its website, app and call centers, and says no customer data was affected.",
+   "why_selected": "A security incident that cut off account access for a very large financial services customer base.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Principal Financial Group provides retirement plans, insurance and investment management to approximately 83 million customers worldwide. For several days its customers had been unable to reach their online accounts, and a notice on its website described an outage affecting multiple systems without saying it was security-related."
+    },
+    {
+     "heading": "What happened",
+     "body": "On Sunday Principal confirmed in a statement to BleepingComputer that it had identified suspicious activity in its technology environment late on December 2. It said it immediately investigated and proactively took all of its systems offline as a protective measure. The outage affected its website, online customer portals, mobile app and call centers. The company updated its website notice to disclose the security incident and apologize. It says it has contained the activity, is continuing to monitor, and that its investigation has found no impact on customer data or accounts. Teams are bringing systems back online, and some customers may still face delays while the company handles the most urgent needs first."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Taking every system offline is a blunt protective step: it trades days of disruption for time to investigate how far an intruder reached. For a firm that manages retirement savings, that disruption falls on people trying to reach their money. Principal has not disclosed what kind of attack it was, how its systems were compromised, or whether any data was taken. The same day, insurer Liberty Mutual said it was investigating a breach at a third-party vendor after hackers emailed customers, though without operational impact."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Whether Principal discloses the attack type or any data theft, and how quickly all services are restored."
+    }
+   ],
+   "sources": [
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/principal-financial-group-cyberattack-forces-systems-offline/"
+    },
+    {
+     "name": "Principal Financial Group",
+     "url": "https://www.principal.com/"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "2611.41716",
+   "title": "Quantum computing at the MegaQuOp scale: lattice surgery resource estimates for a condensed matter application",
+   "authors": [
+    "Christopher Erickson",
+    "Annie Ray",
+    "Aleksei V. Ivanov",
+    "Jonathan Kunjummen",
+    "Andreas Juul Bay-Smidt",
+    "Joonas Majaniemi",
+    "Marius Bothe",
+    "Christoph Sünderhauf",
+    "Marco Radaelli",
+    "Modesto Orozco-Ruiz",
+    "Róbert Izsák",
+    "Erik G. C. P. van Loon",
+    "Ophelia Crawford",
+    "Earl T. Campbell",
+    "Nick S. Blunt"
+   ],
+   "affiliations": [
+    "Riverlane; Niels Bohr Institute",
+    "University of Copenhagen"
+   ],
+   "announced": "2026-11-30T20:00:00-05:00",
+   "primary_tag": "Quantum computing",
+   "tags": [
+    "Quantum computing"
+   ],
+   "tldr": "Riverlane estimates that a useful simulation of magnetic materials needs about 4.5 million error-corrected operations and 43,000 to 77,000 superconducting qubits, a concrete target for the next generation of machines.",
+   "why_selected": "A full end-to-end resource estimate that defines a realistic first useful task for early error-corrected quantum computers.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Quantum computers need error correction, which spreads each reliable \"logical\" qubit across many physical ones, to run long calculations. Today's error-corrected experiments are close to break-even. The question is what the next milestone machine, able to run about a million reliable operations, could usefully compute, and what hardware it would need."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Resource estimates for headline applications are far beyond reach: ab initio chemistry typically needs at least 100 million gates and hundreds or thousands of logical qubits, and breaking RSA-2048 encryption would need error rates suited to a quadrillion operations, far beyond the million-operation regime. Many estimates also count only the hardest gates instead of compiling the full circuit, which misses real overheads such as idle qubits."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The authors pick a task sized for this \"MegaQuOp\" regime: computing magnetic excitation spectra of the Hubbard model, a standard model of interacting electrons, on lattices that interpolate between two two-dimensional geometries called Lieb and kagome. These spectra can be checked against neutron and X-ray scattering experiments, and classical methods struggle when the simulated dynamics become highly entangled. They then compile the whole algorithm, step by step, into operations on the surface code, a leading error-correction scheme for superconducting qubits, including the costly non-Clifford gates produced with a technique called magic state cultivation, and they test a partially fault-tolerant architecture called STAR."
+    },
+    {
+     "heading": "Results",
+     "body": "Useful spectra need circuits with an expected 4.5 million quantum operations. With a physical error rate of one in a thousand, that requires a code distance of 15, about 77,000 physical qubits and an expected 0.55 seconds per run, or 15.3 hours for 100,000 runs. Under more optimistic noise and approximation assumptions it drops to distance 11 and 43,000 physical qubits."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The study gives hardware builders a concrete, scientifically meaningful benchmark for early error-corrected machines, well short of chemistry or code-breaking scale. The caveat is that it is an estimate under assumed noise models, not a run on real hardware."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2611.41716"
+   },
+   "signals": {
+    "venue": "arXiv",
+    "tier": "preprint",
+    "press": 2
+   }
+  }
+ ]
+}
