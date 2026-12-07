@@ -1,0 +1,260 @@
+{
+ "date": "2026-12-07",
+ "edition": "weekday",
+ "generated_at": "2026-12-07T13:21:16+00:00",
+ "summary": "A hair-width cantilever nudged toward a quantum squeezed state, a trapped ion that mimics the Unruh effect without moving, seafloor scars of past Cascadia quakes, plus papers on hot Jupiters, the faintest supernova and a superconductor's hidden phase line.",
+ "news": [
+  {
+   "id": "2026-12-07-n1",
+   "story_key": "mit-cantilever-conditional-squeezing-nature-physics",
+   "title": "MIT-led physicists bring a hair-width cantilever close to a quantum squeezed state just by measuring it",
+   "category": "Physics",
+   "published": "2026-12-07T05:00:08-05:00",
+   "tldr": "Continuous optical measurement squeezed the motion of a 50-nanogram cantilever to within about 7% of the quantum zero-point level, the largest object prepared this close to a quantum squeezed state.",
+   "why_selected": "A peer-reviewed step toward testing whether gravity acts on objects in quantum states.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Everyday objects behave classically, while atoms follow quantum rules. Where the boundary lies is an open question. Seeing quantum behaviour in a larger object requires removing almost all of its thermal jiggling, and even near absolute zero some classical noise remains. One way around this is conditional squeezing: measurements of an object's position are used to reduce the uncertainty in one property, such as displacement, at the cost of more uncertainty in the complementary property, momentum, like squeezing a round balloon into an oblong. Until now the method had brought only nanoscale beads close to a quantum state."
+    },
+    {
+     "heading": "What happened",
+     "body": "In a paper in Nature Physics, a team from MIT, Louisiana State University and the University of Arizona applied the technique to a cantilever, a tiny beam about as long as a human hair is wide. According to the team's preprint, careful tuning of the optical readout and optimal filtering of the measurement record put the 50-nanogram gallium arsenide beam into a squeezed state whose minimum uncertainty was 1.07 times the quantum zero-point level, give or take 0.04. That is about 1,000 times smaller than earlier experiments using the same protocol reached. The authors say they did not fully cross into the quantum squeezed regime, which would require going below 1."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "\"This is the largest object that has been put into a nearly quantum-squeezed state,\" said MIT's Vivishek Sudhir. Squeezed mechanical states can make sensors more precise, and massive objects in quantum states could help test whether gravity itself is quantum, which Sudhir called one of the greatest unsolved problems of quantum physics."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Whether the same measurement-based approach can push this cantilever, or a heavier object, below the zero-point level, and how soon such objects can be used in experiments that probe gravity."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Phys.org (MIT release)",
+     "url": "https://phys.org/news/2026-12-physicists-largest-quantum-state.html"
+    },
+    {
+     "name": "arXiv preprint",
+     "url": "https://arxiv.org/abs/2410.09208"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-07-n2",
+   "story_key": "trapped-ion-timelike-unruh-effect-prl",
+   "title": "A single trapped ion reproduces the time-like Unruh effect, in which a stationary detector sees empty space as warm",
+   "category": "Physics",
+   "published": "2026-12-07T06:00:01-05:00",
+   "tldr": "Physicists in China used one calcium ion to simulate a stationary detector that, by tuning its energy gap over time, responds to vacuum as if it were warm, a relativistic prediction never tested before.",
+   "why_selected": "The first laboratory demonstration of a long-predicted link between relativity, quantum fields and temperature.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "In 1976 the physicist William Unruh predicted that a detector accelerating through empty space should register a warm bath of particles. The effect is tiny: registering a temperature of just 1 kelvin would need an acceleration of about 10^20 metres per second squared, far beyond any technology. In 2011 theorists showed that a related, time-like version should exist. Quantum fields in the region a moment can influence (its future) are linked to those in its past in the same way as the fields behind the standard effect, so a detector that stays still but has its energy adjusted over time in a specific way should also see vacuum as warm."
+    },
+    {
+     "heading": "What happened",
+     "body": "A team led by Yiheng Lin at the University of Science and Technology of China and Zehua Tian at Hangzhou Normal University reported a proof-of-principle test in Physical Review Letters. Two internal energy states of a single calcium ion, held by electric fields, acted as the detector, and one of the ion's back-and-forth vibrations in the trap stood in for the quantum field. The team cooled the vibration close to its lowest energy, playing the role of empty space, then used lasers to change the detector's energy gap steadily before gradually switching off its coupling. Whether the ion glowed under laser light showed whether it had changed state. As the setting that stands in for acceleration rose, the detector became almost as likely to jump up as to drop down, the signature of a higher temperature."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The result gives a controllable tabletop way to study how quantum fields respond in settings, such as extreme acceleration or curved spacetime, that cannot be recreated directly. The measured probabilities did not match ideal predictions exactly; they agreed better with simulations that included experimental noise."
+    },
+    {
+     "heading": "What to watch",
+     "body": "The researchers hope experiments using several vibrations at once can map how the detector's response varies across frequencies."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Phys.org",
+     "url": "https://phys.org/news/2026-12-ion-detector-mimics-unruh-effect.html"
+    },
+    {
+     "name": "arXiv (Physical Review Letters paper)",
+     "url": "https://arxiv.org/abs/2510.24163"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-07-n3",
+   "story_key": "cascadia-seafloor-fault-scarps-usgs-mbari",
+   "title": "Robot seafloor maps show earthquake slip has likely reached the seabed along the Cascadia fault in the past",
+   "category": "Climate & Earth",
+   "published": "2026-12-06T13:00:02-05:00",
+   "tldr": "USGS and MBARI researchers linked deep fault structure to seafloor steps off the US Pacific Northwest, evidence that past great earthquakes moved the seabed and could again.",
+   "why_selected": "Directly relevant to tsunami hazard for Pacific Northwest coastal communities.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "The Cascadia Subduction Zone runs offshore from northern California through Oregon and Washington to British Columbia. There the Juan de Fuca, Gorda and Explorer plates slide beneath the North American Plate along a megathrust, a giant fault that can lock, store stress and then slip suddenly. The geologic record suggests great megathrust earthquakes about every 500 years. Tsunami size depends strongly on whether slip reaches the shallowest part of the fault near the trench, about 3,000 metres down, and lifts or drops the seafloor. That shallow behaviour has been hard to study."
+    },
+    {
+     "heading": "What happened",
+     "body": "In a study in AGU Advances led by USGS geophysicist Janet Watt, researchers from the USGS and the Monterey Bay Aquarium Research Institute combined ship-based seismic imaging, which shows fault structures kilometres below the seabed, with maps from two autonomous underwater vehicles that flew close to the bottom during 2021 and 2023 expeditions and resolved features a metre or less across. They found fault scarps, sharp steps in the seafloor created by sudden fault movement, and distinctive patterns of deformed sediment that may record past earthquakes. The shape of the faults varies along central and southern Cascadia, reflecting changes in deeper structure."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The close link between deep structure and seafloor features suggests earthquake slip has reached the ocean floor before and could do so again, and that different sections may move differently, producing different amounts of seafloor displacement. The USGS calls it the most detailed view to date of how the shallow fault may behave. The work does not predict when the next large earthquake will occur."
+    },
+    {
+     "heading": "What to watch",
+     "body": "The maps are being incorporated into new USGS earthquake ground-motion models, and better displacement estimates should feed tsunami hazard assessments and coastal planning."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Phys.org (MBARI release)",
+     "url": "https://phys.org/news/2026-12-mega-earthquakes-seafloor-pacific-northwest.html"
+    },
+    {
+     "name": "USGS",
+     "url": "https://www.usgs.gov/programs/cmhrp/news/new-clues-seafloor-could-improve-cascadia-earthquake-and-tsunami-forecasts"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "doi-10-1038-s41550-026-03012-3",
+   "title": "Substantial hot Jupiter formation through galactic perturbations of old wide binary stars",
+   "authors": [
+    "Evgeni Grishin",
+    "Jet Winter",
+    "Jaime A. Alvarado-Montes"
+   ],
+   "affiliations": [],
+   "announced": "2026-12-03T00:00:00-05:00",
+   "primary_tag": "Planetary science",
+   "tags": [
+    "Planetary science",
+    "Astrophysics & cosmology"
+   ],
+   "tldr": "Simulations show that the Milky Way's tidal pull on wide binary stars can drive enough late planet migration to explain 26-40% of hot Jupiters and many free-floating giant planets.",
+   "why_selected": "Offers a single mechanism for three puzzles in exoplanet statistics, with a testable prediction.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Hot Jupiters are giant planets that orbit their stars in less than 10 days. Giant planets are thought to form much farther out, so these must have moved inward. Observations suggest many arrived late, and about 40% (plus or minus 15%) appear to have formed after their stars were 2 billion years old. Existing theories struggle to explain how many there are and when they appeared."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "One leading idea is high-eccentricity migration: something stretches a distant giant's orbit until its closest approach skims the star, and tides then shrink the orbit into a tight circle. But current versions of this model account for only 15-30% of hot Jupiters, predict two to three times too many cold Jupiters relative to hot ones, and cannot reproduce the late arrivals."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Evgeni Grishin, Jet Winter and Jaime Alvarado-Montes focus on wide binaries, pairs of stars separated by at least 1,000 times the Earth-Sun distance. At such distances the companion is loosely bound, and the gravitational tide of the whole Galaxy slowly reshapes its orbit, like a gentle hand repeatedly nudging a long pendulum. Over billions of years this can swing the companion close enough to stir up a planet's orbit around the other star and start the high-eccentricity route. Because the galactic nudging is slow, the process naturally favours old systems."
+    },
+    {
+     "heading": "Results",
+     "body": "In their dynamical model, wide binaries perturbed by the galactic tide produce 1.8 times (plus or minus 0.14) more hot Jupiters than isolated binaries, accounting for 26-40% of the observed population under conservative assumptions. The channel is mostly active in systems a billion years or older. About 20% of systems eject their giant planets entirely, which eases the cold-to-hot ratio problem and seeds free-floating giant planets."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The work suggests that a galaxy-scale force reshapes planetary systems long after they form. It is a modelling result: the authors say forthcoming exoplanet and microlensing surveys will test it."
+    }
+   ],
+   "links": {
+    "paper": "https://www.nature.com/articles/s41550-026-03012-3",
+    "doi": "https://doi.org/10.1038/s41550-026-03012-3"
+   },
+   "signals": {
+    "venue": "Nature Astronomy",
+    "tier": "major"
+   }
+  },
+  {
+   "id": "doi-10-1038-s41550-026-03026-x",
+   "title": "A faint progenitor system for the faint Iax supernova 2024vjm",
+   "authors": [
+    "E. A. Zimmerman et al."
+   ],
+   "affiliations": [],
+   "announced": "2026-12-03T00:00:00-05:00",
+   "primary_tag": "Astrophysics & cosmology",
+   "tags": [
+    "Astrophysics & cosmology"
+   ],
+   "tldr": "A deep Euclid image taken before supernova SN 2024vjm exploded shows its source was fainter than any previous candidate, pointing to a white dwarf that only partly blew itself apart.",
+   "why_selected": "Sheds light on the oddest members of the supernova family that astronomers use to measure the universe.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Type Ia supernovae, thermonuclear explosions of white dwarf stars, are prized as standard candles for measuring cosmic distances because they are so uniform. A subclass called type Iax breaks that uniformity: these explosions are weaker and more varied. Why, and what kind of star system produces the faintest of them, has been unclear."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "For one bright type Iax event, SN 2012Z, astronomers found a luminous blue star in images taken before the explosion. That fits deflagration models, in which burning spreads relatively slowly through a white dwarf and the star is not fully destroyed. But those models fail to explain the properties of the faintest type Iax explosions, which raised the possibility of a different origin, possibly even a massive star."
+    },
+    {
+     "heading": "Key idea",
+     "body": "E. A. Zimmerman and colleagues studied SN 2024vjm, possibly the faintest supernova observed to date. The European Space Agency's Euclid space telescope had imaged its location in depth before the explosion. Comparing the pre-explosion picture with the supernova's position works like checking a crime scene photo taken the day before: anything bright enough to have been there would show up, so a blank spot sets a strict upper limit on how luminous the source could have been. The team combined this with spectra and light curves, including JWST and Very Large Telescope data."
+    },
+    {
+     "heading": "Results",
+     "body": "The progenitor system must be fainter than any previous type Iax candidate, and the limits argue strongly against a massive star. The briefing describes the source as a faint, probably binary, white dwarf system. The supernova's slowly expanding ejecta stay denser than those of bright type Iax events, which the authors suggest makes faint ones fade more slowly than bright ones, the opposite of the Phillips relation that holds for normal type Ia supernovae."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "It points to partial white dwarf explosions behind the faintest events. It rests on a single object, so more pre-explosion images are needed."
+    }
+   ],
+   "links": {
+    "paper": "https://doi.org/10.1038/s41550-026-03024-z",
+    "doi": "https://doi.org/10.1038/s41550-026-03026-x"
+   },
+   "signals": {
+    "venue": "Nature Astronomy",
+    "tier": "major"
+   }
+  },
+  {
+   "id": "doi-10-1038-s41567-026-03517-8",
+   "title": "Thermodynamic demonstration of tetracriticality and multicomponent superconductivity in UTe2",
+   "authors": [
+    "S. Kamat et al."
+   ],
+   "affiliations": [],
+   "announced": "2026-12-02T00:00:00-05:00",
+   "primary_tag": "Condensed matter & materials",
+   "tags": [
+    "Condensed matter & materials",
+    "Quantum physics"
+   ],
+   "tldr": "Sound-speed measurements reveal a hidden phase boundary in the superconductor UTe2, resolving a thermodynamic contradiction and showing two superconducting orders coexisting under pressure.",
+   "why_selected": "Settles a long-running puzzle about a leading candidate topological superconductor.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Uranium ditelluride, UTe2, is a candidate topological superconductor. It has several superconducting states that appear under pressure and magnetic field, and how they coexist was unresolved. Worse, earlier data seemed to show two second-order phase boundaries meeting at a single triple point in its pressure-temperature diagram, which thermodynamics forbids."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Earlier work reported two distinct superconducting phases in UTe2 under pressure, while a 2024 study ruled out multicomponent superconductivity, in which more than one superconducting order is present at once, at ambient pressure and zero magnetic field. The forbidden triple point meant either a phase transition had been missed or the superconductivity itself was misunderstood."
+    },
+    {
+     "heading": "Key idea",
+     "body": "S. Kamat and colleagues measured the speed of sound in the crystal. Sound velocity depends on a material's stiffness, which changes at a phase transition, so it acts like a thermometer for hidden reorganisations of electrons that other probes can miss. Mapping this across pressure, temperature and magnetic field lets the researchers trace every phase boundary with thermodynamic rigour."
+    },
+    {
+     "heading": "Results",
+     "body": "They found an additional phase boundary marked by an upward jump in sound velocity, direct thermodynamic evidence for a transition in which superconducting order is lost as the material is cooled. This establishes a tetracritical point, where phase boundaries cross, beyond which the ambient-pressure and pressure-induced superconducting orders combine into a multicomponent state. Strong competition between the two orders drives the loss of order on cooling and locks their phases together, which suppresses superconducting fluctuations."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The authors present the result as the definitive field-pressure-temperature phase diagram of UTe2 and a thermodynamic foundation for multicomponent superconductivity. The work maps the phases; it does not by itself show whether the superconductivity is topological."
+    }
+   ],
+   "links": {
+    "paper": "https://doi.org/10.1038/s41567-026-03504-z",
+    "doi": "https://doi.org/10.1038/s41567-026-03517-8"
+   },
+   "signals": {
+    "venue": "Nature Physics",
+    "tier": "major"
+   }
+  }
+ ]
+}
