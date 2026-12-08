@@ -3,8 +3,22 @@
  "start": "2026-12-07",
  "end": "2026-12-12",
  "complete": false,
- "digests": 1,
+ "digests": 2,
  "papers": [
+  {
+   "id": "2612.11222",
+   "title": "Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds",
+   "hf": 91,
+   "org": "NAVER AI Lab",
+   "featured": null
+  },
+  {
+   "id": "2612.07890",
+   "title": "CodeV: Taming Video Generation via Agentic Coding",
+   "hf": 41,
+   "org": "Tencent",
+   "featured": null
+  },
   {
    "id": "2612.07395",
    "title": "MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale",
@@ -13,53 +27,39 @@
    "featured": "2026-12-07"
   },
   {
-   "id": "2612.07890",
-   "title": "CodeV: Taming Video Generation via Agentic Coding",
-   "hf": 34,
-   "org": "Tencent",
+   "id": "2612.10935",
+   "title": "ManyUp: Multi-View Any Feature Upsampling",
+   "hf": 38,
+   "org": "KAIST AI",
    "featured": null
   },
   {
    "id": "2612.07628",
    "title": "Pok\\'eWorld: Training Video World Models for an Hours-Long Role-Playing Game",
-   "hf": 26,
+   "hf": 34,
    "org": "Seoul National University",
    "featured": null
   },
   {
-   "id": "2612.06392",
-   "title": "VideoPkg: Bringing Code-as-Action to Small Video Agents",
-   "hf": 16,
-   "org": "The University of Hong Kong",
+   "id": "2612.11007",
+   "title": "ReEmbody: Cross-Embodiment Robot Learning via Zero-Shot Data Transfer",
+   "hf": 30,
+   "org": null,
    "featured": null
   },
   {
-   "id": "2612.07271",
-   "title": "MobileWorld-Safety: Benchmarking Safe and Compliant Mobile-Use Agents",
-   "hf": 15,
-   "org": "Qwen",
+   "id": "2612.07585",
+   "title": "UniGaussianGPT: Unified Autoregressive Understanding and Generation of Composable 3D Gaussian Scenes",
+   "hf": 28,
+   "org": "Nanyang Technological University",
    "featured": null
   },
   {
-   "id": "2612.07941",
-   "title": "Denoising Predictive Coding: End-to-End Generative World Models",
-   "hf": 12,
-   "org": "KAIST AI",
-   "featured": null
-  },
-  {
-   "id": "2612.06455",
-   "title": "NatureSwarm: Nature-Inspired Coordination for Large-Scale LLM Multi-Agent Systems",
-   "hf": 11,
-   "org": "University of Illinois at Urbana-Champaign",
-   "featured": "2026-12-07"
-  },
-  {
-   "id": "2612.07087",
-   "title": "Beyond Generative Modeling: Harnessing Visual Latent Dynamics for Action Learning",
-   "hf": 1,
-   "org": "Robbyant Research",
-   "featured": null
+   "id": "2612.08340",
+   "title": "VerticalExploit: Will Agents Exploit to Finish the Job?",
+   "hf": 24,
+   "org": "ACTAVA",
+   "featured": "2026-12-08"
   }
  ],
  "stories": [
@@ -68,10 +68,22 @@
    "outlets": 5,
    "date": "2026-12-05",
    "covered": "2026-12-07-n1"
+  },
+  {
+   "title": "The New York Times Sues SpaceX’s A.I. Unit for Copyright Infringement",
+   "outlets": 4,
+   "date": "2026-12-08",
+   "covered": "2026-12-08-n1"
+  },
+  {
+   "title": "Nvidia, Microsoft, and OpenAI team up to connect AI agents",
+   "outlets": 3,
+   "date": "2026-12-07",
+   "covered": null
   }
  ],
  "featured": {
-  "news": 1,
-  "papers": 5
+  "news": 3,
+  "papers": 10
  }
 }

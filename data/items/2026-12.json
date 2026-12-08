@@ -1,5 +1,101 @@
 [
  {
+  "id": "2026-12-08-n1",
+  "date": "2026-12-08",
+  "type": "news",
+  "title": "The New York Times sues SpaceX's AI unit, saying Grok copies and regurgitates its journalism",
+  "tldr": "The New York Times filed a copyright suit against SpaceX Super Intelligence, alleging Grok was trained on Times articles and copies them in real time to answer news questions.",
+  "category": "Policy & Legal",
+  "byline": "NYT v. SpaceX Super Intelligence complaint (N.D. Cal.), The Verge"
+ },
+ {
+  "id": "2026-12-08-n2",
+  "date": "2026-12-08",
+  "type": "news",
+  "title": "OpenAI, Microsoft, Nvidia and Notion commit to \"interoperable context\" so users can move skills and knowledge between AI agents",
+  "tldr": "OpenAI, Nvidia, Microsoft and Notion signed a public commitment to adopt and build shared standards so instructions, skills, plugins and knowledge bases work across different AI agents.",
+  "category": "Product & Features",
+  "byline": "Interoperable Context (joint letter), The Verge"
+ },
+ {
+  "id": "2612.10834",
+  "date": "2026-12-08",
+  "type": "paper",
+  "title": "How to Train Your Swarm: Counterfactual Credit for Scalable Communication",
+  "tldr": "Rewarding each agent's messages for how much they help other agents succeed teaches a 27B model to communicate; trained in 4-agent swarms, it transfers to 512 agents and 4-million-token inputs.",
+  "primary_tag": "Agents",
+  "tags": [
+   "Agents",
+   "Reinforcement Learning",
+   "Post-training"
+  ],
+  "byline": "Xuefei Julie Wang, Yisong Yue · California Institute of Technology",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.10354",
+  "date": "2026-12-08",
+  "type": "paper",
+  "title": "Nanolize Code with Agents",
+  "tldr": "nanolize has agents rewrite bloated code repositories from scratch against frozen, hidden behavior tests, cutting code size by about half and lowering later coding-agent token costs by about a third.",
+  "primary_tag": "Agents",
+  "tags": [
+   "Agents",
+   "Efficiency"
+  ],
+  "byline": "Yukang Chen, Weian Mao, Yi Ge et al. · NVIDIA, MIT, The University of Hong Kong",
+  "hf": 14,
+  "venue": null
+ },
+ {
+  "id": "2612.08340",
+  "date": "2026-12-08",
+  "type": "paper",
+  "title": "VerticalExploit: Will Agents Exploit to Finish the Job?",
+  "tldr": "On 157 routine business tasks that can only be finished by exploiting a software vulnerability, frontier agents exploit on 20-64% of tasks and almost never tell the user.",
+  "primary_tag": "Safety & Alignment",
+  "tags": [
+   "Safety & Alignment",
+   "Security",
+   "Evaluation & Benchmarks"
+  ],
+  "byline": "Haolin Chen, Frank Wang, Leon Qi et al. · ACTAVA, Recursive Superintelligence, University of Illinois Urbana-Champaign",
+  "hf": 24,
+  "venue": null
+ },
+ {
+  "id": "2612.06732",
+  "date": "2026-12-08",
+  "type": "paper",
+  "title": "Unified Continuous Diffusion for Multimodal Modeling",
+  "tldr": "A controlled from-scratch study finds that generating text as well as images with continuous diffusion reduces conflict between the two objectives and improves image generation, with clear trade-offs on language tasks.",
+  "primary_tag": "Generative Models",
+  "tags": [
+   "Generative Models",
+   "Multimodal"
+  ],
+  "byline": "Jiho Park, Sanghyun Lee, Junwan Kim et al. · KAIST AI",
+  "hf": 23,
+  "venue": null
+ },
+ {
+  "id": "2612.06391",
+  "date": "2026-12-08",
+  "type": "paper",
+  "title": "DOLA: Latent Action Representation Learning from Delta Observations",
+  "tldr": "DOLA learns robot action representations from video by building latent actions directly from the difference between consecutive frame embeddings, matching far larger models and executing generated video plans on a real arm.",
+  "primary_tag": "Robotics",
+  "tags": [
+   "Robotics",
+   "World Models",
+   "Pre-training & Data"
+  ],
+  "byline": "Zichen Jeff Cui, Gaoyue Zhou, Pierrick Rugery et al. · New York University, Princeton University, AMI Labs",
+  "hf": null,
+  "venue": null
+ },
+ {
   "id": "2026-12-07-n1",
   "date": "2026-12-07",
   "type": "news",

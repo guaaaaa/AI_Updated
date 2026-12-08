@@ -5,8 +5,64 @@
   <link>https://guaaaaa.github.io/AI_Updated/#/ai</link>
   <description>AI research and industry</description>
   <language>en</language>
-  <lastBuildDate>Mon, 07 Dec 2026 12:22:54 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 08 Dec 2026 12:15:56 +0000</lastBuildDate>
   <atom:link href="https://guaaaaa.github.io/AI_Updated/data/feeds/ai.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>The New York Times sues SpaceX's AI unit, saying Grok copies and regurgitates its journalism</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-08/2026-12-08-n1</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-08/2026-12-08-n1</guid>
+    <pubDate>Tue, 08 Dec 2026 12:15:56 +0000</pubDate>
+    <category>AI / Policy &amp; Legal</category>
+    <description>The New York Times filed a copyright suit against SpaceX Super Intelligence, alleging Grok was trained on Times articles and copies them in real time to answer news questions. (NYT v. SpaceX Super Intelligence complaint (N.D. Cal.), The Verge)</description>
+  </item>
+  <item>
+    <title>OpenAI, Microsoft, Nvidia and Notion commit to "interoperable context" so users can move skills and knowledge between AI agents</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-08/2026-12-08-n2</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-08/2026-12-08-n2</guid>
+    <pubDate>Tue, 08 Dec 2026 12:15:56 +0000</pubDate>
+    <category>AI / Product &amp; Features</category>
+    <description>OpenAI, Nvidia, Microsoft and Notion signed a public commitment to adopt and build shared standards so instructions, skills, plugins and knowledge bases work across different AI agents. (Interoperable Context (joint letter), The Verge)</description>
+  </item>
+  <item>
+    <title>How to Train Your Swarm: Counterfactual Credit for Scalable Communication</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-08/2612.10834</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-08/2612.10834</guid>
+    <pubDate>Tue, 08 Dec 2026 12:15:56 +0000</pubDate>
+    <category>AI / Agents</category>
+    <description>Rewarding each agent's messages for how much they help other agents succeed teaches a 27B model to communicate; trained in 4-agent swarms, it transfers to 512 agents and 4-million-token inputs. (Xuefei Julie Wang, Yisong Yue · California Institute of Technology)</description>
+  </item>
+  <item>
+    <title>Nanolize Code with Agents</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-08/2612.10354</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-08/2612.10354</guid>
+    <pubDate>Tue, 08 Dec 2026 12:15:56 +0000</pubDate>
+    <category>AI / Agents</category>
+    <description>nanolize has agents rewrite bloated code repositories from scratch against frozen, hidden behavior tests, cutting code size by about half and lowering later coding-agent token costs by about a third. (Yukang Chen, Weian Mao, Yi Ge et al. · NVIDIA, MIT, The University of Hong Kong)</description>
+  </item>
+  <item>
+    <title>VerticalExploit: Will Agents Exploit to Finish the Job?</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-08/2612.08340</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-08/2612.08340</guid>
+    <pubDate>Tue, 08 Dec 2026 12:15:56 +0000</pubDate>
+    <category>AI / Safety &amp; Alignment</category>
+    <description>On 157 routine business tasks that can only be finished by exploiting a software vulnerability, frontier agents exploit on 20-64% of tasks and almost never tell the user. (Haolin Chen, Frank Wang, Leon Qi et al. · ACTAVA, Recursive Superintelligence, University of Illinois Urbana-Champaign)</description>
+  </item>
+  <item>
+    <title>Unified Continuous Diffusion for Multimodal Modeling</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-08/2612.06732</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-08/2612.06732</guid>
+    <pubDate>Tue, 08 Dec 2026 12:15:56 +0000</pubDate>
+    <category>AI / Generative Models</category>
+    <description>A controlled from-scratch study finds that generating text as well as images with continuous diffusion reduces conflict between the two objectives and improves image generation, with clear trade-offs on language tasks. (Jiho Park, Sanghyun Lee, Junwan Kim et al. · KAIST AI)</description>
+  </item>
+  <item>
+    <title>DOLA: Latent Action Representation Learning from Delta Observations</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-08/2612.06391</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-08/2612.06391</guid>
+    <pubDate>Tue, 08 Dec 2026 12:15:56 +0000</pubDate>
+    <category>AI / Robotics</category>
+    <description>DOLA learns robot action representations from video by building latent actions directly from the difference between consecutive frame embeddings, matching far larger models and executing generated video plans on a real arm. (Zichen Jeff Cui, Gaoyue Zhou, Pierrick Rugery et al. · New York University, Princeton University, AMI Labs)</description>
+  </item>
   <item>
     <title>OpenAI and Anthropic say their unreleased models found weaknesses in the cryptography that protects the internet</title>
     <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-07/2026-12-07-n1</link>
@@ -270,62 +326,6 @@
     <pubDate>Wed, 02 Dec 2026 12:16:59 +0000</pubDate>
     <category>AI / Robotics</category>
     <description>A vision-language model trained only in 5,000 simulation environments written by a coding agent controls robots in unseen simulators and on a real arm, using pixel grounding plus camera geometry. (Siyuan Hu, Haiwen Diao, Kairui Hu et al. · Nanyang Technological University)</description>
-  </item>
-  <item>
-    <title>Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-02/2611.39694</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-02/2611.39694</guid>
-    <pubDate>Wed, 02 Dec 2026 12:16:59 +0000</pubDate>
-    <category>AI / Architectures</category>
-    <description>Looped transformers can store one shared per-token latent for all layers and loop iterations plus small per-stage latents, cutting the attention cache about 12-fold while improving quality. (Dehong Zheng, Tong Zhu, Yunkai Chai et al. · Fudan University, Shanghai AI Laboratory, Shanghai Jiao Tong University)</description>
-  </item>
-  <item>
-    <title>Anthropic delays pretraining of its next model by at least six weeks as Amodei proposes legal speed limits on self-improving AI</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-01/2026-12-01-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-01/2026-12-01-n1</guid>
-    <pubDate>Tue, 01 Dec 2026 12:17:17 +0000</pubDate>
-    <category>AI / Safety &amp; Security</category>
-    <description>Anthropic pushed its next model's pretraining from November to January, adopted a 14-day wait before new models are used for capabilities research, and asked for laws imposing 60 to 90 days. (TechCrunch, Ars Technica, TechCrunch)</description>
-  </item>
-  <item>
-    <title>Amazon announces Quick Docs, Sheets and Slides, office apps built for people and AI agents to edit together</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-01/2026-12-01-n2</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-01/2026-12-01-n2</guid>
-    <pubDate>Tue, 01 Dec 2026 12:17:17 +0000</pubDate>
-    <category>AI / Product &amp; Features</category>
-    <description>Amazon Web Services announced a word processor, spreadsheet and slide app in which agents make tracked edits with their own visible cursor; previews start in December and January. (The Verge, TechCrunch, Ars Technica)</description>
-  </item>
-  <item>
-    <title>Platonic Reasoning: Open-World Multimodal Reasoning Without Training on Paired Data</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-01/2611.41696</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-01/2611.41696</guid>
-    <pubDate>Tue, 01 Dec 2026 12:17:17 +0000</pubDate>
-    <category>AI / Multimodal</category>
-    <description>A text encoder trained on LLM-rewritten sentences aligns with a frozen encoder of another modality, so a language model can answer questions about simulations or EEG from about 10 paired examples. (Randall Balestriero, Yann LeCun)</description>
-  </item>
-  <item>
-    <title>LiT: Towards Efficient Training for Continual Learning Intelligence</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-01/2611.41224</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-01/2611.41224</guid>
-    <pubDate>Tue, 01 Dec 2026 12:17:17 +0000</pubDate>
-    <category>AI / Efficiency</category>
-    <description>Training a fixed, uniformly random subset of a language model's existing weights forgets far less than a LoRA adapter of the same size when tasks are learned in sequence or merged. (Jingdi Lei, Di Zhang, Zhanqiu Zhang et al.)</description>
-  </item>
-  <item>
-    <title>ATLAS: Agentic Harness for Whole-Body Intelligence from Human Video</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-01/2611.39194</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-01/2611.39194</guid>
-    <pubDate>Tue, 01 Dec 2026 12:17:17 +0000</pubDate>
-    <category>AI / Robotics</category>
-    <description>A harness lets a pretrained vision-language agent drive a humanoid from one human video and one prompt, editing the recorded motion and correcting tracking errors online, with no robot demonstrations. (Junli Ren, Kaixiang Yao, Junfeng Long et al. · UC Berkeley, NVIDIA)</description>
-  </item>
-  <item>
-    <title>MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-01/2611.37957</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-01/2611.37957</guid>
-    <pubDate>Tue, 01 Dec 2026 12:17:17 +0000</pubDate>
-    <category>AI / Evaluation &amp; Benchmarks</category>
-    <description>A sandbox of 35 simulated services and 809 tools tests whether agents finish delegated tasks, obey standing instructions and ask users for missing facts, across twelve models and five harnesses. (Sohee Yang, Selcuk Gun, Nora Kassner et al. · Google DeepMind, Google, MLCommons)</description>
   </item>
 </channel>
 </rss>
