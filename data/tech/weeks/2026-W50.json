@@ -3,9 +3,21 @@
  "start": "2026-12-07",
  "end": "2026-12-12",
  "complete": false,
- "digests": 1,
+ "digests": 2,
  "papers": [],
  "stories": [
+  {
+   "title": "Watch LG Suspends Global Battery Output After Cyberattack",
+   "outlets": 6,
+   "date": "2026-12-07",
+   "covered": "2026-12-07-n2"
+  },
+  {
+   "title": "Tesla, SpaceX call off merger over disagreements on valuation",
+   "outlets": 5,
+   "date": "2026-12-07",
+   "covered": null
+  },
   {
    "title": "TSMC adds $100 billion to Arizona chipmaking buildout ahead of Trump speech",
    "outlets": 4,
@@ -13,14 +25,38 @@
    "covered": null
   },
   {
-   "title": "Watch LG Suspends Global Battery Output After Cyberattack",
+   "title": "Apple could build an App Store for AI agents",
+   "outlets": 4,
+   "date": "2026-12-06",
+   "covered": null
+  },
+  {
+   "title": "Here are the first photos from NASA’s new Roman Space Telescope",
    "outlets": 4,
    "date": "2026-12-07",
-   "covered": "2026-12-07-n2"
+   "covered": null
+  },
+  {
+   "title": "Kindle books are getting author commentaries",
+   "outlets": 3,
+   "date": "2026-12-07",
+   "covered": null
+  },
+  {
+   "title": "Woolworths shuts down website, online shopping after new breach",
+   "outlets": 3,
+   "date": "2026-12-08",
+   "covered": "2026-12-08-n4"
+  },
+  {
+   "title": "Microsoft, Amazon Cloud Units Hit by EU’s Big Tech Rules",
+   "outlets": 3,
+   "date": "2026-12-08",
+   "covered": null
   }
  ],
  "featured": {
-  "news": 3,
+  "news": 7,
   "papers": 1
  },
  "items": [
@@ -47,6 +83,30 @@
    "date": "2026-12-07",
    "type": "paper",
    "title": "Quantum computing at the MegaQuOp scale: lattice surgery resource estimates for a condensed matter application"
+  },
+  {
+   "id": "2026-12-08-n1",
+   "date": "2026-12-08",
+   "type": "news",
+   "title": "TeamViewer urges all users to update after fixing a maximum-severity flaw chain that allows remote code execution"
+  },
+  {
+   "id": "2026-12-08-n2",
+   "date": "2026-12-08",
+   "type": "news",
+   "title": "South Korea's NHN Cloud confirms attackers breached a hypervisor at the national AI data center through Nvidia GPU driver flaws"
+  },
+  {
+   "id": "2026-12-08-n3",
+   "date": "2026-12-08",
+   "type": "news",
+   "title": "The EU designates Amazon Web Services and Microsoft Azure as the first cloud gatekeepers under the Digital Markets Act"
+  },
+  {
+   "id": "2026-12-08-n4",
+   "date": "2026-12-08",
+   "type": "news",
+   "title": "Woolworths shuts down online shopping in Australia and New Zealand after detecting a second cyber incident"
   }
  ]
 }

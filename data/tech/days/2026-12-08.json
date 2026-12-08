@@ -1,0 +1,157 @@
+{
+ "date": "2026-12-08",
+ "edition": "weekday",
+ "generated_at": "2026-12-08T11:47:27+00:00",
+ "summary": "TeamViewer patches a maximum-severity flaw chain; South Korea's NHN Cloud confirms a breach through Nvidia GPU drivers; the EU brings AWS and Azure under the Digital Markets Act; Woolworths takes its online shops offline after a second incident.",
+ "news": [
+  {
+   "id": "2026-12-08-n1",
+   "story_key": "teamviewer-cve-2026-125690-rce-chain",
+   "title": "TeamViewer urges all users to update after fixing a maximum-severity flaw chain that allows remote code execution",
+   "category": "Cybersecurity",
+   "published": "2026-12-07T07:21:00-05:00",
+   "tldr": "TeamViewer fixed a vulnerability chain rated 10 out of 10 that lets unauthenticated attackers run code on devices over a network, and says there is no sign it has been exploited yet.",
+   "why_selected": "A top-severity flaw in widely used remote-access software that criminals already abuse, with a short window to patch.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "TeamViewer makes remote-access software that lets someone control a computer from elsewhere. Criminals, including ransomware gangs, have often abused it to get into victims' systems. In late September the company also asked customers to patch high-severity flaws in its Windows, Linux and macOS software."
+    },
+    {
+     "heading": "What happened",
+     "body": "On Monday TeamViewer told customers to update immediately to fix a vulnerability chain, a set of bugs that are combined in an attack, tracked as CVE-2026-125690. It received a perfect 10 out of 10 on the CVSS severity scale. The flaw affects TeamViewer Remote, TeamViewer Tensor and TeamViewer ONE; TeamViewer DEX, Frontline and Engage are not affected. Unauthenticated attackers could exploit it without user interaction to run code on devices over a network. The chain was reported through the company's bug bounty program, and TeamViewer said there is no indication it has been exploited and that it was not publicly known before its bulletin. It is withholding technical details for now. As an extra measure, its servers now let vulnerable devices accept connections only from partners that have connected to them before."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Remote-access tools give whoever controls them use of the device, so a flaw that needs no password or click is about as serious as bugs get. TeamViewer warned that the time between a security update and the first attacks on unpatched systems keeps getting shorter, and The Register notes that agencies and researchers have warned about attackers using AI to reverse engineer patches, in some cases hitting systems within 24 hours of disclosure. The server-side block reduces exposure but, the company says, does not replace the update."
+    },
+    {
+     "heading": "What to watch",
+     "body": "TeamViewer plans to publish technical details once users have had time to update. Organizations that cannot patch right away are advised to stop TeamViewer applications and services until they can, and to turn on automatic updates."
+    }
+   ],
+   "sources": [
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain/"
+    },
+    {
+     "name": "The Register",
+     "url": "https://www.theregister.com/security/2026/12/07/max-severity-teamviewer-bug-chain-gives-attackers-rce-patch-now/5315077"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-08-n2",
+   "story_key": "nhn-cloud-gwangju-nvidia-driver-hypervisor-breach",
+   "title": "South Korea's NHN Cloud confirms attackers breached a hypervisor at the national AI data center through Nvidia GPU driver flaws",
+   "category": "Cybersecurity",
+   "published": "2026-12-06T12:00:00-05:00",
+   "tldr": "NHN Cloud says attackers used flaws in Nvidia GPU drivers to break into its Gwangju region, install malware and compromise a hypervisor, the layer that separates customers' virtual machines.",
+   "why_selected": "A rare confirmed break-out at a major cloud provider's virtualization layer, at a facility designated as South Korea's national AI data center.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "NHN Cloud is a major South Korean cloud provider with more than 7,200 customers, including the Bank of Korea, Coupang, HYBE and several government bodies. Cloud providers run many customers' virtual machines on shared servers, kept apart by a hypervisor, the software layer that isolates them. Seoul outsourced operation of its national AI data center in Gwangju to the company."
+    },
+    {
+     "heading": "What happened",
+     "body": "In a notice published on Sunday, NHN Cloud said an external party gained unauthorized access to a cloud service and installed malware. BleepingComputer reports that the attackers exploited vulnerabilities in Nvidia GPU drivers to breach containers in the Gwangju region, and the company says a hypervisor was compromised. The first intrusion attempt was recorded on November 29, although the exact time of the breach is still under investigation. The company found traces of external communication from some customer instances on that hypervisor, and has not confirmed theft of personal information. It blocked the attackers' addresses, disabled the API of a compromised management tool, isolated nodes used as attack relay points, revoked privileges believed leaked, reported the incident to the Korea Internet and Security Agency and is notifying affected customers. It also published two IP addresses customers can check their traffic against."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "A compromised hypervisor is a serious failure in cloud computing, because the hypervisor is what keeps customers sharing the same hardware apart. The incident also shows that GPU drivers, not only the cloud software itself, need prompt patching. The Register says it appears NHN Cloud had not updated drivers known to be insecure; Nvidia disclosed five high-severity driver flaws on September 30. Which flaws were used is still unknown."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Whether customer data left the affected systems, which driver flaws were used, and the response of South Korean authorities."
+    }
+   ],
+   "sources": [
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-nvidia-driver-flaws-in-nhn-cloud-hypervisor-breach/"
+    },
+    {
+     "name": "The Register",
+     "url": "https://www.theregister.com/security/2026/12/08/koreas-national-ai-datacenter-cracked-through-an-insecure-nvidia-driver/5315179"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-08-n3",
+   "story_key": "eu-dma-aws-azure-cloud-gatekeepers",
+   "title": "The EU designates Amazon Web Services and Microsoft Azure as the first cloud gatekeepers under the Digital Markets Act",
+   "category": "Tech Policy & Antitrust",
+   "published": "2026-12-08T03:00:00-05:00",
+   "tldr": "The European Commission brought AWS and Azure under the Digital Markets Act, giving both six months to comply; Amazon will appeal and Microsoft objects that Google Cloud was left out.",
+   "why_selected": "The first time the EU's strictest tech competition law reaches cloud infrastructure, which most European businesses depend on.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "The Digital Markets Act (DMA) is the EU law that sets extra obligations for \"gatekeepers\", platforms that act as key gateways between businesses and their customers. The Commission opened market investigations into cloud computing in November 2025 and told Amazon and Microsoft on 25 June that it preliminarily considered their cloud services gatekeepers, even though neither meets the law's usual size and user thresholds."
+    },
+    {
+     "heading": "What happened",
+     "body": "On Tuesday the Commission designated Amazon Web Services (AWS) and Microsoft Azure as gatekeepers, the first cloud services brought under the DMA. Both have six months to comply, which puts the deadline in June 2027. The Commission said the size and range of the two biggest cloud providers in the EU, which have led the market for nearly two decades, make it hard for businesses to switch, and that their technical features and heavy AI spending add to that hold. EU antitrust chief Teresa Ribera said the step makes sure cloud services compete on merit. Amazon said it will appeal in the EU courts. Microsoft said the decision ignores the growing power of Google Cloud and risks distorting competition."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Gatekeeper status brings duties meant to reduce lock-in, such as interoperability requirements, so that businesses can move between cloud providers or use several at once with less friction, and it bars gatekeepers from favouring their own products. TNW reports that AWS, Azure and Google Cloud control about 70% of the European cloud market, while European providers hold about 15%. Amazon argues that cloud is already covered by the EU Data Act and that the decision will raise costs."
+    },
+    {
+     "heading": "What to watch",
+     "body": "A third investigation into whether the DMA's current rules fit cloud computing remains open and, according to Amazon, will not end until later in 2027. Court appeals could also change the timetable."
+    }
+   ],
+   "sources": [
+    {
+     "name": "TNW",
+     "url": "https://thenextweb.com/news/eu-aws-azure-first-cloud-gatekeepers-dma"
+    },
+    {
+     "name": "StockAnalysis.com",
+     "url": "https://stockanalysis.com/news/eu-designates-aws-azure-cloud-gatekeepers/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-08-n4",
+   "story_key": "woolworths-online-shopping-shutdown-second-incident",
+   "title": "Woolworths shuts down online shopping in Australia and New Zealand after detecting a second cyber incident",
+   "category": "Cybersecurity",
+   "published": "2026-12-08T01:52:00-05:00",
+   "tldr": "Days after disclosing a breach of up to 14 million customer records, Woolworths took its online shops and rewards services offline after finding criminal activity on additional systems; stores remain open.",
+   "why_selected": "A widening attack on the retailer behind about 40 percent of Australia's grocery market, with a claimed sale of stolen customer data.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Woolworths Group runs Australia's largest supermarket chain, with nearly 1,900 stores visited by 24 million customers a week. Last week it said attackers had accessed a database holding personal information on up to 14 million Australian customers and suspended its Everyday Rewards loyalty program. It said financial information and credentials were not affected."
+    },
+    {
+     "heading": "What happened",
+     "body": "In a notice to the Australian Securities Exchange on Tuesday, Woolworths said it had detected another cybersecurity incident, involving potential unauthorised activity by cyber criminals across additional systems, and had temporarily taken services offline to isolate them. It shut down online shopping and Everyday Rewards for Woolworths Supermarkets in Australia and New Zealand, BIG W and Milkrun. Stores remain open. The company is working with the Australian Signals Directorate, the National Office of Cyber Security and outside experts. On Monday a criminal using the handle KrimCo claimed the attack on a Russian-language forum and offered what they said was a 90GB archive of data on more than 10 million people for $100,000 to $200,000. Woolworths said it was assessing a sample but had not confirmed its authenticity."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The second incident suggests the intruders, or another group, reached beyond the customer database; attackers often try to move from system to system once inside a network. The Register notes that Woolworths accounts for about 40 percent of the Australian groceries market, so any disruption to store operations close to Christmas would be widely felt. The company has not said whether it faces one attacker or several, or whether there has been a ransom demand."
+    },
+    {
+     "heading": "What to watch",
+     "body": "How long online services stay down, whether the leaked data is confirmed as genuine, and how many customers are notified. Phishing messages have already started to arrive."
+    }
+   ],
+   "sources": [
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/woolworths-shuts-down-website-online-shopping-after-new-breach/"
+    },
+    {
+     "name": "The Register",
+     "url": "https://www.theregister.com/security/2026/12/08/supermarket-chain-takes-itself-offline-after-seeing-criminal-activity-across-additional-systems/5315202"
+    }
+   ]
+  }
+ ],
+ "papers": []
+}
