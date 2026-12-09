@@ -1,5 +1,103 @@
 [
  {
+  "id": "2026-12-09-n1",
+  "date": "2026-12-09",
+  "type": "news",
+  "title": "Google releases Nano Banana 3, an image model that splits pictures into editable layers and exports SVG",
+  "tldr": "Google's third Nano Banana image model can isolate any object, split a flat image into editable layers and export SVG files, and is rolling out across Gemini, Search, the API, Adobe and Figma.",
+  "category": "Model Release",
+  "byline": "Google DeepMind, TechCrunch"
+ },
+ {
+  "id": "2026-12-09-n2",
+  "date": "2026-12-09",
+  "type": "news",
+  "title": "Anthropic bars Claude from research into new ways of breaking widely used cryptography",
+  "tldr": "After its unreleased models found weaknesses in current cryptography, Anthropic added safeguards that block Claude from helping anyone, including vetted security researchers, find new attacks on standard or post-quantum algorithms.",
+  "category": "Safety & Security",
+  "byline": "TechCrunch, The Verge"
+ },
+ {
+  "id": "2612.11484",
+  "date": "2026-12-09",
+  "type": "paper",
+  "title": "MiniMax-M4: Scaling Model Intelligence Under Compute Constraints",
+  "tldr": "MiniMax-M4 is an open-weight, natively multimodal 2.74-trillion-parameter mixture-of-experts model whose sparse attention lets KV caches spill to SSDs, trained by merging 28 specialist RL models into one.",
+  "primary_tag": "LLMs",
+  "tags": [
+   "LLMs",
+   "Architectures",
+   "Efficiency",
+   "Post-training"
+  ],
+  "byline": "MiniMax, Alan Shen, An Chen et al. · MiniMax",
+  "hf": 12,
+  "venue": null
+ },
+ {
+  "id": "2612.12838",
+  "date": "2026-12-09",
+  "type": "paper",
+  "title": "RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research",
+  "tldr": "RSI-Exam gives agents 12 hours to improve a working research method in 80 expert-built tasks, then scores the result once on hidden inputs; the best system reaches 48.7 out of 100.",
+  "primary_tag": "Evaluation & Benchmarks",
+  "tags": [
+   "Evaluation & Benchmarks",
+   "RSI",
+   "Agents"
+  ],
+  "byline": "Xinyu Ye, Kaiwen Xiong, Haoqin Tu et al. · University of North Carolina at Chapel Hill",
+  "hf": 44,
+  "venue": null
+ },
+ {
+  "id": "2612.12474",
+  "date": "2026-12-09",
+  "type": "paper",
+  "title": "Atlas: Autoregressive View Synthesis from Reconstruction to Generation",
+  "tldr": "Atlas is a 14B autoregressive diffusion model that treats 3D reconstruction and world generation as one task, generating views one at a time and beating specialists at both.",
+  "primary_tag": "Computer Vision",
+  "tags": [
+   "Computer Vision",
+   "Generative Models",
+   "World Models"
+  ],
+  "byline": "Atlas Team, Keunhong Park, Justin Johnson et al. · World Labs",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.10446",
+  "date": "2026-12-09",
+  "type": "paper",
+  "title": "Coarse-to-Sparse Diffusion for Efficient Image and Video Generation",
+  "tldr": "Coarse-to-Sparse Diffusion uses an image's frequency statistics to decide, step by step, how low the resolution and how local the attention can be, speeding up existing diffusion models up to 12.8x without retraining.",
+  "primary_tag": "Generative Models",
+  "tags": [
+   "Generative Models",
+   "Efficiency"
+  ],
+  "byline": "Howard Xiao, Weiwei Wu, Gordon Wetzstein · Stanford University",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.12517",
+  "date": "2026-12-09",
+  "type": "paper",
+  "title": "Speak Early, Commit Late: An Anchor-Producer Architecture for Thinking While Speaking in a Full-Duplex Voice Model",
+  "tldr": "An open 29B voice system talks immediately while a private reasoner works, and holds back any number or verdict until the reasoning supports it, lifting spoken reasoning accuracy from 52.7% to 97.6%.",
+  "primary_tag": "Multimodal",
+  "tags": [
+   "Multimodal",
+   "Reasoning",
+   "Generative Models"
+  ],
+  "byline": "Jie Jin, Ziyin Ma, Min Yin et al. · Adventists AI, Zhejiang University, University of Virginia",
+  "hf": 49,
+  "venue": null
+ },
+ {
   "id": "2026-12-08-n1",
   "date": "2026-12-08",
   "type": "news",

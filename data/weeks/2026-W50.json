@@ -3,87 +3,117 @@
  "start": "2026-12-07",
  "end": "2026-12-12",
  "complete": false,
- "digests": 2,
+ "digests": 3,
  "papers": [
   {
    "id": "2612.11222",
    "title": "Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds",
-   "hf": 91,
+   "hf": 114,
    "org": "NAVER AI Lab",
    "featured": null
   },
   {
-   "id": "2612.07890",
-   "title": "CodeV: Taming Video Generation via Agentic Coding",
-   "hf": 41,
-   "org": "Tencent",
-   "featured": null
-  },
-  {
-   "id": "2612.07395",
-   "title": "MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale",
-   "hf": 40,
-   "org": "MiniMax",
-   "featured": "2026-12-07"
-  },
-  {
-   "id": "2612.10935",
-   "title": "ManyUp: Multi-View Any Feature Upsampling",
-   "hf": 38,
-   "org": "KAIST AI",
-   "featured": null
-  },
-  {
-   "id": "2612.07628",
-   "title": "Pok\\'eWorld: Training Video World Models for an Hours-Long Role-Playing Game",
-   "hf": 34,
-   "org": "Seoul National University",
-   "featured": null
-  },
-  {
-   "id": "2612.11007",
-   "title": "ReEmbody: Cross-Embodiment Robot Learning via Zero-Shot Data Transfer",
-   "hf": 30,
+   "id": "2612.11702",
+   "title": "WorldRender: A Multi-Modal and Multi-Fidelity Dataset for Proxy-Conditioned World Modeling",
+   "hf": 76,
    "org": null,
    "featured": null
   },
   {
-   "id": "2612.07585",
-   "title": "UniGaussianGPT: Unified Autoregressive Understanding and Generation of Composable 3D Gaussian Scenes",
-   "hf": 28,
-   "org": "Nanyang Technological University",
+   "id": "2612.11533",
+   "title": "LoopMax: Aggressive Speculative Decoding for Looped Transformers",
+   "hf": 68,
+   "org": "National University of Singapore",
    "featured": null
   },
   {
-   "id": "2612.08340",
-   "title": "VerticalExploit: Will Agents Exploit to Finish the Job?",
-   "hf": 24,
-   "org": "ACTAVA",
-   "featured": "2026-12-08"
+   "id": "2612.09708",
+   "title": "ZGCM-1.5-27B: A Fully Open Study of the Gains and Limits of Benchmaxxing in Post-Training",
+   "hf": 67,
+   "org": "ZGCAGI",
+   "featured": null
+  },
+  {
+   "id": "2612.12517",
+   "title": "Speak Early, Commit Late: An Anchor-Producer Architecture for Thinking While Speaking in a Full-Duplex Voice Model",
+   "hf": 49,
+   "org": "Adventists.ai",
+   "featured": "2026-12-09"
+  },
+  {
+   "id": "2612.09310",
+   "title": "ECOS: Exploration-Calibrated On-Policy Self-Distillation",
+   "hf": 49,
+   "org": "AMAP-ML",
+   "featured": null
+  },
+  {
+   "id": "2612.10935",
+   "title": "ManyUp: Multi-View Any Feature Upsampling",
+   "hf": 48,
+   "org": "KAIST AI",
+   "featured": null
+  },
+  {
+   "id": "2612.12838",
+   "title": "RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research",
+   "hf": 44,
+   "org": "University of North Carolina at Chapel Hill",
+   "featured": "2026-12-09"
   }
  ],
  "stories": [
   {
    "title": "OpenAI and Anthropic found ‘weaknesses’ in internet cryptography",
-   "outlets": 5,
+   "outlets": 13,
    "date": "2026-12-05",
    "covered": "2026-12-07-n1"
   },
   {
-   "title": "The New York Times Sues SpaceX’s A.I. Unit for Copyright Infringement",
-   "outlets": 4,
+   "title": "New York Times sues Musk's SpaceXSI for copyright infringement over AI training",
+   "outlets": 11,
    "date": "2026-12-08",
    "covered": "2026-12-08-n1"
+  },
+  {
+   "title": "DOJ links Megaspeed to alleged Nvidia chip smuggling",
+   "outlets": 4,
+   "date": "2026-12-08",
+   "covered": null
+  },
+  {
+   "title": "Chinese CEO accused of diverting AI chips to China on behalf of Megaspeed | Nvidia",
+   "outlets": 4,
+   "date": "2026-12-08",
+   "covered": null
+  },
+  {
+   "title": "Trump is flip-flopping on Jensen Huang — or is he?",
+   "outlets": 3,
+   "date": "2026-12-04",
+   "covered": null
   },
   {
    "title": "Nvidia, Microsoft, and OpenAI team up to connect AI agents",
    "outlets": 3,
    "date": "2026-12-07",
    "covered": null
+  },
+  {
+   "title": "Meta launches Muse AI agent in EU",
+   "outlets": 3,
+   "date": "2026-12-07",
+   "covered": null
+  },
+  {
+   "title": "Microsoft president says AI is 'slipping beyond our control,' calls for safety regulation",
+   "outlets": 3,
+   "date": "2026-12-08",
+   "covered": null
   }
  ],
  "featured": {
-  "news": 3,
-  "papers": 10
+  "news": 5,
+  "papers": 15
  }
 }

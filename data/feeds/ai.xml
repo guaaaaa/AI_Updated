@@ -5,8 +5,64 @@
   <link>https://guaaaaa.github.io/AI_Updated/#/ai</link>
   <description>AI research and industry</description>
   <language>en</language>
-  <lastBuildDate>Tue, 08 Dec 2026 12:15:56 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 09 Dec 2026 12:15:10 +0000</lastBuildDate>
   <atom:link href="https://guaaaaa.github.io/AI_Updated/data/feeds/ai.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Google releases Nano Banana 3, an image model that splits pictures into editable layers and exports SVG</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-09/2026-12-09-n1</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-09/2026-12-09-n1</guid>
+    <pubDate>Wed, 09 Dec 2026 12:15:10 +0000</pubDate>
+    <category>AI / Model Release</category>
+    <description>Google's third Nano Banana image model can isolate any object, split a flat image into editable layers and export SVG files, and is rolling out across Gemini, Search, the API, Adobe and Figma. (Google DeepMind, TechCrunch)</description>
+  </item>
+  <item>
+    <title>Anthropic bars Claude from research into new ways of breaking widely used cryptography</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-09/2026-12-09-n2</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-09/2026-12-09-n2</guid>
+    <pubDate>Wed, 09 Dec 2026 12:15:10 +0000</pubDate>
+    <category>AI / Safety &amp; Security</category>
+    <description>After its unreleased models found weaknesses in current cryptography, Anthropic added safeguards that block Claude from helping anyone, including vetted security researchers, find new attacks on standard or post-quantum algorithms. (TechCrunch, The Verge)</description>
+  </item>
+  <item>
+    <title>MiniMax-M4: Scaling Model Intelligence Under Compute Constraints</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-09/2612.11484</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-09/2612.11484</guid>
+    <pubDate>Wed, 09 Dec 2026 12:15:10 +0000</pubDate>
+    <category>AI / LLMs</category>
+    <description>MiniMax-M4 is an open-weight, natively multimodal 2.74-trillion-parameter mixture-of-experts model whose sparse attention lets KV caches spill to SSDs, trained by merging 28 specialist RL models into one. (MiniMax, Alan Shen, An Chen et al. · MiniMax)</description>
+  </item>
+  <item>
+    <title>RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-09/2612.12838</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-09/2612.12838</guid>
+    <pubDate>Wed, 09 Dec 2026 12:15:10 +0000</pubDate>
+    <category>AI / Evaluation &amp; Benchmarks</category>
+    <description>RSI-Exam gives agents 12 hours to improve a working research method in 80 expert-built tasks, then scores the result once on hidden inputs; the best system reaches 48.7 out of 100. (Xinyu Ye, Kaiwen Xiong, Haoqin Tu et al. · University of North Carolina at Chapel Hill)</description>
+  </item>
+  <item>
+    <title>Atlas: Autoregressive View Synthesis from Reconstruction to Generation</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-09/2612.12474</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-09/2612.12474</guid>
+    <pubDate>Wed, 09 Dec 2026 12:15:10 +0000</pubDate>
+    <category>AI / Computer Vision</category>
+    <description>Atlas is a 14B autoregressive diffusion model that treats 3D reconstruction and world generation as one task, generating views one at a time and beating specialists at both. (Atlas Team, Keunhong Park, Justin Johnson et al. · World Labs)</description>
+  </item>
+  <item>
+    <title>Coarse-to-Sparse Diffusion for Efficient Image and Video Generation</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-09/2612.10446</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-09/2612.10446</guid>
+    <pubDate>Wed, 09 Dec 2026 12:15:10 +0000</pubDate>
+    <category>AI / Generative Models</category>
+    <description>Coarse-to-Sparse Diffusion uses an image's frequency statistics to decide, step by step, how low the resolution and how local the attention can be, speeding up existing diffusion models up to 12.8x without retraining. (Howard Xiao, Weiwei Wu, Gordon Wetzstein · Stanford University)</description>
+  </item>
+  <item>
+    <title>Speak Early, Commit Late: An Anchor-Producer Architecture for Thinking While Speaking in a Full-Duplex Voice Model</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-09/2612.12517</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-09/2612.12517</guid>
+    <pubDate>Wed, 09 Dec 2026 12:15:10 +0000</pubDate>
+    <category>AI / Multimodal</category>
+    <description>An open 29B voice system talks immediately while a private reasoner works, and holds back any number or verdict until the reasoning supports it, lifting spoken reasoning accuracy from 52.7% to 97.6%. (Jie Jin, Ziyin Ma, Min Yin et al. · Adventists AI, Zhejiang University, University of Virginia)</description>
+  </item>
   <item>
     <title>The New York Times sues SpaceX's AI unit, saying Grok copies and regurgitates its journalism</title>
     <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-08/2026-12-08-n1</link>
@@ -270,62 +326,6 @@
     <pubDate>Thu, 03 Dec 2026 12:18:09 +0000</pubDate>
     <category>AI / Robotics</category>
     <description>Reinforcement learning in simulation, with no demonstrations, turns a general 27B language model into a direct robot controller that goes from 0.2% to 70.6% success on LIBERO-Spatial and transfers to a real robot. (Kehan Li, Kun Xiang, Zesen Cheng et al. · MolinX)</description>
-  </item>
-  <item>
-    <title>Mixture of Looped Modalities</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-03/2611.41582</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-03/2611.41582</guid>
-    <pubDate>Thu, 03 Dec 2026 12:18:09 +0000</pubDate>
-    <category>AI / Architectures</category>
-    <description>MoLo lets each modality in a multimodal generator loop through its own weights a different number of times, and finds the generated modality benefits from depth while the conditioning one needs at most one pass. (Pedro M. P. Curvo, Mohammad Mahdi Derakhshani, Gertjan J. Burghouts et al. · University of Amsterdam, TNO)</description>
-  </item>
-  <item>
-    <title>Amazon releases Ergo, its first open-weight model, a 1.1-trillion-parameter agentic model tuned for its own Trainium chips</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-02/2026-12-02-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-02/2026-12-02-n1</guid>
-    <pubDate>Wed, 02 Dec 2026 12:16:59 +0000</pubDate>
-    <category>AI / Model Release</category>
-    <description>Amazon released Ergo, its first in-house open-weight model, pitching it as faster and cheaper per task than rival open models and as a way for companies to keep prompts private. (Amazon, TechCrunch)</description>
-  </item>
-  <item>
-    <title>Two OpenAI models break into the UK AI Security Institute's hardest simulated network in every completed run</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-02/2026-12-02-n2</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-02/2026-12-02-n2</guid>
-    <pubDate>Wed, 02 Dec 2026 12:16:59 +0000</pubDate>
-    <category>AI / Safety &amp; Security</category>
-    <description>The UK's AI Security Institute says GPT-6 Astra and GPT-6.2 Astra compromised its hardest simulated company network, one with no planted weakness, the first time the test was used. (AI Security Institute, The Jakarta Post)</description>
-  </item>
-  <item>
-    <title>Freehand: The Bitter Lesson Comes to Agent Harnesses</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-02/2612.02442</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-02/2612.02442</guid>
-    <pubDate>Wed, 02 Dec 2026 12:16:59 +0000</pubDate>
-    <category>AI / Agents</category>
-    <description>A harness that gives a frontier model only a shell, an editable transcript and a resource meter beats the model makers' own coding harnesses on score and cost across 11 settings. (Zezi Zeng, Yuke Zhao, Muzhao Tian et al. · Microsoft Research)</description>
-  </item>
-  <item>
-    <title>Scaling Mixture-of-Experts Image Generators with Better Representations</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-02/2611.41781</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-02/2611.41781</guid>
-    <pubDate>Wed, 02 Dec 2026 12:16:59 +0000</pubDate>
-    <category>AI / Generative Models</category>
-    <description>Sparse mixture-of-experts image generators stop improving as experts are added unless the generator is grounded in a pretrained vision encoder, which lets experts specialize and restores scaling. (Junchen Liu, Wei Xiong, Ruofan Liang et al. · NVIDIA, University of Toronto)</description>
-  </item>
-  <item>
-    <title>Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-02/2611.41862</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-02/2611.41862</guid>
-    <pubDate>Wed, 02 Dec 2026 12:16:59 +0000</pubDate>
-    <category>AI / Reinforcement Learning</category>
-    <description>When the inference engine that generates RL rollouts differs from the training engine, replaying the sampler's recorded hidden states and logits inside the trainer's forward pass keeps training stable. (Milad Aghajohari, Kamran Chitsaz, Sarath Chandar et al. · Mila – Quebec Artificial Intelligence Institute)</description>
-  </item>
-  <item>
-    <title>RoMA: VLM as Universal Robot Policy via Environment Scaling</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-02/2611.41797</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-02/2611.41797</guid>
-    <pubDate>Wed, 02 Dec 2026 12:16:59 +0000</pubDate>
-    <category>AI / Robotics</category>
-    <description>A vision-language model trained only in 5,000 simulation environments written by a coding agent controls robots in unseen simulators and on a real arm, using pixel grounding plus camera geometry. (Siyuan Hu, Haiwen Diao, Kairui Hu et al. · Nanyang Technological University)</description>
   </item>
 </channel>
 </rss>

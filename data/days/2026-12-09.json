@@ -1,0 +1,598 @@
+{
+ "date": "2026-12-09",
+ "edition": "weekday",
+ "generated_at": "2026-12-09T12:15:10+00:00",
+ "summary": "Google ships a layer-aware image model and Anthropic fences off cryptanalysis; papers on a 2.74T open MoE, a benchmark for self-improving research agents, unified 3D reconstruction and generation, cheaper diffusion, and a voice model that thinks while it talks.",
+ "news": [
+  {
+   "id": "2026-12-09-n1",
+   "story_key": "google-nano-banana-3-image-model-launch",
+   "title": "Google releases Nano Banana 3, an image model that splits pictures into editable layers and exports SVG",
+   "category": "Model Release",
+   "published": "2026-12-08T12:00:00-05:00",
+   "tldr": "Google's third Nano Banana image model can isolate any object, split a flat image into editable layers and export SVG files, and is rolling out across Gemini, Search, the API, Adobe and Figma.",
+   "why_selected": "A major image-model release from a frontier lab that moves generative image tools toward the non-destructive editing workflows professionals use.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Nano Banana is Google's family of image generation and editing models built on Gemini. The first version came out in August 2025 and a second earlier in 2026, and Google says people have generated more than 50 billion images with them. Image generators have mostly produced flat pictures, so changing one element often meant regenerating the whole scene, which limits their use in professional design work."
+    },
+    {
+     "heading": "What happened",
+     "body": "On December 8 Google DeepMind released Nano Banana 3, which it calls its most precise image model yet. The model identifies the pixel boundaries of individual objects from a tap, a doodle or a text prompt, so a user can edit one object while the rest of the scene stays untouched. It can split a flat image into separate layers (background, objects, text) and fills in what was hidden behind each piece. Users can recolor objects with exact hex codes, restyle text by naming a font, and make transparent backgrounds. In the API and Google Flow it can output SVG files with editable text and effects such as shadows that shift when an object moves. Outputs are native 1K and 2K, upscalable to 4K and 8K. It is available in the Gemini app, Google Search, the Gemini API in Google AI Studio, Adobe, Figma and other tools, and every image carries a SynthID watermark."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Layers, masks and vector text are the basic units of professional design software. A model that produces them directly lets designers keep editing after generation instead of starting over, which is what TechCrunch describes as Google's move into professional image editing. Shipping on day one inside Adobe and Figma puts the model into tools designers already use. For researchers, the release shows image models taking on object-level scene understanding and multi-turn consistency, not only better-looking pixels."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Whether the layer splitting and inpainting hold up on cluttered real photos, how Adobe and Figma surface the features, and how rival image models respond."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Google DeepMind",
+     "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/"
+    },
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/08/googles-new-image-model-nano-banana-3-brings-non-destructive-editing-chops-with-support-for-layers/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-09-n2",
+   "story_key": "anthropic-claude-cryptography-research-ban",
+   "title": "Anthropic bars Claude from research into new ways of breaking widely used cryptography",
+   "category": "Safety & Security",
+   "published": "2026-12-08T14:45:07-05:00",
+   "tldr": "After its unreleased models found weaknesses in current cryptography, Anthropic added safeguards that block Claude from helping anyone, including vetted security researchers, find new attacks on standard or post-quantum algorithms.",
+   "why_selected": "A concrete follow-up to last week's cryptography warnings: a frontier lab restricting a whole research area for every user, applied even to vetted security researchers.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Last week the cryptography question moved quickly. TechCrunch reports that the National Security Agency (NSA) urged companies on December 2 to adopt post-quantum algorithms, and major tech companies backed that push a day later. On December 5 OpenAI and Anthropic said their unreleased models had found flaws in current cryptographic systems, while adding that these pose no immediate threat to the public."
+    },
+    {
+     "heading": "What happened",
+     "body": "On December 8 Anthropic updated its usage policy to stop Claude from being used for \"new ways to break widely used cryptography, such as attacks on today's standard algorithms, their post-quantum replacements, or the design of secure communication protocols.\" The safeguards apply to Claude Opus 5.5, Fable 5.2 and Mythos 5.2, and to all users, including members of the Cyber Verification Program, the group of vetted security professionals that otherwise gets looser access for security research. Anthropic says the rules are not meant to stop people adding encryption to an app, developing non-cryptographic quantum algorithms or finding bugs in cryptography code. It also warns that some legitimate work, such as designing new cryptography or certain mathematics research, may be blocked, and that it will refine the safeguards based on feedback. The New York Times reported the same day, per TechCrunch, that both companies had found a vulnerability in elliptic curve cryptography."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "This is a frontier lab declaring a whole research field off-limits, even to its most trusted security users, because its own models became capable in it. It treats cryptanalysis like other dual-use capabilities where model help is withheld. The cost falls on legitimate researchers, as Anthropic itself concedes that some non-violative mathematics and cryptography design work may be blocked. It also raises the question of whether other labs and open-weight models will follow, since a restriction only works if capable alternatives do the same."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Whether OpenAI adopts a similar policy, how often the filter blocks legitimate mathematics, and how government guidance on AI-assisted cryptography develops."
+    }
+   ],
+   "sources": [
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/"
+    },
+    {
+     "name": "The Verge",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "2612.11484",
+   "title": "MiniMax-M4: Scaling Model Intelligence Under Compute Constraints",
+   "authors": [
+    "MiniMax",
+    "Alan Shen",
+    "An Chen",
+    "Aonian Li",
+    "Baichuan Zhou",
+    "Bangwei Gong",
+    "Ben Yu",
+    "Binyan Xu",
+    "Binyang Jiang",
+    "Bohan Zhang",
+    "Boji Shan",
+    "Canyu Cai",
+    "Changhao Li",
+    "Changqing Yu",
+    "Chao Han",
+    "Chenchu Zhou",
+    "Cheng Wang",
+    "Cheng Zhong",
+    "Cheng Zhu",
+    "Chenghao An",
+    "Chengjun Xiao",
+    "Chengyi Yang",
+    "Chenhao Zhang",
+    "Chenxi Wang",
+    "Chenyang Zhang",
+    "Chenyu Fang",
+    "Chi Zhang",
+    "Chi Zhou",
+    "Chuan Lin",
+    "Chunfu Zhou",
+    "Chunhao Zhang",
+    "Chunhui Du",
+    "Chunyu Zhao",
+    "Congchao Guo",
+    "Da Chen",
+    "Deming Ding",
+    "Dianjun Sun",
+    "Didi Zhu",
+    "Dingyan Zhang",
+    "Dong Chen",
+    "Dongxu Yang",
+    "Dongyu Zhang",
+    "Fanchen Meng",
+    "Fangqi Zhou",
+    "Feilong Tang",
+    "Fei Yu",
+    "Feng Ge",
+    "Gaofeng Liu",
+    "Gengcan Chen",
+    "Gengxin Li",
+    "Guancheng Li",
+    "Guangzhe Zhang",
+    "Guanle Wang",
+    "Guodong Zheng",
+    "Hai Cheng",
+    "Haichao Zhu",
+    "Haimo Zhang",
+    "Haitao Chen",
+    "Han Ding",
+    "Han Ke",
+    "Han Wu",
+    "Hanbo Song",
+    "Hang Shu",
+    "Hanglong Lv",
+    "Hao Jiang",
+    "Hao Zhang",
+    "Haohai Sun",
+    "Haojie Tang",
+    "Haonan Lu",
+    "Haotian Zhang",
+    "Haoyu Sun",
+    "Haoyu Tang",
+    "Haoyu Wang",
+    "Haoze Wu",
+    "Hezijian Xiao",
+    "Hongji Wu",
+    "Houle Yang",
+    "Huiyang Li",
+    "Jiachen Yu",
+    "Jiahao Zhao",
+    "Jiahao Zheng",
+    "Jialong Li",
+    "Jian Zhang",
+    "Jianhang Cao",
+    "Jianhui Li",
+    "Jianlong Yue",
+    "Jiaqi Huang",
+    "Jiaqi Wang",
+    "Jiarong Zhao",
+    "Jiarui Song",
+    "Jiawei Wang",
+    "Jiayao Li",
+    "Jiayi Liu",
+    "Jiayuan Song",
+    "Jiayuan Xin",
+    "Jichuan Zhang",
+    "Jie Wang",
+    "Jihao Gu",
+    "Jin Zhang",
+    "Jin Zhu"
+   ],
+   "affiliations": [
+    "MiniMax"
+   ],
+   "announced": "2026-12-07T20:00:00-05:00",
+   "primary_tag": "LLMs",
+   "tags": [
+    "LLMs",
+    "Architectures",
+    "Efficiency",
+    "Post-training"
+   ],
+   "tldr": "MiniMax-M4 is an open-weight, natively multimodal 2.74-trillion-parameter mixture-of-experts model whose sparse attention lets KV caches spill to SSDs, trained by merging 28 specialist RL models into one.",
+   "why_selected": "A 2.74T-parameter open-weight model with a detailed report on hardware-aware design and a new way to scale RL post-training; high alphaXiv attention.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Long-horizon agents run for hundreds of turns, and each running request builds up a large key-value (KV) cache, the stored attention state for past tokens. Large models already fill much of an accelerator's high-bandwidth memory (HBM) with weights, so fewer requests fit at once. That limits both serving and the RL rollouts used to train agents."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Sparse attention cuts how many past tokens each query reads, but it doesn't make the cache smaller. And selecting fewer tokens doesn't automatically make attention faster on hardware. Post-training one model with RL across many domains at once also risks one domain's training interfering with another's."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Think of attention as a library with a fast catalogue: a lightweight Index Branch scores the past context in blocks of 16 tokens, and a Main Branch runs exact softmax attention only over the 2,048 tokens it selects. In MiniMax Sparse Attention 2 (MSA2), all 128 query heads share a single 256-dimensional key-value vector per token. That cuts the per-token cache 4x compared with the earlier MSA and greatly raises arithmetic intensity, the amount of compute per byte read. Because only selected blocks are read, the cache can live on SSDs (MFlashKV) without hurting latency. For post-training, MiniMax trained 28 domain-specialised RL experts in parallel and merged them by multi-teacher on-policy distillation, in which the single student learns from each expert on its own generated trajectories."
+    },
+    {
+     "heading": "Results",
+     "body": "The model has 2.74T total parameters, 66B active per token and a 1M-token context. On FrontierCode-AA 2.0 it scores 33.0, against 25.5 for Kimi K3.1 Pro and 48.8 for Claude Fable 5.2. On SWE-Marathon it scores 44.0, against 39.2 and 73.3. It trails Kimi on Terminal Bench 4.1 (56.6 vs 68.2). On the Ascend 950DT accelerator it serves faster than many smaller open models running on GB300."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The report shows how to train and serve a trillion-scale open model across mixed, memory-limited hardware, and it gives a concrete recipe for scaling RL through specialists and then distilling them into one model. The authors acknowledge a remaining gap to proprietary models in software engineering."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.11484",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.11484"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 16,
+    "alphaxiv_hot_days": 2,
+    "hf_upvotes": 12,
+    "org": "MiniMax"
+   }
+  },
+  {
+   "id": "2612.12838",
+   "title": "RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research",
+   "authors": [
+    "Xinyu Ye",
+    "Kaiwen Xiong",
+    "Haoqin Tu",
+    "Siwei Han",
+    "Haonian Ji",
+    "Junlin Chen",
+    "Meng Chen",
+    "Jianwen Chen",
+    "Shi Qiu",
+    "Wenhao Zheng",
+    "Zhaoyang Wang",
+    "Huichi Zhou",
+    "Sicong Jiang",
+    "Haoting Zhang",
+    "Jiaqi Liu",
+    "Xingbo Du",
+    "Yanqing Liu",
+    "Nuo Yi",
+    "Peng Xia",
+    "Xiaoke Huang",
+    "Lei Cai",
+    "Fang Wu",
+    "Zijun Wang",
+    "Juncheng Wu",
+    "Siyu Lin",
+    "Yixuan Wang",
+    "Yiyang Zhou",
+    "Brian R. Bartoldson",
+    "Mingyu Chen",
+    "Sasha Cui",
+    "Haoyue Dai",
+    "Daize Dong",
+    "Jiawen Du",
+    "Zhenbang Du",
+    "Ansel Kaplan Erol",
+    "Shicheng Fan",
+    "Yangzhenyu Gao",
+    "Yifeng Guan",
+    "Qijun Han",
+    "Yuwei Han",
+    "Jinghai He",
+    "Thorben Jansen",
+    "Nanshan Jia",
+    "Yingxin Jia",
+    "Yanqiong Jiang",
+    "Bhavya Kailkhura",
+    "Chenxin Li",
+    "Hangqi Li",
+    "Jiahan Li",
+    "Kaican Li",
+    "Shangzhe Li",
+    "Yiyao Li",
+    "Yuchen Li",
+    "Zhi Li",
+    "Zhixu Li",
+    "Zhongzhi Li",
+    "Zongxia Li",
+    "Yuanze Lin",
+    "Yue Liu",
+    "Zhiwei Liu",
+    "Mengyao Lu",
+    "Yifan Lu",
+    "Nanqing Luo",
+    "Satya Sai Srinath Namburi GNVV",
+    "Junzhi Ning",
+    "Peizhi Niu",
+    "Mika Okamoto",
+    "Shu Pu",
+    "Tianhao Qi",
+    "Sucheng Ren",
+    "Chandan Singh",
+    "Haoran Sun",
+    "Jiankai Sun",
+    "Yehui Tang",
+    "Bo Wang",
+    "Chao Wang",
+    "Feng Wang",
+    "Jiayu Wang",
+    "Kangrui Wang",
+    "Tianfu Wang",
+    "Yuhan Wang",
+    "Dongxia Wu",
+    "Huaijin Wu",
+    "Xiyang Wu",
+    "Renqiu Xia",
+    "Zhiqiu Xia",
+    "Weihang Xiao",
+    "Hao Xiong",
+    "Xinyu Yang",
+    "Yaolong Yu",
+    "Long Yuan",
+    "Kaide Zeng",
+    "Congyu Zhang",
+    "Rongzhi Zhang",
+    "Tiezheng Zhang",
+    "Yuhui Zhang",
+    "Zhixian Zhang",
+    "Zongzheng Zhang",
+    "Bingchen Zhao",
+    "Haoyu Zhao"
+   ],
+   "affiliations": [
+    "University of North Carolina at Chapel Hill"
+   ],
+   "announced": "2026-12-08T20:00:00-05:00",
+   "primary_tag": "Evaluation & Benchmarks",
+   "tags": [
+    "Evaluation & Benchmarks",
+    "RSI",
+    "Agents"
+   ],
+   "tldr": "RSI-Exam gives agents 12 hours to improve a working research method in 80 expert-built tasks, then scores the result once on hidden inputs; the best system reaches 48.7 out of 100.",
+   "why_selected": "A carefully built test of the core skill behind recursive self-improvement, measured on held-out data across 19 frontier systems, with public tasks and a leaderboard.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Agents can now run a research loop for hours: edit code, run experiments, read the results, repeat. But a loop that runs is not a loop that improves. An agent can push up the metric it sees while its method fails on new data. Improving a method so that the gain generalizes is the skill any self-improving AI system would need first."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Most research-agent benchmarks check whether an agent completes a specified task. Newer ones start from a working baseline, but many focus on AI development alone or return the score to the agent during the run, which invites overfitting. Audits have also found flaws in many agent benchmarks, including one that counted 219 across ten."
+    },
+    {
+     "heading": "Key idea",
+     "body": "RSI-Exam is set up like an exam with a sealed answer key. Each task gives the agent a working method (a training recipe, solver, control policy or prediction pipeline), visible data and a self-check. The agent has up to 12 hours to improve it. A separate verifier then runs the submitted method once on hidden data in a fresh container and never reports the score back. Scores are normalized so that the starter scores 0, an expert's measured reference solution 60 and a justified ceiling 100. More than 130 experts from 50 institutions contributed the 80 tasks, which span six domains (35 public, 45 private). Each task passed four review stages, including audits for reward hacking."
+    },
+    {
+     "heading": "Results",
+     "body": "Across 19 model and harness pairings (1,520 rollouts, about 7,600 agent-hours), GPT-6.2 Astra in Codex leads with 48.7, followed by Claude Fable 5.2 (47.2) and Claude Opus 5.5 (45.5). Every system scores lower on hidden than on visible data, and the Claude models drop least. Stronger systems still improve many tasks even when starting from the best existing submission."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The benchmark measures generalized improvement rather than activity, which is what claims about automated research need. A caveat: each model is tested in only one harness, so scores describe model–harness pairs."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.12838",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.12838",
+    "code": "https://github.com/aiming-lab/RSI-Exam"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 39,
+    "alphaxiv_hot_days": 1,
+    "hf_upvotes": 44,
+    "org": "University of North Carolina at Chapel Hill"
+   }
+  },
+  {
+   "id": "2612.12474",
+   "title": "Atlas: Autoregressive View Synthesis from Reconstruction to Generation",
+   "authors": [
+    "Atlas Team",
+    "Keunhong Park",
+    "Justin Johnson",
+    "Ben Mildenhall",
+    "Panini Bhamidipati",
+    "Jason Bunk",
+    "Minhao Chen",
+    "Zeyi Chen",
+    "Jen-Hao Cheng",
+    "Karan Desai",
+    "Mohamed El Banani",
+    "Raghav Garg",
+    "Nikunj Gupta",
+    "Winnie Lin",
+    "Baqiao Liu",
+    "Bailey Miller",
+    "Eryn Qian",
+    "Katja Schwarz",
+    "Gowthami Somepalli",
+    "Chris Wendler",
+    "Chao-Yuan Wu",
+    "Chongjie Ye",
+    "Hao Zhang",
+    "Bingbing Zhuang",
+    "Daniel Chao",
+    "Mukesh Hira",
+    "Yi Hua",
+    "Eunjae Kim",
+    "Neilson Koerner-Safrata",
+    "Oscar Lorentzon",
+    "Anushka Sagar",
+    "Joned Sarwar",
+    "Madhumitha Sivaraj",
+    "Vibhaa Sivaraman",
+    "Andreas Sundquist",
+    "Zach Teed",
+    "David Tian",
+    "Jos van der Westhuizen",
+    "Yunhua Zhang",
+    "Yufeng Zhou",
+    "Martin Casado",
+    "Bardienus Duisterhof",
+    "Sheldon Lewis",
+    "Alexander Mcneilly",
+    "David Pantera",
+    "Li Fei-Fei"
+   ],
+   "affiliations": [
+    "World Labs"
+   ],
+   "announced": "2026-12-08T20:00:00-05:00",
+   "primary_tag": "Computer Vision",
+   "tags": [
+    "Computer Vision",
+    "Generative Models",
+    "World Models"
+   ],
+   "tldr": "Atlas is a 14B autoregressive diffusion model that treats 3D reconstruction and world generation as one task, generating views one at a time and beating specialists at both.",
+   "why_selected": "A large, well-ablated model that unifies two long-separate areas of 3D vision, with a strong team and clear gains over both generative and reconstruction baselines.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Reconstructing a real scene from photos and imagining a new 3D world both need views that agree with each other, yet the field treats them as separate problems with separate methods. Reconstruction methods blur when inputs are sparse, and generative methods often contradict the inputs or drift over long camera paths."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Per-scene optimization (NeRF- or Gaussian-splat-style) works well with many photos but degrades with few. Feed-forward regressors blur unseen regions. Video-model-based generators produce sharp views but stick poorly to inputs, and some hybrids get worse as input views increase."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Atlas treats a world as a set of posed images and generates views one at a time, like a language model writing tokens. Each new frame is denoised by diffusion while attending to all earlier frames, whether those were real photos or generated views. Reconstruction is then just a long prompt of real views and generation a short one. Training uses teacher forcing: a noisy copy of each frame attends to clean copies of earlier frames, matching what happens at inference. A new camera encoding, RICE, conditions attention on each patch's relative pose and handles any lens, and scale anchors fix the size of a scene seen in one image. Generating keyframes first and filling the gaps afterwards lets the model, trained on 128-frame contexts, produce thousands of consistent frames."
+    },
+    {
+     "heading": "Results",
+     "body": "On novel view synthesis from 2 to 128 input views, Atlas beats prior methods in nearly every setting: it beats diffusion methods with few views and matches per-scene optimization with 128. On the Orbia world-generation benchmark its camera-control score is 93.3, against at most 43.2 for the best text-conditioned video models. In ablations RICE gives 6.29° rotation error, against 9.09° for the next best encoding."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "It suggests that a single view-based model trained on ordinary image and video data can replace separate reconstruction and generation pipelines. The authors note that autoregression trades some absolute quality for flexibility."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.12474",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.12474"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 15,
+    "alphaxiv_hot_days": 1,
+    "notable_authors": [
+     "Ben Mildenhall"
+    ]
+   }
+  },
+  {
+   "id": "2612.10446",
+   "title": "Coarse-to-Sparse Diffusion for Efficient Image and Video Generation",
+   "authors": [
+    "Howard Xiao",
+    "Weiwei Wu",
+    "Gordon Wetzstein"
+   ],
+   "affiliations": [
+    "Stanford University"
+   ],
+   "announced": "2026-12-07T20:00:00-05:00",
+   "primary_tag": "Generative Models",
+   "tags": [
+    "Generative Models",
+    "Efficiency"
+   ],
+   "tldr": "Coarse-to-Sparse Diffusion uses an image's frequency statistics to decide, step by step, how low the resolution and how local the attention can be, speeding up existing diffusion models up to 12.8x without retraining.",
+   "why_selected": "A principled, training-free speedup that works on today's leading image and video models with two hyperparameters, and extends to robotics and pre-training.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Diffusion transformers spend most of their compute on self-attention, which grows quadratically with the number of tokens. High-resolution images and long videos therefore get expensive fast, and the same bottleneck limits world models and robot policies built on diffusion."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Progressive-resolution methods start small and upsample, but pay full cost once they reach the final resolution and often rely on heuristic schedules. Sparse-attention methods cut attention cost but leave the rest of the network untouched. Methods that combine the two have used hand-tuned schedules or custom kernels."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Natural images have most of their energy in low frequencies, so a diffusion model settles the coarse layout first and the fine detail last. C2S uses this in two ways. Early in denoising, when only coarse structure is being decided, it runs at reduced resolution: there is no point drawing details that are still pure noise. Later, when only fine detail remains uncertain, each token mostly needs its neighbours, so attention is restricted to a local window. The authors derive both schedules from the model's measured power spectrum, using a Wiener-filter argument that links the highest resolved frequency to how far attention needs to reach. Only two tolerance hyperparameters remain, and standard kernels such as FlashAttention still apply."
+    },
+    {
+     "heading": "Results",
+     "body": "At 4096-pixel resolution, C2S speeds up Ideogram 4 by 12.8x and FLUX 3 by 8.2x, with human-preference scores matching full inference (HPSv3 11.08 vs 11.04 on Ideogram 4). On WAN 2.2 video it gives 3.9x at 720p and 7.6x at 960p, with the best VBench quality among acceleration methods. Combined with distillation it reaches 86.6x. A robot world-action model runs 2.5x faster at comparable success."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "It is a drop-in, theory-backed way to cut generation cost. Its limits: the schedules use an average spectrum shared across all prompts, and pre-training was tested only at modest scale."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.10446",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.10446"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 30,
+    "alphaxiv_hot_days": 2,
+    "notable_authors": [
+     "Gordon Wetzstein"
+    ]
+   }
+  },
+  {
+   "id": "2612.12517",
+   "title": "Speak Early, Commit Late: An Anchor-Producer Architecture for Thinking While Speaking in a Full-Duplex Voice Model",
+   "authors": [
+    "Jie Jin",
+    "Ziyin Ma",
+    "Min Yin",
+    "Jinyu Chen",
+    "Haigang Song",
+    "Zhaoyi Zhang",
+    "Shude Yang",
+    "Yu Yao"
+   ],
+   "affiliations": [
+    "Adventists AI",
+    "Zhejiang University",
+    "University of Virginia",
+    "University of Sydney"
+   ],
+   "announced": "2026-12-08T20:00:00-05:00",
+   "primary_tag": "Multimodal",
+   "tags": [
+    "Multimodal",
+    "Reasoning",
+    "Generative Models"
+   ],
+   "tldr": "An open 29B voice system talks immediately while a private reasoner works, and holds back any number or verdict until the reasoning supports it, lifting spoken reasoning accuracy from 52.7% to 97.6%.",
+   "why_selected": "A simple, well-measured answer to a real tension in voice assistants, speed versus reasoning, with open weights and near-frontier scores on a public leaderboard.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "A voice assistant must start replying within about a second, but hard questions need seconds of reasoning. Answering instantly is often wrong, and thinking first leaves the user in silence. Unlike text, a spoken answer cannot be quietly edited: once heard, it can only be retracted."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Deployed systems either answer directly, in which case the paper's own model scores near chance on a spoken reasoning test, or reason silently or behind a filler phrase. Earlier think-while-speaking systems interleave reasoning and speech but do not control when the spoken reply commits to an answer."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The design copies live television. An \"anchor\" keeps talking with no dead air, while an \"executive producer\" (EP) in its earpiece works out the facts. In one 27B audio-language model, the same weights play three roles: judging when the user has finished, reasoning privately from the audio as the EP, and speaking clause by clause as the anchor. The key rule is a commitment policy: the anchor may restate the question or describe the approach, but may not state a verdict or number until the EP's reasoning supports it. Pacing makes the anchor write its next clause only when queued speech is about to run out, which leaves most of the compute to the EP."
+    },
+    {
+     "heading": "Results",
+     "body": "On 1,000 Big Bench Audio questions, judged on what is actually spoken, the full system scores 97.6%, against 52.7% for direct answering and 98.1% for thinking first. Its first sound arrives 4.4 seconds sooner than with thinking first. The commitment policy alone lifts accuracy from 83.1% to 97.6% and cuts retractions from 11.6% to 2.2%. The released 29B system scores 97.1%, above every OpenAI realtime model on the public leaderboard."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Separating when a reply starts from when it commits is a general idea for real-time agents. Caveats: instruction following on written formats drops 16.8 points, and short factual recall gains little."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.12517",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.12517",
+    "code": "https://github.com/adventists-ai/sophon-realtime"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 116,
+    "alphaxiv_hot_days": 1,
+    "hf_upvotes": 49,
+    "org": "Adventists.ai"
+   }
+  }
+ ]
+}
