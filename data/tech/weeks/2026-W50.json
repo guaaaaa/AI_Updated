@@ -3,7 +3,7 @@
  "start": "2026-12-07",
  "end": "2026-12-12",
  "complete": false,
- "digests": 2,
+ "digests": 3,
  "papers": [],
  "stories": [
   {
@@ -11,6 +11,12 @@
    "outlets": 6,
    "date": "2026-12-07",
    "covered": "2026-12-07-n2"
+  },
+  {
+   "title": "Apple could build an App Store for AI agents",
+   "outlets": 5,
+   "date": "2026-12-06",
+   "covered": null
   },
   {
    "title": "Tesla, SpaceX call off merger over disagreements on valuation",
@@ -25,15 +31,15 @@
    "covered": null
   },
   {
-   "title": "Apple could build an App Store for AI agents",
-   "outlets": 4,
-   "date": "2026-12-06",
-   "covered": null
-  },
-  {
    "title": "Here are the first photos from NASA’s new Roman Space Telescope",
    "outlets": 4,
    "date": "2026-12-07",
+   "covered": null
+  },
+  {
+   "title": "iOS 27.3: New features, release date, more",
+   "outlets": 3,
+   "date": "2026-12-04",
    "covered": null
   },
   {
@@ -47,17 +53,11 @@
    "outlets": 3,
    "date": "2026-12-08",
    "covered": "2026-12-08-n4"
-  },
-  {
-   "title": "Microsoft, Amazon Cloud Units Hit by EU’s Big Tech Rules",
-   "outlets": 3,
-   "date": "2026-12-08",
-   "covered": null
   }
  ],
  "featured": {
-  "news": 7,
-  "papers": 1
+  "news": 11,
+  "papers": 2
  },
  "items": [
   {
@@ -107,6 +107,36 @@
    "date": "2026-12-08",
    "type": "news",
    "title": "Woolworths shuts down online shopping in Australia and New Zealand after detecting a second cyber incident"
+  },
+  {
+   "id": "2026-12-09-n1",
+   "date": "2026-12-09",
+   "type": "news",
+   "title": "Microsoft's final Patch Tuesday of 2026 fixes more than 1,300 flaws, including an exploited Azure API Management bug"
+  },
+  {
+   "id": "2026-12-09-n2",
+   "date": "2026-12-09",
+   "type": "news",
+   "title": "US prosecutors charge a Megaspeed associate in an alleged $2.5 billion scheme to send Nvidia GPU servers to China"
+  },
+  {
+   "id": "2026-12-09-n3",
+   "date": "2026-12-09",
+   "type": "news",
+   "title": "Britain sets May 26, 2027 as the start of its ban on social media accounts for children under 16"
+  },
+  {
+   "id": "2026-12-09-n4",
+   "date": "2026-12-09",
+   "type": "news",
+   "title": "Google agrees to install its first on-premises commercial quantum computer at MIT"
+  },
+  {
+   "id": "2612.08202",
+   "date": "2026-12-09",
+   "type": "paper",
+   "title": "Towards utility-scale quantum computing using 'LoPi' spin shuttling latticeworks"
   }
  ]
 }
