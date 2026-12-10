@@ -1,0 +1,161 @@
+{
+ "date": "2026-12-10",
+ "edition": "weekday",
+ "generated_at": "2026-12-10T11:56:43+00:00",
+ "summary": "Attacks knock state unemployment portals offline, HashiCorp suspends HCP Terraform after a breach, the Supreme Court widens a 1988 video privacy law, and NASA's Mars Odyssey runs out of fuel.",
+ "news": [
+  {
+   "id": "2026-12-10-n1",
+   "story_key": "us-state-unemployment-systems-attacks-december-2026",
+   "title": "Attacks hit unemployment systems in at least 17 US states, and the Labor Department opens a criminal investigation",
+   "category": "Cybersecurity",
+   "published": "2026-12-09T12:00:00-05:00",
+   "tldr": "Attacks that began on December 4 have hit unemployment systems in at least 17 US states; seven took portals offline, and the Labor Department has opened a criminal investigation.",
+   "why_selected": "A coordinated wave against public benefit systems affects claimants in many states during the holidays.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "State unemployment insurance systems pay benefits to people who lose their jobs. Claimants log in to online portals to file claims and set the bank account where payments go. That makes these portals a target for fraud: whoever controls an account can redirect the money. Government services in other countries were disrupted by attacks last month, including the UK's welfare department."
+    },
+    {
+     "heading": "What happened",
+     "body": "The Washington Post reported on Wednesday evening that attacks have hit the unemployment systems of at least 17 states, that at least seven have taken their claims portals offline, and that the US Department of Labor has opened a criminal investigation. An official in an affected state told the Associated Press the attacks began on Friday, December 4, involved AI, and showed up as claims filed in dead people's names and unusual changes to claimants' email addresses and bank details. On Wednesday evening the AP found sites down in at least nine states, including Kansas, Maryland, Missouri, New Jersey, Pennsylvania, South Carolina, South Dakota, Texas and Wisconsin, though it could not tie every outage to the attacks. The Texas Workforce Commission confirmed to BleepingComputer that it is responding to a \"cyber incident\", and Maryland took its BEACON system offline after a cybersecurity incident."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The pattern described is account takeover: attackers change contact and payment details so benefits flow to them. Taking portals offline protects data but pushes claimants to phone lines, and Texas says payments to eligible claimants continue. Texas has not said whether its incident is linked to the account hijackings residents reported, or whether a ransom was demanded, and the cause of every outage is not yet confirmed."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Whether states confirm a common method or vendor, how many claimants lost payments, when portals return, and what the Labor Department investigation finds."
+    }
+   ],
+   "sources": [
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/texas-maryland-confirm-cyber-incidents-as-unemployment-sites-go-dark/"
+    },
+    {
+     "name": "TNW",
+     "url": "https://thenextweb.com/news/unemployment-systems-ai-attacks-17-states-portals-offline"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-10-n2",
+   "story_key": "hashicorp-ci-breach-hcp-terraform-suspended",
+   "title": "HashiCorp suspends its HCP Terraform cloud service after finding unauthorized access, days after a CI credential theft",
+   "category": "Software & Platforms",
+   "published": "2026-12-07T09:45:00-05:00",
+   "tldr": "HashiCorp suspended HCP Terraform after finding unauthorized access, following a December 5 attack that stole release and signing credentials from its build systems; it says its published releases are authentic.",
+   "why_selected": "Terraform and Vault are core tools many companies use to build and secure their cloud infrastructure, so a supply-chain risk here is wide.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "HashiCorp, owned by IBM, makes Terraform, which lets organizations define cloud infrastructure in code, and Vault, which stores secrets. HCP Terraform is the hosted version. A continuous integration (CI) system automatically builds and tests code; if its credentials are stolen, an attacker may be able to sign and publish software that looks official, a so-called supply-chain attack."
+    },
+    {
+     "heading": "What happened",
+     "body": "Security firm Aikido reported on Monday that on December 5 two HashiCorp bot accounts pushed branches to 12 HashiCorp GitHub repositories with workflows that steal CI secrets. Credentials left the CI environment of at least six repositories, including Vault, Packer and the Terraform providers for AWS, Google Cloud and Microsoft Azure. Aikido says they appear to include release keys, credentials for the Signore signing service and a Terraform Registry token. HashiCorp says it detected the activity on December 5. On Tuesday it said it found no evidence that its Signore signing key was compromised and no unauthorized signing between December 4 and December 8, and it verified releases of Vault, Terraform, Packer, Boundary, Consul and Nomad. On Wednesday it reported unauthorized access inside HCP Terraform and suspended the service. Self-managed deployments are not affected."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Terraform is used to provision and manage cloud infrastructure, so unauthorized access to the hosted service raises concern even before its scope is known. HashiCorp has not said when the attackers got in, whether customer data was accessed, how many customers are affected, or whether the two incidents are linked. Aikido found no malicious code in any release."
+    },
+    {
+     "heading": "What to watch",
+     "body": "HashiCorp recommends reviewing logs, pinning Terraform dependencies with lock files, using official provider channels and pausing automated upgrades. Watch for confirmation that stolen credentials are rotated and for customer notifications."
+    }
+   ],
+   "sources": [
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/hashicorp-confirms-terraform-cloud-breach-suspends-services/"
+    },
+    {
+     "name": "The Register",
+     "url": "https://www.theregister.com/a/5314969"
+    },
+    {
+     "name": "Aikido",
+     "url": "https://aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-10-n3",
+   "story_key": "scotus-salazar-paramount-vppa-consumer",
+   "title": "The Supreme Court rules 9-0 that a 1988 video privacy law protects anyone who gets any service from a video provider",
+   "category": "Tech Policy & Antitrust",
+   "published": "2026-12-09T12:00:00-05:00",
+   "tldr": "In Salazar v. Paramount, the Supreme Court held that subscribing to a free newsletter from a company providing videos makes someone a protected consumer under the Video Privacy Protection Act.",
+   "why_selected": "The ruling widens who can sue over tracking pixels that share viewing data, affecting many websites and advertisers.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "The Video Privacy Protection Act (VPPA) of 1988 was passed after a newspaper exposed Supreme Court nominee Robert Bork's video rental records. It bars video providers from disclosing a consumer's identity and viewing history without consent and allows damages of $2,500 per violation. Courts had split on who counts as a \"consumer\" when websites, not rental stores, are involved."
+    },
+    {
+     "heading": "What happened",
+     "body": "On Wednesday the Supreme Court ruled 9-0 against Paramount in a case brought by Michael Salazar. He alleged that 247Sports.com, run by Paramount's CBS Sports Digital division, used the Facebook Pixel, now the Meta Pixel, to send his Facebook ID and the videos he watched to Facebook. A pixel is a small piece of JavaScript that tracks visitors for targeted advertising. Salazar had only subscribed to a free email newsletter. Paramount argued the law covers only people who obtain video goods or services. In an opinion by Justice Neil Gorsuch, the court held that a person qualifies if they rent, purchase or subscribe to any good or service from a video tape service provider. The case returns to the Sixth Circuit."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Many sites embed tracking code alongside video clips, so a broad definition of consumer exposes more of them to class actions; Paramount's lawyer said 100,000 plaintiffs could mean $250 million in liability. The industry group CCIA predicted a \"mountain\" of lawsuits, while privacy advocates called it a win. The court did not decide whether a sports news site counts as a video provider or whether Paramount disclosed data knowingly."
+    },
+    {
+     "heading": "What to watch",
+     "body": "How lower courts handle those open questions, and whether sites change pixel use or seek consent."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Ars Technica",
+     "url": "https://arstechnica.com/tech-policy/2026/12/scotus-adopts-broad-definition-of-consumer-making-it-easier-to-sue-video-firms/"
+    },
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/supreme-court-1988-vppa-online-video-ruling"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-10-n4",
+   "story_key": "nasa-mars-odyssey-end-of-mission",
+   "title": "NASA ends the Mars Odyssey mission after the 25-year-old orbiter runs out of fuel",
+   "category": "Space Industry",
+   "published": "2026-12-09T13:32:00-05:00",
+   "tldr": "A reaction wheel failure forced Mars Odyssey onto fuel-hungry thrusters, and NASA sent the end-of-mission command after more than 25 years in orbit, leaving fewer relay orbiters for Mars rovers.",
+   "why_selected": "Odyssey was a long-serving communications relay for surface missions, and its loss thins NASA's Mars network.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Mars Odyssey, built by Lockheed Martin, launched on April 7, 2001, and reached Mars that October. It mapped the elemental makeup of the surface, found shallow buried water ice at high latitudes, and relayed data between Earth and rovers. Spacecraft point themselves with reaction wheels, spinning flywheels that turn the craft without fuel; Odyssey needs three working wheels to do so."
+    },
+    {
+     "heading": "What happened",
+     "body": "One of Odyssey's four wheels failed in 2013, and another failed in early November, leaving two. Engineers switched to hydrazine thrusters to orient the spacecraft, which used up its remaining fuel faster than expected. The spacecraft has no fuel gauge. On December 6 the team saw a pressure drop in the propellant tanks and revised its estimate to one or two days of fuel; the end-of-mission sequence was sent on December 7. Tiffany Morgan, head of NASA's Mars Exploration Program, said the mission was designed to last two and a half years and lasted over 25."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Relay orbiters carry most data from Mars rovers back to Earth. NASA lost contact with the MAVEN orbiter in December 2025, so the network now leans mainly on NASA's 21-year-old Mars Reconnaissance Orbiter and ESA's ExoMars Trace Gas Orbiter. A dedicated replacement, the Mars Telecommunications Network orbiter awarded to Blue Origin for $700 million in September, is paused after a bid protest by Rocket Lab. Meanwhile Perseverance is running on a backup radio at about half power, still sending 70 to 80 percent of its normal data."
+    },
+    {
+     "heading": "What to watch",
+     "body": "The outcome of the protest over the relay orbiter, and the health of the ageing orbiters still in service."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Ars Technica",
+     "url": "https://arstechnica.com/space/2026/12/nasas-mars-odyssey-orbiter-ends-record-setting-mission/"
+    },
+    {
+     "name": "The Register",
+     "url": "https://www.theregister.com/science/2026/12/09/nasa-bids-farewell-to-mars-odyssey-after-a-quarter-century-in-orbit/5315629"
+    }
+   ]
+  }
+ ],
+ "papers": []
+}
