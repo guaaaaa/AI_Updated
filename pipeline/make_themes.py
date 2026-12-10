@@ -7,7 +7,7 @@ adjacent colour-blind separation, contrast) when --validator points at it.
 
     python3 pipeline/make_themes.py [--validator path/to/validate_palette.js]
 
-themes.css loads after style.css, so these tokens override the fallbacks there.
+themes.css loads after style.css and sets only custom properties; style.css uses these tokens but never defines them.
 """
 import json
 import math

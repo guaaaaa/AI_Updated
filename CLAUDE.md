@@ -20,10 +20,12 @@ Live: https://guaaaaa.github.io/AI_Updated/ (`#/ai`, `#/business`, `#/science`, 
   The page backdrop is layered: a sky that follows the hour in New York (`data-sky-light`/`data-sky-dark`, set in
   index.html), the tab's hue (`hue` in config/domains.json -> `--th`), and the day's story fingerprint (`--fp`, one glow
   per story group, app.js `paintBackdrop`), plus film grain and iridescent glass edges.
-- UI follows Apple's design guidelines. CSS order: `style.css` -> `themes.css` -> `ui.css` (glass sidebar + toolbar from
-  900px, else a floating tab bar + search button; Apple label/fill tokens) -> `glass.css` (cards as Liquid Glass tinted
-  by the tab's hue). Icons: `assets/icons.js` (Phosphor, MIT). Text on glass keeps >= 4.5:1 in every sky phase. When a
-  front-end file changes, bump `?v=` on every asset URL in index.html (a reload must not mix new and cached files).
+- UI follows Apple's design guidelines. CSS order: `style.css` (all layout and components: glass sidebar + toolbar from
+  900px, else a floating tab bar + search button; Apple label/fill tokens; cards as Liquid Glass tinted by the tab's
+  hue) -> `themes.css` (generated; custom properties only). Change a rule where it is, never override it with
+  `!important` or a higher-specificity copy. Icons: `assets/icons.js` (Phosphor, MIT). Text on glass keeps >= 4.5:1 in
+  every sky phase. When a front-end file changes, bump `?v=` on every asset URL in index.html (a reload must not mix
+  new and cached files).
 - `.claude/settings.json` keeps the scheduled runs lean: it turns off Claude Code features and tools the runs never
   use (about 18k fewer tokens in every request) and keeps large command output inline. Keep `Bash`, `Read`, `Write`,
   `Edit`, `WebSearch` and `ToolSearch` available.
