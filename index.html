@@ -2,16 +2,18 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Updated</title>
-  <meta name="description" content="Daily digests of the most important news and research in AI, business and science, each item explained in 250-350 words, plus field trends and a job board.">
+  <meta name="description" content="Daily digests of the most important news and research in AI, business, science, biology and tech, each item explained in 250-350 words, plus field trends and a job board.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M9 22l5-12h4l5 12h-3.4l-1-2.6h-5.2l-1 2.6zm5.4-5.3h3.2L16 12.6z' fill='white'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="assets/style.css">
-  <link rel="stylesheet" href="assets/themes.css">
-  <meta name="theme-color" content="#fbfbf5" media="(prefers-color-scheme: light)">
+  <link rel="stylesheet" href="assets/style.css?v=20261210">
+  <link rel="stylesheet" href="assets/themes.css?v=20261210">
+  <link rel="stylesheet" href="assets/ui.css?v=20261210">
+  <link rel="stylesheet" href="assets/glass.css?v=20261210">
+  <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0b0b27" media="(prefers-color-scheme: dark)">
   <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
   /* the sky follows the hour in New York (?hour=H previews another time) */
@@ -24,70 +26,78 @@
   <link rel="alternate" type="application/rss+xml" title="Updated · Tech" href="data/feeds/tech.xml">
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="#/" aria-label="Updated home">
-        <span class="logo" aria-hidden="true">U</span>
-        <span class="brand-text"><strong>Updated</strong><span class="tagline">Daily news &amp; research, explained</span></span>
-      </a>
-      <nav class="seg view-nav" id="viewNav" aria-label="Views">
-        <a href="#/ai" data-view="ai" class="on">AI</a><a href="#/jobs" data-view="jobs">Jobs</a>
-      </nav>
-      <div class="top-actions">
-        <button class="icon-btn filters-toggle" id="filtersToggle" aria-expanded="false" aria-controls="sidebar">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters</button>
-        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle light / dark">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/></svg></button>
-      </div>
-    </div>
-  </header>
+  <!-- Functional layer (Liquid Glass): sidebar and toolbar on wide windows, tab bar on narrow ones. -->
+  <aside class="nav-sidebar glass" aria-label="Sections">
+    <a class="brand" href="#/" aria-label="Updated home">
+      <span class="logo" aria-hidden="true">U</span>
+      <span class="brand-text"><strong>Updated</strong><span class="tagline">News &amp; research, explained</span></span>
+    </a>
+    <div id="sideSearchSlot" class="side-search"></div>
+    <nav id="viewNav" class="side-nav" aria-label="Sections"></nav>
+  </aside>
 
-  <div class="layout">
-    <aside class="sidebar" id="sidebar" aria-label="Filters">
-      <section class="panel">
-        <div class="panel-head">
-          <h2>Calendar</h2>
-          <div class="seg" role="group" aria-label="Date selection mode">
-            <button data-mode="day" class="on">Day</button><button data-mode="range">Range</button>
-          </div>
-        </div>
-        <div id="calendar" class="calendar"></div>
-        <p class="hint" id="calHint"></p>
-      </section>
-
-      <section class="panel">
-        <label class="search">
-          <span class="sr-only">Search</span>
-          <input id="search" type="search" placeholder="Search titles & summaries" autocomplete="off">
-        </label>
-        <div class="seg seg-wide" role="group" aria-label="Item type" id="typeSeg">
-          <button data-type="all" class="on">All</button><button data-type="paper">Papers</button><button data-type="news">News</button>
-        </div>
-      </section>
-
-      <section class="panel">
-        <div class="panel-head"><h2 id="tagsTitle">Paper tags</h2><button class="link-btn" id="clearAll">Clear filters</button></div>
-        <div id="tags"></div>
-      </section>
-
-      <section class="panel">
-        <div class="panel-head"><h2>News categories</h2></div>
-        <div id="cats" class="chips"></div>
-      </section>
-    </aside>
-
-    <main id="main" class="main" tabindex="-1">
-      <div class="loading">Loading…</div>
-    </main>
+  <div class="toolbar glass" role="toolbar" aria-label="View options">
+    <button class="icon-btn filters-toggle" id="filtersToggle" aria-expanded="false" aria-controls="sidebar" aria-label="Filters" title="Filters"></button>
+    <button class="icon-btn" id="themeToggle" aria-label="Switch between light and dark" title="Light / dark"></button>
   </div>
 
-  <footer class="footer">
-    <p>Digests on AI, business, science, biology and tech, curated Monday–Saturday mornings (ET), with AI trends, a monthly trend summary and a daily job board, by Claude from arXiv, journals, working papers, official releases, reputable press and public job boards.
-      Summaries are AI-written; follow the source links for details. <a href="https://github.com/guaaaaa/AI_Updated">Source on GitHub</a>.</p>
-    <p id="feeds" class="feeds"></p>
-  </footer>
-  <script src="assets/trends.js"></script>
-  <script src="assets/jobs.js"></script>
-  <script src="assets/app.js"></script>
+  <nav class="tabbar glass" id="tabBar" aria-label="Main"></nav>
+  <button class="tab-search glass" id="tabSearch" aria-label="Search"></button>
+  <div class="edge edge-top" aria-hidden="true"></div>
+  <div class="edge edge-bottom" aria-hidden="true"></div>
+
+  <!-- Content layer -->
+  <div class="shell">
+    <div class="layout">
+      <aside class="sidebar" id="sidebar" aria-label="Filters">
+        <div class="sheet-head">
+          <span class="grabber" aria-hidden="true"></span>
+          <h2>Filters</h2>
+          <button class="sheet-done" id="sheetDone">Done</button>
+        </div>
+        <section class="panel">
+          <div id="sheetSearchSlot"></div>
+          <label class="search" id="searchBox">
+            <span class="sr-only">Search</span>
+            <input id="search" type="search" placeholder="Search" aria-label="Search titles and summaries" autocomplete="off">
+          </label>
+          <div class="seg seg-wide" role="group" aria-label="Item type" id="typeSeg">
+            <button data-type="all" class="on">All</button><button data-type="paper">Papers</button><button data-type="news">News</button>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Calendar</h2>
+            <div class="seg" role="group" aria-label="Date selection mode">
+              <button data-mode="day" class="on">Day</button><button data-mode="range">Range</button>
+            </div>
+          </div>
+          <div id="calendar" class="calendar"></div>
+          <p class="hint" id="calHint"></p>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h2 id="tagsTitle">Paper tags</h2><button class="link-btn" id="clearAll">Clear Filters</button></div>
+          <div id="tags"></div>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h2>News categories</h2></div>
+          <div id="cats" class="chips"></div>
+        </section>
+      </aside>
+      <main id="main" class="main" tabindex="-1">
+        <div class="loading">Loading…</div>
+      </main>
+    </div>
+    <footer class="footer">
+      <p>Digests on AI, business, science, biology and tech, curated Monday–Saturday mornings (ET), with AI trends, a monthly trend summary and a daily job board, by Claude from arXiv, journals, working papers, official releases, reputable press and public job boards.
+        Summaries are AI-written; follow the source links for details. <a href="https://github.com/guaaaaa/AI_Updated">Source on GitHub</a>.</p>
+      <p id="feeds" class="feeds"></p>
+    </footer>
+  </div>
+  <div class="scrim" aria-hidden="true"></div>
+  <script src="assets/icons.js?v=20261210"></script>
+  <script src="assets/trends.js?v=20261210"></script>
+  <script src="assets/jobs.js?v=20261210"></script>
+  <script src="assets/app.js?v=20261210"></script>
 </body>
 </html>

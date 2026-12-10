@@ -31,6 +31,18 @@
   const fmtShort = (iso) => dObj(iso).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
   const isoOf = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   const safeUrl = (u) => (typeof u === "string" && /^https:\/\//.test(u) ? u : null);
+  // Icons: Phosphor (MIT) path data from assets/icons.js, drawn as inline SVG (filled variant for selected tabs).
+  const SVGNS = "http://www.w3.org/2000/svg";
+  function ico(name, fill = false, cls = "ico") {
+    const I = (window.AIUIcons || {})[name] || {}, ds = (fill && I.f) || I.r || [];
+    const s = document.createElementNS(SVGNS, "svg");
+    s.setAttribute("viewBox", "0 0 256 256"); s.setAttribute("aria-hidden", "true"); s.setAttribute("class", cls); s.setAttribute("fill", "currentColor");
+    for (const d of ds) { const p = document.createElementNS(SVGNS, "path"); p.setAttribute("d", d); s.append(p); }
+    return s;
+  }
+  const TOPIC_ICON = { ai: "sparkle", business: "chart-line-up", science: "atom", biology: "dna", tech: "cpu" };
+  const tile = (id, hue) => el("span", { class: "tile-ico", style: `--nh: ${hue}` }, ico(TOPIC_ICON[id] || "newspaper", true));
+  const dayName = (iso) => dObj(iso).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
 
   async function getJSON(url) {
     const r = await fetch(url, { cache: "no-cache" });
@@ -153,9 +165,20 @@
     document.documentElement.style.setProperty("--th", String(tab === "jobs" ? 350 : (tabD && tabD.hue) || 172));
     const wide = r.view === "trends" || r.view === "jobs" || r.view === "today";
     $(".layout").classList.toggle("wide", wide);
+    const cur = r.view === "jobs" || r.view === "today" ? r.view : r.dom;
     for (const a of document.querySelectorAll("#viewNav a")) {
-      a.classList.toggle("on", a.dataset.view === (r.view === "jobs" || r.view === "today" ? r.view : r.dom));
-      if (a.classList.contains("on") && a.parentElement.scrollWidth > a.parentElement.clientWidth) a.scrollIntoView({ block: "nearest", inline: "nearest" });
+      const on = a.dataset.sub ? r.view === "trends" && a.dataset.sub === r.dom : a.dataset.view === cur && r.view !== "trends";
+      a.classList.toggle("on", on);
+      if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    }
+    const tabKey = r.view === "today" || r.view === "jobs" ? r.view : "topics";
+    if (tabKey === "topics") S.lastTopic = r.dom;
+    for (const a of document.querySelectorAll("#tabBar a")) {
+      const on = a.dataset.tab === tabKey;
+      a.classList.toggle("on", on);
+      if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+      a.querySelector("svg").replaceWith(ico(a.dataset.icon, on));
+      if (a.dataset.tab === "topics") a.href = `#/${S.lastTopic || "ai"}`;
     }
     document.title = r.view === "jobs" ? "Jobs · Updated" : r.view === "today" ? "Today · Updated" : `${S.D.name} · Updated`;
     if (!wide) syncSidebar(r); else S.current = r;
@@ -169,13 +192,36 @@
       else if (r.view === "jobs") await window.AIUJobs.render(main, r, S);
       else if (r.view === "week") await renderWeek(r.id);
       else renderBrowse();
-      if (r.view !== "jobs" && r.view !== "today" && S.D.trends) $("#main").prepend(subNav(r.view === "trends" ? "trends" : "digest"));
+      if (r.view !== "jobs" && r.view !== "today" && !main.querySelector("a.back")) {
+        const head = main.querySelector(".day-head");
+        if (S.D.trends) { const sn = subNav(r.view === "trends" ? "trends" : "digest"); if (head) head.after(sn); else main.prepend(sn); }
+        main.prepend(topicSeg(r.dom));
+      }
+      for (const b of main.querySelectorAll("a.back")) { b.textContent = b.textContent.replace(/^←\s*/, ""); b.prepend(ico("caret-left")); }
     } catch (e) {
       main.replaceChildren(el("div", { class: "empty", text: `Could not load this view (${e.message}).` }));
     }
     paintBackdrop(r);
-    if (window.innerWidth <= 900) { $("#sidebar").classList.remove("open"); $(".layout").classList.remove("filters-open"); }
+    if (S.wantSearch && !wide) { S.wantSearch = false; S.setFilters(true, false); $("#search").focus({ preventScroll: true }); }
+    else if (window.innerWidth < 900) S.setFilters(false, false);
     $("#filtersToggle").classList.toggle("active", Boolean(filtersActive()));
+  }
+
+  // Controls: a range track fills up to the knob; a segmented row that scrolls fades at the edge that hides more.
+  const fillRange = (i) => i.style.setProperty("--pct", `${((i.value - i.min) / ((i.max - i.min) || 1)) * 100}%`);
+  const segEdge = (g) => { g.classList.toggle("scrolls", g.scrollLeft + g.clientWidth < g.scrollWidth - 2); g.classList.toggle("scrolled", g.scrollLeft > 2); };
+  let fxQueued = false;
+  function controlFx() {
+    fxQueued = false;
+    for (const i of document.querySelectorAll('#main input[type="range"]')) fillRange(i);
+    for (const g of document.querySelectorAll("#main .seg, #main .sub-nav")) segEdge(g);
+  }
+  const queueFx = () => { if (!fxQueued) { fxQueued = true; requestAnimationFrame(controlFx); } };
+
+  // Topic switcher for narrow windows (the sidebar lists the topics on wide ones).
+  function topicSeg(curDom) {
+    return el("nav", { class: "seg topic-seg", "aria-label": "Topics" }, S.domains.map((d) =>
+      el("a", { href: `#/${d.id}`, class: d.id === curDom ? "on" : null, "aria-current": d.id === curDom ? "page" : null, text: d.name })));
   }
 
   // Digest / Trends switch for domains with a trends view.
@@ -307,10 +353,10 @@
       item.why_selected || more.length ? el("p", { class: "why" }, item.why_selected ? "Why it's here: " + item.why_selected + " " : "",
         more.map(([n, u]) => el("a", { href: u, target: "_blank", rel: "noopener", text: n }))) : null);
     body.hidden = !open;
-    const toggle = el("button", { class: "toggle", "aria-expanded": String(open), text: open ? "Show less" : "Read summary" });
+    const toggle = el("button", { class: "toggle", "aria-expanded": String(open), text: open ? "Show Less" : "Read Summary" });
     toggle.addEventListener("click", () => {
       const hidden = body.hidden = !body.hidden;
-      toggle.textContent = hidden ? "Read summary" : "Show less";
+      toggle.textContent = hidden ? "Read Summary" : "Show Less";
       toggle.setAttribute("aria-expanded", String(!hidden));
     });
     return el("article", { class: `card ${isNews ? "news" : "paper"}`, id: `item-${item.id}`, dataset: { g: isNews ? "news" : S.groupOf[item.primary_tag] || "" } },
@@ -331,7 +377,7 @@
         if (full) card.replaceWith(fullCard(full, isNews, it.date, true));
       } catch (e) { btn.textContent = "Could not load"; }
     };
-    const btn = el("button", { class: "toggle", text: "Read summary", onclick: open });
+    const btn = el("button", { class: "toggle", text: "Read Summary", onclick: open });
     card.append(
       el("div", { class: "card-top" }, el("span", { class: "kind", text: isNews ? it.category : it.primary_tag }),
         el("a", { class: "card-date", href: dayHref(it.date), text: fmtShort(it.date) })),
@@ -385,10 +431,12 @@
       const word = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
       return el("section", { class: "today-tab", style: `--sh: ${d.hue || 172}`, "data-n": String(news.length + papers.length) },
         el("div", { class: "today-tab-head" },
-          el("h2", {}, el("a", { href: `#/${d.id}`, text: d.name })),
-          el("span", { class: "day-meta", text: `${fmtShort(j.date)} · ${word(news.length, "news story").replace("storys", "stories")}` +
-            (d.papers ? ` · ${word(papers.length, d.paper_label === "Research" ? "research paper" : "paper")}` : "") }),
-          el("a", { class: "today-more", href: dayHref(j.date, null, d.id), text: "Full digest →" })),
+          tile(d.id, d.hue || 172),
+          el("div", { class: "tth-text" },
+            el("h2", {}, el("a", { href: `#/${d.id}`, text: d.name })),
+            el("span", { class: "day-meta", text: [j.date !== latest ? fmtShort(j.date) : null, word(news.length, "story").replace("storys", "stories"),
+              d.papers && papers.length ? word(papers.length, d.paper_label === "Research" ? "research paper" : "paper") : null].filter(Boolean).join(" · ") })),
+          el("a", { class: "today-more", href: dayHref(j.date, null, d.id), "aria-label": `See all of the ${d.name} digest` }, "See All", ico("caret-right"))),
         el("div", { class: "today-grid" }, ...picks.map(([x, isNews]) =>
           el("article", { class: `card compact ${isNews ? "news" : "paper"}`, dataset: { g: isNews ? "news" : groupOf[x.primary_tag] || "" } },
             el("div", { class: "card-top" }, el("span", { class: "kind", text: isNews ? x.category : x.primary_tag }),
@@ -398,9 +446,11 @@
             el("p", { class: "tldr", text: x.tldr })))));
     });
     $("#main").replaceChildren(
-      el("div", { class: "day-head" }, el("div", {}, el("h1", { text: "Today" }),
-        el("div", { class: "day-meta" }, `The latest digest from every tab${latest ? ", " + fmtLong(latest) : ""} · `,
-          el("a", { href: "data/feeds/all.xml", text: "RSS" })))),
+      el("div", { class: "day-head" }, el("div", {},
+        el("p", { class: "eyebrow", text: latest ? dayName(latest) : "" }),
+        el("h1", { text: "Today" }),
+        el("div", { class: "day-meta" }, "The latest digest from every topic",
+          el("a", { href: "data/feeds/all.xml", class: "rss" }, ico("rss"), "RSS")))),
       ...(sections.some(Boolean) ? sections.filter(Boolean) : [el("div", { class: "empty", text: "No digests yet." })]));
     window.scrollTo({ top: 0 });
   }
@@ -422,15 +472,18 @@
     const i = S.dates.indexOf(date);
     const newer = S.dates[i - 1], older = S.dates[i + 1];
     const weekend = j.edition === "weekend";
-    const nav = el("div", { class: "day-nav" },
-      older ? el("a", { href: dayHref(older), title: "Previous day (←)", text: "← " + fmtShort(older) }) : el("span", { text: "←" }),
-      newer ? el("a", { href: dayHref(newer), title: "Next day (→)", text: fmtShort(newer) + " →" }) : el("span", { text: "→" }));
-    const meta = [S.dom === "ai" && weekend ? "Weekend edition" : null, `${S.D.name}: ${(j.news || []).length} news · ${(j.papers || []).length} ${paperNoun((j.papers || []).length)}`,
-      j.backfill ? "backfilled" : null].filter(Boolean).join(" · ");
+    const nav = el("div", { class: "day-nav", role: "group", "aria-label": "Other days" },
+      older ? el("a", { href: dayHref(older), title: `${fmtShort(older)} (←)`, "aria-label": `Previous day, ${fmtLong(older)}` }, ico("caret-left"))
+        : el("span", { class: "off", "aria-hidden": "true" }, ico("caret-left")),
+      newer ? el("a", { href: dayHref(newer), title: `${fmtShort(newer)} (→)`, "aria-label": `Next day, ${fmtLong(newer)}` }, ico("caret-right"))
+        : el("span", { class: "off", "aria-hidden": "true" }, ico("caret-right")));
+    const nN = (j.news || []).length, nP = (j.papers || []).length;
+    const meta = [S.dom === "ai" && weekend ? "Weekend edition" : null, `${nN} news ${nN === 1 ? "story" : "stories"}`,
+      S.D.papers ? `${nP} ${paperNoun(nP)}` : null, j.backfill ? "backfilled" : null].filter(Boolean).join(" · ");
     const head = el("div", { class: "day-head" },
-      el("div", {}, el("h1", { text: fmtLong(date) }),
+      el("div", {}, el("p", { class: "eyebrow", text: fmtLong(date) }), el("h1", { text: S.D.name }),
         el("div", { class: "day-meta" }, meta,
-          S.weekOf[date] ? el("a", { href: weekHref(S.weekOf[date].id), text: "Week in review →" }) : null)),
+          S.weekOf[date] ? el("a", { href: weekHref(S.weekOf[date].id) }, "Week in Review", ico("caret-right")) : null)),
       nav);
     const out = [head];
     if (j.summary) out.push(el("p", { class: "day-summary", text: j.summary }));
@@ -497,10 +550,26 @@
       $("#filtersToggle").setAttribute("aria-expanded", String(open));
       if (remember) try { localStorage.setItem("filters", open ? "open" : "closed"); } catch (e) { /* storage unavailable */ }
     };
-    $("#filtersToggle").addEventListener("click", () => setFilters(!$("#sidebar").classList.contains("open"), true));
+    S.setFilters = setFilters;
+    new MutationObserver(queueFx).observe($("#main"), { childList: true, subtree: true });
+    addEventListener("resize", queueFx);
+    document.addEventListener("input", (e) => { if (e.target.matches && e.target.matches('input[type="range"]')) fillRange(e.target); });
+    document.addEventListener("scroll", (e) => { const g = e.target; if (g.classList && (g.classList.contains("seg") || g.classList.contains("sub-nav"))) segEdge(g); }, true);
+    $("#filtersToggle").addEventListener("click", () => setFilters(!$("#sidebar").classList.contains("open"), window.innerWidth >= 900));
+    $("#sheetDone").addEventListener("click", () => setFilters(false, false));
+    document.querySelector(".scrim").addEventListener("click", () => setFilters(false, false));
+    $("#tabSearch").addEventListener("click", () => {
+      S.wantSearch = true;
+      const r = S.current || {};
+      if (r.view === "today" || r.view === "jobs") location.hash = `#/${S.lastTopic || "ai"}/browse`;
+      else { S.wantSearch = false; setFilters(true, false); $("#search").focus({ preventScroll: true }); }
+    });
+    const wideMQ = matchMedia("(min-width: 900px)"), box = $("#searchBox");
+    const placeSearch = () => (wideMQ.matches ? $("#sideSearchSlot").append(box) : $("#sheetSearchSlot").after(box));
+    wideMQ.addEventListener("change", placeSearch); placeSearch();
     let remembered = null;
     try { remembered = localStorage.getItem("filters"); } catch (e) { /* storage unavailable */ }
-    if (remembered === "open" && window.innerWidth > 900) setFilters(true, false);
+    if (remembered === "open" && window.innerWidth >= 900) setFilters(true, false);
     $("#themeToggle").addEventListener("click", () => {
       const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
       const next = cur === "dark" ? "light" : "dark";
@@ -522,9 +591,19 @@
     } catch (e) {
       S.domains = [{ id: "ai", name: "AI", index: "data/index.json", trends: true, paper_label: "Papers", papers: 5 }];
     }
-    $("#viewNav").replaceChildren(el("a", { href: "#/", dataset: { view: "today" }, text: "Today" }),
-      ...S.domains.map((d) => el("a", { href: `#/${d.id}`, dataset: { view: d.id }, text: d.name })),
-      el("a", { href: "#/jobs", dataset: { view: "jobs" }, text: "Jobs" }));
+    $("#viewNav").replaceChildren(
+      el("a", { href: "#/", dataset: { view: "today" } }, el("span", { class: "tile-ico today" }, ico("sun-horizon", true)), el("span", { text: "Today" })),
+      el("p", { class: "nav-group", text: "Topics" }),
+      ...S.domains.flatMap((d) => [
+        el("a", { href: `#/${d.id}`, dataset: { view: d.id } }, tile(d.id, d.hue || 172), el("span", { text: d.name })),
+        ...(d.trends ? [el("a", { href: `#/${d.id}/trends`, class: "nav-sub", dataset: { sub: d.id } }, ico("trend-up"), el("span", { text: "Trends" }))] : [])]),
+      el("p", { class: "nav-group", text: "Careers" }),
+      el("a", { href: "#/jobs", dataset: { view: "jobs" } }, el("span", { class: "tile-ico jobs" }, ico("briefcase", true)), el("span", { text: "Jobs" })));
+    $("#tabBar").replaceChildren(...[["today", "#/", "sun-horizon", "Today"], ["topics", "#/ai", "newspaper", "Topics"], ["jobs", "#/jobs", "briefcase", "Jobs"]]
+      .map(([k, href, icon, label]) => el("a", { href, dataset: { tab: k, icon } }, ico(icon), el("span", { text: label }))));
+    $("#tabSearch").append(ico("magnifying-glass"));
+    $("#filtersToggle").append(ico("sliders-horizontal"));
+    $("#themeToggle").append(ico("circle-half"));
     const feeds = $("#feeds");
     if (feeds) feeds.replaceChildren("RSS: ", el("a", { href: "data/feeds/all.xml", text: "all tabs" }),
       ...S.domains.flatMap((d) => [" · ", el("a", { href: d.feed || `data/feeds/${d.id}.xml`, text: d.name })]));

@@ -257,7 +257,8 @@ def viz_tokens(s, mode):
                   "--viz-surface": hexc(0.975, 0.008, bh)})
     else:
         t["--div-mid"] = hexc(0.30, 0.03, bh)
-        t["--up-ink"], t["--down-ink"] = hexc(0.82, 0.09, uh), hexc(0.80, 0.09, dh)
+        # down ink a step lighter than up: on the translucent dark cards over a bright horizon glow, L 0.80 fell to 4.25:1
+        t["--up-ink"], t["--down-ink"] = hexc(0.82, 0.09, uh), hexc(0.84, 0.08, dh)
         t.update({"--viz-grid": "rgba(255, 255, 255, .09)", "--viz-grid-strong": "rgba(255, 255, 255, .22)",
                   "--viz-context": "rgba(255, 255, 255, .26)", "--viz-surface": hexc(0.23, bC * .9, bh)})
     return t

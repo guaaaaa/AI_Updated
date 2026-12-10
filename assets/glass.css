@@ -1,0 +1,137 @@
+/* Liquid Glass content layer and refinements. Loaded after ui.css.
+   Cards and panels are Liquid Glass as well, at the owner's request (Apple keeps glass to bars and buttons): see-through,
+   the backdrop blurred and saturated, a specular rim, tinted by the topic's hue, with the item's category colour
+   glowing from the top-left corner where its label sits. The fills stay dense enough that text keeps >= 4.5:1 on
+   every sky phase, light and dark (checked on the rendered pages). */
+
+/* ---------------------------------------------------------------- tokens */
+:root {
+  --cg-l: 0.972; --cg-c: 0.05; --cg-a: 0.52;           /* tint fill: lightness, chroma, opacity */
+  --cg-sheen: linear-gradient(160deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.14) 36%, rgba(255, 255, 255, 0.02) 64%, rgba(255, 255, 255, 0.2) 100%);
+  --cg-glow: 44%;                                       /* category colour in the corner */
+  --cg-gl: 0.86; --cg-gc: 0.09;                          /* corner glow when an item has no category colour */
+  --cg-blur: blur(22px) saturate(190%);
+  --cg-hi: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(255, 255, 255, 0.4);
+  --cg-sl: 0.42; --cg-sc: 0.1; --cg-sa1: 0.06; --cg-sa2: 0.42;   /* hue-tinted shadow */
+  --cg-inner: rgba(255, 255, 255, 0.46); --cg-inner-line: rgba(255, 255, 255, 0.75);
+  --cg-sheet-panel: rgba(255, 255, 255, 0.62);
+  --cg-solid-l: 0.972; --cg-solid-c: 0.03;              /* reduced transparency */
+  --g-fill: oklch(0.985 0.022 var(--th) / 0.56);        /* the floating controls pick up the tab's hue too */
+  --seg-on: rgba(255, 255, 255, 0.92);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --cg-l: 0.31; --cg-c: 0.09; --cg-a: 0.56;
+    --cg-blur: blur(22px) saturate(170%) brightness(0.72);
+    --cg-glow-l: 0.42;
+    --cg-sheen: linear-gradient(160deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 36%, rgba(255, 255, 255, 0) 64%, rgba(255, 255, 255, 0.05) 100%);
+    --cg-glow: 24%;
+    --cg-gl: 0.55; --cg-gc: 0.12;
+    --cg-hi: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 0 0 0.5px rgba(255, 255, 255, 0.07);
+    --cg-sl: 0.1; --cg-sc: 0.03; --cg-sa1: 0.3; --cg-sa2: 0.72;
+    --cg-inner: rgba(8, 8, 24, 0.2); --cg-inner-line: rgba(255, 255, 255, 0.08);
+    --cg-sheet-panel: rgba(255, 255, 255, 0.08);
+    --cg-solid-l: 0.26; --cg-solid-c: 0.05;
+    --g-fill: oklch(0.27 0.06 var(--th) / 0.5);
+    --seg-on: rgba(255, 255, 255, 0.15);
+  }
+}
+:root[data-theme="dark"] {
+  --cg-l: 0.31; --cg-c: 0.09; --cg-a: 0.56;
+  --cg-blur: blur(22px) saturate(170%) brightness(0.72);
+  --cg-glow-l: 0.42;
+  --cg-sheen: linear-gradient(160deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 36%, rgba(255, 255, 255, 0) 64%, rgba(255, 255, 255, 0.05) 100%);
+  --cg-glow: 24%;
+  --cg-gl: 0.55; --cg-gc: 0.12;
+  --cg-hi: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 0 0 0.5px rgba(255, 255, 255, 0.07);
+  --cg-sl: 0.1; --cg-sc: 0.03; --cg-sa1: 0.3; --cg-sa2: 0.72;
+  --cg-inner: rgba(8, 8, 24, 0.2); --cg-inner-line: rgba(255, 255, 255, 0.08);
+  --cg-sheet-panel: rgba(255, 255, 255, 0.08);
+  --cg-solid-l: 0.26; --cg-solid-c: 0.05;
+  --g-fill: oklch(0.27 0.06 var(--th) / 0.5);
+  --seg-on: rgba(255, 255, 255, 0.15);
+}
+/* chart gaps and rings: an opaque stand-in for the glass they sit on */
+html:root:root { --viz-surface: oklch(0.968 0.026 var(--th)); }
+@media (prefers-color-scheme: dark) { html:root:root:not([data-theme="light"]) { --viz-surface: oklch(0.25 0.05 var(--th)); } }
+html:root:root[data-theme="dark"] { --viz-surface: oklch(0.25 0.05 var(--th)); }
+
+/* ---------------------------------------------------------------- content glass */
+.card, .panel, .note, .viz-card, .stock-card {
+  --hh: var(--sh, var(--th, 250));
+  --glow: color-mix(in oklab, var(--c, oklch(var(--cg-gl) var(--cg-gc) var(--hh))) var(--cg-glow), transparent);
+  --glow-deep: color-mix(in oklab, oklch(from var(--c, oklch(var(--cg-gl) var(--cg-gc) var(--hh))) var(--cg-glow-l, 0.42) calc(c * 1.25) h) 46%, transparent);
+  position: relative;
+  background:
+    radial-gradient(120% 90% at 0% 0%, var(--cg-glow-layer, var(--glow)), transparent 62%),
+    var(--cg-sheen),
+    oklch(var(--cg-l) var(--cg-c) var(--hh) / calc(var(--cg-a) + var(--cg-plus, 0)));
+  -webkit-backdrop-filter: var(--cg-blur); backdrop-filter: var(--cg-blur);
+  border: 0;
+  box-shadow: var(--cg-hi),
+    0 1px 1px oklch(var(--cg-sl) 0.05 var(--hh) / var(--cg-sa1)),
+    0 16px 36px -18px oklch(var(--cg-sl) var(--cg-sc) var(--hh) / var(--cg-sa2));
+}
+.card:hover, .today-tab .card:hover { --cg-sa2: 0.56; }
+.today-tab .card { box-shadow: var(--cg-hi), 0 1px 1px oklch(var(--cg-sl) 0.05 var(--hh) / var(--cg-sa1)),
+    0 16px 36px -18px oklch(var(--cg-sl) var(--cg-sc) var(--hh) / var(--cg-sa2)) !important; }
+.card:hover { box-shadow: var(--cg-hi), 0 1px 1px oklch(var(--cg-sl) 0.05 var(--hh) / var(--cg-sa1)),
+    0 16px 36px -18px oklch(var(--cg-sl) var(--cg-sc) var(--hh) / var(--cg-sa2)); }
+/* specular rim: the site's iridescent edge, now on the content glass too */
+.card::before, .panel::before, .note::before, .viz-card::before, .stock-card::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: var(--edge);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0.9;
+}
+/* glass inside glass: lighter, unblurred wells */
+.tile, .sm-panel, .field-tile { background: var(--cg-inner); box-shadow: inset 0 0 0 0.5px var(--cg-inner-line); }
+.card .chip, .panel .chip { background: color-mix(in oklab, var(--fill-2) 70%, var(--cg-inner)); }
+.board tbody tr:hover { background: var(--cg-inner); }
+/* the opened story keeps its long text on a slightly denser pane */
+.card:has(.body:not([hidden])) { --cg-plus: 0.14; }
+
+/* ---------------------------------------------------------------- the filter sheet holds plain wells, not more glass */
+@media (max-width: 899px) {
+  .sidebar.open .panel { background: var(--cg-sheet-panel); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: inset 0 0 0 0.5px var(--cg-inner-line); }
+  .sidebar.open .panel::before { content: none; }
+}
+
+/* ---------------------------------------------------------------- accessibility */
+@media (prefers-reduced-transparency: reduce) {
+  .card, .panel, .note, .viz-card, .stock-card {
+    background: oklch(var(--cg-solid-l) var(--cg-solid-c) var(--hh)); -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+}
+@media (prefers-contrast: more) {
+  .card::before, .panel::before, .note::before, .viz-card::before, .stock-card::before { background: var(--separator); opacity: 1; }
+}
+
+.section-title + .card { scroll-margin-top: 40px; }   /* first story of a section: its heading stays in view, clear of the bars and the scroll-edge blur */
+
+/* rows that scroll sideways fade at the edge that hides more: trailing (.scrolls), leading (.scrolled), or both */
+.seg.scrolled, .sub-nav.scrolled {
+  -webkit-mask: linear-gradient(90deg, transparent, #000 40px); mask: linear-gradient(90deg, transparent, #000 40px); }
+.seg.scrolled.scrolls, .sub-nav.scrolled.scrolls {
+  -webkit-mask: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+  mask: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent); }
+
+/* trend arrows and status words are text: they take the ink versions of the rising / fading colours
+   (the chart colours stay on the lines and dots, where 3:1 applies) */
+.st.rising, .st.new, .trend-chip.up b { color: var(--up-ink); }
+.st.fading, .trend-chip.down b { color: var(--down-ink); }
+
+/* each toolbar button's enlarged tap area must stay around its own button (it covered the whole toolbar) */
+.toolbar .icon-btn { position: relative; }
+
+/* dark: the corner glow is the deep version of the category colour */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.card, .panel, .note, .viz-card, .stock-card) { --cg-glow-layer: var(--glow-deep); } }
+:root[data-theme="dark"] :is(.card, .panel, .note, .viz-card, .stock-card) { --cg-glow-layer: var(--glow-deep); }
+/* light: the Read Summary capsule sits on a whiter base so its accent label keeps a margin over 4.5:1 */
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .toggle { background: color-mix(in oklab, var(--accent) 12%, rgba(255, 255, 255, 0.55)); } }
+:root[data-theme="light"] .toggle { background: color-mix(in oklab, var(--accent) 12%, rgba(255, 255, 255, 0.55)); }
+/* small paging buttons: the quieter fill and the primary label colour keep their chevrons over 4.5:1 on any glass */
+.icon-btn.small { background: var(--fill-3); color: var(--label); }
+/* Week in review column headings sit in the card's corner glow: they take the tab's accent ink like the story section
+   headings (the muted grey fell to 4.3:1 on Tech's dark glass) */
+.week-cols h4 { color: var(--accent); }
