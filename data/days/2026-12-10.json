@@ -1,0 +1,371 @@
+{
+ "date": "2026-12-10",
+ "edition": "weekday",
+ "generated_at": "2026-12-10T12:23:51+00:00",
+ "summary": "Google opens its Gemini work agent to other labs' models, Nvidia's delayed filing lists new legal and export risks, and papers on trained orchestration, looping at 700B scale and which teachers a student can actually reach.",
+ "news": [
+  {
+   "id": "2026-12-10-n1",
+   "story_key": "google-gemini-agent-global-rollout-minis",
+   "title": "Google rolls out its Gemini agent for work worldwide, adds \"Minis\" sub-agents and runs Anthropic models inside it",
+   "category": "Product & Features",
+   "published": "2026-12-09T09:30:00-05:00",
+   "tldr": "Google began a phased global rollout of its Gemini agent for businesses, added \"Minis\" sub-agents with their own accounts, and lets the agent run Claude models now and OpenAI models soon.",
+   "why_selected": "A major product launch from a frontier lab that turns a single-vendor assistant into a multi-model agent platform for workplaces.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Google unveiled the Gemini agent in October as a work-focused AI agent for businesses. Since then, the big labs have been racing to give their assistants a persistent, agent-like presence: Meta launched its Muse avatars this summer and OpenAI followed with its Dots agents. Workplace software is the prize, because an agent that can read a company's email, documents and calendar can take over routine work."
+    },
+    {
+     "heading": "What happened",
+     "body": "On Wednesday Google started a phased global rollout of the Gemini agent, which runs in the cloud, so a task started on one device can be checked on another. It works inside Google Workspace and connected services such as Slack, can draw on email, documents and calendar, and, according to TechCrunch, can learn from previous work and follow policies and data limits across apps. Google also announced \"Minis\", specialised sub-agents with set functions and boundaries. Team Minis get a dedicated Workspace account, so they can be tagged in Google Chat or mentioned in a Doc comment; a Google product director told reporters they also get their own email address and Drive. Team Minis start in preview, with personal Minis to follow in the coming weeks. The agent is built for Google's new Gemini 4 Neon model but already supports Anthropic's Claude Opus 5.5 and Sonnet 5.5, with OpenAI models coming in preview next week. An automatic mode lets Gemini choose the model for the user."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Letting rival models run inside Google's own agent is a notable concession: it treats the model as an interchangeable component and the agent layer (permissions, company data, governance) as the product. If enterprises accept that framing, competition shifts from benchmark wins to who owns the workflow and the identity system an agent acts through. Giving sub-agents their own accounts also makes them look more like employees, which raises practical questions about access control, auditing and who is accountable for what an agent sends."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Whether the OpenAI integration ships next week as promised, how pricing works when customers route work to third-party models, and how quickly personal Minis and multi-user collaboration arrive."
+    }
+   ],
+   "sources": [
+    {
+     "name": "The Verge",
+     "url": "https://www.theverge.com/tech/1052532/google-gemini-ai-agent-work-minis"
+    },
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/09/google-launches-gemini-minis-cute-assistants-like-dots-and-muse-meant-to-help-you-with-work/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-10-n2",
+   "story_key": "nvidia-delayed-10q-investigations-risk-factors",
+   "title": "Nvidia's delayed quarterly filing discloses federal investigations, possible export-control fines and a $1 salary for Jensen Huang",
+   "category": "Earnings & Markets",
+   "published": "2026-12-09T17:45:00-05:00",
+   "tldr": "Nvidia's late 10-Q says the SEC, Justice and Commerce Departments are investigating it, warns that export-control fines could be material, and expands its risk factors to over 13,000 words.",
+   "why_selected": "The main supplier of AI compute disclosed investigations, export risks and new strains among its data-center partners, which matters to the whole AI build-out.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Nvidia supplies most of the chips used to train and run AI models. It filed its quarterly report late for the first time in 20 years, after a scandal around CEO Jensen Huang exposed what the company called material weaknesses in its internal controls and prompted a review of product shipments to Taiwan. Huang resigned and was reinstated last month."
+    },
+    {
+     "heading": "What happened",
+     "body": "In the 10-Q filed on Wednesday, Nvidia said it is being investigated by the SEC, the Justice and Commerce Departments and several state authorities, including over Huang's conduct. It is reviewing deliveries of export-controlled chips involving a single unidentified customer in Taiwan and said fines are \"reasonably possible and could be material\"; customers based in Taiwan accounted for $30.3 billion, about a quarter of quarterly revenue. The risk-factor section grew from about 5,300 words to more than 13,000. Other disclosures: $2.4 billion of H200 revenue from China plus a $0.4 billion charge for excess H200 inventory, a roughly $1.8 billion charge on its startup holdings, and a review of compliance with US government security-clearance rules. In a separate filing, Huang's base salary was cut from $2 million to $1. Nvidia reported nearly $116 billion in revenue for the quarter and said its published results remain accurate."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "For the AI industry, the most important lines may be about infrastructure, not governance. Nvidia says its neocloud partners have faced delays in raising capital and building data centers, and that it has agreed to buy their capacity if they cannot sell it; it disclosed $118 billion in guarantees in November. That ties Nvidia's balance sheet more tightly to the health of AI data-center financing. New export-licence requirements for Brazil, Indonesia, Malaysia, Singapore and Thailand also widen the compliance burden on where AI chips can go."
+    },
+    {
+     "heading": "What to watch",
+     "body": "How large any export-control penalty turns out to be, whether Nvidia ever has to restate results, and whether neocloud financing strains turn into actual capacity purchases."
+    }
+   ],
+   "sources": [
+    {
+     "name": "WIRED",
+     "url": "https://www.wired.com/story/nvidia-warns-of-coming-financial-hits-for-jensen-huang-scandal/"
+    },
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business/"
+    },
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/09/nvidia-has-reduced-jensen-huangs-salary-to-1/"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "2612.13552",
+   "title": "Training Language Models to Orchestrate Their Own Exploration",
+   "authors": [
+    "Ian Wu",
+    "Yuxiao Qu",
+    "Amrith Setlur",
+    "Shilun Li",
+    "Xuandi Ren",
+    "Satyaki Chakraborty",
+    "Venkatesan Guruswami",
+    "Aviral Kumar"
+   ],
+   "affiliations": [
+    "Carnegie Mellon University",
+    "UC Berkeley",
+    "Amazon AGI SF Lab"
+   ],
+   "announced": "2026-12-08T20:00:00-05:00",
+   "primary_tag": "Reasoning",
+   "tags": [
+    "Reasoning",
+    "Agents",
+    "Reinforcement Learning"
+   ],
+   "tldr": "Long chains of thought stop exploring new ideas; LOrE trains a 9B or 27B orchestrator to propose diverse directions for parallel executor agents and roughly triples a 9B model's score on research-level proof problems.",
+   "why_selected": "A clear diagnosis of why longer reasoning stops helping and a trained fix that keeps scaling past one million test-time tokens,.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Scaling test-time compute through longer chains of thought (CoT) has driven recent reasoning gains, but the authors find that as a CoT grows, a shrinking share of it goes to genuinely new approaches. Most later tokens refine or verify ideas the model already committed to, even in traces that end up wrong. They call this \"exploration contraction\"."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Reasoning harnesses split work across many model calls through parallel sampling, aggregation or sequential compaction, and multi-agent setups let an orchestrator hand directions to worker agents. But off-the-shelf models make poor orchestrators: they try to solve the problem themselves, propose redundant directions and stop early, and this does not improve with model size."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Think of a research lead who never touches the whiteboard: their job is to decide which avenues are worth trying and when to try something different. LOrE (Learning to Orchestrate Exploration) trains a model for exactly that role. At each turn the orchestrator proposes up to five directions, separate executor agents pursue them in parallel, and only short summaries of their findings come back, which keeps the context compact. Training has two stages. First, midtraining on synthetic rollouts in which directions were selected for being useful and non-redundant (not for being correct), with the orchestration reasoning written afterwards. Second, multi-turn reinforcement learning on final-answer reward, plus a small early bonus (0.05 per useful, non-redundant direction, capped at 0.25 per turn) during the first 100 steps."
+    },
+    {
+     "heading": "Results",
+     "body": "On TCSBench, a new set of 120 proof problems drawn from 60 theoretical computer science papers published in 2026, the trained 9B model reaches 34.2 versus 11.1 for plain CoT and 29.9 for a trained sequential-refinement harness. On ArxivMath it scores 40.6 versus 20.8, and on IMO-ProofBench 62.2 versus 25.8. Without the exploration bonus the scores fall to 31.8, 33.3 and 55.9."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "It suggests that how a model spends test-time compute is itself trainable, and that breadth of exploration adds value beyond simply spending more tokens. The caveat: individual runs still plateau, and the orchestrator struggles to abandon unsound approaches late in a search."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.13552",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.13552"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 3,
+    "alphaxiv_hot_days": 2,
+    "notable_authors": [
+     "Aviral Kumar"
+    ]
+   }
+  },
+  {
+   "id": "2612.13385",
+   "title": "Scaling Looped Language Models: Regularization and Efficiency in Depth",
+   "authors": [
+    "Boyi Zeng",
+    "Jianyu Wei",
+    "Bo Yang",
+    "Zekang Li",
+    "Shijie Cao",
+    "Zhouhan Lin",
+    "Fuli Luo"
+   ],
+   "affiliations": [],
+   "announced": "2026-12-08T20:00:00-05:00",
+   "primary_tag": "Architectures",
+   "tags": [
+    "Architectures",
+    "Efficiency",
+    "LLMs"
+   ],
+   "tldr": "Adding a second pass over 22 layers of a 700B mixture-of-experts model, sharing only the experts, adds 0.74% parameters yet matches a 38%-larger deeper copy and solves more agentic tasks with fewer tokens.",
+   "why_selected": "The first controlled study of looped transformers at frontier scale, with a practical recipe and clear evidence that looping regularizes on scarce, repeated data.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Looped language models run a block of layers more than once with shared weights, adding computational depth without adding parameters. Controlled comparisons had stopped at tens of billions of parameters, so it was unclear which kind of loop to build into a frontier-sized model, and whether it would pay off on the agentic tasks such models are trained for."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Ways to add depth include repeating each layer in place, looping the whole block with every weight shared, or \"depth upcycling\", which copies layers so the second pass has its own weights. Upcycling adds a large number of parameters, and the shared-weight variants had not been tested at this scale."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Starting from a roughly 700B-parameter mixture-of-experts (MoE) model with about 24B active parameters per token, the authors run layers 2 to 23 twice, so each token passes through 69 layers instead of 47. In the best variant, the \"expert-tied loop\", the two passes share only the experts, which hold 98% of the block's parameters, while attention, routers and normalisation get their own copies. Think of it as reusing an expensive toolbox on a second pass while allowing new instructions for how to use it. The authors argue that this weight sharing acts as a built-in regulariser: the model cannot simply memorise repeated training samples with extra parameters."
+    },
+    {
+     "heading": "Results",
+     "body": "After fine-tuning on 87B tokens of agentic trajectories, the loop adds 5.3B parameters versus 271B for upcycling, has the lowest validation loss (0.571 vs 0.573 for upcycling and 0.643 for the unlooped model) and matches upcycling on three benchmarks. On DeepSWE it solves 44.0% versus 23.0% for the unlooped model while generating 83K tokens per rollout instead of 122K."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Looping looks like a cheap way to add depth to an existing large model, especially when high-quality data must be reused many times. The caveats: the loop still costs extra compute per token, and the results cover one model family and fine-tuning."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.13385",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.13385"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 2,
+    "alphaxiv_hot_days": 2
+   }
+  },
+  {
+   "id": "2612.11322",
+   "title": "Not All Teachers Are Reachable: A Statistical Manifold View of On-Policy Distillation",
+   "authors": [
+    "Mohan Jing",
+    "Yue Yang",
+    "Kaili Zhang",
+    "Bo Tang",
+    "Tao Liu",
+    "Weiqing Li"
+   ],
+   "affiliations": [
+    "ZTE Corporation"
+   ],
+   "announced": "2026-12-07T20:00:00-05:00",
+   "primary_tag": "Post-training",
+   "tags": [
+    "Post-training",
+    "Theory"
+   ],
+   "tldr": "On-policy distillation lets a small model match its own reinforcement-learned version almost exactly, but it plateaus far from larger teachers whose output distributions it cannot represent.",
+   "why_selected": "A simple geometric explanation, backed by clean experiments, for a common puzzle in post-training: why a stronger teacher often fails to produce a stronger student.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "On-policy distillation (OPD), in which a student generates its own text and a teacher scores every next-token choice, is a cheap and popular way to transfer what a reinforcement learning (RL) model has learned. Yet practitioners see puzzling results: a higher-scoring teacher can give no gain, and a weaker one can help more. Teacher benchmark scores do not predict student outcomes."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Pipelines typically distill either from an RL model trained from the student's own checkpoint or from a larger model in the same family, and adjust the training signal with trust regions or token-level corrections. None of these asks whether the student can represent the teacher's distributions at all."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Picture every output distribution the student architecture can produce as a surface, called a statistical manifold. Training moves the student along that surface. An RL model with the same architecture lies on the surface by construction, so it is \"reachable\". A larger teacher usually lies off it, and the best the student can do is its nearest point, its projection onto the surface. The authors also show that geometric mixtures (weighted averages in log space) of the student's pre-RL and RL distributions stay close to the surface, because RL moves distributions only a little."
+    },
+    {
+     "heading": "Results",
+     "body": "Distilling Qwen3-1.7B from its own RL version reaches a top-16 token overlap of 0.9816 and KL divergence of 0.0016, and nearly matches the teacher's math accuracy (29.81% vs 29.96%). With 4B and 8B RL teachers, overlap plateaus near 0.75 and the student reaches only 30.41% and 33.47%, against teacher scores of 49.71% and 57.17%. A mildly extrapolated mixture (weight 1.2) yielded students that beat their RL teachers at all three sizes, such as 59.03% versus 57.18% at 8B."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "It gives post-training teams a criterion for choosing and building distillation targets: measure reachability, not teacher scores. The caveat is scope: only the Qwen3 family, with students from 1.7B to 8B."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.11322",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.11322",
+    "code": "https://github.com/Jmh0527/Not-All-Teachers-Are-Reachable"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 10,
+    "alphaxiv_hot_days": 3,
+    "hf_upvotes": 21,
+    "org": "ZTE Coropration"
+   }
+  },
+  {
+   "id": "2612.12528",
+   "title": "Exploring Visual Representations for World-Action Models",
+   "authors": [
+    "Jiacheng Dong",
+    "Lin-Zhuo Chen",
+    "Fangyi Xu",
+    "Jiayi Zhang",
+    "Yongkun Wen",
+    "Kecheng Zheng",
+    "Yinghao Xu"
+   ],
+   "affiliations": [],
+   "announced": "2026-12-08T20:00:00-05:00",
+   "primary_tag": "Robotics",
+   "tags": [
+    "Robotics",
+    "World Models",
+    "Computer Vision"
+   ],
+   "tldr": "Training more than 100 robot world-action models that differ only in their visual state shows that pretrained encoder features beat video-generator latents, mainly under distribution shift.",
+   "why_selected": "A large controlled study that challenges a default design choice in robot world models, ending in a simple recipe that sets state-of-the-art results on several benchmarks.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "World-action models predict both how a scene will evolve and which actions a robot should take, working in some encoding of the camera image. That encoding limits what the model can perceive and act on, yet most such models simply inherit it from the pretrained video generator they start from, without testing whether it is a good choice."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Video generators use \"reconstruction latents\" from autoencoders trained to rebuild every pixel, which keeps task-irrelevant detail such as lighting and background. \"Representation latents\" from encoders trained to understand images, such as SigLIP 2, DINOv3 or V-JEPA 2.1, are an alternative, but earlier comparisons reported only aggregate or in-distribution success and tested one encoding at a time."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The authors hold everything fixed (a 5B-parameter world transformer plus a 1B action expert, same data and training steps) and change only the frozen visual encoder, compressing representation features to 32 channels with PCA. They then pair a representation latent with a second space in several ways. The winner, Feature Forcing, uses the second space only as a training target: the model learns to predict its future features and conditions on that prediction, so the second encoder is never run when the robot acts. An analogy: use the second view as a tutor during training rather than as extra input at test time."
+    },
+    {
+     "heading": "Results",
+     "body": "Out of domain on LIBERO-Plus, the four representation latents score 71.2% to 75.2% overall, against 64.0% and 62.8% for the two reconstruction latents; in domain all score between 94.5% and 98.0%. Held-out action loss correlates with in-domain success (r = -0.80) far more than with out-of-domain success. Pretrained on about 24,000 hours of robot data, the coupled recipe reports state-of-the-art results on RoboTwin, RoboCasa and, among memory-free policies, RoboDojo."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Robot teams may get better generalization by choosing the visual state deliberately rather than inheriting it. Caveats: one architecture, frozen encoders, and generalization measured mostly in simulation."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.12528",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.12528",
+    "code": "https://github.com/robbyant-research/VR4WAM"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 9,
+    "alphaxiv_hot_days": 2,
+    "hf_upvotes": 15,
+    "org": "Robbyant Research"
+   }
+  },
+  {
+   "id": "2612.11205",
+   "title": "SAIL-RL: Supervising Diffusion Reinforcement Learning with Agents in the Loop",
+   "authors": [
+    "Junyi Wu",
+    "Yuchao Gu",
+    "Junyu Chen",
+    "Wenhang Ge",
+    "Song Han",
+    "Han Cai"
+   ],
+   "affiliations": [
+    "NVIDIA"
+   ],
+   "announced": "2026-12-07T20:00:00-05:00",
+   "primary_tag": "Generative Models",
+   "tags": [
+    "Generative Models",
+    "Reinforcement Learning",
+    "Agents"
+   ],
+   "tldr": "SAIL-RL puts a coding agent in the training loop of image-model reinforcement learning to rewrite prompts and grading rubrics as the generator improves, lifting FLUX.2 text-rendering accuracy from 41.7% to 59.5%.",
+   "why_selected": "A general idea, letting an agent adapt the curriculum and the reward criteria during RL, with consistent gains across two image models and two RL algorithms.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Reinforcement learning after pretraining improves image generators by rewarding images that follow the request and look right. But training prompts and scoring rubrics are usually written once and then fixed. As the model improves, the prompts stop exposing its errors and the rubrics stop telling good images from subtly wrong ones."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Most work improves reward models or optimisation algorithms such as Flow-GRPO and DiffusionNFT. Rubric-based rewards ask a multimodal verifier yes/no questions about each image, but the questions come from a fixed, pre-generated pool (in the AlphaGRPO-style baseline, 19,500 prompts across 39 task types)."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Every ten updates, an agent (OpenAI's Codex in the main runs) looks at groups of images generated for the same prompt together with their per-question scores. If images keep missing a requirement that the rubric already penalises, it rewrites its \"Prompt Skill\" to practise that requirement in new contexts. If images show a visible error that no question catches, it rewrites its \"Rubric Skill\" to add the missing check. A concrete case: a generic legibility check scores departure boards with right and wrong times similarly, while a question about the requested time separates them. The RL algorithm, verifier and reward formula stay unchanged."
+    },
+    {
+     "heading": "Results",
+     "body": "On FLUX.2 with DiffusionNFT, word accuracy on the CVTG text-rendering benchmark reaches 59.53 versus 41.73 with fixed supervision (and 48.43 before RL), and GenEval2's geometric mean rises from 36.10 to 39.92. The eight-metric average improves in all four model-optimiser pairs, by 1.59 to 4.36 points. Swapping the agent for Claude Code gives similar scores."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "It shows that agents can maintain the training signal itself, not just consume it, an idea that may carry over to language-model RL. The caveat: gains vary by model and optimiser, and a skill-maintenance procedure is needed to prevent late-training decline."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.11205",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.11205"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 2,
+    "alphaxiv_hot_days": 3,
+    "notable_authors": [
+     "Song Han"
+    ]
+   }
+  }
+ ]
+}

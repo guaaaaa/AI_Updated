@@ -5,8 +5,64 @@
   <link>https://guaaaaa.github.io/AI_Updated/#/ai</link>
   <description>AI research and industry</description>
   <language>en</language>
-  <lastBuildDate>Wed, 09 Dec 2026 12:15:10 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 10 Dec 2026 12:23:51 +0000</lastBuildDate>
   <atom:link href="https://guaaaaa.github.io/AI_Updated/data/feeds/ai.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Google rolls out its Gemini agent for work worldwide, adds "Minis" sub-agents and runs Anthropic models inside it</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2026-12-10-n1</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2026-12-10-n1</guid>
+    <pubDate>Thu, 10 Dec 2026 12:23:51 +0000</pubDate>
+    <category>AI / Product &amp; Features</category>
+    <description>Google began a phased global rollout of its Gemini agent for businesses, added "Minis" sub-agents with their own accounts, and lets the agent run Claude models now and OpenAI models soon. (The Verge, TechCrunch)</description>
+  </item>
+  <item>
+    <title>Nvidia's delayed quarterly filing discloses federal investigations, possible export-control fines and a $1 salary for Jensen Huang</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2026-12-10-n2</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2026-12-10-n2</guid>
+    <pubDate>Thu, 10 Dec 2026 12:23:51 +0000</pubDate>
+    <category>AI / Earnings &amp; Markets</category>
+    <description>Nvidia's late 10-Q says the SEC, Justice and Commerce Departments are investigating it, warns that export-control fines could be material, and expands its risk factors to over 13,000 words. (WIRED, TechCrunch, TechCrunch)</description>
+  </item>
+  <item>
+    <title>Training Language Models to Orchestrate Their Own Exploration</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2612.13552</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2612.13552</guid>
+    <pubDate>Thu, 10 Dec 2026 12:23:51 +0000</pubDate>
+    <category>AI / Reasoning</category>
+    <description>Long chains of thought stop exploring new ideas; LOrE trains a 9B or 27B orchestrator to propose diverse directions for parallel executor agents and roughly triples a 9B model's score on research-level proof problems. (Ian Wu, Yuxiao Qu, Amrith Setlur et al. · Carnegie Mellon University, UC Berkeley, Amazon AGI SF Lab)</description>
+  </item>
+  <item>
+    <title>Scaling Looped Language Models: Regularization and Efficiency in Depth</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2612.13385</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2612.13385</guid>
+    <pubDate>Thu, 10 Dec 2026 12:23:51 +0000</pubDate>
+    <category>AI / Architectures</category>
+    <description>Adding a second pass over 22 layers of a 700B mixture-of-experts model, sharing only the experts, adds 0.74% parameters yet matches a 38%-larger deeper copy and solves more agentic tasks with fewer tokens. (Boyi Zeng, Jianyu Wei, Bo Yang et al.)</description>
+  </item>
+  <item>
+    <title>Not All Teachers Are Reachable: A Statistical Manifold View of On-Policy Distillation</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2612.11322</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2612.11322</guid>
+    <pubDate>Thu, 10 Dec 2026 12:23:51 +0000</pubDate>
+    <category>AI / Post-training</category>
+    <description>On-policy distillation lets a small model match its own reinforcement-learned version almost exactly, but it plateaus far from larger teachers whose output distributions it cannot represent. (Mohan Jing, Yue Yang, Kaili Zhang et al. · ZTE Corporation)</description>
+  </item>
+  <item>
+    <title>Exploring Visual Representations for World-Action Models</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2612.12528</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2612.12528</guid>
+    <pubDate>Thu, 10 Dec 2026 12:23:51 +0000</pubDate>
+    <category>AI / Robotics</category>
+    <description>Training more than 100 robot world-action models that differ only in their visual state shows that pretrained encoder features beat video-generator latents, mainly under distribution shift. (Jiacheng Dong, Lin-Zhuo Chen, Fangyi Xu et al.)</description>
+  </item>
+  <item>
+    <title>SAIL-RL: Supervising Diffusion Reinforcement Learning with Agents in the Loop</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2612.11205</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2612.11205</guid>
+    <pubDate>Thu, 10 Dec 2026 12:23:51 +0000</pubDate>
+    <category>AI / Generative Models</category>
+    <description>SAIL-RL puts a coding agent in the training loop of image-model reinforcement learning to rewrite prompts and grading rubrics as the generator improves, lifting FLUX.2 text-rendering accuracy from 41.7% to 59.5%. (Junyi Wu, Yuchao Gu, Junyu Chen et al. · NVIDIA)</description>
+  </item>
   <item>
     <title>Google releases Nano Banana 3, an image model that splits pictures into editable layers and exports SVG</title>
     <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-09/2026-12-09-n1</link>
@@ -270,62 +326,6 @@
     <pubDate>Fri, 04 Dec 2026 12:16:16 +0000</pubDate>
     <category>AI / AI for Science &amp; Health</category>
     <description>Crashtral, an open-weight model trained on 55,000 full-vehicle crash simulations, predicts how a car deforms in a frontal crash and shows foundation-model behaviour: one large model beats per-vehicle specialists. (Benjamin Holzschuh, Cristiana Diaconu, Yann Dreze et al. · Mistral AI)</description>
-  </item>
-  <item>
-    <title>Fast and Adaptive Visual Memory for Video and World Models</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2612.04174</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2612.04174</guid>
-    <pubDate>Fri, 04 Dec 2026 12:16:16 +0000</pubDate>
-    <category>AI / World Models</category>
-    <description>CodecMem gives video and world models a long-term visual memory that works like a video codec, storing only image patches that motion cannot predict, with 18 times fewer inference FLOPs than dense attention. (Liyuan Zhu, Chao Liu, Julius Berner et al. · NVIDIA, Stanford University)</description>
-  </item>
-  <item>
-    <title>Google releases Gemini 4 Live and Gemini 4 Live Translate, cutting voice response latency to 0.39 seconds</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-03/2026-12-03-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-03/2026-12-03-n1</guid>
-    <pubDate>Thu, 03 Dec 2026 12:18:09 +0000</pubDate>
-    <category>AI / Model Release</category>
-    <description>Google's new real-time audio models answer in 0.39 seconds, add adjustable thinking and proactive video, and start live translation in under two seconds across more than 70 languages. (Google, Ars Technica, The Verge)</description>
-  </item>
-  <item>
-    <title>OpenAI brings its always-on Dots agents to the $20 ChatGPT Plus tier and to Europe</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-03/2026-12-03-n2</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-03/2026-12-03-n2</guid>
-    <pubDate>Thu, 03 Dec 2026 12:18:09 +0000</pubDate>
-    <category>AI / Product &amp; Features</category>
-    <description>OpenAI's Dots personal agents, previously limited to plans starting at $100 a month, are now available to ChatGPT Plus subscribers and in the EEA, the UK and Switzerland. (The Verge, TechCrunch)</description>
-  </item>
-  <item>
-    <title>Lumine 2: An Open Generalist Agent for Completing Full-Length AAA Games</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-03/2612.02332</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-03/2612.02332</guid>
-    <pubDate>Thu, 03 Dec 2026 12:18:09 +0000</pubDate>
-    <category>AI / Agents</category>
-    <description>An open agent built on Qwen3.5-9B plays from raw pixels to keyboard and mouse and completes the main storylines of Cyberpunk 2077 and Marvel's Spider-Man 2 in about 23 hours each. (Weihao Tan, Zhiyuan Hu, Bairen Yi et al. · Nanyang Technological University, National University of Singapore, Shanghai Jiao Tong University)</description>
-  </item>
-  <item>
-    <title>Fantastic ML Discoveries and Where to Find Them: Expert-Verified Evaluation of Agents at the Frontier of ML Research</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-03/2612.03329</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-03/2612.03329</guid>
-    <pubDate>Thu, 03 Dec 2026 12:18:09 +0000</pubDate>
-    <category>AI / Evaluation &amp; Benchmarks</category>
-    <description>On an expert-built benchmark of 48 open machine learning research questions, at least one frontier coding agent beats the reproduced human state of the art on 45, mostly by recombining known techniques. (Bohan Lyu, Hengyu Fu, Zhifei Li et al.)</description>
-  </item>
-  <item>
-    <title>SealKV: Accurate Low-Bit KV Compression for Faster LLM Inference</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-03/2612.02036</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-03/2612.02036</guid>
-    <pubDate>Thu, 03 Dec 2026 12:18:09 +0000</pubDate>
-    <category>AI / Efficiency</category>
-    <description>SealKV compresses the attention key-value cache to 2 to 4 bits per value with trellis coding applied to completed blocks, cutting memory up to 6.6x while decoding up to 3.44x faster. (Lijie Yang, Tri Dao, Ravi Netravali et al. · Princeton University, Amazon Annapurna Labs)</description>
-  </item>
-  <item>
-    <title>Neso: Unlocking Robot-Use Capability in LLMs Efficiently via Reinforcement Learning</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-03/2612.02557</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-03/2612.02557</guid>
-    <pubDate>Thu, 03 Dec 2026 12:18:09 +0000</pubDate>
-    <category>AI / Robotics</category>
-    <description>Reinforcement learning in simulation, with no demonstrations, turns a general 27B language model into a direct robot controller that goes from 0.2% to 70.6% success on LIBERO-Spatial and transfers to a real robot. (Kehan Li, Kun Xiang, Zesen Cheng et al. · MolinX)</description>
   </item>
 </channel>
 </rss>

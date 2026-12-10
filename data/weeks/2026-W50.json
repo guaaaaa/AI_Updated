@@ -3,20 +3,55 @@
  "start": "2026-12-07",
  "end": "2026-12-12",
  "complete": false,
- "digests": 3,
+ "digests": 4,
  "papers": [
   {
    "id": "2612.11222",
    "title": "Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds",
-   "hf": 114,
+   "hf": 115,
    "org": "NAVER AI Lab",
+   "featured": null
+  },
+  {
+   "id": "2612.13820",
+   "title": "PsyPhys-Bench: Can Vision-Language Models Perceive Psychological and Physiological States from Faces?",
+   "hf": 110,
+   "org": "FacePhysAI",
+   "featured": null
+  },
+  {
+   "id": "2612.11844",
+   "title": "Coding2Anything",
+   "hf": 86,
+   "org": "OpenDCAI",
+   "featured": null
+  },
+  {
+   "id": "2612.09310",
+   "title": "ECOS: Exploration-Calibrated On-Policy Self-Distillation",
+   "hf": 85,
+   "org": "AMAP-ML",
    "featured": null
   },
   {
    "id": "2612.11702",
    "title": "WorldRender: A Multi-Modal and Multi-Fidelity Dataset for Proxy-Conditioned World Modeling",
-   "hf": 76,
+   "hf": 84,
    "org": null,
+   "featured": null
+  },
+  {
+   "id": "2612.09708",
+   "title": "ZGCM-1.5-27B: A Fully Open Study of the Gains and Limits of Benchmaxxing in Post-Training",
+   "hf": 77,
+   "org": "ZGCAGI",
+   "featured": null
+  },
+  {
+   "id": "2612.11463",
+   "title": "CausalViT: A Native Causal Vision Encoder at Million-Token Scale",
+   "hf": 74,
+   "org": "KlingAI Research",
    "featured": null
   },
   {
@@ -25,41 +60,6 @@
    "hf": 68,
    "org": "National University of Singapore",
    "featured": null
-  },
-  {
-   "id": "2612.09708",
-   "title": "ZGCM-1.5-27B: A Fully Open Study of the Gains and Limits of Benchmaxxing in Post-Training",
-   "hf": 67,
-   "org": "ZGCAGI",
-   "featured": null
-  },
-  {
-   "id": "2612.12517",
-   "title": "Speak Early, Commit Late: An Anchor-Producer Architecture for Thinking While Speaking in a Full-Duplex Voice Model",
-   "hf": 49,
-   "org": "Adventists.ai",
-   "featured": "2026-12-09"
-  },
-  {
-   "id": "2612.09310",
-   "title": "ECOS: Exploration-Calibrated On-Policy Self-Distillation",
-   "hf": 49,
-   "org": "AMAP-ML",
-   "featured": null
-  },
-  {
-   "id": "2612.10935",
-   "title": "ManyUp: Multi-View Any Feature Upsampling",
-   "hf": 48,
-   "org": "KAIST AI",
-   "featured": null
-  },
-  {
-   "id": "2612.12838",
-   "title": "RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research",
-   "hf": 44,
-   "org": "University of North Carolina at Chapel Hill",
-   "featured": "2026-12-09"
   }
  ],
  "stories": [
@@ -76,6 +76,18 @@
    "covered": "2026-12-08-n1"
   },
   {
+   "title": "Trump is flip-flopping on Jensen Huang — or is he?",
+   "outlets": 5,
+   "date": "2026-12-04",
+   "covered": null
+  },
+  {
+   "title": "Meta launches Muse AI agent in EU",
+   "outlets": 5,
+   "date": "2026-12-07",
+   "covered": "2026-12-10-n1"
+  },
+  {
    "title": "DOJ links Megaspeed to alleged Nvidia chip smuggling",
    "outlets": 4,
    "date": "2026-12-08",
@@ -88,19 +100,7 @@
    "covered": null
   },
   {
-   "title": "Trump is flip-flopping on Jensen Huang — or is he?",
-   "outlets": 3,
-   "date": "2026-12-04",
-   "covered": null
-  },
-  {
    "title": "Nvidia, Microsoft, and OpenAI team up to connect AI agents",
-   "outlets": 3,
-   "date": "2026-12-07",
-   "covered": null
-  },
-  {
-   "title": "Meta launches Muse AI agent in EU",
    "outlets": 3,
    "date": "2026-12-07",
    "covered": null
@@ -113,7 +113,7 @@
   }
  ],
  "featured": {
-  "news": 5,
-  "papers": 15
+  "news": 7,
+  "papers": 20
  }
 }

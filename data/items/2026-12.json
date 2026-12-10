@@ -1,5 +1,102 @@
 [
  {
+  "id": "2026-12-10-n1",
+  "date": "2026-12-10",
+  "type": "news",
+  "title": "Google rolls out its Gemini agent for work worldwide, adds \"Minis\" sub-agents and runs Anthropic models inside it",
+  "tldr": "Google began a phased global rollout of its Gemini agent for businesses, added \"Minis\" sub-agents with their own accounts, and lets the agent run Claude models now and OpenAI models soon.",
+  "category": "Product & Features",
+  "byline": "The Verge, TechCrunch"
+ },
+ {
+  "id": "2026-12-10-n2",
+  "date": "2026-12-10",
+  "type": "news",
+  "title": "Nvidia's delayed quarterly filing discloses federal investigations, possible export-control fines and a $1 salary for Jensen Huang",
+  "tldr": "Nvidia's late 10-Q says the SEC, Justice and Commerce Departments are investigating it, warns that export-control fines could be material, and expands its risk factors to over 13,000 words.",
+  "category": "Earnings & Markets",
+  "byline": "WIRED, TechCrunch, TechCrunch"
+ },
+ {
+  "id": "2612.13552",
+  "date": "2026-12-10",
+  "type": "paper",
+  "title": "Training Language Models to Orchestrate Their Own Exploration",
+  "tldr": "Long chains of thought stop exploring new ideas; LOrE trains a 9B or 27B orchestrator to propose diverse directions for parallel executor agents and roughly triples a 9B model's score on research-level proof problems.",
+  "primary_tag": "Reasoning",
+  "tags": [
+   "Reasoning",
+   "Agents",
+   "Reinforcement Learning"
+  ],
+  "byline": "Ian Wu, Yuxiao Qu, Amrith Setlur et al. · Carnegie Mellon University, UC Berkeley, Amazon AGI SF Lab",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.13385",
+  "date": "2026-12-10",
+  "type": "paper",
+  "title": "Scaling Looped Language Models: Regularization and Efficiency in Depth",
+  "tldr": "Adding a second pass over 22 layers of a 700B mixture-of-experts model, sharing only the experts, adds 0.74% parameters yet matches a 38%-larger deeper copy and solves more agentic tasks with fewer tokens.",
+  "primary_tag": "Architectures",
+  "tags": [
+   "Architectures",
+   "Efficiency",
+   "LLMs"
+  ],
+  "byline": "Boyi Zeng, Jianyu Wei, Bo Yang et al.",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.11322",
+  "date": "2026-12-10",
+  "type": "paper",
+  "title": "Not All Teachers Are Reachable: A Statistical Manifold View of On-Policy Distillation",
+  "tldr": "On-policy distillation lets a small model match its own reinforcement-learned version almost exactly, but it plateaus far from larger teachers whose output distributions it cannot represent.",
+  "primary_tag": "Post-training",
+  "tags": [
+   "Post-training",
+   "Theory"
+  ],
+  "byline": "Mohan Jing, Yue Yang, Kaili Zhang et al. · ZTE Corporation",
+  "hf": 21,
+  "venue": null
+ },
+ {
+  "id": "2612.12528",
+  "date": "2026-12-10",
+  "type": "paper",
+  "title": "Exploring Visual Representations for World-Action Models",
+  "tldr": "Training more than 100 robot world-action models that differ only in their visual state shows that pretrained encoder features beat video-generator latents, mainly under distribution shift.",
+  "primary_tag": "Robotics",
+  "tags": [
+   "Robotics",
+   "World Models",
+   "Computer Vision"
+  ],
+  "byline": "Jiacheng Dong, Lin-Zhuo Chen, Fangyi Xu et al.",
+  "hf": 15,
+  "venue": null
+ },
+ {
+  "id": "2612.11205",
+  "date": "2026-12-10",
+  "type": "paper",
+  "title": "SAIL-RL: Supervising Diffusion Reinforcement Learning with Agents in the Loop",
+  "tldr": "SAIL-RL puts a coding agent in the training loop of image-model reinforcement learning to rewrite prompts and grading rubrics as the generator improves, lifting FLUX.2 text-rendering accuracy from 41.7% to 59.5%.",
+  "primary_tag": "Generative Models",
+  "tags": [
+   "Generative Models",
+   "Reinforcement Learning",
+   "Agents"
+  ],
+  "byline": "Junyi Wu, Yuchao Gu, Junyu Chen et al. · NVIDIA",
+  "hf": null,
+  "venue": null
+ },
+ {
   "id": "2026-12-09-n1",
   "date": "2026-12-09",
   "type": "news",

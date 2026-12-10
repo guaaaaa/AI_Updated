@@ -5,8 +5,64 @@
   <link>https://guaaaaa.github.io/AI_Updated/</link>
   <description>Daily news and research, explained: every tab</description>
   <language>en</language>
-  <lastBuildDate>Thu, 10 Dec 2026 11:56:43 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 10 Dec 2026 12:23:51 +0000</lastBuildDate>
   <atom:link href="https://guaaaaa.github.io/AI_Updated/data/feeds/all.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Google rolls out its Gemini agent for work worldwide, adds "Minis" sub-agents and runs Anthropic models inside it</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2026-12-10-n1</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2026-12-10-n1</guid>
+    <pubDate>Thu, 10 Dec 2026 12:23:51 +0000</pubDate>
+    <category>AI / Product &amp; Features</category>
+    <description>Google began a phased global rollout of its Gemini agent for businesses, added "Minis" sub-agents with their own accounts, and lets the agent run Claude models now and OpenAI models soon. (The Verge, TechCrunch)</description>
+  </item>
+  <item>
+    <title>Nvidia's delayed quarterly filing discloses federal investigations, possible export-control fines and a $1 salary for Jensen Huang</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2026-12-10-n2</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2026-12-10-n2</guid>
+    <pubDate>Thu, 10 Dec 2026 12:23:51 +0000</pubDate>
+    <category>AI / Earnings &amp; Markets</category>
+    <description>Nvidia's late 10-Q says the SEC, Justice and Commerce Departments are investigating it, warns that export-control fines could be material, and expands its risk factors to over 13,000 words. (WIRED, TechCrunch, TechCrunch)</description>
+  </item>
+  <item>
+    <title>Training Language Models to Orchestrate Their Own Exploration</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2612.13552</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2612.13552</guid>
+    <pubDate>Thu, 10 Dec 2026 12:23:51 +0000</pubDate>
+    <category>AI / Reasoning</category>
+    <description>Long chains of thought stop exploring new ideas; LOrE trains a 9B or 27B orchestrator to propose diverse directions for parallel executor agents and roughly triples a 9B model's score on research-level proof problems. (Ian Wu, Yuxiao Qu, Amrith Setlur et al. · Carnegie Mellon University, UC Berkeley, Amazon AGI SF Lab)</description>
+  </item>
+  <item>
+    <title>Scaling Looped Language Models: Regularization and Efficiency in Depth</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2612.13385</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2612.13385</guid>
+    <pubDate>Thu, 10 Dec 2026 12:23:51 +0000</pubDate>
+    <category>AI / Architectures</category>
+    <description>Adding a second pass over 22 layers of a 700B mixture-of-experts model, sharing only the experts, adds 0.74% parameters yet matches a 38%-larger deeper copy and solves more agentic tasks with fewer tokens. (Boyi Zeng, Jianyu Wei, Bo Yang et al.)</description>
+  </item>
+  <item>
+    <title>Not All Teachers Are Reachable: A Statistical Manifold View of On-Policy Distillation</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2612.11322</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2612.11322</guid>
+    <pubDate>Thu, 10 Dec 2026 12:23:51 +0000</pubDate>
+    <category>AI / Post-training</category>
+    <description>On-policy distillation lets a small model match its own reinforcement-learned version almost exactly, but it plateaus far from larger teachers whose output distributions it cannot represent. (Mohan Jing, Yue Yang, Kaili Zhang et al. · ZTE Corporation)</description>
+  </item>
+  <item>
+    <title>Exploring Visual Representations for World-Action Models</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2612.12528</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2612.12528</guid>
+    <pubDate>Thu, 10 Dec 2026 12:23:51 +0000</pubDate>
+    <category>AI / Robotics</category>
+    <description>Training more than 100 robot world-action models that differ only in their visual state shows that pretrained encoder features beat video-generator latents, mainly under distribution shift. (Jiacheng Dong, Lin-Zhuo Chen, Fangyi Xu et al.)</description>
+  </item>
+  <item>
+    <title>SAIL-RL: Supervising Diffusion Reinforcement Learning with Agents in the Loop</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2612.11205</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2612.11205</guid>
+    <pubDate>Thu, 10 Dec 2026 12:23:51 +0000</pubDate>
+    <category>AI / Generative Models</category>
+    <description>SAIL-RL puts a coding agent in the training loop of image-model reinforcement learning to rewrite prompts and grading rubrics as the generator improves, lifting FLUX.2 text-rendering accuracy from 41.7% to 59.5%. (Junyi Wu, Yuchao Gu, Junyu Chen et al. · NVIDIA)</description>
+  </item>
   <item>
     <title>Attacks hit unemployment systems in at least 17 US states, and the Labor Department opens a criminal investigation</title>
     <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-10/2026-12-10-n1</link>
@@ -430,62 +486,6 @@
     <pubDate>Tue, 08 Dec 2026 12:15:56 +0000</pubDate>
     <category>AI / Robotics</category>
     <description>DOLA learns robot action representations from video by building latent actions directly from the difference between consecutive frame embeddings, matching far larger models and executing generated video plans on a real arm. (Zichen Jeff Cui, Gaoyue Zhou, Pierrick Rugery et al. · New York University, Princeton University, AMI Labs)</description>
-  </item>
-  <item>
-    <title>TeamViewer urges all users to update after fixing a maximum-severity flaw chain that allows remote code execution</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-08/2026-12-08-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-08/2026-12-08-n1</guid>
-    <pubDate>Tue, 08 Dec 2026 11:47:27 +0000</pubDate>
-    <category>Tech / Cybersecurity</category>
-    <description>TeamViewer fixed a vulnerability chain rated 10 out of 10 that lets unauthenticated attackers run code on devices over a network, and says there is no sign it has been exploited yet. (BleepingComputer, The Register)</description>
-  </item>
-  <item>
-    <title>South Korea's NHN Cloud confirms attackers breached a hypervisor at the national AI data center through Nvidia GPU driver flaws</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-08/2026-12-08-n2</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-08/2026-12-08-n2</guid>
-    <pubDate>Tue, 08 Dec 2026 11:47:27 +0000</pubDate>
-    <category>Tech / Cybersecurity</category>
-    <description>NHN Cloud says attackers used flaws in Nvidia GPU drivers to break into its Gwangju region, install malware and compromise a hypervisor, the layer that separates customers' virtual machines. (BleepingComputer, The Register)</description>
-  </item>
-  <item>
-    <title>The EU designates Amazon Web Services and Microsoft Azure as the first cloud gatekeepers under the Digital Markets Act</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-08/2026-12-08-n3</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-08/2026-12-08-n3</guid>
-    <pubDate>Tue, 08 Dec 2026 11:47:27 +0000</pubDate>
-    <category>Tech / Tech Policy &amp; Antitrust</category>
-    <description>The European Commission brought AWS and Azure under the Digital Markets Act, giving both six months to comply; Amazon will appeal and Microsoft objects that Google Cloud was left out. (TNW, StockAnalysis.com)</description>
-  </item>
-  <item>
-    <title>Woolworths shuts down online shopping in Australia and New Zealand after detecting a second cyber incident</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-08/2026-12-08-n4</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-08/2026-12-08-n4</guid>
-    <pubDate>Tue, 08 Dec 2026 11:47:27 +0000</pubDate>
-    <category>Tech / Cybersecurity</category>
-    <description>Days after disclosing a breach of up to 14 million customer records, Woolworths took its online shops and rewards services offline after finding criminal activity on additional systems; stores remain open. (BleepingComputer, The Register)</description>
-  </item>
-  <item>
-    <title>Lilly's retatrutide beats Zepbound for weight loss in the first head-to-head phase 3 trial against it</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-12-07/2026-12-07-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-12-07/2026-12-07-n1</guid>
-    <pubDate>Mon, 07 Dec 2026 13:53:17 +0000</pubDate>
-    <category>Biology / Clinical Research</category>
-    <description>In an 863-person double-blind trial, Lilly's experimental triple-hormone drug retatrutide produced 25.7% average weight loss at 80 weeks versus 20.3% with Zepbound, according to company topline results. (Eli Lilly (PR Newswire), Amino Wire)</description>
-  </item>
-  <item>
-    <title>Nigeria declares its Ebola outbreak over after 42 days with no new case</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-12-07/2026-12-07-n2</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-12-07/2026-12-07-n2</guid>
-    <pubDate>Mon, 07 Dec 2026 13:53:17 +0000</pubDate>
-    <category>Biology / Microbes &amp; Infectious Disease</category>
-    <description>Nigeria declared itself Ebola-free after its single imported Bundibugyo case caused no further infections among 62 traced contacts, while the outbreak in Congo has passed 12,600 cases and 6,000 deaths. (BBC, Associated Press (via WHDH), 3News)</description>
-  </item>
-  <item>
-    <title>Inner hair cell-targeted AAV gene therapy in DFNB9 congenital deafness: a single-arm trial</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-12-07/doi-10-1038-s41591-026-04763-2</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-12-07/doi-10-1038-s41591-026-04763-2</guid>
-    <pubDate>Mon, 07 Dec 2026 13:53:17 +0000</pubDate>
-    <category>Biology / Gene &amp; cell therapy</category>
-    <description>A gene therapy built to reach only the ear's inner hair cells improved hearing in all eight treated people born deaf from OTOF mutations, using lower doses than earlier vectors, in a small single-arm trial. (Ying Chen, Zhenzhe Cheng, Kun Han et al.)</description>
   </item>
 </channel>
 </rss>
