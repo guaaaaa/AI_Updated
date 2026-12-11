@@ -392,31 +392,49 @@ body:has(.layout.wide) .filters-toggle { display: none; }
 .sm-panel, .field-tile { background: var(--cg-inner); box-shadow: inset 0 0 0 0.5px var(--cg-inner-line); }
 .note { border-radius: 18px; padding: 14px 16px; color: var(--label-2); font-size: 15px; line-height: 1.6; }
 
-/* ---------------------------------------------------------------- night backdrop (backdrop.js, dark mode)
-   backdrop.js draws a voyage through the night sky behind the page and sets data-backdrop on <html> while it does:
-   the CSS sky above steps aside, and the content glass turns into a two-tone wash. */
+/* ---------------------------------------------------------------- backdrop (backdrop.js)
+   backdrop.js draws the page's backdrop on canvases and sets data-backdrop on <html> while it does: "voyage" (a voyage
+   through the night sky) in dark mode, "collage" (painted-paper vines) in light mode. The CSS sky above then steps
+   aside (it stays as the fallback) and the content glass takes the scheme's colours. */
 .bgx { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; contain: strict; background-color: var(--base); }
-.bgx[hidden] { display: none; }
 .bgx-sky { position: absolute; inset: -7vh -3vw; background: var(--fp, none), var(--tab-scene), var(--sky, var(--scene)); background-color: var(--base); will-change: transform, opacity; }
 .bgx canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* the soft fields are drawn small and stretched, and a stretched canvas shows a faint grid on smooth colours (sharpest
+   on a dark sky); a slight blur takes it out. The canvas reaches 4px past the screen, so the blur has no edge. */
+.bgx .bgx-fx { inset: -4px; width: calc(100% + 8px); height: calc(100% + 8px); filter: blur(1px); }
 /* a whisper of grain dithers the big soft gradients (no 8-bit banding on wide screens) */
 .bgx::after { content: ""; position: absolute; inset: 0; opacity: 0.05; mix-blend-mode: overlay;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+/* by day the backdrop is a sheet of watercolour paper: a soft, even mottling (the same in every direction: no streaks,
+   no specks) */
+:root[data-backdrop="collage"] .bgx::after { opacity: 0.16; mix-blend-mode: multiply;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.028' numOctaves='4' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .56  0 0 0 0 .53  0 0 0 0 .48  0 0 0 .7 -.22'/%3E%3C/filter%3E%3Crect width='480' height='480' filter='url(%23p)'/%3E%3C/svg%3E"); }
 :root[data-backdrop] body::before, :root[data-backdrop] body::after { content: none; }
 /* no brown at night: dark orange reads as brown on a night sky, so Business's hue and the peach story groups step to
    rose-copper (their dots and labels keep peach) */
-:root[data-backdrop][data-tab="business"] { --th: 18; }
-:root[data-backdrop] .today-tab[data-id="business"] .card { --sh: 18; }
-:root[data-backdrop] :is([data-g="Generation & Embodiment"], [data-g="Firms & Industry"], [data-g="Emerging"]) { --gh: 28; }
-/* the wash runs from the topic's hue (turned a little) to the item's category colour, which is first pulled toward the
-   topic's hue in OKLab: neighbours (teal on blue) keep their colour, far-apart pairs (orange on violet) meet in a
-   quieter in-between tint */
+:root[data-backdrop="voyage"][data-tab="business"] { --th: 18; }
+:root[data-backdrop="voyage"] .today-tab[data-id="business"] .card { --sh: 18; }
+:root[data-backdrop="voyage"] :is([data-g="Generation & Embodiment"], [data-g="Firms & Industry"], [data-g="Emerging"]) { --gh: 28; }
+/* the cards take the item's category colour, first pulled toward the topic's hue in OKLab: neighbours (teal on blue)
+   keep their colour, far-apart pairs (orange on violet) meet in a quieter in-between tint */
 @supports (color: oklch(from white l c h)) {
   :root[data-backdrop] :is(.card, .panel, .note, .viz-card, .stock-card) {
     --mixc: color-mix(in oklab, oklch(0.62 0.12 var(--gh, var(--hh))) 42%, oklch(0.62 0.12 var(--hh)));
+  }
+  /* at night a two-tone wash, from the topic's hue (turned a little) to that colour */
+  :root[data-backdrop="voyage"] :is(.card, .panel, .note, .viz-card, .stock-card) {
     --wa: oklch(0.31 0.085 calc(var(--hh) - 18) / calc(0.58 + var(--cg-plus, 0)));
     --wb: oklch(from var(--mixc) 0.3 calc(c * 0.8) h / calc(0.58 + var(--cg-plus, 0)));
     background: var(--cg-sheen), linear-gradient(128deg in oklab, var(--wa) 8%, var(--wb) 92%);
+  }
+  /* by day calm glass, lit from above, over the painted paper; the colour is a small halo behind the label */
+  :root[data-backdrop="collage"] :is(.card, .panel, .note, .viz-card, .stock-card) {
+    --halo: oklch(from var(--mixc) 0.9 calc(c * 0.6) h / 0.5);
+    background:
+      radial-gradient(340px 150px at 20px 18px, var(--halo), color-mix(in oklab, var(--halo) 62%, transparent) 30%,
+        color-mix(in oklab, var(--halo) 26%, transparent) 58%, color-mix(in oklab, var(--halo) 6%, transparent) 80%, transparent),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.36), transparent 46%),
+      oklch(0.975 0.022 var(--hh) / calc(0.55 + var(--cg-plus, 0)));
   }
 }
 @media (prefers-reduced-transparency: reduce) {

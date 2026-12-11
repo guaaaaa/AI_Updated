@@ -1,14 +1,18 @@
-/* Night backdrop ("Voyage"). In dark mode the page travels through the night sky: stars at three depths and the
-   Milky Way drift past at their own speeds as you scroll. The journey sets off above a planet's night side, whose
-   glowing horizon sinks away, passes a violet-teal nebula and ends in the deep field. Light mode keeps the layered
-   sky that style.css paints on body::before, and this script adds nothing to the page.
-   Layers, back to front: .bgx-sky (the hour's sky, the tab's glows and the day's fingerprint: CSS gradients with eased
-   edges), .bgx-fx (soft fields on a quarter-resolution canvas that the browser upscales, so they blur for free) and
-   .bgx-p (stars, at up to 2x resolution).
+/* The page's backdrop, drawn on canvases that move with the scroll; one design for each scheme.
+   Dark mode, "Voyage": the page travels through the night sky. Stars at three depths and the Milky Way drift past at
+   their own speeds; the journey sets off above a planet's night side, whose glowing horizon sinks away, passes a
+   violet-teal nebula and ends in the deep field.
+   Light mode, "Painted-paper collage": climbing plants cut from sheets of watercolour paper that were painted first grow
+   up both sides. Every piece has a crisp cut edge with a thin, uneven rim of the paper's white core and casts a soft
+   shadow on what lies under it; inside, it shows the wash it was cut from. Two layers of vines slide at different speeds
+   over a sheet of watercolour paper with big, faint washes.
+   Layers, back to front: .bgx-sky (the hour's sky and the tab's glows, plus the day's fingerprint at night: CSS
+   gradients with eased edges), .bgx-fx (soft fields, drawn small and stretched by the browser, then blurred a little by
+   style.css so the stretch leaves no grid) and .bgx-p (stars or paper, at up to 2x resolution).
    Only the scroll position moves it, so nothing moves while you read; with reduced motion it stays at the start.
-   Stars dim behind text that sits straight on the backdrop (headings, the day's summary, the footer), so that text
-   keeps its contrast. While it draws, <html> carries data-backdrop="voyage": style.css then hides the CSS sky and
-   gives the cards their night colours. */
+   Behind text that sits straight on the backdrop (headings, the day's summary, the footer) the stars dim and the paper
+   fades, so that text keeps its contrast. While it draws, <html> carries data-backdrop="voyage" or "collage":
+   style.css then hides the CSS sky (which stays as the fallback) and gives the cards the scheme's colours. */
 (() => {
   "use strict";
   const R = document.documentElement;
@@ -44,8 +48,9 @@
     return () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
       t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   }
+  const gauss = (r) => (r() + r() + r() + r() - 2) * 1.732;
 
-  // ---------- layers, made on the first dark frame
+  // ---------- layers, made on the first frame
   let bg = null, sky, fx, pc, F, P, failed = false;
   function layers() {
     if (bg || failed) return !!bg;
@@ -58,8 +63,13 @@
     return true;
   }
 
-  let W = 0, H = 0, dpr = 1, gh = 250, on = false, builtKey = "";
+  let W = 0, H = 0, dpr = 1, gh = 250, scene = null, builtKey = "";
+  let sideL = 0;                     // the right edge of the glass sidebar on wide windows (art at the left starts there)
   const tabHue = () => parseFloat(R.style.getPropertyValue("--tab-hue")) || parseFloat(getComputedStyle(R).getPropertyValue("--th")) || 250;
+  function measureSides() {
+    const nav = document.querySelector(".nav-sidebar"), nb = nav && nav.getBoundingClientRect();
+    sideL = nb && nb.width > 0 && nb.left < W / 3 ? nb.right : 0;
+  }
 
   // ---------- text that sits straight on the backdrop (not the text on glass cards and controls)
   let openText = [], mask = null;
@@ -92,16 +102,32 @@
     const g = mask.getContext("2d");
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, mw, mh); g.setTransform(q, 0, 0, q, 0, 0);
     g.beginPath();                     // one path, so overlapping lines do not fade twice
+    const strips = [];                 // [top, bottom, left, right] in mask px, 2 px clear of the line's soft edge
     for (const n of openText) {
       range.selectNodeContents(n);
       for (const b of range.getClientRects()) {
         if (b.bottom < -pad || b.top > H + pad || b.width < 1) continue;
-        g.rect(b.left - pad, b.top - pad * 0.7, b.width + 2 * pad, b.height + 1.4 * pad);
+        const x = b.left - pad, y = b.top - pad * 0.7, w = b.width + 2 * pad, h = b.height + 1.4 * pad;
+        g.rect(x, y, w, h);
+        strips.push([Math.floor(y * q) - 2, Math.ceil((y + h) * q) + 2, Math.floor(x * q) - 2, Math.ceil((x + w) * q) + 2]);
       }
     }
+    if (!strips.length) return;
     g.fillStyle = `rgba(0,0,0,${1 - k})`; g.fill("nonzero");
-    C.save(); C.setTransform(dpr, 0, 0, dpr, 0, 0); C.globalCompositeOperation = "destination-out";
-    C.imageSmoothingEnabled = true; C.drawImage(mask, 0, 0, mw / q, mh / q); C.restore();
+    // the mask is clear outside the strips, so only they are composited (most of the screen is skipped); strips that
+    // overlap in height merge into one band, so no pixel is faded twice
+    strips.sort((a, b) => a[0] - b[0]);
+    const bands = [];
+    for (const t of strips) {
+      const l = bands[bands.length - 1];
+      if (l && t[0] <= l[1]) { l[1] = Math.max(l[1], t[1]); l[2] = Math.min(l[2], t[2]); l[3] = Math.max(l[3], t[3]); } else bands.push(t);
+    }
+    C.save(); C.setTransform(dpr, 0, 0, dpr, 0, 0); C.globalCompositeOperation = "destination-out"; C.imageSmoothingEnabled = true;
+    for (const [t0, t1, l0, l1] of bands) {
+      const sx = Math.max(0, l0), sy = Math.max(0, t0), ex = Math.min(mw, l1), ey = Math.min(mh, t1);
+      if (ex > sx && ey > sy) C.drawImage(mask, sx, sy, ex - sx, ey - sy, sx / q, sy / q, (ex - sx) / q, (ey - sy) / q);
+    }
+    C.restore();
   }
 
   // ---------- the sky layer: the CSS sky's glows with eased edges
@@ -122,7 +148,7 @@
     const cs = getComputedStyle(R);
     sky.style.setProperty("--sky", ease(cs.getPropertyValue("--sky").trim()));
     sky.style.setProperty("--tab-scene", ease(cs.getPropertyValue("--tab-scene").trim()));
-    sky.style.setProperty("--fp", fpGlows());
+    sky.style.setProperty("--fp", scene.fp ? fpGlows() : "none");
   }
 
   // ---------- drawing helpers
@@ -141,7 +167,21 @@
     return [c, g];
   }
   const setPx = (C, q) => C.setTransform(q, 0, 0, q, 0, 0);
+  // the soft-field canvas reaches FXM css px past the screen on every side, so its blur (style.css) has no edge on
+  // screen; this sets it up for drawing in screen coordinates and clears it
+  const FXM = 4;
+  function softField() {
+    const q = 1 / scene.fxs;
+    F.setTransform(q, 0, 0, q, FXM * q, FXM * q); F.clearRect(-FXM, -FXM, W + 2 * FXM, H + 2 * FXM);
+  }
+  // things set down an endless page: item k of a layer sits k*T + off down the page; the layer moves at `speed` x the
+  // scroll, so it is drawn at k*T + off - y*speed on screen
+  function tiles(y, T, speed, off, reach, fn) {
+    const s = y * speed, k0 = Math.floor((s - off - reach) / T), k1 = Math.ceil((s - off + H + reach) / T);
+    for (let k = k0; k <= k1; k++) fn(k, k * T + off - s);
+  }
 
+  // ==================================================================== DARK · Voyage
   // ---------- stars at three depths
   let stars = [];
   const mwCache = new Map();
@@ -215,7 +255,6 @@
     mwCache.set(k, out); if (mwCache.size > 4) mwCache.delete(mwCache.keys().next().value);
     return out;
   }
-
   // ---------- the journey
   // the places on the way: [x, y, rx, ry (of the screen), L, C, hue, alpha]; hue 0 is the tab's, "teal" / "rose" lean
   // the tab's hue that way
@@ -223,83 +262,313 @@
     [[0.16, 0.5, 0.62, 0.48, 0.38, 0.14, 0, 0.78], [0.86, 0.32, 0.5, 0.42, 0.42, 0.1, "teal", 0.6], [0.56, 0.78, 0.36, 0.28, 0.44, 0.13, "rose", 0.5], [0.4, 0.2, 0.3, 0.2, 0.4, 0.11, 0, 0.42]],
     [[0.82, 0.66, 0.66, 0.5, 0.33, 0.13, 270, 0.78], [0.12, 0.3, 0.46, 0.36, 0.38, 0.13, "rose", 0.58], [0.5, 0.96, 0.6, 0.34, 0.42, 0.09, 236, 0.55], [0.3, 0.62, 0.3, 0.22, 0.36, 0.11, 0, 0.42]],
   ];
-  function draw(y, p) {          // y: scroll position; p: progress through the journey, 0..1
-    const w0 = 1 - ss(0.1, 0.5, p), w2 = ss(0.52, 0.95, p), w1 = Math.max(0, 1 - w0 - w2);
-    sky.style.opacity = (0.3 + 0.7 * w0).toFixed(3);    // the hour's sky stays underneath the start of the page
-    sky.style.transform = `translate3d(0, ${(-0.05 * H * Math.sin(y / (1.4 * H))).toFixed(1)}px, 0)`;
-    setPx(F, 1 / 4); F.clearRect(0, 0, W, H);
-    // each place's ground colour, so the hour's sky gives way gradually
-    [[w1, 0.15, 0.05, safe(mixHue(gh, 285, 0.6))], [w2, 0.13, 0.045, 262]].forEach(([wt, L, C, Hh]) => {
-      if (wt < 0.01) return;
-      const gr = F.createLinearGradient(0, 0, 0, H);
-      gr.addColorStop(0, ok(L, C, Hh, wt * 0.7)); gr.addColorStop(1, ok(L + 0.03, C, wrapH(Hh + 20), wt * 0.7));
-      F.fillStyle = gr; F.fillRect(0, 0, W, H);
-    });
-    // the Milky Way: far away, so it drifts slowly; a band every 3.4 screens
-    const period = 3.4 * H, off = y * 0.14;
-    for (let k = Math.floor((off - 2 * H) / period); k <= Math.ceil((off + 2 * H) / period); k++) {
-      const cy = k * period + 0.32 * H - off;
-      if (cy < -1.4 * H || cy > 2.4 * H) continue;
-      const b = milkyWay(k);
-      F.drawImage(b.c, -0.25 * W, cy - b.ext, b.w, 2 * b.ext);
-    }
-    // the nebula, then the deep field: each place rises past as you travel through it
-    [w1, w2].forEach((wt, i) => {
-      if (wt < 0.01) return;
-      const rise = (p - (i + 1) * 0.5) * -0.7 * H, Mx = Math.max(W, H);
-      for (const [x, yy, rx, ry, L, C, hu, a] of VOY[i]) {
-        const H2 = hu === 0 ? safe(gh) : hu === "teal" ? safe(mixHue(gh, 195, 0.7)) : hu === "rose" ? safe(mixHue(gh, 345, 0.65)) : hu;
-        blob(F, x * W, yy * H + rise, rx * Mx, ry * Mx, rgbOf(L, C, H2), a * wt);
+  const voyage = {
+    id: "voyage", fxs: 2, fp: true,
+    build() { stars = makeStars(); },
+    update() { mwCache.clear(); },   // the Milky Way takes the tab's hue
+    draw(y, p) {                     // y: scroll position; p: progress through the journey, 0..1
+      const w0 = 1 - ss(0.1, 0.5, p), w2 = ss(0.52, 0.95, p), w1 = Math.max(0, 1 - w0 - w2);
+      sky.style.opacity = (0.3 + 0.7 * w0).toFixed(3);    // the hour's sky stays underneath the start of the page
+      sky.style.transform = `translate3d(0, ${(-0.05 * H * Math.sin(y / (1.4 * H))).toFixed(1)}px, 0)`;
+      softField();
+      // each place's ground colour, so the hour's sky gives way gradually
+      [[w1, 0.15, 0.05, safe(mixHue(gh, 285, 0.6))], [w2, 0.13, 0.045, 262]].forEach(([wt, L, C, Hh]) => {
+        if (wt < 0.01) return;
+        const gr = F.createLinearGradient(0, 0, 0, H);
+        gr.addColorStop(0, ok(L, C, Hh, wt * 0.7)); gr.addColorStop(1, ok(L + 0.03, C, wrapH(Hh + 20), wt * 0.7));
+        F.fillStyle = gr; F.fillRect(-FXM, -FXM, W + 2 * FXM, H + 2 * FXM);
+      });
+      // the Milky Way: far away, so it drifts slowly; a band every 3.4 screens
+      const period = 3.4 * H, off = y * 0.14;
+      for (let k = Math.floor((off - 2 * H) / period); k <= Math.ceil((off + 2 * H) / period); k++) {
+        const cy = k * period + 0.32 * H - off;
+        if (cy < -1.4 * H || cy > 2.4 * H) continue;
+        const b = milkyWay(k);
+        F.drawImage(b.c, -0.25 * W, cy - b.ext, b.w, 2 * b.ext);
       }
-    });
-    // where the journey starts: the planet's night side, its atmosphere glowing along the horizon
-    let below = null;
-    const top = 0.78 * H + 0.35 * y;
-    if (w0 > 0.01 && top < 1.3 * H) {
-      const R2 = Math.max(1.25 * W, 1.4 * H), cx = W * 0.4, cy = top + R2;
-      F.globalAlpha = w0;
-      const atm = F.createRadialGradient(cx, cy, R2 * 0.995, cx, cy, R2 * 1.1);
-      atm.addColorStop(0, ok(0.5, 0.09, 215, 0.5)); atm.addColorStop(0.08, ok(0.46, 0.1, safe(mixHue(gh, 220, 0.5)), 0.36));
-      atm.addColorStop(0.3, ok(0.38, 0.1, safe(gh), 0.16)); atm.addColorStop(0.62, ok(0.32, 0.09, safe(gh), 0.05)); atm.addColorStop(1, ok(0.3, 0.08, safe(gh), 0));
-      F.fillStyle = atm; F.beginPath(); F.arc(cx, cy, R2 * 1.1, 0, 7); F.fill();
-      const body = F.createRadialGradient(cx, cy - R2 * 0.5, R2 * 0.2, cx, cy, R2);
-      body.addColorStop(0, ok(0.11, 0.025, 260, 1)); body.addColorStop(0.95, ok(0.13, 0.035, 252, 1)); body.addColorStop(1, ok(0.19, 0.06, 225, 1));
-      F.fillStyle = body; F.beginPath(); F.arc(cx, cy, R2, 0, 7); F.fill();
-      F.globalAlpha = 1;
-      below = (x) => { const dx = x - cx; return Math.abs(dx) < R2 ? cy - Math.sqrt(R2 * R2 - dx * dx) : 9e9; };
+      // the nebula, then the deep field: each place rises past as you travel through it
+      [w1, w2].forEach((wt, i) => {
+        if (wt < 0.01) return;
+        const rise = (p - (i + 1) * 0.5) * -0.7 * H, Mx = Math.max(W, H);
+        for (const [x, yy, rx, ry, L, C, hu, a] of VOY[i]) {
+          const H2 = hu === 0 ? safe(gh) : hu === "teal" ? safe(mixHue(gh, 195, 0.7)) : hu === "rose" ? safe(mixHue(gh, 345, 0.65)) : hu;
+          blob(F, x * W, yy * H + rise, rx * Mx, ry * Mx, rgbOf(L, C, H2), a * wt);
+        }
+      });
+      // where the journey starts: the planet's night side, its atmosphere glowing along the horizon
+      let below = null;
+      const top = 0.78 * H + 0.35 * y;
+      if (w0 > 0.01 && top < 1.3 * H) {
+        const R2 = Math.max(1.25 * W, 1.4 * H), cx = W * 0.4, cy = top + R2;
+        F.globalAlpha = w0;
+        const atm = F.createRadialGradient(cx, cy, R2 * 0.995, cx, cy, R2 * 1.1);
+        atm.addColorStop(0, ok(0.5, 0.09, 215, 0.5)); atm.addColorStop(0.08, ok(0.46, 0.1, safe(mixHue(gh, 220, 0.5)), 0.36));
+        atm.addColorStop(0.3, ok(0.38, 0.1, safe(gh), 0.16)); atm.addColorStop(0.62, ok(0.32, 0.09, safe(gh), 0.05)); atm.addColorStop(1, ok(0.3, 0.08, safe(gh), 0));
+        F.fillStyle = atm; F.beginPath(); F.arc(cx, cy, R2 * 1.1, 0, 7); F.fill();
+        const body = F.createRadialGradient(cx, cy - R2 * 0.5, R2 * 0.2, cx, cy, R2);
+        body.addColorStop(0, ok(0.11, 0.025, 260, 1)); body.addColorStop(0.95, ok(0.13, 0.035, 252, 1)); body.addColorStop(1, ok(0.19, 0.06, 225, 1));
+        F.fillStyle = body; F.beginPath(); F.arc(cx, cy, R2, 0, 7); F.fill();
+        F.globalAlpha = 1;
+        below = (x) => { const dx = x - cx; return Math.abs(dx) < R2 ? cy - Math.sqrt(R2 * R2 - dx * dx) : 9e9; };
+      }
+      drawStars(y, below);
+      fadeText(P, 0.35);              // a star right behind a small word (a dot, a comma) dims
+    },
+  };
+
+  // ==================================================================== LIGHT · painted-paper collage
+  // ---------- watercolour washes
+  // an outline broken up the way a wet edge spreads: each step puts a randomly pushed point between every two
+  function wcDeform(pts, depth, r) {
+    for (let d = 0; d < depth; d++) {
+      const out = [];
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[i], b = pts[(i + 1) % pts.length];
+        out.push(a);
+        const len = Math.hypot(b.x - a.x, b.y - a.y), v = (a.v + b.v) / 2, ang = r() * 6.2832, m = gauss(r) * len * v * 0.5;
+        out.push({ x: (a.x + b.x) / 2 + Math.cos(ang) * m, y: (a.y + b.y) / 2 + Math.sin(ang) * m, v: v * (0.72 + r() * 0.5) });
+      }
+      pts = out;
     }
-    drawStars(y, below);
-    fadeText(P, 0.35);              // a star right behind a small word (a dot, a comma) dims
+    return pts;
   }
+  function ellipsePts(cx, cy, rx, ry, rot, n, v, r) {
+    const out = [];
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * 6.2832, x = Math.cos(a) * rx, y = Math.sin(a) * ry;
+      out.push({ x: cx + x * Math.cos(rot) - y * Math.sin(rot), y: cy + x * Math.sin(rot) + y * Math.cos(rot), v: v * (0.7 + r() * 0.6) });
+    }
+    return out;
+  }
+  // a wash: many thin, slightly different layers of one shape, so its edge pools darker, as pigment does. d0: how often
+  // the base shape's edge is broken up; d1: how much each layer then strays from it (each step doubles the points).
+  // With d1 = 0 every layer has the same shape, so one fill and one stroke carry their summed density.
+  function wash(g, base, col, r, layers, alpha, d0, d1) {
+    const b0 = wcDeform(base, d0, r), n = Math.round(layers * 1.7), a = alpha * 0.62;
+    g.fillStyle = rgba(col, 1); g.strokeStyle = rgba(col.map((v) => v * 0.86), 1); g.lineWidth = 0.9;
+    if (!d1) {
+      g.beginPath(); g.moveTo(b0[0].x, b0[0].y); for (const p of b0) g.lineTo(p.x, p.y); g.closePath();
+      g.globalAlpha = 1 - (1 - a) ** n; g.fill(); g.globalAlpha = 1 - (1 - a * 1.2) ** Math.ceil(n / 4); g.stroke();
+      g.globalAlpha = 1; return;
+    }
+    for (let i = 0; i < n; i++) {
+      const s = wcDeform(b0, d1, r);
+      g.globalAlpha = a; g.beginPath(); g.moveTo(s[0].x, s[0].y); for (const p of s) g.lineTo(p.x, p.y); g.closePath(); g.fill();
+      if (i % 4 === 0) { g.globalAlpha = a * 1.2; g.stroke(); }          // the pooled, darker rim where the wash dried
+    }
+    g.globalAlpha = 1;
+  }
+  // ---------- cut pieces
+  const PAPER_WHITE = [0.988, 0.012, 88];
+  function leafPts(x, y, a, len, wid, tipBend, n = 22) {   // a leaf's outline: one side base -> tip, then back
+    const c = Math.cos(a), s = Math.sin(a), out = [];
+    const sides = [[[0, 0], [len * 0.22, -wid * 1.02], [len * 0.7, -wid * 0.8 + tipBend * len], [len, tipBend * len]],
+      [[len, tipBend * len], [len * 0.7, wid * 0.8 + tipBend * len], [len * 0.22, wid * 1.02], [0, 0]]];
+    for (const [p0, p1, p2, p3] of sides) {
+      for (let i = 0; i < n; i++) {
+        const t = i / n, m = 1 - t;
+        const u = m * m * m * p0[0] + 3 * m * m * t * p1[0] + 3 * m * t * t * p2[0] + t * t * t * p3[0];
+        const v = m * m * m * p0[1] + 3 * m * m * t * p1[1] + 3 * m * t * t * p2[1] + t * t * t * p3[1];
+        out.push([x + c * u - s * v, y + s * u + c * v]);
+      }
+    }
+    return out;
+  }
+  function ovalPts(cx, cy, rx, ry, rot, n = 28, tip = 0) {  // tip > 0 draws out a point at +x
+    const out = [];
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * 6.2832, k = 1 + tip * Math.max(0, Math.cos(a)) ** 3, x = Math.cos(a) * rx * k, y = Math.sin(a) * ry;
+      out.push([cx + x * Math.cos(rot) - y * Math.sin(rot), cy + x * Math.sin(rot) + y * Math.cos(rot)]);
+    }
+    return out;
+  }
+  const trace = (g, pts) => { g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]); g.closePath(); };
+  // the rim: the outline pushed out along its normals by an uneven 1-2.6 px, where the paper's white core shows
+  function rimPts(pts, r) {
+    const n = pts.length; let area = 0;
+    for (let i = 0; i < n; i++) { const p = pts[i], q = pts[(i + 1) % n]; area += p[0] * q[1] - q[0] * p[1]; }
+    const sg = area > 0 ? 1 : -1, ph = [r() * 6.28, r() * 6.28, r() * 6.28];
+    return pts.map((pt, i) => {
+      const p = pts[(i - 1 + n) % n], q = pts[(i + 1) % n], nx = q[1] - p[1], ny = p[0] - q[0], l = Math.hypot(nx, ny) || 1;
+      const u = (i / n) * 6.2832, w = 1.7 + 0.55 * Math.sin(3 * u + ph[0]) + 0.35 * Math.sin(7 * u + ph[1]) + 0.2 * Math.sin(13 * u + ph[2]);
+      return [pt[0] + (sg * nx * w) / l, pt[1] + (sg * ny * w) / l];
+    });
+  }
+  // one cut piece: the rim and its shadow first, then the painted paper inside the crisp cut
+  //   col: [L, C, H] of the wash; sh: [blur, drop, strength] of the shadow; dh: hue step of the bleed
+  let reach = null, measuring = false;   // while a tile is laid out: [left, right] of everything cut so far (css px)
+  const NO_PAINT = { beginPath() {}, moveTo() {}, lineTo() {}, stroke() {} };
+  function cutPiece(g, pts, col, r, sh, dh = r() < 0.5 ? -24 : 24) {
+    const rim = rimPts(pts, r);
+    // the paint has its own random stream, so how finely it is painted never moves the layout
+    const wr = rng((r() * 4294967296) | 0);
+    if (reach) {                       // the shadow's blur fades out within 1.5 x its blur (sigma = blur / 2)
+      const e = 1.5 * sh[0] + 1;
+      for (const [x] of rim) { reach[0] = Math.min(reach[0], x - e); reach[1] = Math.max(reach[1], x + e + sh[1] * 0.4); }
+    }
+    if (measuring) return;
+    g.save();
+    g.shadowColor = `rgba(40,58,80,${sh[2]})`; g.shadowBlur = sh[0] * dpr; g.shadowOffsetY = sh[1] * dpr; g.shadowOffsetX = sh[1] * 0.4 * dpr;
+    g.fillStyle = ok(...PAPER_WHITE); trace(g, rim); g.fill();
+    g.restore();
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const [x, y] of pts) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, rx = (x1 - x0) / 2, ry = (y1 - y0) / 2, R0 = Math.max(rx, ry);
+    // the washes' edges are broken up down to about 3 px (finer detail does not show in a piece this size)
+    const depth = (ex, ey) => { const D = Math.round(Math.log2((6.2832 * Math.sqrt((ex * ex + ey * ey) / 2)) / 27));
+      return [Math.max(2, Math.min(3, D)), Math.max(0, Math.min(3, D - 3))]; };
+    g.save(); trace(g, pts); g.clip();
+    // a graded wash: deeper at one end, thinning toward the other (and leaning to a neighbouring colour there)
+    const a = wr() * 6.2832, gx = Math.cos(a) * R0, gy = Math.sin(a) * R0;
+    const gr = g.createLinearGradient(cx - gx, cy - gy, cx + gx, cy + gy);
+    gr.addColorStop(0, ok(col[0], col[1], col[2])); gr.addColorStop(0.55, ok(col[0] + 0.04, col[1] * 0.75, col[2] + dh * 0.3));
+    gr.addColorStop(1, ok(Math.min(0.975, col[0] + 0.08), col[1] * 0.5, col[2] + dh * 0.6));
+    g.fillStyle = gr; g.fillRect(x0 - 2, y0 - 2, x1 - x0 + 4, y1 - y0 + 4);
+    // a bloom near the deep end, where the paint pooled as it dried
+    const [bx, by] = [rx * 0.72 + 2, ry * 0.72 + 2];
+    wash(g, ellipsePts(cx - gx * 0.3, cy - gy * 0.3, bx, by, 0, 9, 0.16, wr), rgbOf(col[0] - 0.03, col[1] * 1.1, col[2]), wr, 7, 0.07, ...depth(bx, by));
+    // a bleed of the neighbouring colour from the far end
+    wash(g, ellipsePts(cx + gx * 0.62, cy + gy * 0.62, R0 * 0.42, R0 * 0.36, wr() * 3, 8, 0.18, wr), rgbOf(col[0], col[1] * 1.05, col[2] + dh), wr, 6, 0.055, ...depth(R0 * 0.42, R0 * 0.36));
+    g.restore();
+  }
+  // ---------- a stretch of vine: a stem, leaves along it (some cut in two tones), one flower, a bud on some
+  function collageArt(g, seed, U, T, depth, m, ml) {
+    const r = rng(seed * 83 + 13);
+    const A = U * 0.05, x0 = ml + U * 0.07, xs = (v) => x0 + A * Math.sin((6.2832 * v) / T + 0.6) + A * 0.3 * Math.sin((12.566 * v) / T);
+    const dxs = (v) => ((A * 6.2832) / T) * Math.cos((6.2832 * v) / T + 0.6) + ((A * 0.3 * 12.566) / T) * Math.cos((12.566 * v) / T);
+    const Y = (v) => m + v;                                   // tile space v in [-m, T + m]
+    const k = depth ? 1 : 0.86, lift = depth ? 0 : 0.04, fade = depth ? 1 : 0.7;   // the far layer: smaller, paler
+    const sh = depth ? [8, 3.6, 0.2] : [5, 2.2, 0.13];
+    const tone = ([L, C, H]) => [L + lift, C * fade, H];
+    const greens = [[0.8, 0.085, 150], [0.82, 0.08, 170], [0.83, 0.08, 134]].map(tone);
+    // the stem: one long strip of painted paper; its tapered ends slip under and over the next tile's
+    const ext = Math.min(0.1 * T, 0.8 * m), sw = depth ? 7 : 5.5, left = [], right = [];
+    for (let v = -ext; v <= T + ext + 0.1; v += 8) {
+      const taper = Math.min(1, (v + ext) / ext, (T + ext - v) / ext), half = (sw / 2) * (0.3 + 0.7 * taper) * (1 + 0.12 * Math.sin(v / 37 + seed));
+      const d = dxs(v), l = Math.hypot(1, d), nx = 1 / l, ny = -d / l;
+      left.push([xs(v) - nx * half, Y(v) - ny * half]); right.push([xs(v) + nx * half, Y(v) + ny * half]);
+    }
+    cutPiece(g, [...left, ...right.reverse()], greens[0], r, [sh[0] * 0.7, sh[1] * 0.7, sh[2]]);
+    const n = 4 + ((r() * 2) | 0), fl = (r() * n) | 0, bud = r() < 0.55 ? (fl + 2) % n : -1;
+    for (let i = 0; i < n; i++) {
+      if (i === fl || i === bud) continue;
+      const v = (T * (i + 0.35 + r() * 0.3)) / n, px = xs(v), py = Y(v), side = i % 2 ? 1 : -1;
+      const L = U * (0.15 + r() * 0.07) * k, a = -Math.PI / 2 + side * (0.75 + r() * 0.5), tb = (r() - 0.5) * 0.1;
+      const pts = leafPts(px, py, a, L, L * 0.36, tb);
+      cutPiece(g, pts, greens[i % 3], r, sh);
+      if (r() < 0.45) {                     // a half leaf of another green laid over one side of the midrib
+        const half = pts.slice(0, 23), [gl, gc, gh2] = greens[(i + 1) % 3];
+        cutPiece(g, half, [gl - 0.03, gc * 1.1, gh2], r, [3, 1.2, 0.12]);
+      }
+      g.strokeStyle = "rgba(255,255,255,0.62)"; g.lineWidth = 1;   // the vein: a fine cut
+      g.beginPath(); g.moveTo(px + Math.cos(a) * L * 0.12, py + Math.sin(a) * L * 0.12); g.lineTo(px + Math.cos(a) * L * 0.84, py + Math.sin(a) * L * 0.84); g.stroke();
+    }
+    const hue = [350, 300, 230, 20][(seed + depth) % 4];
+    if (bud >= 0) {                         // a closed bud in two sepals
+      const v = (T * (bud + 0.5)) / n, px = xs(v), py = Y(v), side = bud % 2 ? 1 : -1, a = -Math.PI / 2 + side * 0.5, L = U * 0.07 * k;
+      const bx = px + Math.cos(a) * L * 0.9, by = py + Math.sin(a) * L * 0.9;
+      cutPiece(g, ovalPts(bx, by, L * 0.62, L * 0.36, a, 26, 0.55), tone([0.82, 0.1, hue]), r, sh);
+      for (const s2 of [-1, 1]) cutPiece(g, leafPts(px + Math.cos(a) * L * 0.3, py + Math.sin(a) * L * 0.3, a + s2 * 0.42, L * 0.85, L * 0.2, 0), greens[1], r, [3, 1.4, 0.14]);
+    }
+    {
+      const v = (T * (fl + 0.5)) / n, px = xs(v) + U * 0.05, py = Y(v), pr = U * (0.065 + r() * 0.02) * k, rot = r() * 6;
+      for (let i = 0; i < 6; i++) {
+        const a = rot + (i / 6) * 6.2832;
+        cutPiece(g, ovalPts(px + Math.cos(a) * pr * 0.62, py + Math.sin(a) * pr * 0.62, pr * 0.64, pr * 0.43, a, 28, 0.1), tone([0.83, 0.095, hue + (i % 2) * 10]), r, [sh[0] * 0.8, sh[1] * 0.7, sh[2]], 18);
+      }
+      cutPiece(g, ovalPts(px, py, pr * 0.34, pr * 0.32, rot, 24), tone([0.87, 0.11, 92]), r, [4, 1.6, 0.16], -20);
+    }
+  }
+  // a tile: laid out once without paint to find how far its art reaches, then painted on a canvas cropped to that (most
+  // of the room left for leaves is empty), in whole device px so that a frame copies it 1:1; plus a mirrored copy for
+  // the right-hand side
+  function collageTile(seed, U, T, depth) {
+    const m = U * 0.24, ml = U * 0.22, w = U * 0.5 + ml, h = T + 2 * m;   // ml: room for leaves that lean out
+    reach = [Infinity, -Infinity]; measuring = true;
+    collageArt(NO_PAINT, seed, U, T, depth, m, ml);
+    measuring = false;
+    const cx0 = Math.max(0, Math.floor(reach[0] * dpr)), cx1 = Math.min(Math.ceil(w * dpr), Math.ceil(reach[1] * dpr));
+    reach = null;
+    const a = document.createElement("canvas"); a.width = cx1 - cx0; a.height = Math.ceil(h * dpr);
+    const g = a.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, -cx0, 0);
+    collageArt(g, seed, U, T, depth, m, ml);
+    const b = document.createElement("canvas"); b.width = a.width; b.height = a.height;
+    const gb = b.getContext("2d"); gb.setTransform(-1, 0, 0, 1, b.width, 0); gb.drawImage(a, 0, 0);
+    a.flip = b; a.m = m; a.ml = ml - cx0 / dpr; a.cw = a.width / dpr; a.ch = a.height / dpr; a.T = T;
+    return a;
+  }
+  // the art's scale: half the long side, but on a narrow screen at most 3/4 of its width (so it stays near the edges)
+  const unit = () => Math.min(760, Math.max(300, Math.min(Math.max(W, H) * 0.5, W * 0.75)));
+  const afterPaint = (fn) => requestAnimationFrame(() => setTimeout(fn, 0));   // once the next frame is on screen
+  let vines = null, job = 0;                 // the painted tiles in use; the painting under way
+  const collage = {
+    id: "collage", fxs: 6, fp: false,
+    build() {
+      const U = unit(), v = vines;
+      // a small change of height (a phone's toolbar sliding away) keeps the art: it only sets the vines' spacing
+      if (v && v.U === U && v.dpr === dpr && Math.abs(H - v.H) <= 0.25 * v.H) return;
+      // painting a tile takes a few dozen ms, so the four are painted one at a time once the page is on screen (the
+      // page never waits for them); until they are all done, the vines already there stay
+      const me = ++job, set = { U, dpr, H, front: [], back: [] };
+      const todo = [[3, U, 0.9 * H, 1], [4, U, 0.9 * H, 1], [1, U * 0.85, 1.1 * H, 0], [2, U * 0.85, 1.1 * H, 0]];
+      const step = () => {
+        if (me !== job) return;              // a newer size took over
+        const [seed, u, T, depth] = todo.shift();
+        (depth ? set.front : set.back).push(collageTile(seed, u, T, depth));
+        if (todo.length) afterPaint(step); else { vines = set; queue(); }
+      };
+      afterPaint(step);
+    },
+    update() {},
+    draw(y) {
+      sky.style.opacity = "1"; sky.style.transform = "none";
+      softField();
+      F.fillStyle = ok(0.985, 0.012, 85, 0.6); F.fillRect(-FXM, -FXM, W + 2 * FXM, H + 2 * FXM);   // warm paper over the hour's sky
+      tiles(y, 1.5 * H, 0.08, 0.2 * H, H, (k, sy) => {                          // big, faint washes far behind
+        const r = rng(k * 7 + 3), left = (k & 1) === 0, hu = [160, 230, 345, 290][((k % 4) + 4) % 4];
+        blob(F, (left ? 0.08 : 0.92) * W, sy, 0.5 * Math.max(W, H), 0.42 * H, rgbOf(0.93, 0.045, hu), 0.55 + r() * 0.2, (r() - 0.5) * 0.6);
+      });
+      setPx(P, dpr); P.clearRect(0, 0, W, H);
+      if (!vines) return;
+      // each tile lands on whole device px at 1:1, which the browser copies without resampling
+      const snap = (v) => Math.round(v * dpr) / dpr;
+      const put = (set, k, sy, left, inset) => {
+        const s = set[((k % 2) + 2) % 2], x = left ? sideL + inset - s.ml : W - inset + s.ml - s.cw;
+        P.drawImage(left ? s : s.flip, snap(x), snap(sy - s.m), s.cw, s.ch);
+      };
+      const { back, front } = vines, Tb = back[0].T, Tf = front[0].T;
+      tiles(y, Tb, 0.16, 0, back[0].m, (k, sy) => { put(back, k, sy, true, 0.035 * W); put(back, k + 1, sy, false, 0.035 * W); });
+      tiles(y, Tf, 0.34, 0.3 * H, front[0].m, (k, sy) => { put(front, k, sy, true, -0.01 * W); put(front, k + 1, sy, false, -0.01 * W); });
+      fadeText(P, 0.3);               // the paper fades behind open text, to 30%
+    },
+  };
 
   // ---------- frame and setup
   let queued = false, rz = 0;
   function frame() {
     queued = false;
-    if (!on) return;
+    if (!scene) return;
     const y = still.matches ? 0 : window.scrollY;
     const maxY = Math.max(1, R.scrollHeight - H);
-    draw(y, Math.min(1, y / Math.min(maxY, 3.5 * H)));
+    scene.draw(y, Math.min(1, y / Math.min(maxY, 3.5 * H)));
   }
-  const queue = () => { if (on && !queued) { queued = true; requestAnimationFrame(frame); } };
+  const queue = () => { if (scene && !queued) { queued = true; requestAnimationFrame(frame); } };
 
   function build() {
     clearTimeout(rz);
-    if (!isDark() || !layers()) {
-      if (on) { on = false; bg.hidden = true; delete R.dataset.backdrop; }
-      return;
-    }
+    if (!layers()) return;           // no canvas: the CSS sky stays
+    const next = isDark() ? voyage : collage;
     W = innerWidth; H = innerHeight; dpr = Math.min(2, window.devicePixelRatio || 1);
-    bg.hidden = false; R.dataset.backdrop = "voyage"; on = true;
+    R.dataset.backdrop = next.id; scene = next;
     gh = safe(tabHue());
-    collectOpenText();
-    const key = `${W}|${H}|${dpr}`;
+    measureSides(); collectOpenText();
+    const key = `${next.id}|${W}|${H}|${dpr}`;
     if (key !== builtKey) {
-      fx.width = Math.ceil(W / 4); fx.height = Math.ceil(H / 4);
+      fx.width = Math.ceil((W + 2 * FXM) / next.fxs); fx.height = Math.ceil((H + 2 * FXM) / next.fxs);
       pc.width = Math.round(W * dpr); pc.height = Math.round(H * dpr);
-      stars = makeStars(); builtKey = key;
+      next.build(); builtKey = key;
     }
-    mwCache.clear();               // the Milky Way takes the tab's hue
+    next.update();
     paintSky();
     frame();
   }
@@ -309,7 +578,7 @@
   addEventListener("resize", () => later(120));
   darkMQ.addEventListener("change", build);
   still.addEventListener("change", queue);
-  // a theme switch repaints at once (no frame of the other scheme's sky); tab, route and layout changes re-plan the
+  // a theme switch repaints at once (no frame of the other scheme's backdrop); tab, route and layout changes re-plan the
   // colours and the text that sits on the backdrop
   new MutationObserver((recs) => (recs.some((m) => m.attributeName === "data-theme") ? build() : later(60)))
     .observe(R, { attributes: true, attributeFilter: ["data-theme", "data-tab", "style"] });

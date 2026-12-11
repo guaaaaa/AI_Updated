@@ -19,10 +19,13 @@ Live: https://guaaaaa.github.io/AI_Updated/ (`#/ai`, `#/business`, `#/science`, 
   sky"; OKLCH-uniform pastels, text inks >= 4.5:1, chart colours validated). Edit the scheme there, never the CSS.
   The page backdrop is layered: a sky that follows the hour in New York (`data-sky-light`/`data-sky-dark`, set in
   index.html), the tab's hue (`hue` in config/domains.json -> app.js `--tab-hue` -> `--th`), and the day's story
-  fingerprint (`--fp`, one glow per story group, app.js `paintBackdrop`), plus iridescent glass edges. In dark mode
-  `assets/backdrop.js` ("Voyage") draws it on canvases that move with the scroll (stars at three depths, the Milky Way,
-  a planet's horizon, a nebula; stars dim behind text that sits on the sky) and sets `data-backdrop` on <html>, which
-  gives the cards their night two-tone wash and turns Business and the peach story groups rose-copper (no brown at night).
+  fingerprint (`--fp`, one glow per story group, app.js `paintBackdrop`), plus iridescent glass edges.
+  `assets/backdrop.js` draws it on canvases that move with the scroll and sets `data-backdrop` on <html>: dark is
+  "voyage" (stars at three depths, the Milky Way, a planet's horizon, a nebula; the cards get a night two-tone wash and
+  Business and the peach story groups turn rose-copper, no brown at night); light is "collage" (painted-paper vines on
+  watercolour paper in two depths, painted once per size in the background; calm glass cards; no story fingerprint).
+  The art dims behind text that sits on the sky; its soft-field canvas is drawn small, stretched and blurred 1px in
+  style.css (without the blur, laptop screens show the stretch as a grid).
 - UI follows Apple's design guidelines. CSS: `style.css` (everything but colours: glass sidebar + toolbar from 900px,
   else a floating tab bar + search button; Apple label/fill tokens; cards as Liquid Glass tinted by the tab's hue), then
   `themes.css`. Icons: `assets/icons.js` (Phosphor, MIT). Text on glass keeps >= 4.5:1 in every sky phase. When a
