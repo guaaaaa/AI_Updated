@@ -3,14 +3,14 @@
  "start": "2026-12-07",
  "end": "2026-12-12",
  "complete": false,
- "digests": 4,
+ "digests": 5,
  "papers": [],
  "stories": [
   {
    "title": "Bank Rate Due This Week",
-   "outlets": 30,
+   "outlets": 31,
    "date": "2026-12-07",
-   "covered": "2026-12-07-n3"
+   "covered": "2026-12-07-n1"
   },
   {
    "title": "Blue Origin Closes $10 Billion Funding Round at $140 Billion Valuation",
@@ -31,6 +31,12 @@
    "covered": "2026-12-07-n1"
   },
   {
+   "title": "Harley’s Electric Bike Business LiveWire Files for Bankruptcy",
+   "outlets": 4,
+   "date": "2026-12-10",
+   "covered": null
+  },
+  {
    "title": "Wall Street’s Biggest Stock Markets Introduce Round-the-Clock Trading",
    "outlets": 3,
    "date": "2026-12-06",
@@ -47,17 +53,11 @@
    "outlets": 3,
    "date": "2026-12-06",
    "covered": null
-  },
-  {
-   "title": "US stocks begin 23-hour trading in new era for Wall Street",
-   "outlets": 3,
-   "date": "2026-12-07",
-   "covered": null
   }
  ],
  "featured": {
-  "news": 15,
-  "papers": 1
+  "news": 20,
+  "papers": 2
  },
  "items": [
   {
@@ -155,6 +155,42 @@
    "date": "2026-12-10",
    "type": "news",
    "title": "Adobe forecasts 2027 revenue about $1 billion below expectations as subscription growth slows to about 3%"
+  },
+  {
+   "id": "2026-12-11-n1",
+   "date": "2026-12-11",
+   "type": "news",
+   "title": "US inflation holds at 3.7% in November as an 8.6% drop in gasoline hides firmer core prices"
+  },
+  {
+   "id": "2026-12-11-n2",
+   "date": "2026-12-11",
+   "type": "news",
+   "title": "Wall Street falls about 3% in its worst day in weeks as doubts grow about how the AI build-out is financed"
+  },
+  {
+   "id": "2026-12-11-n3",
+   "date": "2026-12-11",
+   "type": "news",
+   "title": "Bank of Canada raises its policy rate to 2.75% and says the economy has less slack than it thought"
+  },
+  {
+   "id": "2026-12-11-n4",
+   "date": "2026-12-11",
+   "type": "news",
+   "title": "US regulators finalize bank capital rules that lower requirements, over Governor Barr's objection"
+  },
+  {
+   "id": "2026-12-11-n5",
+   "date": "2026-12-11",
+   "type": "news",
+   "title": "UK economy shows no growth in October, though output rose 0.6% over three months on AI-related services"
+  },
+  {
+   "id": "2612.13723",
+   "date": "2026-12-11",
+   "type": "paper",
+   "title": "Actionable Signals in Prediction Markets: Evaluating Public and Private Information through Systematic Trading"
   }
  ]
 }
