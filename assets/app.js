@@ -162,7 +162,7 @@
     }
     const tab = r.view === "jobs" || r.view === "today" ? r.view : r.dom, tabD = S.domains.find((d) => d.id === tab);
     document.documentElement.dataset.tab = tab;
-    document.documentElement.style.setProperty("--th", String(tab === "jobs" ? 350 : (tabD && tabD.hue) || 172));
+    document.documentElement.style.setProperty("--tab-hue", String(tab === "jobs" ? 350 : (tabD && tabD.hue) || 172));   // style.css derives --th from it
     const wide = r.view === "trends" || r.view === "jobs" || r.view === "today";
     $(".layout").classList.toggle("wide", wide);
     const cur = r.view === "jobs" || r.view === "today" ? r.view : r.dom;
@@ -429,7 +429,7 @@
       const nP = papers.length ? Math.min(papers.length, Math.max(1, 3 - Math.min(news.length, 2))) : 0;
       const picks = [...news.slice(0, 3 - nP).map((x) => [x, true]), ...papers.slice(0, nP).map((x) => [x, false])];
       const word = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
-      return el("section", { class: "today-tab", style: `--sh: ${d.hue || 172}`, "data-n": String(news.length + papers.length) },
+      return el("section", { class: "today-tab", style: `--sh: ${d.hue || 172}`, "data-id": d.id, "data-n": String(news.length + papers.length) },
         el("div", { class: "today-tab-head" },
           tile(d.id, d.hue || 172),
           el("div", { class: "tth-text" },

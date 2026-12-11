@@ -184,6 +184,9 @@
 @media (prefers-contrast: more) {
   :root { --label-2: #3f3f45; --separator: rgba(60, 60, 67, 0.4); --g-border: rgba(0, 0, 0, 0.35); }
 }
+/* the tab's hue: app.js sets --tab-hue (config/domains.json) and --th, which everything reads, follows it, so a scheme
+   can shift it (the night backdrop below) */
+:root[data-tab] { --th: var(--tab-hue, 172); }
 
 /* ---------------------------------------------------------------- base */
 * { box-sizing: border-box; }
@@ -388,6 +391,38 @@ body:has(.layout.wide) .filters-toggle { display: none; }
 /* glass inside glass: lighter, unblurred wells */
 .sm-panel, .field-tile { background: var(--cg-inner); box-shadow: inset 0 0 0 0.5px var(--cg-inner-line); }
 .note { border-radius: 18px; padding: 14px 16px; color: var(--label-2); font-size: 15px; line-height: 1.6; }
+
+/* ---------------------------------------------------------------- night backdrop (backdrop.js, dark mode)
+   backdrop.js draws a voyage through the night sky behind the page and sets data-backdrop on <html> while it does:
+   the CSS sky above steps aside, and the content glass turns into a two-tone wash. */
+.bgx { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; contain: strict; background-color: var(--base); }
+.bgx[hidden] { display: none; }
+.bgx-sky { position: absolute; inset: -7vh -3vw; background: var(--fp, none), var(--tab-scene), var(--sky, var(--scene)); background-color: var(--base); will-change: transform, opacity; }
+.bgx canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* a whisper of grain dithers the big soft gradients (no 8-bit banding on wide screens) */
+.bgx::after { content: ""; position: absolute; inset: 0; opacity: 0.05; mix-blend-mode: overlay;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+:root[data-backdrop] body::before, :root[data-backdrop] body::after { content: none; }
+/* no brown at night: dark orange reads as brown on a night sky, so Business's hue and the peach story groups step to
+   rose-copper (their dots and labels keep peach) */
+:root[data-backdrop][data-tab="business"] { --th: 18; }
+:root[data-backdrop] .today-tab[data-id="business"] .card { --sh: 18; }
+:root[data-backdrop] :is([data-g="Generation & Embodiment"], [data-g="Firms & Industry"], [data-g="Emerging"]) { --gh: 28; }
+/* the wash runs from the topic's hue (turned a little) to the item's category colour, which is first pulled toward the
+   topic's hue in OKLab: neighbours (teal on blue) keep their colour, far-apart pairs (orange on violet) meet in a
+   quieter in-between tint */
+@supports (color: oklch(from white l c h)) {
+  :root[data-backdrop] :is(.card, .panel, .note, .viz-card, .stock-card) {
+    --mixc: color-mix(in oklab, oklch(0.62 0.12 var(--gh, var(--hh))) 42%, oklch(0.62 0.12 var(--hh)));
+    --wa: oklch(0.31 0.085 calc(var(--hh) - 18) / calc(0.58 + var(--cg-plus, 0)));
+    --wb: oklch(from var(--mixc) 0.3 calc(c * 0.8) h / calc(0.58 + var(--cg-plus, 0)));
+    background: var(--cg-sheen), linear-gradient(128deg in oklab, var(--wa) 8%, var(--wb) 92%);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-backdrop] :is(.card, .panel, .note, .viz-card, .stock-card) { background: oklch(var(--cg-solid-l) var(--cg-solid-c) var(--hh)); }
+}
+@media print { .bgx { display: none; } }
 
 /* ---------------------------------------------------------------- story cards */
 .card { border-radius: 22px; padding: 18px 22px 16px; margin-bottom: 14px; transition: box-shadow 0.2s var(--ease); }
