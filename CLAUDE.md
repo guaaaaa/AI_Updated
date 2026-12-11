@@ -31,6 +31,11 @@ Live: https://guaaaaa.github.io/AI_Updated/ (`#/ai`, `#/business`, `#/science`, 
   else a floating tab bar + search button; Apple label/fill tokens; cards as Liquid Glass tinted by the tab's hue), then
   `themes.css`. Icons: `assets/icons.js` (Phosphor, MIT). Text on glass keeps >= 4.5:1 in every sky phase. When a
   front-end file changes, bump `?v=` on every asset URL in index.html (a reload must not mix new and cached files).
+  Below its nav the sidebar ends in a clear window (`assets/sidebar.js`, drawn with backdrop.js's helpers
+  `window.__bgxArt`, in step with its frames): by day the hour's cut-paper landscape, the page's headings as flowers
+  that open as you reach them, and a herbarium label; at night an astrolabe set for New York (sun, moon in its phase,
+  ecliptic where they are now) whose rete carries one star per nav item and turns with the scroll. Stars, marks and
+  flowers are click targets; names on the canvas sit on a dark backing (>= 4.5:1); `window.__sideWin` is for checks.
 - `.claude/settings.json` keeps the scheduled runs lean: it turns off Claude Code features and tools the runs never
   use (about 18k fewer tokens in every request) and keeps large command output inline. Keep `Bash`, `Read`, `Write`,
   `Edit`, `WebSearch` and `ToolSearch` available.

@@ -597,6 +597,7 @@
     const y = still.matches ? 0 : window.scrollY;
     maxY = Math.max(1, R.scrollHeight - H);
     scene.draw(y, Math.min(1, y / Math.min(maxY, 3.5 * H)));
+    if (art.onFrame) art.onFrame();   // the sidebar's window follows the same frame
   }
   const queue = () => { if (scene && !queued) { queued = true; requestAnimationFrame(frame); } };
 
@@ -632,5 +633,7 @@
   if (main) new MutationObserver(() => later(120)).observe(main, { childList: true });
   const layout = document.querySelector(".layout");
   if (layout) new MutationObserver(() => later(60)).observe(layout, { attributes: true, attributeFilter: ["class"] });
+  // sidebar.js paints the sidebar's window with the same cut-paper and colour helpers, and sets onFrame to follow the scroll
+  const art = window.__bgxArt = { cutPiece, leafPts, ovalPts, wash, ellipsePts, rng, ok, rgbOf, rgba, blob, ss, safe, onFrame: null };
   build();
 })();
