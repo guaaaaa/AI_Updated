@@ -95,9 +95,22 @@
   }
   // the layer C keeps k of its strength behind open text, with soft edges (a tenth-size mask, smoothed when drawn)
   const range = document.createRange();
-  function fadeText(C, k) {
+  // reuse: composite the mask the previous call built (same frame), at another strength
+  let fadeBands = [];
+  function fadeText(C, k, reuse = false) {
     if (k >= 1 || !openText.length) return;
-    const q = 1 / 10, pad = 14, mw = Math.ceil(W * q) + 1, mh = Math.ceil(H * q) + 1;
+    const q = 1 / 10;
+    if (!reuse) fadeBands = fadeMask(q);
+    if (!fadeBands.length) return;
+    C.save(); C.setTransform(dpr, 0, 0, dpr, 0, 0); C.globalCompositeOperation = "destination-out"; C.globalAlpha = 1 - k; C.imageSmoothingEnabled = true;
+    for (const [t0, t1, l0, l1] of fadeBands) {
+      const sx = Math.max(0, l0), sy = Math.max(0, t0), ex = Math.min(mask.width, l1), ey = Math.min(mask.height, t1);
+      if (ex > sx && ey > sy) C.drawImage(mask, sx, sy, ex - sx, ey - sy, sx / q, sy / q, (ex - sx) / q, (ey - sy) / q);
+    }
+    C.restore();
+  }
+  function fadeMask(q) {
+    const pad = 14, mw = Math.ceil(W * q) + 1, mh = Math.ceil(H * q) + 1;
     if (!mask || mask.width !== mw || mask.height !== mh) { mask = document.createElement("canvas"); mask.width = mw; mask.height = mh; }
     const g = mask.getContext("2d");
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, mw, mh); g.setTransform(q, 0, 0, q, 0, 0);
@@ -112,8 +125,8 @@
         strips.push([Math.floor(y * q) - 2, Math.ceil((y + h) * q) + 2, Math.floor(x * q) - 2, Math.ceil((x + w) * q) + 2]);
       }
     }
-    if (!strips.length) return;
-    g.fillStyle = `rgba(0,0,0,${1 - k})`; g.fill("nonzero");
+    if (!strips.length) return [];
+    g.fillStyle = "#000"; g.fill("nonzero");
     // the mask is clear outside the strips, so only they are composited (most of the screen is skipped); strips that
     // overlap in height merge into one band, so no pixel is faded twice
     strips.sort((a, b) => a[0] - b[0]);
@@ -122,12 +135,7 @@
       const l = bands[bands.length - 1];
       if (l && t[0] <= l[1]) { l[1] = Math.max(l[1], t[1]); l[2] = Math.min(l[2], t[2]); l[3] = Math.max(l[3], t[3]); } else bands.push(t);
     }
-    C.save(); C.setTransform(dpr, 0, 0, dpr, 0, 0); C.globalCompositeOperation = "destination-out"; C.imageSmoothingEnabled = true;
-    for (const [t0, t1, l0, l1] of bands) {
-      const sx = Math.max(0, l0), sy = Math.max(0, t0), ex = Math.min(mw, l1), ey = Math.min(mh, t1);
-      if (ex > sx && ey > sy) C.drawImage(mask, sx, sy, ex - sx, ey - sy, sx / q, sy / q, (ex - sx) / q, (ey - sy) / q);
-    }
-    C.restore();
+    return bands;
   }
 
   // ---------- the sky layer: the CSS sky's glows with eased edges
@@ -220,8 +228,8 @@
     add(8, () => one(near[(r() * 4) | 0], 0.15 + r() * 0.05, 0.7 + r() * 0.3, 0.3));          // near: fastest, with spikes
     return out;
   }
-  function drawStars(y, below) {
-    setPx(P, dpr); P.clearRect(0, 0, W, H);
+  function drawStars(y, below, keep = false) {
+    setPx(P, dpr); if (!keep) P.clearRect(0, 0, W, H);
     for (const s of stars) {
       const span = H + 2 * s.m;
       let sy = (s.y - y * s.s) % span; if (sy < 0) sy += span; sy -= s.m;
@@ -262,6 +270,50 @@
     [[0.16, 0.5, 0.62, 0.48, 0.38, 0.14, 0, 0.78], [0.86, 0.32, 0.5, 0.42, 0.42, 0.1, "teal", 0.6], [0.56, 0.78, 0.36, 0.28, 0.44, 0.13, "rose", 0.5], [0.4, 0.2, 0.3, 0.2, 0.4, 0.11, 0, 0.42]],
     [[0.82, 0.66, 0.66, 0.5, 0.33, 0.13, 270, 0.78], [0.12, 0.3, 0.46, 0.36, 0.38, 0.13, "rose", 0.58], [0.5, 0.96, 0.6, 0.34, 0.42, 0.09, 236, 0.55], [0.3, 0.62, 0.3, 0.22, 0.36, 0.11, 0, 0.42]],
   ];
+  // ---------- the planet
+  // where it is after scrolling y: the start is the earlier horizon (78% down, a vast arc). It recedes toward the lower
+  // right (its radius shrinks evenly in log scale) and is done by the end of the page, or after 4.5 screens on a long
+  // one; then it stays: on a wide window a globe whose upper part shows in the corner, on a narrow one a larger cap
+  // that rises above the tab bar
+  function planetAt(y) {
+    const R0 = Math.max(1.25 * W, 1.4 * H), x0 = 0.4 * W, t0 = 0.78 * H, narrow = W < 700;
+    const R1 = narrow ? 0.85 * W : Math.min(0.4 * H, 0.27 * W);
+    const x1 = narrow ? 0.78 * W : W - 0.5 * R1, t1 = H - (narrow ? 0.75 : 0.92) * R1;
+    const u = ss(0, 1, y / Math.max(H, Math.min(maxY, 4.5 * H)));   // by the page's end, or after 4.5 screens
+    const R = R0 * Math.pow(R1 / R0, u);
+    return { R, cx: x0 + (x1 - x0) * u, cy: t0 + (t1 - t0) * u + R, u };
+  }
+  // its night side: the body and the atmosphere glowing along the rim (on the soft-field canvas); as you travel (u > 0)
+  // the side toward the hidden sun, up and to the left, turns to twilight
+  const SUN = -2.25;
+  function planetBody(cx, cy, R, u) {
+    const atm = F.createRadialGradient(cx, cy, R * 0.995, cx, cy, R * 1.1);
+    atm.addColorStop(0, ok(0.5, 0.09, 215, 0.5)); atm.addColorStop(0.08, ok(0.46, 0.1, safe(mixHue(gh, 220, 0.5)), 0.36));
+    atm.addColorStop(0.3, ok(0.38, 0.1, safe(gh), 0.16)); atm.addColorStop(0.62, ok(0.32, 0.09, safe(gh), 0.05)); atm.addColorStop(1, ok(0.3, 0.08, safe(gh), 0));
+    F.fillStyle = atm; F.beginPath(); F.arc(cx, cy, R * 1.1, 0, 7); F.fill();
+    const body = F.createRadialGradient(cx, cy - R * 0.5, R * 0.2, cx, cy, R);
+    body.addColorStop(0, ok(0.11, 0.025, 260, 1)); body.addColorStop(0.95, ok(0.13, 0.035, 252, 1)); body.addColorStop(1, ok(0.19, 0.06, 225, 1));
+    F.fillStyle = body; F.beginPath(); F.arc(cx, cy, R, 0, 7); F.fill();
+    if (u < 0.02) return;
+    const k = ss(0.02, 0.6, u), lx = cx + Math.cos(SUN) * R, ly = cy + Math.sin(SUN) * R;
+    F.save(); F.beginPath(); F.arc(cx, cy, R, 0, 7); F.clip();
+    const tw = F.createRadialGradient(lx, ly, 0, lx, ly, R * 0.95);
+    tw.addColorStop(0, ok(0.36, 0.07, 228, 0.5 * k)); tw.addColorStop(0.25, ok(0.26, 0.06, 240, 0.28 * k)); tw.addColorStop(0.6, ok(0.18, 0.05, 250, 0.1 * k)); tw.addColorStop(1, ok(0.15, 0.04, 255, 0));
+    F.fillStyle = tw; F.fillRect(cx - R, cy - R, 2 * R, 2 * R);
+    F.restore();
+  }
+  // dawn on the rim (on the sharp canvas, over the stars, so that like them it dims behind text): a thin lit crescent,
+  // brightest where the sun is about to rise, and the light scattered around that point
+  function planetRim(cx, cy, R, u) {
+    if (u < 0.02) return;
+    const k = ss(0.02, 0.6, u), lx = cx + Math.cos(SUN) * R, ly = cy + Math.sin(SUN) * R;
+    setPx(P, dpr);
+    const rim = P.createRadialGradient(lx, ly, 0, lx, ly, R * 1.3);
+    rim.addColorStop(0, ok(0.95, 0.04, 85, 0.95 * k)); rim.addColorStop(0.1, ok(0.82, 0.08, 205, 0.7 * k)); rim.addColorStop(0.4, ok(0.66, 0.1, 225, 0.28 * k)); rim.addColorStop(1, ok(0.55, 0.1, 235, 0));
+    P.strokeStyle = rim; P.lineWidth = Math.max(1.6, R * 0.007); P.beginPath(); P.arc(cx, cy, R * 1.002, 0, 7); P.stroke();
+    blob(P, lx, ly, R * 0.34, R * 0.09, rgbOf(0.84, 0.07, 210), 0.36 * k, SUN + Math.PI / 2);
+    blob(P, lx, ly, R * 0.1, R * 0.03, rgbOf(0.97, 0.05, 85), 0.6 * k, SUN + Math.PI / 2);
+  }
   const voyage = {
     id: "voyage", fxs: 2, fp: true,
     build() { stars = makeStars(); },
@@ -295,24 +347,18 @@
           blob(F, x * W, yy * H + rise, rx * Mx, ry * Mx, rgbOf(L, C, H2), a * wt);
         }
       });
-      // where the journey starts: the planet's night side, its atmosphere glowing along the horizon
-      let below = null;
-      const top = 0.78 * H + 0.35 * y;
-      if (w0 > 0.01 && top < 1.3 * H) {
-        const R2 = Math.max(1.25 * W, 1.4 * H), cx = W * 0.4, cy = top + R2;
-        F.globalAlpha = w0;
-        const atm = F.createRadialGradient(cx, cy, R2 * 0.995, cx, cy, R2 * 1.1);
-        atm.addColorStop(0, ok(0.5, 0.09, 215, 0.5)); atm.addColorStop(0.08, ok(0.46, 0.1, safe(mixHue(gh, 220, 0.5)), 0.36));
-        atm.addColorStop(0.3, ok(0.38, 0.1, safe(gh), 0.16)); atm.addColorStop(0.62, ok(0.32, 0.09, safe(gh), 0.05)); atm.addColorStop(1, ok(0.3, 0.08, safe(gh), 0));
-        F.fillStyle = atm; F.beginPath(); F.arc(cx, cy, R2 * 1.1, 0, 7); F.fill();
-        const body = F.createRadialGradient(cx, cy - R2 * 0.5, R2 * 0.2, cx, cy, R2);
-        body.addColorStop(0, ok(0.11, 0.025, 260, 1)); body.addColorStop(0.95, ok(0.13, 0.035, 252, 1)); body.addColorStop(1, ok(0.19, 0.06, 225, 1));
-        F.fillStyle = body; F.beginPath(); F.arc(cx, cy, R2, 0, 7); F.fill();
-        F.globalAlpha = 1;
-        below = (x) => { const dx = x - cx; return Math.abs(dx) < R2 ? cy - Math.sqrt(R2 * R2 - dx * dx) : 9e9; };
-      }
-      drawStars(y, below);
-      fadeText(P, 0.35);              // a star right behind a small word (a dot, a comma) dims
+      // where the journey starts: the planet's night side, its atmosphere glowing along the horizon. It does not sink
+      // away: as you travel it recedes toward the lower right and stays there, a globe with dawn breaking along its far rim
+      const pl = planetAt(y);
+      planetBody(pl.cx, pl.cy, pl.R, pl.u);
+      const below = (x) => { const dx = x - pl.cx; return Math.abs(dx) < pl.R ? pl.cy - Math.sqrt(pl.R * pl.R - dx * dx) : 9e9; };
+      // the dawn on the rim is far brighter than a star: behind words it fades twice (to 0.3 x 0.35), then the stars
+      // are laid over it and fade once
+      setPx(P, dpr); P.clearRect(0, 0, W, H);
+      const lit = pl.u >= 0.02;
+      if (lit) { planetRim(pl.cx, pl.cy, pl.R, pl.u); fadeText(P, 0.3); }
+      drawStars(y, below, true);
+      fadeText(P, 0.35, lit);         // a star right behind a small word (a dot, a comma) dims
     },
   };
 
@@ -544,12 +590,12 @@
   };
 
   // ---------- frame and setup
-  let queued = false, rz = 0;
+  let queued = false, rz = 0, maxY = 1;
   function frame() {
     queued = false;
     if (!scene) return;
     const y = still.matches ? 0 : window.scrollY;
-    const maxY = Math.max(1, R.scrollHeight - H);
+    maxY = Math.max(1, R.scrollHeight - H);
     scene.draw(y, Math.min(1, y / Math.min(maxY, 3.5 * H)));
   }
   const queue = () => { if (scene && !queued) { queued = true; requestAnimationFrame(frame); } };

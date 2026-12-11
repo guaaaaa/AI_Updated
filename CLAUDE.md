@@ -21,9 +21,10 @@ Live: https://guaaaaa.github.io/AI_Updated/ (`#/ai`, `#/business`, `#/science`, 
   index.html), the tab's hue (`hue` in config/domains.json -> app.js `--tab-hue` -> `--th`), and the day's story
   fingerprint (`--fp`, one glow per story group, app.js `paintBackdrop`), plus iridescent glass edges.
   `assets/backdrop.js` draws it on canvases that move with the scroll and sets `data-backdrop` on <html>: dark is
-  "voyage" (stars at three depths, the Milky Way, a planet's horizon, a nebula; the cards get a night two-tone wash and
-  Business and the peach story groups turn rose-copper, no brown at night); light is "collage" (painted-paper vines on
-  watercolour paper in two depths, painted once per size in the background; calm glass cards; no story fingerprint).
+  "voyage" (stars at three depths, the Milky Way, a nebula, and a planet's horizon that recedes as you scroll into a
+  globe that stays in the lower right with dawn on its rim; the cards get a night two-tone wash and Business and the
+  peach story groups turn rose-copper, no brown at night); light is "collage" (painted-paper vines on watercolour paper
+  in two depths, painted once per size in the background; calm glass cards; no story fingerprint).
   The art dims behind text that sits on the sky; its soft-field canvas is drawn small, stretched and blurred 1px in
   style.css (without the blur, laptop screens show the stretch as a grid).
 - UI follows Apple's design guidelines. CSS: `style.css` (everything but colours: glass sidebar + toolbar from 900px,
