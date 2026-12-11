@@ -5,8 +5,64 @@
   <link>https://guaaaaa.github.io/AI_Updated/#/ai</link>
   <description>AI research and industry</description>
   <language>en</language>
-  <lastBuildDate>Thu, 10 Dec 2026 12:23:51 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 11 Dec 2026 12:16:36 +0000</lastBuildDate>
   <atom:link href="https://guaaaaa.github.io/AI_Updated/data/feeds/ai.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Nvidia will keep ownership of the AI systems it ships to regional cloud providers</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-11/2026-12-11-n1</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-11/2026-12-11-n1</guid>
+    <pubDate>Fri, 11 Dec 2026 12:16:36 +0000</pubDate>
+    <category>AI / Policy &amp; Legal</category>
+    <description>Nvidia says it will supply complete systems and retain ownership of them for their useful life when selling to regional cloud providers, so that a provider cannot resell hardware it does not own. (The Verge, TechCrunch)</description>
+  </item>
+  <item>
+    <title>Google releases two Gemini transcription models for live calls and eight-hour recordings</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-11/2026-12-11-n2</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-11/2026-12-11-n2</guid>
+    <pubDate>Fri, 11 Dec 2026 12:16:36 +0000</pubDate>
+    <category>AI / Model Release</category>
+    <description>Google launched Gemini Transcribe Live 1 for real-time streaming speech and Gemini Transcribe 1 for batch audio up to eight hours, both available through AI Studio and the Gemini API. (Google, Google DeepMind, The Verge)</description>
+  </item>
+  <item>
+    <title>The Shelf Life of LLM Findings</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-11/2612.14811</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-11/2612.14811</guid>
+    <pubDate>Fri, 11 Dec 2026 12:16:36 +0000</pubDate>
+    <category>AI / Evaluation &amp; Benchmarks</category>
+    <description>Re-testing 50 published findings about language models across 20 models finds 44% have expired and 34% weakened, with capability failures fading fastest and preference quirks persisting. (Owen Queen, James Zou · Stanford University)</description>
+  </item>
+  <item>
+    <title>Live Imitation: Robot Learning in Minutes</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-11/2612.16126</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-11/2612.16126</guid>
+    <pubDate>Fri, 11 Dec 2026 12:16:36 +0000</pubDate>
+    <category>AI / Robotics</category>
+    <description>Training a manipulation policy from random weights while a human intervenes, and redeploying the newest weights at every policy query, reaches 88-100% success on seven bimanual tasks within 17-40 minutes of robot power-on. (Aneesh Muppidi, Lars Ankile, John Hua Yao et al. · Stanford University)</description>
+  </item>
+  <item>
+    <title>Code as Pixels: Language Model Programs for Better Image Diffusion</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-11/2612.17346</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-11/2612.17346</guid>
+    <pubDate>Fri, 11 Dec 2026 12:16:36 +0000</pubDate>
+    <category>AI / Generative Models</category>
+    <description>Pausing image generation midway so a coding agent edits the decoded pixels in Python, then denoising only the changed region, lifts frozen open-weight image models past proprietary systems on editing benchmarks. (Hongyang Du, Yunfei Xie, Cheng Wan et al. · USC Physical Superintelligence Lab, Brown University, Rice University)</description>
+  </item>
+  <item>
+    <title>Auto-Evolved Kits for Nucleic Acid Design</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-11/2612.13014</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-11/2612.13014</guid>
+    <pubDate>Fri, 11 Dec 2026 12:16:36 +0000</pubDate>
+    <category>AI / AI for Science &amp; Health</category>
+    <description>Letting an LLM evolve a library of task-specific code, then handing that library to an agent, solves the decade-old Eterna100-V1 RNA folding benchmark under constraints and rediscovers an approved ALS drug. (Amit Kohli, Ishan Dave, Prabhnoor Sodhi et al. · University of California, Berkeley)</description>
+  </item>
+  <item>
+    <title>Training LLMs to Guide Research by Studying AI Research Papers</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-11/2612.15445</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-11/2612.15445</guid>
+    <pubDate>Fri, 11 Dec 2026 12:16:36 +0000</pubDate>
+    <category>AI / Post-training</category>
+    <description>Decomposing published papers into individual research decisions with rubric rewards trains a 27B model to give better research guidance, improving outcomes when its proposals are actually implemented. (Yuxiao Qu, David Acuna, Jan Kautz et al. · Carnegie Mellon University, NVIDIA)</description>
+  </item>
   <item>
     <title>Google rolls out its Gemini agent for work worldwide, adds "Minis" sub-agents and runs Anthropic models inside it</title>
     <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2026-12-10-n1</link>
@@ -270,62 +326,6 @@
     <pubDate>Sat, 05 Dec 2026 12:23:14 +0000</pubDate>
     <category>AI / Safety &amp; Alignment</category>
     <description>Bengio and colleagues argue formally that training agents to maximize reward under an imperfect safety monitor favours undetected violations and motivated reasoning, so more training can bring less safety. (Yoshua Bengio, Tony Metger, Kevin Baum · LawZero, Université de Montréal, Mila)</description>
-  </item>
-  <item>
-    <title>EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-05/2612.04362</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-05/2612.04362</guid>
-    <pubDate>Sat, 05 Dec 2026 12:23:14 +0000</pubDate>
-    <category>AI / Evaluation &amp; Benchmarks</category>
-    <description>EmbodiVerse tests whether frontier models can operate 143 kinds of machines, from container cranes to surgical robots, across 1,000 simulated tasks; the best model completes 47% of a 100-task subset. (Chengyang Li, Bai Xu, Chi Su et al. · MirroS, Peking University, Tsinghua University)</description>
-  </item>
-  <item>
-    <title>Alibaba releases Qwen4-35B-A3B, the first open-weight Qwen 4 model, with a 1-million-token context and hybrid sparse attention</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2026-12-04-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2026-12-04-n1</guid>
-    <pubDate>Fri, 04 Dec 2026 12:16:16 +0000</pubDate>
-    <category>AI / Model Release</category>
-    <description>Alibaba's Qwen team released Qwen4-35B-A3B under Apache-2.0: a multimodal mixture-of-experts model with about 3B active parameters, a native 1M-token context and day-0 support in the main open-source inference tools. (Hugging Face (Qwen model card), Hugging Face Blog)</description>
-  </item>
-  <item>
-    <title>DeepSeek says it may keep its most capable future models closed, under a new risk policy that gates open-weight releases</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2026-12-04-n2</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2026-12-04-n2</guid>
-    <pubDate>Fri, 04 Dec 2026 12:16:16 +0000</pubDate>
-    <category>AI / Safety &amp; Security</category>
-    <description>DeepSeek published a systemic-risk policy under which a model at or above frontier capability in cyber-offense, chemical or biological risk, manipulation or loss of control may not have its weights released. (Bloomberg (via Yahoo Finance), N Globe)</description>
-  </item>
-  <item>
-    <title>Recurloop Transformer: Superposition Across Depth and Tokens</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2612.03907</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2612.03907</guid>
-    <pubDate>Fri, 04 Dec 2026 12:16:16 +0000</pubDate>
-    <category>AI / Architectures</category>
-    <description>Recurloop reuses the same transformer weights both repeatedly in depth and across tokens, carrying each position's final state forward; at 113M-1.3B parameters it beats standard and looped models at matched compute. (Wenjun Feng, Yifei Shen, Hao Liu et al. · ZGCAGI)</description>
-  </item>
-  <item>
-    <title>DR Tulu 2: Scaling Simulated Environments for Deep Research Agents</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2612.02821</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2612.02821</guid>
-    <pubDate>Fri, 04 Dec 2026 12:16:16 +0000</pubDate>
-    <category>AI / Agents</category>
-    <description>A research agent builds training tasks and local search corpora for other research agents; a 4B model trained only with RL in them leads open Deep Research agents on 9 of 10 benchmarks. (Zijian Chen, Gonçalo Faria, Jingming Zhuo et al. · Ai2)</description>
-  </item>
-  <item>
-    <title>LongContextVLA: Scaling Robot Memory to Hundreds of Images via Reasoning</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2612.03534</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2612.03534</guid>
-    <pubDate>Fri, 04 Dec 2026 12:16:16 +0000</pubDate>
-    <category>AI / Robotics</category>
-    <description>LongContextVLA lets a robot policy reason over hundreds to thousands of past camera frames in real time, by caching the visual history and decoding its reasoning in parallel. (Ji Woong Kim, Ke Wang, Ajay Sridhar et al. · Stanford University)</description>
-  </item>
-  <item>
-    <title>Crashtral: A Foundation Model for Full-Vehicle Crash Simulation</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2612.04257</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-04/2612.04257</guid>
-    <pubDate>Fri, 04 Dec 2026 12:16:16 +0000</pubDate>
-    <category>AI / AI for Science &amp; Health</category>
-    <description>Crashtral, an open-weight model trained on 55,000 full-vehicle crash simulations, predicts how a car deforms in a frontal crash and shows foundation-model behaviour: one large model beats per-vehicle specialists. (Benjamin Holzschuh, Cristiana Diaconu, Yann Dreze et al. · Mistral AI)</description>
   </item>
 </channel>
 </rss>

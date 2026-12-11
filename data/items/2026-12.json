@@ -1,5 +1,101 @@
 [
  {
+  "id": "2026-12-11-n1",
+  "date": "2026-12-11",
+  "type": "news",
+  "title": "Nvidia will keep ownership of the AI systems it ships to regional cloud providers",
+  "tldr": "Nvidia says it will supply complete systems and retain ownership of them for their useful life when selling to regional cloud providers, so that a provider cannot resell hardware it does not own.",
+  "category": "Policy & Legal",
+  "byline": "The Verge, TechCrunch"
+ },
+ {
+  "id": "2026-12-11-n2",
+  "date": "2026-12-11",
+  "type": "news",
+  "title": "Google releases two Gemini transcription models for live calls and eight-hour recordings",
+  "tldr": "Google launched Gemini Transcribe Live 1 for real-time streaming speech and Gemini Transcribe 1 for batch audio up to eight hours, both available through AI Studio and the Gemini API.",
+  "category": "Model Release",
+  "byline": "Google, Google DeepMind, The Verge"
+ },
+ {
+  "id": "2612.14811",
+  "date": "2026-12-11",
+  "type": "paper",
+  "title": "The Shelf Life of LLM Findings",
+  "tldr": "Re-testing 50 published findings about language models across 20 models finds 44% have expired and 34% weakened, with capability failures fading fastest and preference quirks persisting.",
+  "primary_tag": "Evaluation & Benchmarks",
+  "tags": [
+   "Evaluation & Benchmarks",
+   "LLMs",
+   "Reasoning"
+  ],
+  "byline": "Owen Queen, James Zou · Stanford University",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.16126",
+  "date": "2026-12-11",
+  "type": "paper",
+  "title": "Live Imitation: Robot Learning in Minutes",
+  "tldr": "Training a manipulation policy from random weights while a human intervenes, and redeploying the newest weights at every policy query, reaches 88-100% success on seven bimanual tasks within 17-40 minutes of robot power-on.",
+  "primary_tag": "Robotics",
+  "tags": [
+   "Robotics",
+   "Reinforcement Learning"
+  ],
+  "byline": "Aneesh Muppidi, Lars Ankile, John Hua Yao et al. · Stanford University",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.17346",
+  "date": "2026-12-11",
+  "type": "paper",
+  "title": "Code as Pixels: Language Model Programs for Better Image Diffusion",
+  "tldr": "Pausing image generation midway so a coding agent edits the decoded pixels in Python, then denoising only the changed region, lifts frozen open-weight image models past proprietary systems on editing benchmarks.",
+  "primary_tag": "Generative Models",
+  "tags": [
+   "Generative Models",
+   "Agents",
+   "Multimodal"
+  ],
+  "byline": "Hongyang Du, Yunfei Xie, Cheng Wan et al. · USC Physical Superintelligence Lab, Brown University, Rice University",
+  "hf": 25,
+  "venue": null
+ },
+ {
+  "id": "2612.13014",
+  "date": "2026-12-11",
+  "type": "paper",
+  "title": "Auto-Evolved Kits for Nucleic Acid Design",
+  "tldr": "Letting an LLM evolve a library of task-specific code, then handing that library to an agent, solves the decade-old Eterna100-V1 RNA folding benchmark under constraints and rediscovers an approved ALS drug.",
+  "primary_tag": "AI for Science & Health",
+  "tags": [
+   "AI for Science & Health",
+   "Agents"
+  ],
+  "byline": "Amit Kohli, Ishan Dave, Prabhnoor Sodhi et al. · University of California, Berkeley",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.15445",
+  "date": "2026-12-11",
+  "type": "paper",
+  "title": "Training LLMs to Guide Research by Studying AI Research Papers",
+  "tldr": "Decomposing published papers into individual research decisions with rubric rewards trains a 27B model to give better research guidance, improving outcomes when its proposals are actually implemented.",
+  "primary_tag": "Post-training",
+  "tags": [
+   "Post-training",
+   "Reinforcement Learning",
+   "Agents"
+  ],
+  "byline": "Yuxiao Qu, David Acuna, Jan Kautz et al. · Carnegie Mellon University, NVIDIA",
+  "hf": null,
+  "venue": null
+ },
+ {
   "id": "2026-12-10-n1",
   "date": "2026-12-10",
   "type": "news",

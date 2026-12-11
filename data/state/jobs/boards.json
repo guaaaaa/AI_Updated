@@ -1,96 +1,93 @@
 {
 "amazon:amazon": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Amazon",
 "open": {
 "_all|NA": 6000,
-"_tracked|CA": 4559,
-"_tracked|NA": 4559,
-"_tracked|US": 3271,
-"ai-infra|CA": 50,
-"ai-infra|NA": 50,
+"_tracked|CA": 4561,
+"_tracked|NA": 4561,
+"_tracked|US": 3292,
+"ai-infra|CA": 49,
+"ai-infra|NA": 49,
 "ai-infra|US": 40,
-"ai-safety|CA": 21,
-"ai-safety|NA": 21,
-"ai-safety|US": 14,
-"cv-perception|CA": 12,
-"cv-perception|NA": 12,
-"cv-perception|US": 9,
-"data-analyst|CA": 24,
-"data-analyst|NA": 24,
+"ai-safety|CA": 22,
+"ai-safety|NA": 22,
+"ai-safety|US": 15,
+"cv-perception|CA": 14,
+"cv-perception|NA": 14,
+"cv-perception|US": 10,
+"data-analyst|CA": 22,
+"data-analyst|NA": 22,
 "data-analyst|US": 12,
-"data-engineer|CA": 93,
-"data-engineer|NA": 93,
-"data-engineer|US": 37,
-"data-scientist|CA": 91,
-"data-scientist|NA": 91,
-"data-scientist|US": 59,
+"data-engineer|CA": 91,
+"data-engineer|NA": 91,
+"data-engineer|US": 38,
+"data-scientist|CA": 90,
+"data-scientist|NA": 90,
+"data-scientist|US": 60,
 "eng-manager|CA": 57,
 "eng-manager|NA": 57,
-"eng-manager|US": 42,
-"frontend|CA": 39,
-"frontend|NA": 39,
-"frontend|US": 32,
-"hardware|CA": 435,
-"hardware|NA": 435,
-"hardware|US": 351,
-"ml-engineer|CA": 466,
-"ml-engineer|NA": 466,
-"ml-engineer|US": 347,
-"ml-performance|CA": 39,
-"ml-performance|NA": 39,
-"ml-performance|US": 21,
-"product|CA": 698,
-"product|NA": 698,
-"product|US": 572,
+"eng-manager|US": 43,
+"frontend|CA": 40,
+"frontend|NA": 40,
+"frontend|US": 33,
+"hardware|CA": 433,
+"hardware|NA": 433,
+"hardware|US": 352,
+"ml-engineer|CA": 465,
+"ml-engineer|NA": 465,
+"ml-engineer|US": 345,
+"ml-performance|CA": 37,
+"ml-performance|NA": 37,
+"ml-performance|US": 19,
+"product|CA": 701,
+"product|NA": 701,
+"product|US": 573,
 "quant|CA": 1,
 "quant|NA": 1,
 "quant|US": 1,
-"research-scientist|CA": 41,
-"research-scientist|NA": 41,
-"research-scientist|US": 37,
-"robotics|CA": 129,
-"robotics|NA": 129,
-"robotics|US": 120,
-"security|CA": 150,
-"security|NA": 150,
-"security|US": 122,
-"solutions|CA": 549,
-"solutions|NA": 549,
-"solutions|US": 302,
+"research-scientist|CA": 39,
+"research-scientist|NA": 39,
+"research-scientist|US": 35,
+"robotics|CA": 132,
+"robotics|NA": 132,
+"robotics|US": 123,
+"security|CA": 152,
+"security|NA": 152,
+"security|US": 125,
+"solutions|CA": 547,
+"solutions|NA": 547,
+"solutions|US": 301,
 "sre-devops|CA": 221,
 "sre-devops|NA": 221,
-"sre-devops|US": 144,
-"swe|CA": 1443,
-"swe|NA": 1443,
-"swe|US": 1009
+"sre-devops|US": 145,
+"swe|CA": 1448,
+"swe|NA": 1448,
+"swe|US": 1022
 }
 },
 "ashby:1password": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "1Password",
 "open": {
 "_all|NA": 49,
-"_tracked|CA": 27,
-"_tracked|NA": 28,
-"_tracked|US": 28,
-"data-analyst|CA": 1,
-"data-analyst|NA": 1,
-"data-analyst|US": 1,
+"_tracked|CA": 25,
+"_tracked|NA": 27,
+"_tracked|US": 27,
 "eng-manager|CA": 3,
 "eng-manager|NA": 3,
 "eng-manager|US": 3,
-"product|CA": 3,
-"product|NA": 4,
-"product|US": 4,
+"product|CA": 2,
+"product|NA": 3,
+"product|US": 3,
 "security|CA": 5,
 "security|NA": 5,
 "security|US": 5,
 "solutions|CA": 2,
-"solutions|NA": 2,
-"solutions|US": 2,
+"solutions|NA": 3,
+"solutions|US": 3,
 "sre-devops|CA": 3,
 "sre-devops|NA": 3,
 "sre-devops|US": 3,
@@ -101,12 +98,12 @@
 },
 "ashby:1x": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "1X",
 "open": {
-"_all|NA": 121,
-"_tracked|NA": 54,
-"_tracked|US": 54,
+"_all|NA": 128,
+"_tracked|NA": 57,
+"_tracked|US": 57,
 "ai-safety|NA": 1,
 "ai-safety|US": 1,
 "frontend|NA": 4,
@@ -115,8 +112,8 @@
 "hardware|US": 14,
 "research-engineer|NA": 2,
 "research-engineer|US": 2,
-"research-scientist|NA": 5,
-"research-scientist|US": 5,
+"research-scientist|NA": 7,
+"research-scientist|US": 7,
 "robotics|NA": 7,
 "robotics|US": 7,
 "security|NA": 2,
@@ -125,13 +122,13 @@
 "solutions|US": 2,
 "sre-devops|NA": 5,
 "sre-devops|US": 5,
-"swe|NA": 12,
-"swe|US": 12
+"swe|NA": 13,
+"swe|US": 13
 }
 },
 "ashby:abridge": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Abridge",
 "open": {
 "_all|NA": 34,
@@ -155,10 +152,10 @@
 },
 "ashby:ambiencehealthcare": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Ambience Healthcare",
 "open": {
-"_all|NA": 17,
+"_all|NA": 19,
 "_tracked|NA": 7,
 "_tracked|US": 7,
 "ml-engineer|NA": 1,
@@ -173,7 +170,7 @@
 },
 "ashby:anyscale": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Anyscale",
 "open": {
 "_all|NA": 18,
@@ -199,7 +196,7 @@
 },
 "ashby:baseten": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Baseten",
 "open": {
 "_all|NA": 106,
@@ -248,10 +245,10 @@
 },
 "ashby:benevity": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Benevity",
 "open": {
-"_all|NA": 27,
+"_all|NA": 29,
 "_tracked|CA": 11,
 "_tracked|NA": 11,
 "product|CA": 1,
@@ -266,10 +263,10 @@
 },
 "ashby:black-forest-labs": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Black Forest Labs",
 "open": {
-"_all|NA": 12,
+"_all|NA": 11,
 "_tracked|NA": 7,
 "_tracked|US": 7,
 "ai-infra|NA": 1,
@@ -286,10 +283,10 @@
 },
 "ashby:bland": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Bland AI",
 "open": {
-"_all|NA": 15,
+"_all|NA": 14,
 "_tracked|NA": 6,
 "_tracked|US": 6,
 "product|NA": 1,
@@ -322,7 +319,7 @@
 },
 "ashby:cartesia": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Cartesia",
 "open": {
 "_all|NA": 20,
@@ -348,16 +345,16 @@
 },
 "ashby:cerebras": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Cerebras",
 "open": {
-"_all|NA": 107,
-"_tracked|CA": 31,
-"_tracked|NA": 80,
+"_all|NA": 106,
+"_tracked|CA": 28,
+"_tracked|NA": 79,
 "_tracked|US": 77,
-"ai-infra|CA": 11,
-"ai-infra|NA": 13,
-"ai-infra|US": 13,
+"ai-infra|CA": 9,
+"ai-infra|NA": 11,
+"ai-infra|US": 11,
 "data-analyst|NA": 1,
 "data-analyst|US": 1,
 "eng-manager|CA": 1,
@@ -371,8 +368,8 @@
 "ml-performance|NA": 7,
 "ml-performance|US": 7,
 "product|CA": 1,
-"product|NA": 6,
-"product|US": 6,
+"product|NA": 7,
+"product|US": 7,
 "research-scientist|CA": 2,
 "research-scientist|NA": 3,
 "research-scientist|US": 3,
@@ -384,14 +381,14 @@
 "sre-devops|CA": 6,
 "sre-devops|NA": 15,
 "sre-devops|US": 13,
-"swe|CA": 4,
+"swe|CA": 3,
 "swe|NA": 9,
-"swe|US": 8
+"swe|US": 9
 }
 },
 "ashby:chaidiscovery": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Chai Discovery",
 "open": {
 "_all|NA": 24,
@@ -417,7 +414,7 @@
 },
 "ashby:character": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Character.AI",
 "open": {
 "_all|NA": 13,
@@ -441,7 +438,7 @@
 },
 "ashby:clearco": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Clearco",
 "open": {
 "_all|NA": 3
@@ -449,10 +446,10 @@
 },
 "ashby:cobot": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Collaborative Robotics",
 "open": {
-"_all|NA": 10,
+"_all|NA": 11,
 "_tracked|NA": 2,
 "_tracked|US": 2,
 "research-engineer|NA": 1,
@@ -463,10 +460,10 @@
 },
 "ashby:cognition": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Cognition",
 "open": {
-"_all|NA": 77,
+"_all|NA": 79,
 "_tracked|CA": 1,
 "_tracked|NA": 23,
 "_tracked|US": 23,
@@ -493,10 +490,10 @@
 },
 "ashby:cohere": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Cohere",
 "open": {
-"_all|NA": 77,
+"_all|NA": 76,
 "_tracked|CA": 43,
 "_tracked|NA": 45,
 "_tracked|US": 37,
@@ -542,12 +539,12 @@
 },
 "ashby:crusoe": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Crusoe",
 "open": {
-"_all|NA": 270,
-"_tracked|NA": 94,
-"_tracked|US": 94,
+"_all|NA": 265,
+"_tracked|NA": 92,
+"_tracked|US": 92,
 "ai-infra|NA": 2,
 "ai-infra|US": 2,
 "data-scientist|NA": 2,
@@ -568,14 +565,14 @@
 "research-engineer|US": 1,
 "research-scientist|NA": 2,
 "research-scientist|US": 2,
-"robotics|NA": 8,
-"robotics|US": 8,
+"robotics|NA": 7,
+"robotics|US": 7,
 "security|NA": 3,
 "security|US": 3,
 "solutions|NA": 2,
 "solutions|US": 2,
-"sre-devops|NA": 26,
-"sre-devops|US": 26,
+"sre-devops|NA": 25,
+"sre-devops|US": 25,
 "swe|NA": 19,
 "swe|US": 19
 }
@@ -600,12 +597,12 @@
 },
 "ashby:d-matrix": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "d-Matrix",
 "open": {
-"_all|NA": 41,
-"_tracked|NA": 27,
-"_tracked|US": 27,
+"_all|NA": 39,
+"_tracked|NA": 24,
+"_tracked|US": 24,
 "ai-infra|NA": 4,
 "ai-infra|US": 4,
 "eng-manager|NA": 1,
@@ -614,19 +611,19 @@
 "frontend|US": 1,
 "hardware|NA": 10,
 "hardware|US": 10,
-"ml-performance|NA": 4,
-"ml-performance|US": 4,
+"ml-performance|NA": 2,
+"ml-performance|US": 2,
 "product|NA": 1,
 "product|US": 1,
 "sre-devops|NA": 1,
 "sre-devops|US": 1,
-"swe|NA": 5,
-"swe|US": 5
+"swe|NA": 4,
+"swe|US": 4
 }
 },
 "ashby:decagon": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Decagon",
 "open": {
 "_all|NA": 74,
@@ -656,10 +653,10 @@
 },
 "ashby:deepgram": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Deepgram",
 "open": {
-"_all|NA": 32,
+"_all|NA": 33,
 "_tracked|CA": 1,
 "_tracked|NA": 18,
 "_tracked|US": 17,
@@ -684,18 +681,22 @@
 },
 "ashby:drata": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Drata",
 "open": {
-"_all|NA": 1
+"_all|NA": 4,
+"_tracked|NA": 1,
+"_tracked|US": 1,
+"swe|NA": 1,
+"swe|US": 1
 }
 },
 "ashby:elevenlabs": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "ElevenLabs",
 "open": {
-"_all|NA": 36,
+"_all|NA": 33,
 "_tracked|NA": 12,
 "_tracked|US": 12,
 "frontend|NA": 1,
@@ -710,12 +711,12 @@
 },
 "ashby:etched": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Etched",
 "open": {
-"_all|NA": 112,
-"_tracked|NA": 66,
-"_tracked|US": 66,
+"_all|NA": 114,
+"_tracked|NA": 67,
+"_tracked|US": 67,
 "ai-infra|NA": 7,
 "ai-infra|US": 7,
 "eng-manager|NA": 1,
@@ -736,13 +737,13 @@
 "solutions|US": 1,
 "sre-devops|NA": 8,
 "sre-devops|US": 8,
-"swe|NA": 9,
-"swe|US": 9
+"swe|NA": 10,
+"swe|US": 10
 }
 },
 "ashby:factory": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Factory",
 "open": {
 "_all|NA": 64,
@@ -762,10 +763,10 @@
 },
 "ashby:fireworks": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Fireworks AI",
 "open": {
-"_all|NA": 89,
+"_all|NA": 88,
 "_tracked|NA": 33,
 "_tracked|US": 33,
 "ai-infra|NA": 3,
@@ -794,10 +795,10 @@
 },
 "ashby:float": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Float",
 "open": {
-"_all|NA": 18,
+"_all|NA": 20,
 "_tracked|CA": 4,
 "_tracked|NA": 4,
 "ml-engineer|CA": 1,
@@ -812,7 +813,7 @@
 },
 "ashby:gamma": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Gamma",
 "open": {
 "_all|NA": 18,
@@ -834,10 +835,10 @@
 },
 "ashby:gecko-robotics": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Gecko Robotics",
 "open": {
-"_all|NA": 19,
+"_all|NA": 18,
 "_tracked|NA": 10,
 "_tracked|US": 10,
 "ml-engineer|NA": 1,
@@ -854,10 +855,10 @@
 },
 "ashby:handshake": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Handshake",
 "open": {
-"_all|NA": 45,
+"_all|NA": 44,
 "_tracked|NA": 14,
 "_tracked|US": 14,
 "ai-safety|NA": 3,
@@ -866,23 +867,25 @@
 "data-analyst|US": 1,
 "ml-engineer|NA": 1,
 "ml-engineer|US": 1,
+"product|NA": 1,
+"product|US": 1,
 "research-engineer|NA": 4,
 "research-engineer|US": 4,
-"solutions|NA": 3,
-"solutions|US": 3,
+"solutions|NA": 2,
+"solutions|US": 2,
 "swe|NA": 2,
 "swe|US": 2
 }
 },
 "ashby:harvey": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Harvey",
 "open": {
-"_all|NA": 246,
+"_all|NA": 241,
 "_tracked|CA": 6,
-"_tracked|NA": 106,
-"_tracked|US": 100,
+"_tracked|NA": 107,
+"_tracked|US": 101,
 "ai-infra|NA": 4,
 "ai-infra|US": 4,
 "data-engineer|NA": 2,
@@ -890,8 +893,8 @@
 "data-scientist|NA": 1,
 "data-scientist|US": 1,
 "eng-manager|CA": 1,
-"eng-manager|NA": 14,
-"eng-manager|US": 13,
+"eng-manager|NA": 15,
+"eng-manager|US": 14,
 "frontend|CA": 1,
 "frontend|NA": 5,
 "frontend|US": 4,
@@ -915,10 +918,10 @@
 },
 "ashby:hex": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Hex",
 "open": {
-"_all|NA": 46,
+"_all|NA": 45,
 "_tracked|NA": 23,
 "_tracked|US": 23,
 "eng-manager|NA": 5,
@@ -941,7 +944,7 @@
 },
 "ashby:hightouch": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Hightouch",
 "open": {
 "_all|NA": 1,
@@ -953,7 +956,7 @@
 },
 "ashby:hopper": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Hopper",
 "open": {
 "_all|NA": 31,
@@ -976,7 +979,7 @@
 },
 "ashby:ideogram": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Ideogram",
 "open": {
 "_all|NA": 2,
@@ -988,10 +991,10 @@
 },
 "ashby:insitro": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Insitro",
 "open": {
-"_all|NA": 11,
+"_all|NA": 13,
 "_tracked|NA": 7,
 "_tracked|US": 7,
 "cv-perception|NA": 1,
@@ -1006,7 +1009,7 @@
 },
 "ashby:inworld-ai": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Inworld AI",
 "open": {
 "_all|NA": 5,
@@ -1020,10 +1023,10 @@
 },
 "ashby:jobber": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Jobber",
 "open": {
-"_all|NA": 40,
+"_all|NA": 39,
 "_tracked|CA": 14,
 "_tracked|NA": 16,
 "_tracked|US": 3,
@@ -1045,12 +1048,14 @@
 },
 "ashby:klue": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Klue",
 "open": {
-"_all|NA": 4,
-"_tracked|CA": 2,
-"_tracked|NA": 2,
+"_all|NA": 5,
+"_tracked|CA": 3,
+"_tracked|NA": 3,
+"eng-manager|CA": 1,
+"eng-manager|NA": 1,
 "ml-engineer|CA": 1,
 "ml-engineer|NA": 1,
 "product|CA": 1,
@@ -1059,22 +1064,18 @@
 },
 "ashby:koho": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "KOHO",
 "open": {
-"_all|NA": 9,
-"_tracked|CA": 1,
-"_tracked|NA": 1,
-"product|CA": 1,
-"product|NA": 1
+"_all|NA": 6
 }
 },
 "ashby:lambda": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Lambda",
 "open": {
-"_all|NA": 115,
+"_all|NA": 114,
 "_tracked|CA": 1,
 "_tracked|NA": 70,
 "_tracked|US": 69,
@@ -1109,7 +1110,7 @@
 },
 "ashby:langchain": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "LangChain",
 "open": {
 "_all|NA": 83,
@@ -1137,12 +1138,12 @@
 },
 "ashby:lightspeedhq": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Lightspeed",
 "open": {
-"_all|NA": 76,
-"_tracked|CA": 14,
-"_tracked|NA": 15,
+"_all|NA": 81,
+"_tracked|CA": 15,
+"_tracked|NA": 16,
 "_tracked|US": 1,
 "data-analyst|CA": 2,
 "data-analyst|NA": 2,
@@ -1150,12 +1151,14 @@
 "product|NA": 8,
 "product|US": 1,
 "sre-devops|CA": 5,
-"sre-devops|NA": 5
+"sre-devops|NA": 5,
+"swe|CA": 1,
+"swe|NA": 1
 }
 },
 "ashby:linear": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Linear",
 "open": {
 "_all|NA": 16,
@@ -1178,7 +1181,7 @@
 },
 "ashby:liquid-ai": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Liquid AI",
 "open": {
 "_all|NA": 21,
@@ -1198,7 +1201,7 @@
 },
 "ashby:llamaindex": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "LlamaIndex",
 "open": {
 "_all|NA": 5,
@@ -1212,7 +1215,7 @@
 },
 "ashby:lovable": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Lovable",
 "open": {
 "_all|NA": 16,
@@ -1230,10 +1233,10 @@
 },
 "ashby:lumaai": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Luma AI",
 "open": {
-"_all|NA": 6,
+"_all|NA": 5,
 "_tracked|NA": 2,
 "_tracked|US": 2,
 "research-scientist|NA": 2,
@@ -1242,10 +1245,10 @@
 },
 "ashby:machina-labs": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Machina Labs",
 "open": {
-"_all|NA": 31,
+"_all|NA": 32,
 "_tracked|NA": 11,
 "_tracked|US": 11,
 "eng-manager|NA": 1,
@@ -1264,7 +1267,7 @@
 },
 "ashby:magic": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Magic",
 "open": {
 "_all|NA": 9,
@@ -1278,12 +1281,12 @@
 },
 "ashby:mercor": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Mercor",
 "open": {
-"_all|NA": 97,
-"_tracked|NA": 51,
-"_tracked|US": 51,
+"_all|NA": 98,
+"_tracked|NA": 52,
+"_tracked|US": 52,
 "ai-infra|NA": 5,
 "ai-infra|US": 5,
 "ai-safety|NA": 1,
@@ -1298,8 +1301,8 @@
 "frontend|US": 1,
 "ml-engineer|NA": 9,
 "ml-engineer|US": 9,
-"product|NA": 6,
-"product|US": 6,
+"product|NA": 7,
+"product|US": 7,
 "research-engineer|NA": 5,
 "research-engineer|US": 5,
 "research-scientist|NA": 2,
@@ -1314,7 +1317,7 @@
 },
 "ashby:midjourney": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Midjourney",
 "open": {
 "_all|NA": 12,
@@ -1338,7 +1341,7 @@
 },
 "ashby:modal": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Modal",
 "open": {
 "_all|NA": 45,
@@ -1366,7 +1369,7 @@
 },
 "ashby:nabla": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Nabla",
 "open": {
 "_all|NA": 4,
@@ -1378,7 +1381,7 @@
 },
 "ashby:neofinancial": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Neo Financial",
 "open": {
 "_all|NA": 53,
@@ -1394,10 +1397,10 @@
 },
 "ashby:notion": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Notion",
 "open": {
-"_all|NA": 89,
+"_all|NA": 90,
 "_tracked|NA": 44,
 "_tracked|US": 44,
 "ai-infra|NA": 1,
@@ -1428,7 +1431,7 @@
 },
 "ashby:nousresearch": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Nous Research",
 "open": {
 "_all|NA": 12,
@@ -1454,7 +1457,7 @@
 },
 "ashby:ollama": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Ollama",
 "open": {
 "_all|NA": 7,
@@ -1470,13 +1473,13 @@
 },
 "ashby:openai": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "OpenAI",
 "open": {
-"_all|NA": 679,
+"_all|NA": 691,
 "_tracked|CA": 4,
-"_tracked|NA": 438,
-"_tracked|US": 434,
+"_tracked|NA": 446,
+"_tracked|US": 442,
 "ai-infra|NA": 9,
 "ai-infra|US": 9,
 "ai-safety|NA": 5,
@@ -1494,19 +1497,19 @@
 "hardware|NA": 30,
 "hardware|US": 30,
 "ml-engineer|CA": 2,
-"ml-engineer|NA": 34,
-"ml-engineer|US": 32,
-"ml-performance|NA": 10,
-"ml-performance|US": 10,
+"ml-engineer|NA": 41,
+"ml-engineer|US": 39,
+"ml-performance|NA": 9,
+"ml-performance|US": 9,
 "product|CA": 1,
-"product|NA": 60,
-"product|US": 59,
+"product|NA": 61,
+"product|US": 60,
 "quant|NA": 3,
 "quant|US": 3,
 "research-engineer|NA": 41,
 "research-engineer|US": 41,
-"research-scientist|NA": 3,
-"research-scientist|US": 3,
+"research-scientist|NA": 4,
+"research-scientist|US": 4,
 "robotics|NA": 5,
 "robotics|US": 5,
 "security|NA": 13,
@@ -1522,10 +1525,10 @@
 },
 "ashby:openrouter": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "OpenRouter",
 "open": {
-"_all|NA": 27,
+"_all|NA": 28,
 "_tracked|NA": 15,
 "_tracked|US": 15,
 "eng-manager|NA": 1,
@@ -1542,7 +1545,7 @@
 },
 "ashby:perplexity": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Perplexity",
 "open": {
 "_all|NA": 124,
@@ -1580,7 +1583,7 @@
 },
 "ashby:physicalintelligence": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Physical Intelligence",
 "open": {
 "_all|NA": 43,
@@ -1604,7 +1607,7 @@
 },
 "ashby:pika": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Pika",
 "open": {
 "_all|NA": 17,
@@ -1628,7 +1631,7 @@
 },
 "ashby:pinecone": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Pinecone",
 "open": {
 "_all|NA": 9,
@@ -1644,20 +1647,20 @@
 },
 "ashby:plaid": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Plaid",
 "open": {
-"_all|NA": 131,
-"_tracked|NA": 67,
-"_tracked|US": 67,
+"_all|NA": 135,
+"_tracked|NA": 69,
+"_tracked|US": 69,
 "ai-safety|NA": 1,
 "ai-safety|US": 1,
 "data-engineer|NA": 3,
 "data-engineer|US": 3,
 "data-scientist|NA": 5,
 "data-scientist|US": 5,
-"eng-manager|NA": 6,
-"eng-manager|US": 6,
+"eng-manager|NA": 7,
+"eng-manager|US": 7,
 "hardware|NA": 2,
 "hardware|US": 2,
 "ml-engineer|NA": 6,
@@ -1668,17 +1671,17 @@
 "research-engineer|US": 1,
 "security|NA": 4,
 "security|US": 4,
-"solutions|NA": 5,
-"solutions|US": 5,
-"sre-devops|NA": 2,
-"sre-devops|US": 2,
-"swe|NA": 21,
-"swe|US": 21
+"solutions|NA": 6,
+"solutions|US": 6,
+"sre-devops|NA": 3,
+"sre-devops|US": 3,
+"swe|NA": 20,
+"swe|US": 20
 }
 },
 "ashby:poolside": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Poolside",
 "open": {
 "_all|NA": 0
@@ -1686,13 +1689,13 @@
 },
 "ashby:ramp": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Ramp",
 "open": {
-"_all|NA": 178,
+"_all|NA": 175,
 "_tracked|CA": 11,
-"_tracked|NA": 57,
-"_tracked|US": 57,
+"_tracked|NA": 56,
+"_tracked|US": 56,
 "data-analyst|NA": 1,
 "data-analyst|US": 1,
 "data-scientist|NA": 2,
@@ -1715,13 +1718,13 @@
 "sre-devops|NA": 2,
 "sre-devops|US": 2,
 "swe|CA": 2,
-"swe|NA": 21,
-"swe|US": 21
+"swe|NA": 20,
+"swe|US": 20
 }
 },
 "ashby:reflectionai": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Reflection AI",
 "open": {
 "_all|NA": 38,
@@ -1743,7 +1746,7 @@
 },
 "ashby:reka": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Reka",
 "open": {
 "_all|NA": 3
@@ -1751,14 +1754,14 @@
 },
 "ashby:replit": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Replit",
 "open": {
-"_all|NA": 33,
-"_tracked|NA": 20,
-"_tracked|US": 20,
-"eng-manager|NA": 5,
-"eng-manager|US": 5,
+"_all|NA": 31,
+"_tracked|NA": 18,
+"_tracked|US": 18,
+"eng-manager|NA": 3,
+"eng-manager|US": 3,
 "hardware|NA": 1,
 "hardware|US": 1,
 "ml-engineer|NA": 2,
@@ -1775,12 +1778,12 @@
 },
 "ashby:runpod": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "RunPod",
 "open": {
-"_all|NA": 15,
-"_tracked|NA": 10,
-"_tracked|US": 10,
+"_all|NA": 17,
+"_tracked|NA": 11,
+"_tracked|US": 11,
 "eng-manager|NA": 1,
 "eng-manager|US": 1,
 "ml-performance|NA": 2,
@@ -1789,15 +1792,15 @@
 "product|US": 2,
 "security|NA": 1,
 "security|US": 1,
-"sre-devops|NA": 2,
-"sre-devops|US": 2,
+"sre-devops|NA": 3,
+"sre-devops|US": 3,
 "swe|NA": 2,
 "swe|US": 2
 }
 },
 "ashby:runway": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Runway",
 "open": {
 "_all|NA": 3,
@@ -1817,7 +1820,7 @@
 },
 "ashby:sanctuary": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Sanctuary AI",
 "open": {
 "_all|NA": 1
@@ -1825,10 +1828,10 @@
 },
 "ashby:saronic": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Saronic",
 "open": {
-"_all|NA": 319,
+"_all|NA": 321,
 "_tracked|NA": 87,
 "_tracked|US": 87,
 "cv-perception|NA": 1,
@@ -1859,7 +1862,7 @@
 },
 "ashby:serverobotics": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Serve Robotics",
 "open": {
 "_all|NA": 18,
@@ -1929,10 +1932,10 @@
 },
 "ashby:sierra": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Sierra",
 "open": {
-"_all|NA": 126,
+"_all|NA": 127,
 "_tracked|CA": 5,
 "_tracked|NA": 59,
 "_tracked|US": 56,
@@ -1960,10 +1963,10 @@
 },
 "ashby:skydio": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Skydio",
 "open": {
-"_all|NA": 166,
+"_all|NA": 167,
 "_tracked|NA": 87,
 "_tracked|US": 87,
 "ai-infra|NA": 2,
@@ -1994,15 +1997,17 @@
 },
 "ashby:snowflake": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Snowflake",
 "open": {
-"_all|NA": 244,
+"_all|NA": 242,
 "_tracked|CA": 3,
-"_tracked|NA": 147,
-"_tracked|US": 144,
+"_tracked|NA": 146,
+"_tracked|US": 143,
 "ai-infra|NA": 6,
 "ai-infra|US": 6,
+"data-analyst|NA": 1,
+"data-analyst|US": 1,
 "data-engineer|NA": 2,
 "data-engineer|US": 2,
 "data-scientist|NA": 2,
@@ -2014,8 +2019,8 @@
 "ml-engineer|US": 8,
 "ml-performance|NA": 1,
 "ml-performance|US": 1,
-"product|NA": 15,
-"product|US": 15,
+"product|NA": 14,
+"product|US": 14,
 "quant|NA": 1,
 "quant|US": 1,
 "research-engineer|NA": 1,
@@ -2027,8 +2032,8 @@
 "solutions|NA": 24,
 "solutions|US": 24,
 "sre-devops|CA": 1,
-"sre-devops|NA": 6,
-"sre-devops|US": 5,
+"sre-devops|NA": 5,
+"sre-devops|US": 4,
 "swe|CA": 1,
 "swe|NA": 63,
 "swe|US": 62
@@ -2036,7 +2041,7 @@
 },
 "ashby:snyk": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Snyk",
 "open": {
 "_all|NA": 17,
@@ -2056,14 +2061,12 @@
 },
 "ashby:speak": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Speak",
 "open": {
-"_all|NA": 23,
-"_tracked|NA": 12,
-"_tracked|US": 12,
-"eng-manager|NA": 1,
-"eng-manager|US": 1,
+"_all|NA": 22,
+"_tracked|NA": 11,
+"_tracked|US": 11,
 "ml-engineer|NA": 1,
 "ml-engineer|US": 1,
 "product|NA": 4,
@@ -2076,10 +2079,10 @@
 },
 "ashby:standardbots": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Standard Bots",
 "open": {
-"_all|NA": 25,
+"_all|NA": 24,
 "_tracked|NA": 14,
 "_tracked|US": 14,
 "eng-manager|NA": 2,
@@ -2098,10 +2101,10 @@
 },
 "ashby:suno": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Suno",
 "open": {
-"_all|NA": 50,
+"_all|NA": 49,
 "_tracked|NA": 32,
 "_tracked|US": 32,
 "ai-infra|NA": 1,
@@ -2128,7 +2131,7 @@
 },
 "ashby:supabase": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Supabase",
 "open": {
 "_all|NA": 6,
@@ -2142,7 +2145,7 @@
 },
 "ashby:surge-ai": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Surge AI",
 "open": {
 "_all|NA": 36,
@@ -2168,7 +2171,7 @@
 },
 "ashby:synthesia": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Synthesia",
 "open": {
 "_all|NA": 7,
@@ -2182,13 +2185,13 @@
 },
 "ashby:temporal": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Temporal",
 "open": {
-"_all|NA": 74,
+"_all|NA": 75,
 "_tracked|CA": 7,
-"_tracked|NA": 47,
-"_tracked|US": 47,
+"_tracked|NA": 48,
+"_tracked|US": 48,
 "data-engineer|NA": 1,
 "data-engineer|US": 1,
 "eng-manager|NA": 1,
@@ -2206,13 +2209,13 @@
 "sre-devops|NA": 3,
 "sre-devops|US": 3,
 "swe|CA": 3,
-"swe|NA": 25,
-"swe|US": 25
+"swe|NA": 26,
+"swe|US": 26
 }
 },
 "ashby:thebotcompany": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "The Bot Company",
 "open": {
 "_all|NA": 8,
@@ -2230,7 +2233,7 @@
 },
 "ashby:thinkific": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Thinkific",
 "open": {
 "_all|NA": 4,
@@ -2244,7 +2247,7 @@
 },
 "ashby:thinkingmachines": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Thinking Machines Lab",
 "open": {
 "_all|NA": 59,
@@ -2274,7 +2277,7 @@
 },
 "ashby:top-hat": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Top Hat",
 "open": {
 "_all|NA": 8,
@@ -2290,7 +2293,7 @@
 },
 "ashby:trulioo": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Trulioo",
 "open": {
 "_all|NA": 18,
@@ -2318,7 +2321,7 @@
 },
 "ashby:unstructured": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Unstructured",
 "open": {
 "_all|NA": 0
@@ -2326,10 +2329,10 @@
 },
 "ashby:vanta": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Vanta",
 "open": {
-"_all|NA": 25,
+"_all|NA": 26,
 "_tracked|CA": 3,
 "_tracked|NA": 12,
 "_tracked|US": 10,
@@ -2347,7 +2350,7 @@
 },
 "ashby:vapi": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Vapi",
 "open": {
 "_all|NA": 5,
@@ -2361,7 +2364,7 @@
 },
 "ashby:vastai": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Vast.ai",
 "open": {
 "_all|NA": 7,
@@ -2383,7 +2386,7 @@
 },
 "ashby:visier": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Visier",
 "open": {
 "_all|NA": 1
@@ -2391,29 +2394,25 @@
 },
 "ashby:wealthsimple": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Wealthsimple",
 "open": {
-"_all|NA": 27,
-"_tracked|CA": 10,
-"_tracked|NA": 10,
-"_tracked|US": 1,
+"_all|NA": 23,
+"_tracked|CA": 7,
+"_tracked|NA": 7,
 "ai-infra|CA": 1,
 "ai-infra|NA": 1,
 "data-scientist|CA": 1,
 "data-scientist|NA": 1,
 "product|CA": 1,
 "product|NA": 1,
-"quant|CA": 1,
-"quant|NA": 1,
-"quant|US": 1,
-"swe|CA": 6,
-"swe|NA": 6
+"swe|CA": 4,
+"swe|NA": 4
 }
 },
 "ashby:weaviate": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Weaviate",
 "open": {
 "_all|NA": 2,
@@ -2425,7 +2424,7 @@
 },
 "ashby:worldlabs": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "World Labs",
 "open": {
 "_all|NA": 8,
@@ -2443,7 +2442,7 @@
 },
 "ashby:writer": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Writer",
 "open": {
 "_all|NA": 35,
@@ -2465,7 +2464,7 @@
 },
 "ashby:zapier": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Zapier",
 "open": {
 "_all|NA": 4,
@@ -2505,13 +2504,13 @@
 },
 "greenhouse:affirm": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Affirm",
 "open": {
-"_all|NA": 181,
-"_tracked|CA": 62,
-"_tracked|NA": 125,
-"_tracked|US": 63,
+"_all|NA": 172,
+"_tracked|CA": 58,
+"_tracked|NA": 116,
+"_tracked|US": 58,
 "ai-infra|CA": 2,
 "ai-infra|NA": 4,
 "ai-infra|US": 2,
@@ -2528,25 +2527,25 @@
 "ml-engineer|NA": 7,
 "ml-engineer|US": 3,
 "product|CA": 6,
-"product|NA": 15,
-"product|US": 9,
+"product|NA": 14,
+"product|US": 8,
 "security|CA": 3,
 "security|NA": 5,
 "security|US": 2,
-"solutions|CA": 4,
-"solutions|NA": 6,
-"solutions|US": 2,
+"solutions|CA": 3,
+"solutions|NA": 4,
+"solutions|US": 1,
 "sre-devops|CA": 1,
 "sre-devops|NA": 2,
 "sre-devops|US": 1,
-"swe|CA": 33,
-"swe|NA": 70,
-"swe|US": 37
+"swe|CA": 30,
+"swe|NA": 64,
+"swe|US": 34
 }
 },
 "greenhouse:agilityrobotics": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Agility Robotics",
 "open": {
 "_all|NA": 51,
@@ -2576,22 +2575,22 @@
 },
 "greenhouse:airbnb": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Airbnb",
 "open": {
-"_all|NA": 93,
+"_all|NA": 94,
 "_tracked|NA": 44,
 "_tracked|US": 44,
 "ai-infra|NA": 3,
 "ai-infra|US": 3,
-"data-engineer|NA": 1,
-"data-engineer|US": 1,
+"data-engineer|NA": 2,
+"data-engineer|US": 2,
 "data-scientist|NA": 2,
 "data-scientist|US": 2,
 "eng-manager|NA": 11,
 "eng-manager|US": 11,
-"frontend|NA": 3,
-"frontend|US": 3,
+"frontend|NA": 2,
+"frontend|US": 2,
 "ml-engineer|NA": 12,
 "ml-engineer|US": 12,
 "product|NA": 5,
@@ -2606,19 +2605,15 @@
 },
 "greenhouse:airtable": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Airtable",
 "open": {
-"_all|NA": 8,
-"_tracked|NA": 1,
-"_tracked|US": 1,
-"solutions|NA": 1,
-"solutions|US": 1
+"_all|NA": 7
 }
 },
 "greenhouse:akunacapital": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Akuna Capital",
 "open": {
 "_all|NA": 20,
@@ -2638,12 +2633,12 @@
 },
 "greenhouse:andurilindustries": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Anduril",
 "open": {
-"_all|NA": 2493,
-"_tracked|NA": 1175,
-"_tracked|US": 1175,
+"_all|NA": 2496,
+"_tracked|NA": 1170,
+"_tracked|US": 1170,
 "ai-infra|NA": 7,
 "ai-infra|US": 7,
 "ai-safety|NA": 4,
@@ -2656,39 +2651,39 @@
 "data-engineer|US": 8,
 "eng-manager|NA": 17,
 "eng-manager|US": 17,
-"frontend|NA": 32,
-"frontend|US": 32,
-"hardware|NA": 175,
-"hardware|US": 175,
-"ml-engineer|NA": 13,
-"ml-engineer|US": 13,
+"frontend|NA": 30,
+"frontend|US": 30,
+"hardware|NA": 166,
+"hardware|US": 166,
+"ml-engineer|NA": 14,
+"ml-engineer|US": 14,
 "ml-performance|NA": 8,
 "ml-performance|US": 8,
-"product|NA": 136,
-"product|US": 136,
-"research-scientist|NA": 14,
-"research-scientist|US": 14,
-"robotics|NA": 112,
-"robotics|US": 112,
+"product|NA": 135,
+"product|US": 135,
+"research-scientist|NA": 16,
+"research-scientist|US": 16,
+"robotics|NA": 121,
+"robotics|US": 121,
 "security|NA": 33,
 "security|US": 33,
 "solutions|NA": 63,
 "solutions|US": 63,
 "sre-devops|NA": 160,
 "sre-devops|US": 160,
-"swe|NA": 364,
-"swe|US": 364
+"swe|NA": 359,
+"swe|US": 359
 }
 },
 "greenhouse:anthropic": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Anthropic",
 "open": {
-"_all|NA": 548,
+"_all|NA": 554,
 "_tracked|CA": 4,
-"_tracked|NA": 294,
-"_tracked|US": 292,
+"_tracked|NA": 297,
+"_tracked|US": 295,
 "ai-infra|CA": 1,
 "ai-infra|NA": 8,
 "ai-infra|US": 7,
@@ -2710,8 +2705,8 @@
 "ml-performance|CA": 1,
 "ml-performance|NA": 3,
 "ml-performance|US": 3,
-"product|NA": 39,
-"product|US": 39,
+"product|NA": 40,
+"product|US": 40,
 "research-engineer|NA": 27,
 "research-engineer|US": 27,
 "research-scientist|NA": 9,
@@ -2723,20 +2718,22 @@
 "solutions|NA": 29,
 "solutions|US": 29,
 "sre-devops|CA": 1,
-"sre-devops|NA": 26,
-"sre-devops|US": 25,
+"sre-devops|NA": 28,
+"sre-devops|US": 27,
 "swe|NA": 67,
 "swe|US": 67
 }
 },
 "greenhouse:apptronik": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Apptronik",
 "open": {
 "_all|NA": 77,
 "_tracked|NA": 49,
 "_tracked|US": 49,
+"ai-infra|NA": 1,
+"ai-infra|US": 1,
 "cv-perception|NA": 1,
 "cv-perception|US": 1,
 "data-analyst|NA": 1,
@@ -2745,8 +2742,8 @@
 "eng-manager|US": 2,
 "frontend|NA": 1,
 "frontend|US": 1,
-"hardware|NA": 13,
-"hardware|US": 13,
+"hardware|NA": 12,
+"hardware|US": 12,
 "ml-engineer|NA": 1,
 "ml-engineer|US": 1,
 "product|NA": 13,
@@ -2763,7 +2760,7 @@
 },
 "greenhouse:arizeai": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Arize AI",
 "open": {
 "_all|NA": 11,
@@ -2783,12 +2780,12 @@
 },
 "greenhouse:asana": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Asana",
 "open": {
 "_all|NA": 69,
-"_tracked|CA": 20,
-"_tracked|NA": 27,
+"_tracked|CA": 21,
+"_tracked|NA": 28,
 "_tracked|US": 7,
 "ai-infra|CA": 1,
 "ai-infra|NA": 1,
@@ -2810,14 +2807,14 @@
 "solutions|US": 1,
 "sre-devops|NA": 2,
 "sre-devops|US": 2,
-"swe|CA": 6,
-"swe|NA": 7,
+"swe|CA": 7,
+"swe|NA": 8,
 "swe|US": 1
 }
 },
 "greenhouse:assemblyai": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "AssemblyAI",
 "open": {
 "_all|NA": 14,
@@ -2835,10 +2832,10 @@
 },
 "greenhouse:brex": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Brex",
 "open": {
-"_all|NA": 259,
+"_all|NA": 266,
 "_tracked|CA": 15,
 "_tracked|NA": 90,
 "_tracked|US": 75,
@@ -2868,10 +2865,10 @@
 },
 "greenhouse:chainguard": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Chainguard",
 "open": {
-"_all|NA": 67,
+"_all|NA": 66,
 "_tracked|CA": 5,
 "_tracked|NA": 32,
 "_tracked|US": 30,
@@ -2891,7 +2888,7 @@
 },
 "greenhouse:chime": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Chime",
 "open": {
 "_all|NA": 75,
@@ -2919,7 +2916,7 @@
 },
 "greenhouse:cloudflare": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Cloudflare",
 "open": {
 "_all|NA": 0
@@ -2927,18 +2924,18 @@
 },
 "greenhouse:coherehealth": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Cohere Health",
 "open": {
-"_all|NA": 23,
-"_tracked|NA": 10,
-"_tracked|US": 10,
+"_all|NA": 25,
+"_tracked|NA": 11,
+"_tracked|US": 11,
 "data-engineer|NA": 2,
 "data-engineer|US": 2,
 "eng-manager|NA": 1,
 "eng-manager|US": 1,
-"ml-engineer|NA": 1,
-"ml-engineer|US": 1,
+"ml-engineer|NA": 2,
+"ml-engineer|US": 2,
 "product|NA": 1,
 "product|US": 1,
 "solutions|NA": 1,
@@ -2949,13 +2946,13 @@
 },
 "greenhouse:coinbase": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Coinbase",
 "open": {
-"_all|NA": 200,
+"_all|NA": 199,
 "_tracked|CA": 6,
-"_tracked|NA": 116,
-"_tracked|US": 110,
+"_tracked|NA": 117,
+"_tracked|US": 111,
 "ai-infra|NA": 4,
 "ai-infra|US": 4,
 "data-analyst|NA": 1,
@@ -2977,27 +2974,27 @@
 "quant|US": 1,
 "research-scientist|NA": 1,
 "research-scientist|US": 1,
-"security|NA": 7,
-"security|US": 7,
+"security|NA": 8,
+"security|US": 8,
 "solutions|NA": 1,
 "solutions|US": 1,
-"sre-devops|NA": 6,
-"sre-devops|US": 6,
+"sre-devops|NA": 7,
+"sre-devops|US": 7,
 "swe|CA": 5,
-"swe|NA": 48,
-"swe|US": 43
+"swe|NA": 47,
+"swe|US": 42
 }
 },
 "greenhouse:coreweave": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "CoreWeave",
 "open": {
 "_all|NA": 322,
-"_tracked|NA": 178,
-"_tracked|US": 178,
-"ai-infra|NA": 9,
-"ai-infra|US": 9,
+"_tracked|NA": 177,
+"_tracked|US": 177,
+"ai-infra|NA": 8,
+"ai-infra|US": 8,
 "data-analyst|NA": 1,
 "data-analyst|US": 1,
 "data-engineer|NA": 3,
@@ -3012,27 +3009,27 @@
 "ml-engineer|US": 6,
 "ml-performance|NA": 2,
 "ml-performance|US": 2,
-"product|NA": 27,
-"product|US": 27,
+"product|NA": 28,
+"product|US": 28,
 "security|NA": 25,
 "security|US": 25,
 "solutions|NA": 18,
 "solutions|US": 18,
 "sre-devops|NA": 31,
 "sre-devops|US": 31,
-"swe|NA": 35,
-"swe|US": 35
+"swe|NA": 34,
+"swe|US": 34
 }
 },
 "greenhouse:cresta": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Cresta",
 "open": {
-"_all|NA": 39,
+"_all|NA": 36,
 "_tracked|CA": 14,
-"_tracked|NA": 28,
-"_tracked|US": 18,
+"_tracked|NA": 26,
+"_tracked|US": 16,
 "ai-infra|CA": 1,
 "ai-infra|NA": 1,
 "data-scientist|NA": 1,
@@ -3041,8 +3038,8 @@
 "frontend|NA": 2,
 "frontend|US": 2,
 "ml-engineer|CA": 4,
-"ml-engineer|NA": 9,
-"ml-engineer|US": 5,
+"ml-engineer|NA": 8,
+"ml-engineer|US": 4,
 "product|NA": 1,
 "product|US": 1,
 "solutions|CA": 2,
@@ -3052,16 +3049,16 @@
 "sre-devops|NA": 2,
 "sre-devops|US": 1,
 "swe|CA": 4,
-"swe|NA": 7,
-"swe|US": 5
+"swe|NA": 6,
+"swe|US": 4
 }
 },
 "greenhouse:d2l": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "D2L",
 "open": {
-"_all|NA": 15,
+"_all|NA": 16,
 "_tracked|CA": 6,
 "_tracked|NA": 7,
 "_tracked|US": 1,
@@ -3078,15 +3075,15 @@
 },
 "greenhouse:databricks": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Databricks",
 "open": {
-"_all|NA": 440,
+"_all|NA": 435,
 "_tracked|CA": 11,
-"_tracked|NA": 299,
-"_tracked|US": 289,
-"ai-infra|NA": 4,
-"ai-infra|US": 4,
+"_tracked|NA": 291,
+"_tracked|US": 281,
+"ai-infra|NA": 3,
+"ai-infra|US": 3,
 "data-scientist|NA": 3,
 "data-scientist|US": 3,
 "eng-manager|CA": 1,
@@ -3105,44 +3102,44 @@
 "security|NA": 6,
 "security|US": 6,
 "solutions|CA": 9,
-"solutions|NA": 149,
-"solutions|US": 140,
+"solutions|NA": 145,
+"solutions|US": 136,
 "sre-devops|NA": 11,
 "sre-devops|US": 11,
 "swe|CA": 1,
-"swe|NA": 64,
-"swe|US": 64
+"swe|NA": 61,
+"swe|US": 61
 }
 },
 "greenhouse:datadog": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Datadog",
 "open": {
-"_all|NA": 214,
-"_tracked|NA": 68,
-"_tracked|US": 68,
+"_all|NA": 211,
+"_tracked|NA": 65,
+"_tracked|US": 65,
 "data-analyst|NA": 1,
 "data-analyst|US": 1,
 "eng-manager|NA": 3,
 "eng-manager|US": 3,
 "frontend|NA": 1,
 "frontend|US": 1,
-"product|NA": 19,
-"product|US": 19,
+"product|NA": 17,
+"product|US": 17,
 "research-scientist|NA": 3,
 "research-scientist|US": 3,
 "solutions|NA": 34,
 "solutions|US": 34,
 "sre-devops|NA": 1,
 "sre-devops|US": 1,
-"swe|NA": 6,
-"swe|US": 6
+"swe|NA": 5,
+"swe|US": 5
 }
 },
 "greenhouse:descript": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Descript",
 "open": {
 "_all|NA": 12,
@@ -3160,10 +3157,10 @@
 },
 "greenhouse:dialpad": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Dialpad",
 "open": {
-"_all|NA": 15,
+"_all|NA": 16,
 "_tracked|NA": 1,
 "_tracked|US": 1,
 "solutions|NA": 1,
@@ -3172,10 +3169,10 @@
 },
 "greenhouse:discord": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Discord",
 "open": {
-"_all|NA": 25,
+"_all|NA": 26,
 "_tracked|NA": 14,
 "_tracked|US": 14,
 "ai-infra|NA": 1,
@@ -3184,8 +3181,8 @@
 "data-engineer|US": 2,
 "ml-engineer|NA": 2,
 "ml-engineer|US": 2,
-"product|NA": 1,
-"product|US": 1,
+"product|NA": 2,
+"product|US": 2,
 "research-scientist|NA": 1,
 "research-scientist|US": 1,
 "security|NA": 1,
@@ -3194,26 +3191,26 @@
 "solutions|US": 1,
 "sre-devops|NA": 1,
 "sre-devops|US": 1,
-"swe|NA": 4,
-"swe|US": 4
+"swe|NA": 3,
+"swe|US": 3
 }
 },
 "greenhouse:doordashusa": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "DoorDash",
 "open": {
-"_all|NA": 402,
-"_tracked|NA": 125,
-"_tracked|US": 125,
+"_all|NA": 410,
+"_tracked|NA": 126,
+"_tracked|US": 126,
 "ai-infra|NA": 9,
 "ai-infra|US": 9,
 "cv-perception|NA": 1,
 "cv-perception|US": 1,
 "data-analyst|NA": 1,
 "data-analyst|US": 1,
-"data-engineer|NA": 5,
-"data-engineer|US": 5,
+"data-engineer|NA": 6,
+"data-engineer|US": 6,
 "data-scientist|NA": 3,
 "data-scientist|US": 3,
 "eng-manager|NA": 10,
@@ -3242,22 +3239,22 @@
 },
 "greenhouse:dropbox": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Dropbox",
 "open": {
 "_all|NA": 70,
-"_tracked|CA": 15,
-"_tracked|NA": 35,
-"_tracked|US": 20,
+"_tracked|CA": 16,
+"_tracked|NA": 37,
+"_tracked|US": 21,
 "ai-safety|CA": 1,
 "ai-safety|NA": 2,
 "ai-safety|US": 1,
 "data-analyst|CA": 1,
 "data-analyst|NA": 2,
 "data-analyst|US": 1,
-"ml-engineer|CA": 3,
-"ml-engineer|NA": 6,
-"ml-engineer|US": 3,
+"ml-engineer|CA": 4,
+"ml-engineer|NA": 8,
+"ml-engineer|US": 4,
 "product|CA": 3,
 "product|NA": 7,
 "product|US": 4,
@@ -3277,22 +3274,22 @@
 },
 "greenhouse:duolingo": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Duolingo",
 "open": {
-"_all|NA": 49,
-"_tracked|NA": 22,
-"_tracked|US": 22,
+"_all|NA": 51,
+"_tracked|NA": 24,
+"_tracked|US": 24,
 "data-analyst|NA": 1,
 "data-analyst|US": 1,
 "data-scientist|NA": 2,
 "data-scientist|US": 2,
-"eng-manager|NA": 3,
-"eng-manager|US": 3,
+"eng-manager|NA": 4,
+"eng-manager|US": 4,
 "frontend|NA": 2,
 "frontend|US": 2,
-"product|NA": 6,
-"product|US": 6,
+"product|NA": 7,
+"product|US": 7,
 "research-engineer|NA": 4,
 "research-engineer|US": 4,
 "research-scientist|NA": 1,
@@ -3305,13 +3302,13 @@
 },
 "greenhouse:elastic": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Elastic",
 "open": {
-"_all|NA": 131,
-"_tracked|CA": 26,
-"_tracked|NA": 71,
-"_tracked|US": 45,
+"_all|NA": 128,
+"_tracked|CA": 25,
+"_tracked|NA": 69,
+"_tracked|US": 44,
 "data-analyst|NA": 1,
 "data-analyst|US": 1,
 "data-engineer|NA": 2,
@@ -3319,9 +3316,9 @@
 "ml-engineer|CA": 1,
 "ml-engineer|NA": 3,
 "ml-engineer|US": 2,
-"product|CA": 5,
-"product|NA": 11,
-"product|US": 6,
+"product|CA": 4,
+"product|NA": 9,
+"product|US": 5,
 "research-engineer|CA": 1,
 "research-engineer|NA": 2,
 "research-engineer|US": 1,
@@ -3338,23 +3335,22 @@
 },
 "greenhouse:epicgames": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Epic Games",
 "open": {
-"_all|NA": 62,
-"_tracked|CA": 19,
-"_tracked|NA": 42,
-"_tracked|US": 23,
+"_all|NA": 59,
+"_tracked|CA": 17,
+"_tracked|NA": 39,
+"_tracked|US": 22,
 "ai-infra|NA": 1,
 "ai-infra|US": 1,
 "data-scientist|NA": 1,
 "data-scientist|US": 1,
-"ml-engineer|CA": 3,
-"ml-engineer|NA": 5,
+"ml-engineer|CA": 2,
+"ml-engineer|NA": 4,
 "ml-engineer|US": 2,
-"product|CA": 1,
-"product|NA": 6,
-"product|US": 5,
+"product|NA": 4,
+"product|US": 4,
 "research-engineer|NA": 1,
 "research-engineer|US": 1,
 "security|CA": 1,
@@ -3367,12 +3363,12 @@
 },
 "greenhouse:faire": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Faire",
 "open": {
-"_all|NA": 74,
-"_tracked|CA": 13,
-"_tracked|NA": 41,
+"_all|NA": 72,
+"_tracked|CA": 12,
+"_tracked|NA": 40,
 "_tracked|US": 28,
 "data-analyst|NA": 1,
 "data-analyst|US": 1,
@@ -3396,19 +3392,19 @@
 "security|US": 3,
 "solutions|NA": 1,
 "solutions|US": 1,
-"swe|CA": 6,
-"swe|NA": 8,
+"swe|CA": 5,
+"swe|NA": 7,
 "swe|US": 2
 }
 },
 "greenhouse:figma": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Figma",
 "open": {
-"_all|NA": 99,
-"_tracked|NA": 52,
-"_tracked|US": 52,
+"_all|NA": 101,
+"_tracked|NA": 51,
+"_tracked|US": 51,
 "data-analyst|NA": 2,
 "data-analyst|US": 2,
 "data-engineer|NA": 1,
@@ -3429,22 +3425,20 @@
 "solutions|US": 7,
 "sre-devops|NA": 1,
 "sre-devops|US": 1,
-"swe|NA": 8,
-"swe|US": 8
+"swe|NA": 7,
+"swe|US": 7
 }
 },
 "greenhouse:figureai": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Figure AI",
 "open": {
-"_all|NA": 86,
-"_tracked|NA": 39,
-"_tracked|US": 39,
+"_all|NA": 97,
+"_tracked|NA": 38,
+"_tracked|US": 38,
 "ai-infra|NA": 3,
 "ai-infra|US": 3,
-"cv-perception|NA": 1,
-"cv-perception|US": 1,
 "data-analyst|NA": 1,
 "data-analyst|US": 1,
 "frontend|NA": 1,
@@ -3465,12 +3459,12 @@
 },
 "greenhouse:flyzipline": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Zipline",
 "open": {
-"_all|NA": 263,
-"_tracked|NA": 120,
-"_tracked|US": 120,
+"_all|NA": 255,
+"_tracked|NA": 118,
+"_tracked|US": 118,
 "ai-infra|NA": 3,
 "ai-infra|US": 3,
 "cv-perception|NA": 3,
@@ -3485,25 +3479,25 @@
 "eng-manager|US": 4,
 "frontend|NA": 8,
 "frontend|US": 8,
-"hardware|NA": 33,
-"hardware|US": 33,
+"hardware|NA": 34,
+"hardware|US": 34,
 "ml-performance|NA": 1,
 "ml-performance|US": 1,
 "product|NA": 9,
 "product|US": 9,
-"robotics|NA": 12,
-"robotics|US": 12,
+"robotics|NA": 10,
+"robotics|US": 10,
 "security|NA": 1,
 "security|US": 1,
-"sre-devops|NA": 10,
-"sre-devops|US": 10,
+"sre-devops|NA": 9,
+"sre-devops|US": 9,
 "swe|NA": 33,
 "swe|US": 33
 }
 },
 "greenhouse:formic": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Formic",
 "open": {
 "_all|NA": 71,
@@ -3525,7 +3519,7 @@
 },
 "greenhouse:galileo": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Galileo",
 "open": {
 "_all|NA": 15
@@ -3533,7 +3527,7 @@
 },
 "greenhouse:generatebiomedicines": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Generate Biomedicines",
 "open": {
 "_all|NA": 15,
@@ -3549,7 +3543,7 @@
 },
 "greenhouse:geotab": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Geotab",
 "open": {
 "_all|NA": 29,
@@ -3572,25 +3566,25 @@
 },
 "greenhouse:gitlab": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "GitLab",
 "open": {
-"_all|NA": 119,
-"_tracked|CA": 24,
-"_tracked|NA": 43,
-"_tracked|US": 36,
+"_all|NA": 120,
+"_tracked|CA": 21,
+"_tracked|NA": 42,
+"_tracked|US": 35,
 "data-scientist|CA": 2,
 "data-scientist|NA": 2,
 "data-scientist|US": 2,
-"eng-manager|CA": 4,
-"eng-manager|NA": 4,
-"eng-manager|US": 4,
+"eng-manager|CA": 2,
+"eng-manager|NA": 2,
+"eng-manager|US": 2,
 "ml-engineer|CA": 2,
 "ml-engineer|NA": 3,
 "ml-engineer|US": 1,
 "product|CA": 2,
-"product|NA": 8,
-"product|US": 7,
+"product|NA": 9,
+"product|US": 8,
 "security|CA": 1,
 "security|NA": 2,
 "security|US": 2,
@@ -3600,14 +3594,14 @@
 "sre-devops|CA": 2,
 "sre-devops|NA": 6,
 "sre-devops|US": 4,
-"swe|CA": 10,
+"swe|CA": 9,
 "swe|NA": 12,
 "swe|US": 10
 }
 },
 "greenhouse:gleanwork": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Glean",
 "open": {
 "_all|NA": 90,
@@ -3637,10 +3631,10 @@
 },
 "greenhouse:gusto": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Gusto",
 "open": {
-"_all|NA": 80,
+"_all|NA": 84,
 "_tracked|NA": 42,
 "_tracked|US": 42,
 "ai-infra|NA": 1,
@@ -3669,7 +3663,7 @@
 },
 "greenhouse:heygen": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "HeyGen",
 "open": {
 "_all|NA": 20,
@@ -3698,7 +3692,7 @@
 },
 "greenhouse:hootsuite": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Hootsuite",
 "open": {
 "_all|NA": 3,
@@ -3710,7 +3704,7 @@
 },
 "greenhouse:humeai": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Hume AI",
 "open": {
 "_all|NA": 5,
@@ -3728,7 +3722,7 @@
 },
 "greenhouse:imbue": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Imbue",
 "open": {
 "_all|NA": 2,
@@ -3740,10 +3734,10 @@
 },
 "greenhouse:imc": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "IMC Trading",
 "open": {
-"_all|NA": 61,
+"_all|NA": 60,
 "_tracked|NA": 38,
 "_tracked|US": 38,
 "data-engineer|NA": 2,
@@ -3766,7 +3760,7 @@
 },
 "greenhouse:inflectionai": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Inflection AI",
 "open": {
 "_all|NA": 4,
@@ -3782,13 +3776,13 @@
 },
 "greenhouse:instacart": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Instacart",
 "open": {
-"_all|NA": 109,
-"_tracked|CA": 22,
-"_tracked|NA": 42,
-"_tracked|US": 20,
+"_all|NA": 111,
+"_tracked|CA": 23,
+"_tracked|NA": 44,
+"_tracked|US": 21,
 "data-engineer|CA": 2,
 "data-engineer|NA": 4,
 "data-engineer|US": 2,
@@ -3797,9 +3791,9 @@
 "eng-manager|US": 1,
 "frontend|CA": 1,
 "frontend|NA": 1,
-"ml-engineer|CA": 3,
-"ml-engineer|NA": 8,
-"ml-engineer|US": 5,
+"ml-engineer|CA": 4,
+"ml-engineer|NA": 10,
+"ml-engineer|US": 6,
 "product|CA": 3,
 "product|NA": 7,
 "product|US": 4,
@@ -3816,7 +3810,7 @@
 },
 "greenhouse:invisibletech": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Invisible Technologies",
 "open": {
 "_all|NA": 16,
@@ -3834,7 +3828,7 @@
 },
 "greenhouse:janestreet": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Jane Street",
 "open": {
 "_all|NA": 86,
@@ -3870,10 +3864,10 @@
 },
 "greenhouse:jumptrading": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Jump Trading",
 "open": {
-"_all|NA": 20,
+"_all|NA": 21,
 "_tracked|NA": 15,
 "_tracked|US": 15,
 "data-engineer|NA": 2,
@@ -3894,10 +3888,10 @@
 },
 "greenhouse:kodiak": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Kodiak",
 "open": {
-"_all|NA": 44,
+"_all|NA": 43,
 "_tracked|NA": 24,
 "_tracked|US": 24,
 "ai-infra|NA": 1,
@@ -3920,7 +3914,7 @@
 },
 "greenhouse:labelbox": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Labelbox",
 "open": {
 "_all|NA": 13,
@@ -3940,12 +3934,12 @@
 },
 "greenhouse:leagueinc": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "League",
 "open": {
-"_all|NA": 13,
-"_tracked|CA": 6,
-"_tracked|NA": 6,
+"_all|NA": 14,
+"_tracked|CA": 7,
+"_tracked|NA": 7,
 "eng-manager|CA": 1,
 "eng-manager|NA": 1,
 "product|CA": 1,
@@ -3954,29 +3948,31 @@
 "research-engineer|NA": 1,
 "security|CA": 2,
 "security|NA": 2,
+"sre-devops|CA": 1,
+"sre-devops|NA": 1,
 "swe|CA": 1,
 "swe|NA": 1
 }
 },
 "greenhouse:lightmatter": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Lightmatter",
 "open": {
-"_all|NA": 85,
+"_all|NA": 84,
 "_tracked|CA": 12,
 "_tracked|NA": 62,
 "_tracked|US": 51,
 "ai-infra|NA": 1,
 "ai-infra|US": 1,
 "frontend|CA": 1,
-"frontend|NA": 4,
-"frontend|US": 3,
+"frontend|NA": 5,
+"frontend|US": 4,
 "hardware|CA": 9,
 "hardware|NA": 41,
 "hardware|US": 33,
-"product|NA": 5,
-"product|US": 5,
+"product|NA": 4,
+"product|US": 4,
 "research-scientist|CA": 1,
 "research-scientist|NA": 2,
 "research-scientist|US": 1,
@@ -3989,7 +3985,7 @@
 },
 "greenhouse:locusrobotics": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Locus Robotics",
 "open": {
 "_all|NA": 7,
@@ -4007,12 +4003,12 @@
 },
 "greenhouse:lucidmotors": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Lucid Motors",
 "open": {
-"_all|NA": 425,
-"_tracked|NA": 95,
-"_tracked|US": 95,
+"_all|NA": 428,
+"_tracked|NA": 96,
+"_tracked|US": 96,
 "cv-perception|NA": 3,
 "cv-perception|US": 3,
 "data-analyst|NA": 1,
@@ -4025,12 +4021,12 @@
 "eng-manager|US": 2,
 "frontend|NA": 1,
 "frontend|US": 1,
-"hardware|NA": 26,
-"hardware|US": 26,
-"ml-engineer|NA": 2,
-"ml-engineer|US": 2,
-"product|NA": 16,
-"product|US": 16,
+"hardware|NA": 27,
+"hardware|US": 27,
+"ml-engineer|NA": 1,
+"ml-engineer|US": 1,
+"product|NA": 17,
+"product|US": 17,
 "robotics|NA": 9,
 "robotics|US": 9,
 "security|NA": 1,
@@ -4043,13 +4039,13 @@
 },
 "greenhouse:lyft": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Lyft",
 "open": {
-"_all|NA": 138,
+"_all|NA": 139,
 "_tracked|CA": 41,
-"_tracked|NA": 74,
-"_tracked|US": 33,
+"_tracked|NA": 73,
+"_tracked|US": 32,
 "ai-safety|CA": 1,
 "ai-safety|NA": 1,
 "data-analyst|CA": 2,
@@ -4058,8 +4054,8 @@
 "data-engineer|CA": 5,
 "data-engineer|NA": 5,
 "data-scientist|CA": 3,
-"data-scientist|NA": 10,
-"data-scientist|US": 7,
+"data-scientist|NA": 9,
+"data-scientist|US": 6,
 "eng-manager|CA": 4,
 "eng-manager|NA": 4,
 "frontend|CA": 4,
@@ -4069,8 +4065,8 @@
 "ml-engineer|CA": 3,
 "ml-engineer|NA": 8,
 "ml-engineer|US": 5,
-"product|CA": 7,
-"product|NA": 17,
+"product|CA": 8,
+"product|NA": 18,
 "product|US": 10,
 "robotics|CA": 1,
 "robotics|NA": 3,
@@ -4078,17 +4074,17 @@
 "sre-devops|CA": 4,
 "sre-devops|NA": 5,
 "sre-devops|US": 1,
-"swe|CA": 6,
-"swe|NA": 11,
+"swe|CA": 5,
+"swe|NA": 10,
 "swe|US": 5
 }
 },
 "greenhouse:maymobility": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "May Mobility",
 "open": {
-"_all|NA": 30,
+"_all|NA": 31,
 "_tracked|NA": 23,
 "_tracked|US": 23,
 "ai-infra|NA": 1,
@@ -4111,7 +4107,7 @@
 },
 "greenhouse:mercury": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Mercury",
 "open": {
 "_all|NA": 64,
@@ -4149,13 +4145,13 @@
 },
 "greenhouse:mongodb": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "MongoDB",
 "open": {
-"_all|NA": 170,
-"_tracked|CA": 14,
+"_all|NA": 169,
+"_tracked|CA": 13,
 "_tracked|NA": 82,
-"_tracked|US": 68,
+"_tracked|US": 69,
 "eng-manager|CA": 2,
 "eng-manager|NA": 4,
 "eng-manager|US": 2,
@@ -4171,23 +4167,23 @@
 "security|NA": 2,
 "security|US": 1,
 "solutions|CA": 2,
-"solutions|NA": 14,
-"solutions|US": 12,
+"solutions|NA": 17,
+"solutions|US": 15,
 "sre-devops|NA": 10,
 "sre-devops|US": 10,
-"swe|CA": 4,
-"swe|NA": 27,
-"swe|US": 23
+"swe|CA": 3,
+"swe|NA": 24,
+"swe|US": 21
 }
 },
 "greenhouse:motional": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Motional",
 "open": {
-"_all|NA": 58,
-"_tracked|NA": 47,
-"_tracked|US": 47,
+"_all|NA": 56,
+"_tracked|NA": 45,
+"_tracked|US": 45,
 "ai-infra|NA": 1,
 "ai-infra|US": 1,
 "ai-safety|NA": 1,
@@ -4200,26 +4196,26 @@
 "data-scientist|US": 1,
 "hardware|NA": 1,
 "hardware|US": 1,
-"ml-engineer|NA": 3,
-"ml-engineer|US": 3,
+"ml-engineer|NA": 2,
+"ml-engineer|US": 2,
 "product|NA": 3,
 "product|US": 3,
 "robotics|NA": 10,
 "robotics|US": 10,
 "sre-devops|NA": 6,
 "sre-devops|US": 6,
-"swe|NA": 17,
-"swe|US": 17
+"swe|NA": 16,
+"swe|US": 16
 }
 },
 "greenhouse:neuralink": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Neuralink",
 "open": {
 "_all|NA": 77,
-"_tracked|NA": 41,
-"_tracked|US": 41,
+"_tracked|NA": 40,
+"_tracked|US": 40,
 "cv-perception|NA": 1,
 "cv-perception|US": 1,
 "frontend|NA": 2,
@@ -4234,13 +4230,13 @@
 "security|US": 2,
 "sre-devops|NA": 3,
 "sre-devops|US": 3,
-"swe|NA": 11,
-"swe|US": 11
+"swe|NA": 10,
+"swe|US": 10
 }
 },
 "greenhouse:nuro": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Nuro",
 "open": {
 "_all|NA": 91,
@@ -4270,13 +4266,13 @@
 },
 "greenhouse:okta": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Okta",
 "open": {
-"_all|NA": 190,
-"_tracked|CA": 50,
-"_tracked|NA": 105,
-"_tracked|US": 57,
+"_all|NA": 186,
+"_tracked|CA": 51,
+"_tracked|NA": 104,
+"_tracked|US": 55,
 "data-analyst|NA": 4,
 "data-analyst|US": 4,
 "data-engineer|NA": 1,
@@ -4289,8 +4285,8 @@
 "ml-engineer|NA": 3,
 "ml-engineer|US": 1,
 "product|CA": 5,
-"product|NA": 13,
-"product|US": 10,
+"product|NA": 12,
+"product|US": 9,
 "security|CA": 2,
 "security|NA": 2,
 "solutions|NA": 4,
@@ -4298,17 +4294,17 @@
 "sre-devops|CA": 3,
 "sre-devops|NA": 17,
 "sre-devops|US": 14,
-"swe|CA": 35,
+"swe|CA": 36,
 "swe|NA": 55,
-"swe|US": 20
+"swe|US": 19
 }
 },
 "greenhouse:pathrobotics": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Path Robotics",
 "open": {
-"_all|NA": 67,
+"_all|NA": 69,
 "_tracked|NA": 30,
 "_tracked|US": 30,
 "ai-infra|NA": 2,
@@ -4335,10 +4331,10 @@
 },
 "greenhouse:pinterest": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Pinterest",
 "open": {
-"_all|NA": 110,
+"_all|NA": 109,
 "_tracked|CA": 8,
 "_tracked|NA": 81,
 "_tracked|US": 81,
@@ -4364,14 +4360,12 @@
 "product|US": 16,
 "quant|NA": 1,
 "quant|US": 1,
-"research-scientist|NA": 1,
-"research-scientist|US": 1,
 "security|NA": 1,
 "security|US": 1,
 "solutions|NA": 1,
 "solutions|US": 1,
-"sre-devops|NA": 3,
-"sre-devops|US": 3,
+"sre-devops|NA": 4,
+"sre-devops|US": 4,
 "swe|CA": 2,
 "swe|NA": 13,
 "swe|US": 13
@@ -4379,10 +4373,10 @@
 },
 "greenhouse:point72": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Point72",
 "open": {
-"_all|NA": 102,
+"_all|NA": 103,
 "_tracked|CA": 2,
 "_tracked|NA": 65,
 "_tracked|US": 63,
@@ -4417,7 +4411,7 @@
 },
 "greenhouse:prolific": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Prolific",
 "open": {
 "_all|NA": 17,
@@ -4433,29 +4427,27 @@
 },
 "greenhouse:recursionpharmaceuticals": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Recursion",
 "open": {
-"_all|NA": 21,
-"_tracked|NA": 4,
-"_tracked|US": 4,
+"_all|NA": 20,
+"_tracked|NA": 3,
+"_tracked|US": 3,
 "research-scientist|NA": 2,
 "research-scientist|US": 2,
-"security|NA": 1,
-"security|US": 1,
 "swe|NA": 1,
 "swe|US": 1
 }
 },
 "greenhouse:reddit": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Reddit",
 "open": {
-"_all|NA": 145,
+"_all|NA": 149,
 "_tracked|CA": 5,
-"_tracked|NA": 101,
-"_tracked|US": 96,
+"_tracked|NA": 103,
+"_tracked|US": 98,
 "ai-infra|NA": 6,
 "ai-infra|US": 6,
 "ai-safety|NA": 1,
@@ -4472,12 +4464,12 @@
 "ml-engineer|CA": 1,
 "ml-engineer|NA": 18,
 "ml-engineer|US": 17,
-"product|NA": 12,
-"product|US": 12,
+"product|NA": 13,
+"product|US": 13,
 "security|NA": 2,
 "security|US": 2,
-"solutions|NA": 4,
-"solutions|US": 4,
+"solutions|NA": 5,
+"solutions|US": 5,
 "sre-devops|NA": 6,
 "sre-devops|US": 6,
 "swe|CA": 2,
@@ -4487,7 +4479,7 @@
 },
 "greenhouse:ritual": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Ritual",
 "open": {
 "_all|NA": 0
@@ -4495,13 +4487,13 @@
 },
 "greenhouse:robinhood": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Robinhood",
 "open": {
-"_all|NA": 173,
+"_all|NA": 176,
 "_tracked|CA": 12,
-"_tracked|NA": 82,
-"_tracked|US": 70,
+"_tracked|NA": 83,
+"_tracked|US": 71,
 "ai-infra|NA": 2,
 "ai-infra|US": 2,
 "ai-safety|NA": 2,
@@ -4511,8 +4503,8 @@
 "data-engineer|US": 1,
 "data-scientist|NA": 4,
 "data-scientist|US": 4,
-"eng-manager|NA": 1,
-"eng-manager|US": 1,
+"eng-manager|NA": 2,
+"eng-manager|US": 2,
 "frontend|CA": 2,
 "frontend|NA": 17,
 "frontend|US": 15,
@@ -4535,25 +4527,25 @@
 },
 "greenhouse:roblox": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Roblox",
 "open": {
-"_all|NA": 235,
+"_all|NA": 232,
 "_tracked|CA": 2,
-"_tracked|NA": 193,
-"_tracked|US": 191,
-"ai-infra|NA": 8,
-"ai-infra|US": 8,
+"_tracked|NA": 191,
+"_tracked|US": 189,
+"ai-infra|NA": 9,
+"ai-infra|US": 9,
 "ai-safety|NA": 1,
 "ai-safety|US": 1,
 "data-analyst|NA": 1,
 "data-analyst|US": 1,
 "data-engineer|NA": 3,
 "data-engineer|US": 3,
-"data-scientist|NA": 12,
-"data-scientist|US": 12,
-"eng-manager|NA": 13,
-"eng-manager|US": 13,
+"data-scientist|NA": 13,
+"data-scientist|US": 13,
+"eng-manager|NA": 12,
+"eng-manager|US": 12,
 "frontend|NA": 6,
 "frontend|US": 6,
 "hardware|NA": 1,
@@ -4562,8 +4554,8 @@
 "ml-engineer|US": 13,
 "ml-performance|NA": 3,
 "ml-performance|US": 3,
-"product|NA": 12,
-"product|US": 12,
+"product|NA": 10,
+"product|US": 10,
 "research-scientist|NA": 1,
 "research-scientist|US": 1,
 "security|NA": 14,
@@ -4571,16 +4563,16 @@
 "sre-devops|NA": 10,
 "sre-devops|US": 10,
 "swe|CA": 2,
-"swe|NA": 95,
-"swe|US": 93
+"swe|NA": 94,
+"swe|US": 92
 }
 },
 "greenhouse:sambanovasystems": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "SambaNova",
 "open": {
-"_all|NA": 84,
+"_all|NA": 82,
 "_tracked|NA": 56,
 "_tracked|US": 56,
 "ai-infra|NA": 4,
@@ -4605,12 +4597,12 @@
 },
 "greenhouse:samsara": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Samsara",
 "open": {
-"_all|NA": 258,
-"_tracked|CA": 16,
-"_tracked|NA": 79,
+"_all|NA": 255,
+"_tracked|CA": 15,
+"_tracked|NA": 78,
 "_tracked|US": 64,
 "data-engineer|CA": 2,
 "data-engineer|NA": 5,
@@ -4632,8 +4624,8 @@
 "product|US": 10,
 "security|NA": 5,
 "security|US": 5,
-"solutions|CA": 3,
-"solutions|NA": 26,
+"solutions|CA": 2,
+"solutions|NA": 25,
 "solutions|US": 24,
 "sre-devops|CA": 1,
 "sre-devops|NA": 2,
@@ -4645,7 +4637,7 @@
 },
 "greenhouse:scaleai": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Scale AI",
 "open": {
 "_all|NA": 127,
@@ -4686,12 +4678,12 @@
 },
 "greenhouse:snorkelai": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Snorkel AI",
 "open": {
-"_all|NA": 38,
-"_tracked|NA": 22,
-"_tracked|US": 22,
+"_all|NA": 40,
+"_tracked|NA": 23,
+"_tracked|US": 23,
 "ai-infra|NA": 2,
 "ai-infra|US": 2,
 "ai-safety|NA": 2,
@@ -4706,13 +4698,13 @@
 "research-scientist|US": 4,
 "solutions|NA": 3,
 "solutions|US": 3,
-"swe|NA": 5,
-"swe|US": 5
+"swe|NA": 6,
+"swe|US": 6
 }
 },
 "greenhouse:sourcegraph91": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Sourcegraph",
 "open": {
 "_all|NA": 1
@@ -4720,12 +4712,12 @@
 },
 "greenhouse:spacex": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "SpaceX",
 "open": {
-"_all|NA": 3425,
-"_tracked|NA": 1267,
-"_tracked|US": 1267,
+"_all|NA": 3455,
+"_tracked|NA": 1270,
+"_tracked|US": 1270,
 "ai-infra|NA": 60,
 "ai-infra|US": 60,
 "ai-safety|NA": 48,
@@ -4734,8 +4726,8 @@
 "ai-trainer|US": 1,
 "cv-perception|NA": 1,
 "cv-perception|US": 1,
-"data-analyst|NA": 13,
-"data-analyst|US": 13,
+"data-analyst|NA": 12,
+"data-analyst|US": 12,
 "data-engineer|NA": 20,
 "data-engineer|US": 20,
 "eng-manager|NA": 8,
@@ -4744,8 +4736,8 @@
 "frontend|US": 53,
 "hardware|NA": 307,
 "hardware|US": 307,
-"ml-engineer|NA": 23,
-"ml-engineer|US": 23,
+"ml-engineer|NA": 25,
+"ml-engineer|US": 25,
 "ml-performance|NA": 13,
 "ml-performance|US": 13,
 "product|NA": 5,
@@ -4754,19 +4746,19 @@
 "quant|US": 2,
 "robotics|NA": 30,
 "robotics|US": 30,
-"security|NA": 107,
-"security|US": 107,
+"security|NA": 105,
+"security|US": 105,
 "solutions|NA": 49,
 "solutions|US": 49,
-"sre-devops|NA": 224,
-"sre-devops|US": 224,
-"swe|NA": 303,
-"swe|US": 303
+"sre-devops|NA": 226,
+"sre-devops|US": 226,
+"swe|NA": 305,
+"swe|US": 305
 }
 },
 "greenhouse:stabilityai": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Stability AI",
 "open": {
 "_all|NA": 4,
@@ -4780,29 +4772,29 @@
 },
 "greenhouse:stackav": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Stack AV",
 "open": {
-"_all|NA": 15,
-"_tracked|NA": 11,
-"_tracked|US": 11,
+"_all|NA": 13,
+"_tracked|NA": 9,
+"_tracked|US": 9,
 "ai-infra|NA": 4,
 "ai-infra|US": 4,
 "cv-perception|NA": 1,
 "cv-perception|US": 1,
-"hardware|NA": 2,
-"hardware|US": 2,
+"hardware|NA": 1,
+"hardware|US": 1,
 "ml-engineer|NA": 1,
 "ml-engineer|US": 1,
-"robotics|NA": 2,
-"robotics|US": 2,
+"robotics|NA": 1,
+"robotics|US": 1,
 "swe|NA": 1,
 "swe|US": 1
 }
 },
 "greenhouse:stackblitz": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Bolt (StackBlitz)",
 "open": {
 "_all|NA": 0
@@ -4810,13 +4802,13 @@
 },
 "greenhouse:stripe": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Stripe",
 "open": {
-"_all|NA": 368,
+"_all|NA": 365,
 "_tracked|CA": 43,
-"_tracked|NA": 161,
-"_tracked|US": 133,
+"_tracked|NA": 157,
+"_tracked|US": 130,
 "ai-infra|CA": 1,
 "ai-infra|NA": 4,
 "ai-infra|US": 3,
@@ -4831,7 +4823,7 @@
 "data-scientist|US": 1,
 "eng-manager|CA": 4,
 "eng-manager|NA": 9,
-"eng-manager|US": 5,
+"eng-manager|US": 6,
 "frontend|CA": 1,
 "frontend|NA": 4,
 "frontend|US": 4,
@@ -4839,16 +4831,16 @@
 "ml-engineer|NA": 9,
 "ml-engineer|US": 7,
 "product|CA": 8,
-"product|NA": 53,
-"product|US": 51,
-"security|NA": 7,
-"security|US": 7,
+"product|NA": 51,
+"product|US": 49,
+"security|NA": 6,
+"security|US": 6,
 "solutions|CA": 7,
 "solutions|NA": 24,
 "solutions|US": 21,
 "sre-devops|CA": 5,
-"sre-devops|NA": 9,
-"sre-devops|US": 4,
+"sre-devops|NA": 8,
+"sre-devops|US": 3,
 "swe|CA": 9,
 "swe|NA": 31,
 "swe|US": 25
@@ -4856,10 +4848,10 @@
 },
 "greenhouse:tailscale": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Tailscale",
 "open": {
-"_all|NA": 81,
+"_all|NA": 82,
 "_tracked|CA": 16,
 "_tracked|NA": 33,
 "_tracked|US": 17,
@@ -4882,7 +4874,7 @@
 },
 "greenhouse:tenstorrent": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Tenstorrent",
 "open": {
 "_all|NA": 108,
@@ -4927,17 +4919,17 @@
 },
 "greenhouse:toast": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Toast",
 "open": {
-"_all|NA": 209,
+"_all|NA": 210,
 "_tracked|CA": 8,
-"_tracked|NA": 36,
-"_tracked|US": 28,
+"_tracked|NA": 37,
+"_tracked|US": 29,
 "ai-infra|NA": 1,
 "ai-infra|US": 1,
-"data-analyst|NA": 2,
-"data-analyst|US": 2,
+"data-analyst|NA": 1,
+"data-analyst|US": 1,
 "eng-manager|CA": 1,
 "eng-manager|NA": 4,
 "eng-manager|US": 3,
@@ -4953,13 +4945,13 @@
 "sre-devops|NA": 1,
 "sre-devops|US": 1,
 "swe|CA": 5,
-"swe|NA": 15,
-"swe|US": 10
+"swe|NA": 17,
+"swe|US": 12
 }
 },
 "greenhouse:togetherai": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Together AI",
 "open": {
 "_all|NA": 65,
@@ -4989,7 +4981,7 @@
 },
 "greenhouse:torcrobotics": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Torc Robotics",
 "open": {
 "_all|NA": 42,
@@ -5020,17 +5012,15 @@
 },
 "greenhouse:towerresearchcapital": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Tower Research Capital",
 "open": {
-"_all|NA": 41,
+"_all|NA": 40,
 "_tracked|CA": 4,
-"_tracked|NA": 32,
-"_tracked|US": 28,
+"_tracked|NA": 31,
+"_tracked|US": 27,
 "data-analyst|NA": 2,
 "data-analyst|US": 2,
-"data-engineer|NA": 1,
-"data-engineer|US": 1,
 "ml-engineer|CA": 1,
 "ml-engineer|NA": 2,
 "ml-engineer|US": 1,
@@ -5051,7 +5041,7 @@
 },
 "greenhouse:turing": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Turing",
 "open": {
 "_all|NA": 23,
@@ -5073,17 +5063,19 @@
 },
 "greenhouse:twilio": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Twilio",
 "open": {
 "_all|NA": 54,
 "_tracked|CA": 3,
-"_tracked|NA": 33,
-"_tracked|US": 30,
+"_tracked|NA": 36,
+"_tracked|US": 33,
 "ai-infra|NA": 1,
 "ai-infra|US": 1,
 "data-engineer|NA": 2,
 "data-engineer|US": 2,
+"eng-manager|NA": 2,
+"eng-manager|US": 2,
 "ml-engineer|CA": 2,
 "ml-engineer|NA": 5,
 "ml-engineer|US": 3,
@@ -5095,14 +5087,16 @@
 "security|US": 1,
 "solutions|NA": 3,
 "solutions|US": 3,
+"sre-devops|NA": 2,
+"sre-devops|US": 2,
 "swe|CA": 1,
-"swe|NA": 15,
-"swe|US": 14
+"swe|NA": 14,
+"swe|US": 13
 }
 },
 "greenhouse:vannevarlabs": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Vannevar Labs",
 "open": {
 "_all|NA": 18,
@@ -5118,10 +5112,10 @@
 },
 "greenhouse:vercel": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Vercel",
 "open": {
-"_all|NA": 66,
+"_all|NA": 65,
 "_tracked|NA": 35,
 "_tracked|US": 35,
 "eng-manager|NA": 3,
@@ -5142,16 +5136,16 @@
 },
 "greenhouse:virtu": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Virtu Financial",
 "open": {
-"_all|NA": 18,
-"_tracked|NA": 15,
-"_tracked|US": 15,
-"frontend|NA": 2,
-"frontend|US": 2,
-"hardware|NA": 2,
-"hardware|US": 2,
+"_all|NA": 15,
+"_tracked|NA": 12,
+"_tracked|US": 12,
+"frontend|NA": 1,
+"frontend|US": 1,
+"hardware|NA": 1,
+"hardware|US": 1,
 "ml-engineer|NA": 1,
 "ml-engineer|US": 1,
 "quant|NA": 5,
@@ -5159,25 +5153,23 @@
 "research-scientist|NA": 1,
 "research-scientist|US": 1,
 "sre-devops|NA": 3,
-"sre-devops|US": 3,
-"swe|NA": 1,
-"swe|US": 1
+"sre-devops|US": 3
 }
 },
 "greenhouse:waymo": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Waymo",
 "open": {
-"_all|NA": 273,
-"_tracked|NA": 187,
-"_tracked|US": 187,
+"_all|NA": 274,
+"_tracked|NA": 186,
+"_tracked|US": 186,
 "ai-infra|NA": 4,
 "ai-infra|US": 4,
 "ai-safety|NA": 3,
 "ai-safety|US": 3,
-"cv-perception|NA": 10,
-"cv-perception|US": 10,
+"cv-perception|NA": 9,
+"cv-perception|US": 9,
 "data-analyst|NA": 2,
 "data-analyst|US": 2,
 "data-engineer|NA": 2,
@@ -5190,29 +5182,29 @@
 "frontend|US": 3,
 "hardware|NA": 6,
 "hardware|US": 6,
-"ml-engineer|NA": 42,
-"ml-engineer|US": 42,
+"ml-engineer|NA": 41,
+"ml-engineer|US": 41,
 "ml-performance|NA": 4,
 "ml-performance|US": 4,
-"product|NA": 28,
-"product|US": 28,
-"research-scientist|NA": 8,
-"research-scientist|US": 8,
+"product|NA": 29,
+"product|US": 29,
+"research-scientist|NA": 9,
+"research-scientist|US": 9,
 "robotics|NA": 3,
 "robotics|US": 3,
 "security|NA": 2,
 "security|US": 2,
-"solutions|NA": 2,
-"solutions|US": 2,
+"solutions|NA": 3,
+"solutions|US": 3,
 "sre-devops|NA": 9,
 "sre-devops|US": 9,
-"swe|NA": 50,
-"swe|US": 50
+"swe|NA": 48,
+"swe|US": 48
 }
 },
 "greenhouse:wehrtyou": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Hudson River Trading",
 "open": {
 "_all|NA": 64,
@@ -5244,10 +5236,10 @@
 },
 "greenhouse:wizinc": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Wiz",
 "open": {
-"_all|NA": 20,
+"_all|NA": 19,
 "_tracked|NA": 7,
 "_tracked|US": 7,
 "product|NA": 1,
@@ -5302,7 +5294,7 @@
 },
 "greenhouse:xairatherapeutics": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Xaira Therapeutics",
 "open": {
 "_all|NA": 17,
@@ -5320,7 +5312,7 @@
 },
 "lever:brightmachines": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Bright Machines",
 "open": {
 "_all|NA": 5,
@@ -5332,7 +5324,7 @@
 },
 "lever:dexterity": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Dexterity",
 "open": {
 "_all|NA": 9,
@@ -5350,7 +5342,7 @@
 },
 "lever:field-ai": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Field AI",
 "open": {
 "_all|NA": 67,
@@ -5386,7 +5378,7 @@
 },
 "lever:neon": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Neon",
 "open": {
 "_all|NA": 0
@@ -5394,7 +5386,7 @@
 },
 "lever:palantir": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Palantir",
 "open": {
 "_all|NA": 244,
@@ -5424,7 +5416,7 @@
 },
 "lever:pointclickcare": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "PointClickCare",
 "open": {
 "_all|NA": 81,
@@ -5461,24 +5453,22 @@
 },
 "lever:shakudo": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Shakudo",
 "open": {
-"_all|NA": 7,
-"_tracked|CA": 2,
-"_tracked|NA": 3,
+"_all|NA": 6,
+"_tracked|CA": 1,
+"_tracked|NA": 2,
 "_tracked|US": 1,
 "solutions|CA": 1,
 "solutions|NA": 1,
-"sre-devops|CA": 1,
-"sre-devops|NA": 1,
 "swe|NA": 1,
 "swe|US": 1
 }
 },
 "lever:spotify": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Spotify",
 "open": {
 "_all|NA": 0
@@ -5486,13 +5476,13 @@
 },
 "lever:waabi": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Waabi",
 "open": {
-"_all|NA": 70,
-"_tracked|CA": 35,
-"_tracked|NA": 45,
-"_tracked|US": 44,
+"_all|NA": 69,
+"_tracked|CA": 34,
+"_tracked|NA": 44,
+"_tracked|US": 43,
 "ai-infra|CA": 2,
 "ai-infra|NA": 2,
 "ai-infra|US": 2,
@@ -5523,22 +5513,22 @@
 "sre-devops|CA": 2,
 "sre-devops|NA": 4,
 "sre-devops|US": 4,
-"swe|CA": 9,
-"swe|NA": 10,
-"swe|US": 9
+"swe|CA": 8,
+"swe|NA": 9,
+"swe|US": 8
 }
 },
 "lever:wattpad": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Wattpad",
 "open": {
-"_all|NA": 18
+"_all|NA": 17
 }
 },
 "lever:waveapps": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Wave",
 "open": {
 "_all|NA": 11,
@@ -5554,12 +5544,12 @@
 },
 "lever:zoox": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Zoox",
 "open": {
-"_all|NA": 249,
-"_tracked|NA": 171,
-"_tracked|US": 171,
+"_all|NA": 251,
+"_tracked|NA": 172,
+"_tracked|US": 172,
 "ai-infra|NA": 1,
 "ai-infra|US": 1,
 "ai-safety|NA": 3,
@@ -5580,18 +5570,18 @@
 "ml-engineer|US": 17,
 "ml-performance|NA": 4,
 "ml-performance|US": 4,
-"product|NA": 36,
-"product|US": 36,
+"product|NA": 35,
+"product|US": 35,
 "robotics|NA": 14,
 "robotics|US": 14,
 "security|NA": 2,
 "security|US": 2,
 "solutions|NA": 2,
 "solutions|US": 2,
-"sre-devops|NA": 13,
-"sre-devops|US": 13,
-"swe|NA": 38,
-"swe|US": 38
+"sre-devops|NA": 14,
+"sre-devops|US": 14,
+"swe|NA": 39,
+"swe|US": 39
 }
 },
 "workday:adobe|wd5|external_experienced": {
@@ -5694,15 +5684,15 @@
 },
 "workday:capitalone|wd12|Capital_One": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Capital One",
 "open": {
-"_all|NA": 291,
+"_all|NA": 287,
 "_tracked|CA": 24,
 "_tracked|NA": 992,
 "_tracked|US": 968,
-"ai-infra|NA": 39,
-"ai-infra|US": 39,
+"ai-infra|NA": 40,
+"ai-infra|US": 40,
 "ai-safety|NA": 1,
 "ai-safety|US": 1,
 "data-engineer|NA": 55,
@@ -5711,13 +5701,13 @@
 "eng-manager|NA": 6,
 "eng-manager|US": 3,
 "frontend|CA": 4,
-"frontend|NA": 26,
-"frontend|US": 22,
-"ml-engineer|CA": 2,
+"frontend|NA": 27,
+"frontend|US": 23,
+"ml-engineer|CA": 1,
 "ml-engineer|NA": 87,
-"ml-engineer|US": 85,
-"product|NA": 261,
-"product|US": 261,
+"ml-engineer|US": 86,
+"product|NA": 259,
+"product|US": 259,
 "research-scientist|CA": 1,
 "research-scientist|NA": 28,
 "research-scientist|US": 27,
@@ -5725,11 +5715,11 @@
 "security|US": 17,
 "solutions|NA": 1,
 "solutions|US": 1,
-"sre-devops|NA": 22,
-"sre-devops|US": 22,
-"swe|CA": 14,
-"swe|NA": 449,
-"swe|US": 435
+"sre-devops|NA": 24,
+"sre-devops|US": 24,
+"swe|CA": 15,
+"swe|NA": 447,
+"swe|US": 432
 }
 },
 "workday:cisco|wd5|Cisco_Careers": {
@@ -6138,32 +6128,30 @@
 },
 "workday:salesforce|wd12|External_Career_Site": {
 "first_day": "2026-11-04",
-"last_ok": "2026-12-10",
+"last_ok": "2026-12-11",
 "name": "Salesforce",
 "open": {
-"_all|NA": 167,
-"_tracked|NA": 129,
-"_tracked|US": 129,
-"ai-infra|NA": 1,
-"ai-infra|US": 1,
+"_all|NA": 169,
+"_tracked|NA": 127,
+"_tracked|US": 127,
 "ai-safety|NA": 2,
 "ai-safety|US": 2,
 "data-analyst|NA": 2,
 "data-analyst|US": 2,
-"data-engineer|NA": 5,
-"data-engineer|US": 5,
+"data-engineer|NA": 7,
+"data-engineer|US": 7,
 "data-scientist|NA": 2,
 "data-scientist|US": 2,
-"eng-manager|NA": 4,
-"eng-manager|US": 4,
+"eng-manager|NA": 5,
+"eng-manager|US": 5,
 "frontend|NA": 2,
 "frontend|US": 2,
-"ml-engineer|NA": 10,
-"ml-engineer|US": 10,
+"ml-engineer|NA": 9,
+"ml-engineer|US": 9,
 "ml-performance|NA": 2,
 "ml-performance|US": 2,
-"product|NA": 16,
-"product|US": 16,
+"product|NA": 14,
+"product|US": 14,
 "research-engineer|NA": 1,
 "research-engineer|US": 1,
 "research-scientist|NA": 1,
@@ -6172,8 +6160,8 @@
 "security|US": 11,
 "solutions|NA": 6,
 "solutions|US": 6,
-"sre-devops|NA": 11,
-"sre-devops|US": 11,
+"sre-devops|NA": 10,
+"sre-devops|US": 10,
 "swe|NA": 53,
 "swe|US": 53
 }

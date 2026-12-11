@@ -3,27 +3,27 @@
  "start": "2026-12-07",
  "end": "2026-12-12",
  "complete": false,
- "digests": 4,
+ "digests": 5,
  "papers": [
   {
-   "id": "2612.11222",
-   "title": "Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds",
-   "hf": 115,
-   "org": "NAVER AI Lab",
+   "id": "2612.11844",
+   "title": "Coding2Anything",
+   "hf": 190,
+   "org": "OpenDCAI",
    "featured": null
   },
   {
    "id": "2612.13820",
    "title": "PsyPhys-Bench: Can Vision-Language Models Perceive Psychological and Physiological States from Faces?",
-   "hf": 110,
+   "hf": 116,
    "org": "FacePhysAI",
    "featured": null
   },
   {
-   "id": "2612.11844",
-   "title": "Coding2Anything",
-   "hf": 86,
-   "org": "OpenDCAI",
+   "id": "2612.11222",
+   "title": "Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds",
+   "hf": 115,
+   "org": "NAVER AI Lab",
    "featured": null
   },
   {
@@ -41,33 +41,39 @@
    "featured": null
   },
   {
+   "id": "2612.14777",
+   "title": "Object Anchor:Scaling Instance-Centric Generative Video Rendering",
+   "hf": 79,
+   "org": "GenuX",
+   "featured": null
+  },
+  {
+   "id": "2612.17246",
+   "title": "Understanding and Harnessing Latent Knowledge in Large Foundation Models",
+   "hf": 78,
+   "org": "National University of Singapore",
+   "featured": null
+  },
+  {
    "id": "2612.09708",
    "title": "ZGCM-1.5-27B: A Fully Open Study of the Gains and Limits of Benchmaxxing in Post-Training",
    "hf": 77,
    "org": "ZGCAGI",
-   "featured": null
-  },
-  {
-   "id": "2612.11463",
-   "title": "CausalViT: A Native Causal Vision Encoder at Million-Token Scale",
-   "hf": 74,
-   "org": "KlingAI Research",
-   "featured": null
-  },
-  {
-   "id": "2612.11533",
-   "title": "LoopMax: Aggressive Speculative Decoding for Looped Transformers",
-   "hf": 68,
-   "org": "National University of Singapore",
    "featured": null
   }
  ],
  "stories": [
   {
    "title": "OpenAI and Anthropic found ‘weaknesses’ in internet cryptography",
-   "outlets": 13,
+   "outlets": 15,
    "date": "2026-12-05",
    "covered": "2026-12-07-n1"
+  },
+  {
+   "title": "Trump is flip-flopping on Jensen Huang — or is he?",
+   "outlets": 12,
+   "date": "2026-12-04",
+   "covered": "2026-12-11-n1"
   },
   {
    "title": "New York Times sues Musk's SpaceXSI for copyright infringement over AI training",
@@ -76,44 +82,38 @@
    "covered": "2026-12-08-n1"
   },
   {
-   "title": "Trump is flip-flopping on Jensen Huang — or is he?",
+   "title": "Meta launches Muse AI agent in EU",
+   "outlets": 9,
+   "date": "2026-12-07",
+   "covered": "2026-12-10-n1"
+  },
+  {
+   "title": "Chinese CEO accused of diverting AI chips to China on behalf of Megaspeed | Nvidia",
    "outlets": 5,
-   "date": "2026-12-04",
+   "date": "2026-12-08",
    "covered": null
   },
   {
-   "title": "Meta launches Muse AI agent in EU",
+   "title": "Meta Investigated Over Curbs on AI Rivals’ WhatsApp Access",
    "outlets": 5,
-   "date": "2026-12-07",
-   "covered": "2026-12-10-n1"
+   "date": "2026-12-09",
+   "covered": null
+  },
+  {
+   "title": "Microsoft Calls for Laws to Limit ‘Dangerous’ AI",
+   "outlets": 4,
+   "date": "2026-12-08",
+   "covered": null
   },
   {
    "title": "DOJ links Megaspeed to alleged Nvidia chip smuggling",
    "outlets": 4,
    "date": "2026-12-08",
    "covered": null
-  },
-  {
-   "title": "Chinese CEO accused of diverting AI chips to China on behalf of Megaspeed | Nvidia",
-   "outlets": 4,
-   "date": "2026-12-08",
-   "covered": null
-  },
-  {
-   "title": "Nvidia, Microsoft, and OpenAI team up to connect AI agents",
-   "outlets": 3,
-   "date": "2026-12-07",
-   "covered": null
-  },
-  {
-   "title": "Microsoft president says AI is 'slipping beyond our control,' calls for safety regulation",
-   "outlets": 3,
-   "date": "2026-12-08",
-   "covered": null
   }
  ],
  "featured": {
-  "news": 7,
-  "papers": 20
+  "news": 9,
+  "papers": 25
  }
 }

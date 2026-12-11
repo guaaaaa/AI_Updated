@@ -1,0 +1,381 @@
+{
+ "date": "2026-12-11",
+ "edition": "weekday",
+ "generated_at": "2026-12-11T12:16:36+00:00",
+ "summary": "Nvidia says it will keep ownership of the AI systems it ships to regional clouds, Google launches two Gemini transcription models, and papers test how long LLM findings survive, learn robot tasks in minutes, and let code steer diffusion.",
+ "news": [
+  {
+   "id": "2026-12-11-n1",
+   "story_key": "nvidia-end-to-end-compliance-ownership-model",
+   "title": "Nvidia will keep ownership of the AI systems it ships to regional cloud providers",
+   "category": "Policy & Legal",
+   "published": "2026-12-10T16:20:00-05:00",
+   "tldr": "Nvidia says it will supply complete systems and retain ownership of them for their useful life when selling to regional cloud providers, so that a provider cannot resell hardware it does not own.",
+   "why_selected": "A structural change in how the dominant AI chip supplier sells compute, driven by export-control enforcement, with direct consequences for who can rent frontier GPUs.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Advanced Nvidia accelerators cannot legally be exported to China, but enforcement has relied on a long chain of distributors, integrators and small cloud operators often called neoclouds. Jensen Huang resigned as chief executive last month after reports of affairs with two employees and with Alice Huang, a former executive of the Singaporean neocloud Megaspeed who is accused of being a Chinese spy; he later returned. Federal prosecutors have since tied Megaspeed to an alleged scheme to funnel Nvidia chips to China."
+    },
+    {
+     "heading": "What happened",
+     "body": "In prepared remarks for a closed-door briefing with the US House Intelligence Committee on 10 December, his third congressional appearance this month, Huang said Nvidia plans to adopt an \"end-to-end compliance business model\" for regional cloud providers. Nvidia will supply complete, integrated computer systems rather than individual parts and retain ownership of them for their entire useful life, which he said gives the company \"visibility into where every system is and who is using it.\" Cloud providers must disclose end users to Nvidia and obtain any required Commerce Department licences before granting access. The framework adds periodic physical inspections and Nvidia Fleet Intelligence, software meant to verify GPU identity and location. Nvidia's newest Vera Rubin chip will be offered to regional cloud providers only under this framework. \"A cloud provider cannot resell systems it does not own,\" the remarks say."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Leasing rather than selling converts Nvidia from a component vendor into a permanent landlord of much of the world's AI compute, with contractual visibility into every tenant. For researchers and startups renting capacity outside the United States, it means an extra licensing and disclosure layer between them and a GPU, and it concentrates in one company information that governments have struggled to collect. It also shifts capital structure: operators who cannot own the hardware have a thinner asset base to borrow against, at a moment when data-centre financing is already tightening."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Whether Commerce formally blesses the framework, how it is priced, and whether lawmakers accept it: Senator Mark Warner has said he wants Huang back to testify in January."
+    }
+   ],
+   "sources": [
+    {
+     "name": "The Verge",
+     "url": "https://www.theverge.com/tech/1054033/jensen-huang-nvidia-house-intelligence-hearing"
+    },
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/10/here-is-jensen-huangs-plan-to-stop-nvidia-chip-diversion/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-11-n2",
+   "story_key": "google-gemini-transcribe-1-models-launch",
+   "title": "Google releases two Gemini transcription models for live calls and eight-hour recordings",
+   "category": "Model Release",
+   "published": "2026-12-10T12:00:00-05:00",
+   "tldr": "Google launched Gemini Transcribe Live 1 for real-time streaming speech and Gemini Transcribe 1 for batch audio up to eight hours, both available through AI Studio and the Gemini API.",
+   "why_selected": "Speech recognition is the input layer for voice agents, and these are the first models in Google's renamed Gemini Audio line with measured error rates across dozens of languages.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Speech-to-text has become an infrastructure choice rather than a research frontier: voice agents, meeting tools and captioning pipelines all depend on a transcription layer, and the hard cases are compressed telephone audio, background noise, proper nouns and very long recordings. Google shipped Gemini 3.5 Transcribe in August and announced two Gemini 4 audio models last week; these launches are the first under a new Gemini Audio naming scheme."
+    },
+    {
+     "heading": "What happened",
+     "body": "On 10 December Google released two models. Gemini Transcribe Live 1 handles real-time streaming for voice agents and 8kHz telephony across 88 languages, with stronger recognition of short, noisy replies and alphanumeric strings such as account codes. Gemini Transcribe 1 handles batch audio up to eight hours long in a single request, with word-level timestamps, support for 93 languages, and separation of up to eight speakers on recordings under 15 minutes. Both accept up to 1,000 custom vocabulary terms. Google reports that on Artificial Analysis the streaming model reaches a 2.6% word error rate and the batch model 2.2% non-streaming, down from 2.6% for its predecessor, and that the batch model processes pre-recorded audio about 30% faster than Gemini 3.5 Transcribe. On the Voice Arena leaderboard Google says the streaming model ranks first for word error rate and entity accuracy and third for pre-recorded audio. Both are in AI Studio and the Gemini API, and will appear in the Gemini app, YouTube automatic captions, Chrome and Antigravity."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Turn-taking latency and entity accuracy, not average word error, are what break voice agents in production: a misheard account number or a speaker cut off mid-sentence ruins a call. Splitting the line into a streaming model tuned for noisy phone audio and a batch model for hours-long archives reflects that the two workloads have different failure modes. The benchmark gains are incremental, and the reported numbers are Google's own selection from third-party leaderboards."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Independent word error rates on accented and low-resource languages, and whether open-weight speech models close the gap at a fraction of the cost."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Google",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+    },
+    {
+     "name": "Google DeepMind",
+     "url": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/"
+    },
+    {
+     "name": "The Verge",
+     "url": "https://www.theverge.com/news/1053977/google-gemini-transcribe-live-1-ai-audio-model"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "2612.14811",
+   "title": "The Shelf Life of LLM Findings",
+   "authors": [
+    "Owen Queen",
+    "James Zou"
+   ],
+   "affiliations": [
+    "Stanford University"
+   ],
+   "announced": "2026-12-09T20:00:00-05:00",
+   "primary_tag": "Evaluation & Benchmarks",
+   "tags": [
+    "Evaluation & Benchmarks",
+    "LLMs",
+    "Reasoning"
+   ],
+   "tldr": "Re-testing 50 published findings about language models across 20 models finds 44% have expired and 34% weakened, with capability failures fading fastest and preference quirks persisting.",
+   "why_selected": "Turns the community's folk knowledge about model limitations into a dated, measured inventory, and shows which famous results no longer describe current systems.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Papers about language models are usually single snapshots: a failure mode is documented on the models of the moment, then cited for years as a general property of the technology. Policies and research agendas get built on claims like \"models cannot reverse learned relations\" without anyone checking whether newer models still behave that way."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Longitudinal work tracks benchmark scores or one deployed service over time, and reproduction studies ask whether a result can be recovered on the original system. Neither follows an individual published claim forward across model generations, so there is no way to date a finding."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Treat each claim as a measurement with a shelf life. The authors re-implement 50 published experiments, from fabricated citations to judge self-preference, and run each on a panel of 20 open and closed models released between July 2024 and September 2026. Every claim's own metric is rescaled so that 1 means the paper's effect size is fully reproduced and 0 means the effect is gone, which lets a fabrication rate, a between-condition gap and the entropy of a random draw sit on one axis. A claim is \"expired\" when at least half of the recent models retain a fifth or less of the original effect, and fitting retained effect against release date gives an expiration date."
+    },
+    {
+     "heading": "Results",
+     "body": "Of 50 findings, 22 (44%) expired, 17 (34%) weakened, eight persist and three strengthened. All nine reasoning findings expired or weakened. Expired claims took a median 14.7 months from publication. The 2023 finding that 55% of generated literature-review references were fabricated reproduced at 59% on GPT-3.5 Turbo but fell to roughly 1% on Claude Sonnet 5.5 and 0% on GPT-6.1 Sol. Judge self-preference strengthened to about 2.36 times its reference magnitude."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Capability failures with a checkable right answer appear to get trained away, while preferences and judgment quirks, which have no ground truth to optimise against, survive or grow. That is a useful prior for anyone deciding which published limitation to design around. The caveat is scope: 50 prompting-only claims and one model panel, not a general audit of what models can do."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.14811",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.14811"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 9,
+    "alphaxiv_hot_days": 2,
+    "notable_authors": [
+     "James Zou"
+    ]
+   }
+  },
+  {
+   "id": "2612.16126",
+   "title": "Live Imitation: Robot Learning in Minutes",
+   "authors": [
+    "Aneesh Muppidi",
+    "Lars Ankile",
+    "John Hua Yao",
+    "Ajay Sridhar",
+    "Brian Kim",
+    "Chelsea Finn"
+   ],
+   "affiliations": [
+    "Stanford University"
+   ],
+   "announced": "2026-12-10T20:00:00-05:00",
+   "primary_tag": "Robotics",
+   "tags": [
+    "Robotics",
+    "Reinforcement Learning"
+   ],
+   "tldr": "Training a manipulation policy from random weights while a human intervenes, and redeploying the newest weights at every policy query, reaches 88-100% success on seven bimanual tasks within 17-40 minutes of robot power-on.",
+   "why_selected": "A deliberately minimal method beats elaborate human-in-the-loop pipelines on real hardware, and reframes robot learning around wall-clock time rather than sample count.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Getting a robot to perform a new manipulation task reliably still takes hours or days from power-on. That cost is paid in robot time, GPU time and, above all, operator time, and it is what stops robots from picking up new tasks on demand."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "The field optimised sample efficiency instead: collect offline demonstrations, pretrain a policy, train a reward classifier, then alternate rounds of human intervention and retraining. Counting only online samples hides the hour spent on the offline stages, and interventions reach the policy late, diluted by old demonstrations in the replay buffer."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Shrink the delay between a human correction and the policy that acts on it to almost nothing. In live imitation, two processes run from power-on: the operator takes over whenever the robot errs, and a learner trains continuously on the intervention data collected so far, publishing fresh weights that the robot picks up at every action-chunk query, even mid-episode. There is no offline phase, no reward classifier and no critic in the imitation core; the policy starts from random weights, so early episodes are almost entirely human-driven and become mostly autonomous as it learns. Custom CUDA kernels train about three times faster than stock JAX while serving queries in a median 11.8 milliseconds, giving a median policy lag of 115 milliseconds. Where corrections are too delicate to give by hand, the same buffer seeds residual reinforcement learning from the operator's success labels."
+    },
+    {
+     "heading": "Results",
+     "body": "Across nine real bimanual tasks, including pouring wine, cracking an egg, striking a match and threading a needle, live imitation reaches 88-100% success on seven in 17-40 minutes and 63-69% on the two hardest within an hour. On three of four compared tasks it passes high success before baselines begin online learning, and at matched online time it beats the best of Online HG-DAgger, EXPO-FT and HIL-SERL by 12-25 percentage points. A policy from random weights overtook an offline-pretrained one by minute ten."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Much robot-learning machinery exists to squeeze value from scarce data; this suggests prompt use of human corrections substitutes for a lot of it. The results come from one bimanual platform with a skilled operator present throughout, so the operator's time is the remaining bottleneck."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.16126",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.16126"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 4,
+    "alphaxiv_hot_days": 1,
+    "notable_authors": [
+     "Chelsea Finn"
+    ]
+   }
+  },
+  {
+   "id": "2612.17346",
+   "title": "Code as Pixels: Language Model Programs for Better Image Diffusion",
+   "authors": [
+    "Hongyang Du",
+    "Yunfei Xie",
+    "Cheng Wan",
+    "Xiaoyan Cong",
+    "Shihang Gui",
+    "Shitian Zhao",
+    "Vitor Guizilini",
+    "Chen Wei",
+    "Junjie Ye",
+    "Yue Wang"
+   ],
+   "affiliations": [
+    "USC Physical Superintelligence Lab",
+    "Brown University",
+    "Rice University",
+    "Cornell University",
+    "Toyota Research Institute"
+   ],
+   "announced": "2026-12-10T20:00:00-05:00",
+   "primary_tag": "Generative Models",
+   "tags": [
+    "Generative Models",
+    "Agents",
+    "Multimodal"
+   ],
+   "tldr": "Pausing image generation midway so a coding agent edits the decoded pixels in Python, then denoising only the changed region, lifts frozen open-weight image models past proprietary systems on editing benchmarks.",
+   "why_selected": "A training-free way to give diffusion models the exact control over text, counts and layout that prompts cannot express, with large measured gains on reasoning-heavy edits.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Diffusion and flow-matching models render convincing light and texture but cannot be told precisely what to draw. A prompt cannot specify exact glyphs, object counts or coordinates, so outputs arrive with misspelled words, wrong counts and, across editing turns, drift in regions nobody asked to change."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Latent-space editing steers sampling by inversion, velocity differencing or attention surgery, but the latent space is entangled, so local edits leak and accumulate error over turns. Pure program synthesis, where a model writes SVG or Python that a renderer executes, gives exact structure but no photographic prior. Prompt-level agents only rewrite the text and resample the whole image."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Put the precise control in pixel space, where it is unambiguous. Code as Pixels pauses sampling at an intermediate step, decodes the one-step clean latent estimate into a viewable draft, and hands it to a vision-language coding agent that edits the raster in Python: typing text, moving objects, changing counts. Differencing the edited and original pixels yields a mask, and the frozen model re-encodes and denoises only inside it, so untouched pixels stay byte-identical. A single scalar interpolates the sampling velocity between SDEdit, which permits large structural change, and FlowEdit, which preserves fine detail, and the agent sets it per image alongside the noise level. Up to three rounds of visual self-critique let it revise the script or the hyperparameters, or stop early."
+    },
+    {
+     "heading": "Results",
+     "body": "On frozen Qwen-Image the seven-benchmark text-to-image average rises from 69.9 to 79.9, above Nano-Banana-Pro at 76.4. On RISEBench++, which tests physical and causal edits, open-weight models score under 14% while this reaches 42.0%, ahead of Nano-Banana-3 at 40.6%. On ten-turn LME-Bench, single-turn editors collapse to 0-7% final-turn success; this sustains 96% on frozen MiniMax-H3-Image."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "It suggests much of the open-versus-closed gap in image models is an interface problem, not a capacity one, and that pixel-space code plus local denoising composes with any future backbone. Costs are extra agent latency per image, and accuracy depends on the agent's visual grounding; only static 2D images are handled."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.17346",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.17346",
+    "code": "https://github.com/Hongyang-Du/code_as_pixels"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 6,
+    "alphaxiv_hot_days": 1,
+    "hf_upvotes": 25,
+    "org": "USC Physical Superintelligence (PSI) Lab"
+   }
+  },
+  {
+   "id": "2612.13014",
+   "title": "Auto-Evolved Kits for Nucleic Acid Design",
+   "authors": [
+    "Amit Kohli",
+    "Ishan Dave",
+    "Prabhnoor Sodhi",
+    "Lakshya A Agrawal",
+    "Sidharth Sankhe",
+    "Karim Elmaaroufi",
+    "Meng-meng Fu",
+    "Matei Zaharia"
+   ],
+   "affiliations": [
+    "University of California",
+    "Berkeley"
+   ],
+   "announced": "2026-12-08T20:00:00-05:00",
+   "primary_tag": "AI for Science & Health",
+   "tags": [
+    "AI for Science & Health",
+    "Agents"
+   ],
+   "tldr": "Letting an LLM evolve a library of task-specific code, then handing that library to an agent, solves the decade-old Eterna100-V1 RNA folding benchmark under constraints and rediscovers an approved ALS drug.",
+   "why_selected": "Shows that evolving reusable code, rather than the whole agent, is enough to beat specialised methods on three nucleic-acid design tasks including one with no computational verifier.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Designing a nucleic acid that folds into a target shape or binds a chosen molecule is a combinatorial search over four bases per position, made worse by the fact that checking a candidate often requires a wet lab. The validated examples that do exist are few and biased."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Hand-written Monte Carlo search and reinforcement learning fail on the hardest instances; one recent algorithm solved all 100 Eterna100-V1 puzzles but violated the sequence constraints that 70 of them carry. Deep models generalise poorly from small, skewed screening datasets, and ASO design tools shrink the chemistry space until brute force fits."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Separate the tool from the tool user. An auto-evolved kit is a library of Python code that a reflective optimiser (GEPA or HELIX) improves by reading execution traces: it proposes edits, scores the result against a judge, and keeps what works. Crucially the kit is evolved on its own, without the expensive agent in the loop, and only afterwards handed to an agent that can read, run, edit and recombine its parts for a specific instance. When the real task has no verifier, the kit is evolved on a related, scorable surrogate: for antisense oligonucleotides, programs that predict potency and toxicity from screening data, which then inform the search they were never trained to do."
+    },
+    {
+     "heading": "Results",
+     "body": "A kit evolved on just four Eterna puzzles solves all 100 Eterna100-V1 puzzles with constraints satisfied, the first computational method to do so; on the harder Eterna Hard group 1 the kitted agent solves 87 on the first attempt and 96 after two retries, versus 80 and 91 for the agent alone. Its potency program reaches 0.5514 median per-screen Spearman correlation against 0.4438 for the fine-tuned OligoAI, and the kitted agent retrospectively rediscovers tofersen, an approved antisense drug for ALS."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Evolved code is cheaper than an evolved agent and legible enough to inspect, and the surrogate trick extends the recipe to problems with no judge. All results remain computational: tofersen is a retrospective hit, and no new design here has been tested in a lab."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.13014",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.13014",
+    "code": "https://github.com/apsk14/autokit"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 33,
+    "alphaxiv_hot_days": 3,
+    "notable_authors": [
+     "Matei Zaharia"
+    ]
+   }
+  },
+  {
+   "id": "2612.15445",
+   "title": "Training LLMs to Guide Research by Studying AI Research Papers",
+   "authors": [
+    "Yuxiao Qu",
+    "David Acuna",
+    "Jan Kautz",
+    "Ruslan Salakhutdinov",
+    "Aviral Kumar"
+   ],
+   "affiliations": [
+    "Carnegie Mellon University",
+    "NVIDIA"
+   ],
+   "announced": "2026-12-09T20:00:00-05:00",
+   "primary_tag": "Post-training",
+   "tags": [
+    "Post-training",
+    "Reinforcement Learning",
+    "Agents"
+   ],
+   "tldr": "Decomposing published papers into individual research decisions with rubric rewards trains a 27B model to give better research guidance, improving outcomes when its proposals are actually implemented.",
+   "why_selected": "Addresses the central obstacle to training models for research, the cost of feedback, by mining supervision from papers instead of running experiments.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Training a model to make progress on open-ended research is hard because the feedback arrives late and cannot be attributed. A week of experiments yields one noisy signal, and a failed run does not mean the idea was bad. Hand-written rewards for intermediate steps risk prescribing what good research looks like and narrowing exploration."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Agentic research systems chain retrieval, idea generation and execution, and are scored on proposal quality or paper replication. Related work trains on paper text, predicts a paper's insight from its ancestors, or splits discovery into retrieval and hypothesis composition. Continued pretraining on full papers barely helps, because papers show finished research rather than the decisions behind it."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Read a completed paper as a record of the decisions a researcher made, and cut it into exam questions. Each paper is parsed into a graph of sections with dependencies; some nodes supply the context a researcher would have had at one moment, later nodes supply the evidence for grading. The model is asked what to try next, and criterion-level rubrics generated from the later sections score the answer, with reward equal to the fraction of criteria met. Rubrics are refined using several models' responses to drop vague or trivial criteria. No experiment is run, so supervision is cheap, and spreading tasks across thousands of papers keeps the reward from endorsing one research style."
+    },
+    {
+     "heading": "Results",
+     "body": "A 27B model trained with supervised fine-tuning then rubric reinforcement learning on tasks from about 10,000 ICML, ICLR, NeurIPS and arXiv papers scores 50.97 average rubric score on held-out ICLR 2026 oral papers against 41.02 for the Qwen3.6-27B base, near GPT-5.5 at 52.65 and Claude Opus 4.8 at 52.71. Implementing its proposals lifts mean held-out GRPO accuracy from 38.23% to 45.80%. Extending an unseen ICML 2026 oral paper, it scores 0.8396 overall against the reproduced 0.8137 baseline."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Paper-derived rubrics are a surrogate, not credit assignment over real experiments, and the authors are explicit that results do not exceed human references. Still, it is a plausible cheap pre-stage before expensive execution-grounded training, and a reminder that the literature itself is an under-used reward source."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.15445",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.15445"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 2,
+    "alphaxiv_hot_days": 2,
+    "notable_authors": [
+     "Jan Kautz",
+     "Ruslan Salakhutdinov",
+     "Aviral Kumar"
+    ]
+   }
+  }
+ ]
+}
