@@ -1,5 +1,55 @@
 [
  {
+  "id": "2026-12-11-n1",
+  "date": "2026-12-11",
+  "type": "news",
+  "title": "Flaws in six countries' border systems exposed the passport data of millions of travellers, including world leaders",
+  "tldr": "A researcher showed that visa and immigration systems in Ethiopia, Fiji, Ghana, Nigeria, Sri Lanka and Zambia had basic access-control flaws that exposed millions of travellers' records; all have since been secured.",
+  "category": "Cybersecurity",
+  "byline": "WIRED, Dark Reading"
+ },
+ {
+  "id": "2026-12-11-n2",
+  "date": "2026-12-11",
+  "type": "news",
+  "title": "Microsoft issues an emergency fix for a second exploited IIS flaw as attacks on this week's \"NemesIIS\" bug hit thousands of servers",
+  "tldr": "Two days after patching a critical web-server flaw that dozens of groups are now exploiting, Microsoft released an out-of-schedule update for a second IIS flaw that was already under attack.",
+  "category": "Cybersecurity",
+  "byline": "BleepingComputer, Ars Technica"
+ },
+ {
+  "id": "2026-12-11-n3",
+  "date": "2026-12-11",
+  "type": "news",
+  "title": "IEEE approves the 1.6-terabit Ethernet standard, doubling the speed of each lane to 200 gigabits per second",
+  "tldr": "The IEEE's standards board approved 802.3dj on December 9, making 1.6 terabits per second an official Ethernet speed; analysts expect large-scale adoption to take one to three years.",
+  "category": "Telecom & Internet",
+  "byline": "Converge Digest, The Register"
+ },
+ {
+  "id": "2026-12-11-n4",
+  "date": "2026-12-11",
+  "type": "news",
+  "title": "Dragos identifies TurnTag, malware that rewrote controller settings at US industrial sites days after an attack locked out more than 100 water utilities",
+  "tldr": "The security firm Dragos says a low-skill group it calls STRUVITE ran two waves of attacks in July on internet-exposed Rockwell controllers, needing neither a software flaw nor a password.",
+  "category": "Cybersecurity",
+  "byline": "Dragos, BleepingComputer"
+ },
+ {
+  "id": "2612.16813",
+  "date": "2026-12-11",
+  "type": "paper",
+  "title": "FuxiElastic: Elastic Resource Management for Large-Scale Multi-Tenant Serverless Computing in Alibaba Cloud",
+  "tldr": "Alibaba Cloud describes the resource manager behind its MaxCompute analytics service, which adjusts tenants' quotas automatically and adds machines in about one minute, 48 times faster than a conventional process.",
+  "primary_tag": "Distributed systems & cloud",
+  "tags": [
+   "Distributed systems & cloud"
+  ],
+  "byline": "Yuhao Lin, Xianyang Zhao, Jiawei Shen et al.",
+  "hf": null,
+  "venue": "arXiv"
+ },
+ {
   "id": "2026-12-10-n1",
   "date": "2026-12-10",
   "type": "news",

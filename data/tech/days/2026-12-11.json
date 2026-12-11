@@ -1,0 +1,218 @@
+{
+ "date": "2026-12-11",
+ "edition": "weekday",
+ "generated_at": "2026-12-11T11:47:10+00:00",
+ "summary": "Border systems in six countries exposed travellers' passport data, Microsoft rushes out a second IIS fix amid mass exploitation, 1.6-terabit Ethernet becomes a standard, and Dragos names the malware behind July's attacks on US industrial controllers.",
+ "news": [
+  {
+   "id": "2026-12-11-n1",
+   "story_key": "zveare-border-systems-passport-data-six-countries",
+   "title": "Flaws in six countries' border systems exposed the passport data of millions of travellers, including world leaders",
+   "category": "Cybersecurity",
+   "published": "2026-12-10T03:00:00-05:00",
+   "tldr": "A researcher showed that visa and immigration systems in Ethiopia, Fiji, Ghana, Nigeria, Sri Lanka and Zambia had basic access-control flaws that exposed millions of travellers' records; all have since been secured.",
+   "why_selected": "A security failure in government systems that affects millions of travellers worldwide, with evidence that outsiders reached two of the systems first.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Many countries now handle visas and entry permits through online portals, which hold applicants' passport scans, photos and personal details. Eaton Zveare, an independent security researcher, told Dark Reading that he started looking at these systems about a year ago, after a web search for \"admin panel\" led him to a private back-end portal belonging to Nigeria."
+    },
+    {
+     "heading": "What happened",
+     "body": "On December 10, at the Black Hat Europe conference in London, Zveare presented flaws in the passport, visa and immigration systems of six countries: Ethiopia, Fiji, Ghana, Nigeria, Sri Lanka and Zambia. WIRED reports that the problems came down to basic oversights, such as missing authentication checks, in systems reachable from the open internet.\n\nIn Nigeria, an attacker could have taken full control of several border platforms and reached more than 800,000 international passports and data on more than 700,000 visas and e-visas. In Ethiopia, roughly 1.3 million e-visas issued since October 2022 were reachable, and an attacker could have approved or denied visas. According to Zveare, the records include state leaders, officials and royals from the United States, the United Kingdom, Germany, France and other countries, and business executives. OpenAI confirmed that its chief executive, Sam Altman, was affected and has replaced his passport. The systems in every country have been secured."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The exposure reaches anyone who applied to travel to these countries, not only their citizens, so it affects millions of people around the world. The flaws were ordinary web and API bugs. Zveare told WIRED there was \"no way\" foreign intelligence services had not found them too. In two cases he saw signs that others had been there first: records in Nigeria's system indicating that visas had been downloaded, and defacements left inside a Sri Lankan system. Dark Reading reports that many of the systems were built by outside contractors with varying levels of expertise."
+    },
+    {
+     "heading": "What to watch",
+     "body": "None of the six countries has said whether the people whose data was exposed will be notified. The US State Department did not answer WIRED's question about whether affected Americans will be told."
+    }
+   ],
+   "sources": [
+    {
+     "name": "WIRED",
+     "url": "https://www.wired.com/story/passport-data-for-world-leaders-and-top-executives-exposed-by-flaws-in-6-countries-border-systems/"
+    },
+    {
+     "name": "Dark Reading",
+     "url": "https://darkreading.com/vulnerabilities-threats/god-mode-flaws-wreak-border-control-havoc"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-11-n2",
+   "story_key": "microsoft-iis-emergency-patch-nemesiis-mass-exploitation",
+   "title": "Microsoft issues an emergency fix for a second exploited IIS flaw as attacks on this week's \"NemesIIS\" bug hit thousands of servers",
+   "category": "Cybersecurity",
+   "published": "2026-12-10T15:18:00-05:00",
+   "tldr": "Two days after patching a critical web-server flaw that dozens of groups are now exploiting, Microsoft released an out-of-schedule update for a second IIS flaw that was already under attack.",
+   "why_selected": "A widely exploited flaw in Microsoft's web server software, followed by a rare emergency update; patching alone does not remove intruders who already got in.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Internet Information Services (IIS) is Microsoft's web server software, used to host websites and web applications on Windows and Windows Server. ASP.NET is a framework developers use to build such applications. On Tuesday, December 8, Microsoft's monthly updates fixed a critical flaw in this software, tracked as CVE-2026-142748 and nicknamed NemesIIS, which carries a severity rating of 9.8 out of 10."
+    },
+    {
+     "heading": "What happened",
+     "body": "On Thursday, Microsoft released emergency updates outside its monthly schedule for a second IIS flaw, CVE-2026-105519, which attackers were already exploiting. It has a severity score of 8.1, and Microsoft rates it critical. The company told BleepingComputer that it found the flaw while investigating NemesIIS. An attacker needs no login, but the targeted application must use a particular ASP.NET sign-in method together with configuration-based access restrictions. Depending on the setup, the result can range from bypassing access restrictions to running code on the server. The update is cumulative: it also contains Tuesday's NemesIIS fix.\n\nMeanwhile, Ars Technica reports that NemesIIS is under mass exploitation by dozens of distinct groups. Attacks began within hours of the patch release, and a broader wave followed about eight hours later, after working attack code became public. By Thursday morning the security firm Huntress had counted more than 3,000 affected servers in 2,724 customer organizations."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Researchers have seen the attackers steal cloud credentials and use them to move into victims' cloud environments, sometimes within 15 minutes, and install cryptocurrency miners and several ransomware families. They also take machine keys, secret values held by ASP.NET applications, and leave hidden access points on disk. Both let an intruder return after the update is installed. That is why Will Dormann, an analyst at the security firm Tharros, told Ars that a system not patched on Tuesday \"should probably be considered already compromised.\""
+    },
+    {
+     "heading": "What to watch",
+     "body": "Microsoft advises starting with internet-facing servers, checking for stolen machine keys and investigating affected systems rather than only rotating keys. It has not said who is behind the attacks on the second flaw."
+    }
+   ],
+   "sources": [
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks/"
+    },
+    {
+     "name": "Ars Technica",
+     "url": "https://arstechnica.com/security/2026/12/critical-windows-vulnerability-is-under-mass-exploitation-by-dozens-of-adversaries/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-11-n3",
+   "story_key": "ieee-802-3dj-1-6-terabit-ethernet-approved",
+   "title": "IEEE approves the 1.6-terabit Ethernet standard, doubling the speed of each lane to 200 gigabits per second",
+   "category": "Telecom & Internet",
+   "published": "2026-12-10T14:53:00-05:00",
+   "tldr": "The IEEE's standards board approved 802.3dj on December 9, making 1.6 terabits per second an official Ethernet speed; analysts expect large-scale adoption to take one to three years.",
+   "why_selected": "A new top speed for the main data-center networking standard, with consequences for how AI data centers are built and cooled.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Ethernet is the standard that links servers and switches in data centers. Fast Ethernet ports split traffic across several parallel lanes. The previous top speed, 800 gigabits per second, uses eight lanes of 100 gigabits each. The IEEE, the engineering body that writes the standard, split the work on faster lanes into its own project, called 802.3dj, in November 2022."
+    },
+    {
+     "heading": "What happened",
+     "body": "The IEEE Standards Association's board approved the 802.3dj standard on December 9 at its meetings in Dublin, Converge Digest reports, citing a message from the task force's chair, John D'Ambrosia. The standard defines signalling at 200 gigabits per second per lane and, with eight such lanes, Ethernet at 1.6 terabits per second. Copper cables are specified for reaches of at least 1 meter. The 1.6-terabit optical links use 16 fibers and reach 500 meters or 2 kilometers. A ballot in October passed with 97% approval.\n\nEquipment came first. Cisco told The Register that it has already shipped a chip ready for 1.6 terabits in some switches and routers; Broadcom and Nvidia have built chips for it, and Dell has shipped switches."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Each switch port can now carry twice the traffic, which suits the networks that connect processors for AI training. Cisco's Carl Solder said approval validates interconnectivity across vendors. The physics gets harder, though. Tom Hollingsworth of the analyst firm Futurum Group wrote that at 200 gigabits per lane copper cables reach less far, optical links have less margin, and the connections between switch chips and optical modules become a main source of heat. His conclusion is that switches must sit closer to the processors, sometimes in the same rack. Gartner says reaching these speeds will typically involve optical components integrated onto the board and liquid cooling."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Gartner expects large-scale adoption to take one to three years, even in AI data centers and supercomputers. The IEEE approved a project on 400-gigabit lanes in September, and a call for interest in 3.2-terabit Ethernet is planned for January 2027."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Converge Digest",
+     "url": "https://convergedigest.com/ieee-approves-802-3dj-2026-standard-for-200g-per-lane-signaling-and-1-6-terabit-ethernet/"
+    },
+    {
+     "name": "The Register",
+     "url": "https://www.theregister.com/networks/2026/12/11/newly-approved-p8023dj-standard-spins-ethernet-to-16-terabits-per-second/5316002"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-11-n4",
+   "story_key": "dragos-turntag-struvite-water-utilities-malware",
+   "title": "Dragos identifies TurnTag, malware that rewrote controller settings at US industrial sites days after an attack locked out more than 100 water utilities",
+   "category": "Cybersecurity",
+   "published": "2026-12-09T12:00:00-05:00",
+   "tldr": "The security firm Dragos says a low-skill group it calls STRUVITE ran two waves of attacks in July on internet-exposed Rockwell controllers, needing neither a software flaw nor a password.",
+   "why_selected": "Only the tenth known malware built for industrial control systems, tied to attacks that disrupted more than 100 US water utilities, and a sign that such attacks no longer need skill.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Programmable logic controllers (PLCs) are small industrial computers that run pumps, valves and alarms. In late July 2026, water and wastewater utilities across the United States reported that Rockwell Automation controllers reachable from the internet had been compromised. Public reporting identified affected systems in at least 12 states, and the US cybersecurity agency CISA and the FBI issued alerts."
+    },
+    {
+     "heading": "What happened",
+     "body": "On December 9, the industrial security firm Dragos published its account of the campaign and named the group behind it STRUVITE. In a first wave on July 26 and 27, attackers locked operators out of nearly 2,000 MicroLogix controllers at more than a hundred US water utilities. Victims reported switching to manual operation, issuing boil-water advisories and shutting down plants.\n\nA second wave, from July 28 to 31, used a new tool that Dragos calls TurnTag against about 300 CompactLogix controllers at water, wastewater, oil and gas, and manufacturing sites.TurnTag talks to the controllers through their normal industrial protocols, overwriting stored values known as tags. About 97% of the targeted controllers showed altered values. According to BleepingComputer, the changes Dragos observed included starting pumps and valves, disabling alarms and moving operating limits outside safe ranges."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Dragos counts TurnTag as the tenth known malware built for industrial control systems, and describes it as low in sophistication. It needs no software flaw and no credentials; it worked because the controllers answered anyone on the internet. The group showed no evident understanding of the processes it was changing. The second wave was also harder to notice. Locked-out operators knew at once that something was wrong, but a controller with altered values keeps running until the change shows up in the physical process. An owner without a record of known-good values has no easy way to tell what was changed."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Dragos has not attributed STRUVITE to any state and has not confirmed public suggestions of a link to the CyberAv3ngers hacktivist persona. Its first advice to owners is to find out which of their controllers can be reached from the internet."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Dragos",
+     "url": "https://www.dragos.com/blog/turntag-ics-malware-struvite"
+    },
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/new-turntag-ics-malware-changed-settings-in-attacks-on-water-utilities/"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "2612.16813",
+   "title": "FuxiElastic: Elastic Resource Management for Large-Scale Multi-Tenant Serverless Computing in Alibaba Cloud",
+   "authors": [
+    "Yuhao Lin",
+    "Xianyang Zhao",
+    "Jiawei Shen",
+    "Zhi Li",
+    "Mingyan Shao",
+    "Xiduo Tian",
+    "Junqing Xiao",
+    "Pengyang Hou",
+    "Chao Li",
+    "Zhiguo Zhang",
+    "Junhua Wang",
+    "Xiaokai Zhou",
+    "James Cheng",
+    "Chuang Hu",
+    "Jiawei Jiang",
+    "Xiao Yan"
+   ],
+   "affiliations": [],
+   "announced": "2026-12-10T20:00:00-05:00",
+   "primary_tag": "Distributed systems & cloud",
+   "tags": [
+    "Distributed systems & cloud"
+   ],
+   "tldr": "Alibaba Cloud describes the resource manager behind its MaxCompute analytics service, which adjusts tenants' quotas automatically and adds machines in about one minute, 48 times faster than a conventional process.",
+   "why_selected": "A production systems paper from one of the largest cloud platforms, with measured gains and candid lessons from operating it.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "In serverless computing the cloud provider, not the customer, decides how many machines run a job. Alibaba Cloud's MaxCompute analytics service runs tens of millions of jobs a day on more than 150,000 compute nodes shared by tens of thousands of customers, called tenants. Demand shifts constantly, adding machines is slow, and failures break promised service levels."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Providers usually give each tenant a fixed quota, which wastes capacity when demand is low and blocks work when it is high. Conventional cluster automation prepares new machines through cautious step-by-step procedures that take about an hour. After failures, providers typically compensate with fee discounts, not resources."
+    },
+    {
+     "heading": "Key idea",
+     "body": "FuxiElastic combines three mechanisms. First, it shares capacity among tenants by \"water-filling\": each tenant is a bucket between its guaranteed minimum and its maximum quota, and spare capacity is poured in evenly until buckets fill. Tenants are kept in a red-black tree, a sorted structure, so the right water level is found by binary search without scanning every tenant. Maximum quotas are adjusted as demand changes.\n\nSecond, it scales in two stages: hourly pre-scaling from the past five days of usage, and minute-level reactive scaling. New machines start from pre-built disk images, only essential checks run before a machine joins the cluster, and a minimum-lifetime rule stops fresh machines from being released too soon. Third, it defines a service level based on whether a tenant's quota is actually met and gives affected tenants extra resources during failures."
+    },
+    {
+     "heading": "Results",
+     "body": "On a 114-node test cluster, quota allocation was 8.18 and 15.43 times faster than two existing methods at large scale. Machine scaling took about one minute, 48 times faster than the conventional process. In a constrained scenario, real-time scaling raised the share of reserved-capacity requests met from 25% to 95%. The minimum-lifetime rule raised the success rate of acquiring machines from 93.95% to 99.9%."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The paper documents how a very large cloud keeps shared capacity busy and fair, and reports that a simple rule worked better than workload prediction for releasing machines. The main caveat is that the experiments ran on a test cluster far smaller than production."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.16813"
+   },
+   "signals": {
+    "venue": "arXiv",
+    "tier": "preprint",
+    "press": 1
+   }
+  }
+ ]
+}

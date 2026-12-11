@@ -1,7 +1,14 @@
 {
- "updated": "2026-12-10T14:08:43+00:00",
+ "updated": "2026-12-11T11:47:16+00:00",
  "domain": "tech",
  "days": [
+  {
+   "date": "2026-12-11",
+   "edition": "weekday",
+   "news": 4,
+   "papers": 1,
+   "backfill": false
+  },
   {
    "date": "2026-12-10",
    "edition": "weekday",
@@ -230,7 +237,7 @@
  "item_months": [
   {
    "month": "2026-12",
-   "n": 40
+   "n": 45
   },
   {
    "month": "2026-11",
@@ -257,6 +264,7 @@
   ]
  },
  "tag_counts": {
+  "Distributed systems & cloud": 1,
   "Quantum computing": 7,
   "Computer architecture & chips": 3,
   "Networking": 2,
@@ -277,13 +285,13 @@
   "Tech Business"
  ],
  "category_counts": {
-  "Cybersecurity": 64,
+  "Cybersecurity": 67,
+  "Telecom & Internet": 7,
   "Software & Platforms": 7,
   "Tech Policy & Antitrust": 14,
   "Space Industry": 9,
   "Chips & Hardware": 12,
   "Quantum Computing": 2,
-  "Telecom & Internet": 6,
   "Consumer Tech & Devices": 1,
   "Tech Business": 2
  },

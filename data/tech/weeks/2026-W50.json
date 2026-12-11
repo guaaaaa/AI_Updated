@@ -3,14 +3,32 @@
  "start": "2026-12-07",
  "end": "2026-12-12",
  "complete": false,
- "digests": 4,
+ "digests": 5,
  "papers": [],
  "stories": [
   {
+   "title": "iOS 27.3: New features, release date, more",
+   "outlets": 9,
+   "date": "2026-12-04",
+   "covered": null
+  },
+  {
    "title": "Watch LG Suspends Global Battery Output After Cyberattack",
-   "outlets": 6,
+   "outlets": 7,
    "date": "2026-12-07",
    "covered": "2026-12-07-n2"
+  },
+  {
+   "title": "Ambulance service confirms cyber-incident data breach",
+   "outlets": 6,
+   "date": "2026-12-07",
+   "covered": "2026-12-11-n1"
+  },
+  {
+   "title": "Jensen Huang’s Testimony Was an Embarrassment",
+   "outlets": 5,
+   "date": "2026-12-04",
+   "covered": null
   },
   {
    "title": "Apple could build an App Store for AI agents",
@@ -25,39 +43,21 @@
    "covered": null
   },
   {
-   "title": "iOS 27.3: New features, release date, more",
-   "outlets": 4,
-   "date": "2026-12-04",
-   "covered": null
-  },
-  {
    "title": "TSMC adds $100 billion to Arizona chipmaking buildout ahead of Trump speech",
    "outlets": 4,
    "date": "2026-12-04",
    "covered": null
   },
   {
-   "title": "Here are the first photos from NASA’s new Roman Space Telescope",
+   "title": "Microsoft warns of Exchange Server zero-day exploited in attacks",
    "outlets": 4,
    "date": "2026-12-07",
-   "covered": null
-  },
-  {
-   "title": "Jensen Huang’s Testimony Was an Embarrassment",
-   "outlets": 3,
-   "date": "2026-12-04",
-   "covered": null
-  },
-  {
-   "title": "NRG Energy discloses data breach affecting customers",
-   "outlets": 3,
-   "date": "2026-12-04",
-   "covered": null
+   "covered": "2026-12-11-n2"
   }
  ],
  "featured": {
-  "news": 15,
-  "papers": 2
+  "news": 19,
+  "papers": 3
  },
  "items": [
   {
@@ -161,6 +161,36 @@
    "date": "2026-12-10",
    "type": "news",
    "title": "NASA ends the Mars Odyssey mission after the 25-year-old orbiter runs out of fuel"
+  },
+  {
+   "id": "2026-12-11-n1",
+   "date": "2026-12-11",
+   "type": "news",
+   "title": "Flaws in six countries' border systems exposed the passport data of millions of travellers, including world leaders"
+  },
+  {
+   "id": "2026-12-11-n2",
+   "date": "2026-12-11",
+   "type": "news",
+   "title": "Microsoft issues an emergency fix for a second exploited IIS flaw as attacks on this week's \"NemesIIS\" bug hit thousands of servers"
+  },
+  {
+   "id": "2026-12-11-n3",
+   "date": "2026-12-11",
+   "type": "news",
+   "title": "IEEE approves the 1.6-terabit Ethernet standard, doubling the speed of each lane to 200 gigabits per second"
+  },
+  {
+   "id": "2026-12-11-n4",
+   "date": "2026-12-11",
+   "type": "news",
+   "title": "Dragos identifies TurnTag, malware that rewrote controller settings at US industrial sites days after an attack locked out more than 100 water utilities"
+  },
+  {
+   "id": "2612.16813",
+   "date": "2026-12-11",
+   "type": "paper",
+   "title": "FuxiElastic: Elastic Resource Management for Large-Scale Multi-Tenant Serverless Computing in Alibaba Cloud"
   }
  ]
 }
