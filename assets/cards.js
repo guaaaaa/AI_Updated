@@ -31,9 +31,19 @@
   // They are kept in memory, not on the GPU: each is painted once, read back (where its paint lies) and encoded
   const canvasOf = (w, h) => (typeof OffscreenCanvas === "function" ? new OffscreenCanvas(w, h) : Object.assign(document.createElement("canvas"), { width: w, height: h }));
   const encode = (c) => (c.convertToBlob ? c.convertToBlob() : new Promise((res) => c.toBlob(res)));
-  function sprite(w, h, draw) {   // an offscreen canvas of w x h css px at the screen's density, drawn in css px
+  function sprite(w, h, draw, lw = 0) {   // an offscreen canvas of w x h css px at the screen's density, drawn in css px
     const d = DPR(), c = canvasOf(Math.max(1, Math.ceil(w * d)), Math.max(1, Math.ceil(h * d)));
-    const x = c.getContext("2d", { willReadFrequently: true }); x.setTransform(d, 0, 0, d, 0, 0); draw(x); c.w = w; c.h = h; return c;
+    const x = c.getContext("2d", { willReadFrequently: true }); x.setTransform(d, 0, 0, d, 0, 0);
+    if (lw) wider(x, lw);
+    draw(x); c.w = w; c.h = h; return c;
+  }
+  // every stroke on x drawn lw css px wider than its painter asks (and read back as asked): a fine line gains half
+  // its width, a wide soft halo next to nothing
+  function wider(x, lw) {
+    const pd = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(x), "lineWidth");
+    if (!pd || !pd.get || !pd.set) return;
+    Object.defineProperty(x, "lineWidth", { configurable: true, get() { return pd.get.call(this) - lw; }, set(v) { pd.set.call(this, v + lw); } });
+    x.lineWidth = 1;
   }
   const hash = (a, b = 0, c = 0) => { let h = (a * 2654435761) ^ (b * 40503) ^ (c * 9973) ^ 0x9e3779b9; h = Math.imul(h ^ (h >>> 15), 0x85ebca6b); h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35); return (h ^ (h >>> 16)) >>> 0; };
   const hashStr = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0; };
@@ -281,15 +291,35 @@
       const t0 = performance.now();
       REC = [];
       try {
-        const cnv = sprite(p.w, p.h, p.paint), d = cnv.width / Math.max(1, p.w), pts = [];
+        const cnv = sprite(p.w, p.h, p.paint, p.layer === "out" && dark() ? 0.55 : 0), d = cnv.width / Math.max(1, p.w), pts = [];
         for (const [X, Y, r, a] of REC) {              // (a star notes itself and so does its halo: one point)
           const o = pts.find((m) => Math.hypot(m[0] - X / d, m[1] - Y / d) < 1.5);
           if (o) { o[2] = Math.max(o[2], r / d); o[3] = Math.max(o[3], a); } else pts.push([X / d, Y / d, r / d, a]);
         }
         entry(p).hot = pts;
         if (p.layer === "in") entry(p).fx = reach(cnv, p, pts);
+        else bolder(cnv, dark());
         return cnv;
       } finally { REC = null; stats.paints++; stats.paintMs += performance.now() - t0; }
+    }
+    // A border is there to be noticed. At night its fine lines are drawn wider (sprite's lw, 0.55 css px) and, once
+    // painted, it is laid over itself at half strength: what is faint (a glow's reach, a line's edge, a tail) comes
+    // up by about half, what is full stays so. By day its colour is deepened (a third more colour, coloured paper up
+    // to a tenth darker; white and grey, the paper's cut edges, stay as they are) and its shadow firmer. Before its
+    // grid is read (inked), so the checks that keep it off the text see it as it shows.
+    function bolder(cnv, dk) {
+      const g = cnv.getContext("2d");
+      if (dk) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 0.5; g.drawImage(cnv, 0, 0); g.restore(); return; }
+      const im = g.getImageData(0, 0, cnv.width, cnv.height), d = im.data;
+      for (let i = 0; i < d.length; i += 4) {
+        const a = d[i + 3];
+        if (!a) continue;
+        const r = d[i], gg = d[i + 1], b = d[i + 2], mx = Math.max(r, gg, b), sat = mx ? (mx - Math.min(r, gg, b)) / mx : 0;
+        const y = 0.299 * r + 0.587 * gg + 0.114 * b, y2 = y * (1 - 0.1 * Math.min(1, 4 * sat));
+        d[i] = y2 + (r - y) * 1.35; d[i + 1] = y2 + (gg - y) * 1.35; d[i + 2] = y2 + (b - y) * 1.35;   // (the array clamps)
+        if (a < 250) d[i + 3] = a * 1.35;
+      }
+      g.putImageData(im, 0, 0);
     }
     // An inner piece's reach: how far, at full strength, it moves the glass behind it (lighter at night, darker by
     // day), per 8px cell and colour channel: the most any of its paint does there, against the two greys GLASS.refs
@@ -628,9 +658,10 @@
       };
       // a: the attempt. A later attempt deals the card other numbers (another spot along the edge, another arrangement)
       // and a smaller piece (sz: a border's size at this attempt; a narrow gap between two cards on a phone has room
-      // for a smaller bough where the full one would reach the next card's text)
+      // for a smaller bough where the full one would reach the next card's text). The last takes a `BIG` border back
+      // down to 0.64 of its plain size (1.12 x 0.57), as small as it was tried before it grew.
       const ctx = (place, a = 0) => {
-        const pick = a ? (n, sd = 0) => hash(P.i, P.salt + a * 7919, sd) % n : P.pick, k = [1, 0.8, 0.64][a] || 0.64;
+        const pick = a ? (n, sd = 0) => hash(P.i, P.salt + a * 7919, sd) % n : P.pick, k = [1, 0.8, 0.64, 0.57][a] || 0.57;
         return { i: P.i, v: pick(3, 1), pick, hue, dk: P.dk, narrow: P.narrow, tight: P.tight, s: P.tight ? 0.62 : 1, rad: Math.round(parseFloat(cs.borderTopRightRadius) || 22),
           sz: (b) => Math.max(Math.min(b, 0.55), Math.round(b * k * 100) / 100),
           W, H, gap, place, has: (z) => place.includes(z), cover, room, seed: (sd) => (hash(P.i, 77, sd) % 9973) + 1, sp: pick(9973, 21) };
@@ -640,7 +671,7 @@
       // places, then each again with other numbers and smaller; with none clear, the card has no border.
       let place = [], border = [], att = 0, obst = null;
       const tried = [], t1 = performance.now();
-      search: for (let a = 0; a < 3 && P.B; a++) for (const pl of P.tries) {
+      search: for (let a = 0; a < 4 && P.B; a++) for (const pl of P.tries) {
         const made = pl.length ? P.B.make(ctx(pl, a), pl).filter(Boolean) : [];
         tried.push(...made);
         if (made.every((p) => p.layer !== "out" || !blocked(card, m, p, obst || (obst = around(card, m))))) { place = pl; border = made; att = a; break search; }
@@ -679,8 +710,11 @@
       }
       // the first inner piece says how the art parts round the text: k of its strength is left behind a line, f is
       // the mask's feather (px), band: whole rows part it
+      // (gently: of what a piece would take away behind a line, 45% stays, over a feather a quarter wider; limit()
+      // then takes the art down only where a line's ink needs it)
       const p0 = s.ins[0];
-      s.op = p0 && p0.op != null ? p0.op : 1; s.k = p0 && p0.k != null ? p0.k : null; s.f = (p0 && p0.f) || 5; s.band = !!(p0 && p0.band);
+      s.op = p0 && p0.op != null ? p0.op : 1; s.k = p0 && p0.k != null ? Math.round((p0.k + (1 - p0.k) * 0.45) * 100) / 100 : null;
+      s.f = ((p0 && p0.f) || 5) * 1.25; s.band = !!(p0 && p0.band);
       s.lin.style.opacity = s.op; s.lin.classList.toggle("soft", !!(p0 && p0.soft));
       knock(card);
       if (!s.shown && !calm.matches && s.lin.animate) for (const n of [s.lin, s.lout]) n.animate({ opacity: [0, n === s.lin ? s.op : 1] }, { duration: 320, easing: "ease-out" });
@@ -1216,12 +1250,13 @@
   }
 
   // ================================================================ borders (the "out" layer)
+  const BIG = 1.12;                                    // a border's size on a card of its own (a tight grid card keeps its own)
   const borders = (F) => ({
     // 1 · a garland round a corner (garden) / a bough over a corner (sakura)
     garland: {
       places: [["tl", "br"], ["tr", "bl"], ["tl"], ["tr"]], tight: [["tl"]],
       make(c, place) {
-        const s = c.sz(c.tight ? 0.62 : 1.1), k0 = c.pick(5, 3);
+        const s = c.sz(c.tight ? 0.62 : 1.1 * BIG), k0 = c.pick(5, 3);
         return place.map((z, j) => {
           const ss = j ? s * 0.82 : s, arr = c.pick(3, 20 + j), seed = 101 + c.v * 7 + arr * 31 + j * 97;
           if (F.id === "sakura") {
@@ -1244,7 +1279,7 @@
     vine: {
       places: [["bl"], ["br"], ["tl"], ["tr"]], tight: [["bl"]],
       make(c, place) {
-        const s = c.sz(c.tight ? 0.62 : 1), k0 = c.pick(5, 4), z = place[0], len = clamp(c.H * 0.62, 70, 190) * (c.tight ? 0.7 : 1), seed = 211 + c.v * 11 + (c.i % 4) * 3;
+        const s = c.sz(c.tight ? 0.62 : BIG), k0 = c.pick(5, 4), z = place[0], len = clamp(c.H * 0.62, 70, 190) * (c.tight ? 0.7 : 1), seed = 211 + c.v * 11 + (c.i % 4) * 3;
         if (F.id === "sakura") return [piece("out", `sidebough-${F.tag(c)}-${k0}-${Math.round(len)}-${s}-${seed}`, z, [-36 * s, -30 * s, 30 * s, len + 20 * s], (x) => {
           const r = rng(seed), pt = bez([8 * s, -26 * s], [-12 * s, len * 0.25], [3 * s, len * 0.6], [-6 * s, len]);
           bough(x, pt, { w0: 2.4 * s, w1: 0.8 * s, k0, bud: 7 * s, n: 44,
@@ -1258,7 +1293,7 @@
     tucked: {
       places: [["tr"], ["tl"]], tight: [["tr"]],
       make(c, place) {
-        const s = c.sz(c.tight ? 0.7 : c.narrow ? 0.9 : 1.15), k0 = c.pick(5, 5), seed = 307 + c.v * 13, dx = c.narrow ? 6 : 0;
+        const s = c.sz(c.tight ? 0.7 : (c.narrow ? 0.9 : 1.15) * BIG), k0 = c.pick(5, 5), seed = 307 + c.v * 13, dx = c.narrow ? 6 : 0;
         return [piece("out", `tucked-${F.id}-${F.tag(c)}-${c.hue}-${k0}-${s}-${c.rad}-${seed}`, place[0], [-40 * s, -32 * s, 34 * s, 30 * s], (x) => {
           const r = rng(seed), T = [18 * s, 20 * s], heads = [[-12 * s + dx, -11 * s, 9.5, 0], [10 * s + dx, -15 * s, 6.4, 1], [-22 * s, 6 * s, 7, 2]].slice(0, c.narrow ? 2 : 3);
           const sts = heads.map(([hx, hy]) => bez(T, [T[0] + (hx - T[0]) * 0.3, T[1] + (hy - T[1]) * 0.6], [hx + 5 * s, hy + 8 * s], [hx, hy]));
@@ -1275,7 +1310,7 @@
     blooms: {
       places: [["tm"]], tight: [["tm"]],
       make(c) {
-        const s = c.sz(c.tight ? 0.7 : 1), k0 = c.pick(5, 6), seed = 401 + c.v * 17 + (c.i % 3), at = Math.round(c.W * [0.27, 0.5, 0.72][c.pick(3, 8)]);
+        const s = c.sz(c.tight ? 0.7 : BIG), k0 = c.pick(5, 6), seed = 401 + c.v * 17 + (c.i % 3), at = Math.round(c.W * [0.27, 0.5, 0.72][c.pick(3, 8)]);
         return [piece("out", `blooms-${F.id}-${F.tag(c)}-${c.hue}-${k0}-${s}-${seed}`, { edge: "t", at }, [-50 * s, -32 * s, 50 * s, 9 * s], (x) => {
           const r = rng(seed);
           if (F.id === "sakura") {
@@ -1297,7 +1332,7 @@
     tapes: {
       places: [["tl", "br"], ["tr", "bl"]], tight: [["tl"]],
       make(c, place) {
-        const s = c.sz(c.tight ? 0.75 : 1), k0 = c.pick(5, 9), seed = 503 + c.v * 19, pat = c.pick(3, 10);
+        const s = c.sz(c.tight ? 0.75 : BIG), k0 = c.pick(5, 9), seed = 503 + c.v * 19, pat = c.pick(3, 10);
         return place.map((z, j) => piece("out", `tape-${F.id}-${F.tag(c)}-${c.hue}-${k0}-${pat}-${s}-${j}-${seed}`, z, [-28 * s, -28 * s, (j ? 34 : 92) * s, 36 * s], (x) => {
           const r = rng(seed + j), hue = F.id === "sakura" ? [350, 20, 330][pat] : c.hue + [35, -30, 60][pat];
           if (!j) {                                      // the sprig, held by the tape
@@ -1317,7 +1352,7 @@
     butterfly: {
       places: F.id === "sakura" ? [["br"], ["bl"], ["tr"]] : [["tm"], ["rm"], ["tm"]], tight: F.id === "sakura" ? [["tr"]] : [["tm"]], narrow: F.id === "sakura" ? null : [["tm"]],
       make(c, place) {
-        const s = c.sz(c.tight ? 0.72 : 1), k0 = c.pick(5, 12), seed = 601 + c.v * 23 + (c.i % 5);
+        const s = c.sz(c.tight ? 0.72 : BIG), k0 = c.pick(5, 12), seed = 601 + c.v * 23 + (c.i % 5);
         if (F.id === "sakura") return [piece("out", `drift-${k0}-${s}-${seed}`, place[0], [-36 * s, -32 * s, 120 * s, 60 * s], (x) => {
           const r = rng(seed);
           for (let i = 0; i < 11; i++) { const t = i / 10 + (r() - 0.5) * 0.08, q = -2.6 + t * 2.2, d = (26 + r() * 22) * s; F.petal(x, 30 * s + Math.cos(q) * d * 1.9, 26 * s + Math.sin(q) * d, (3.6 + r() * 2.6) * s, r() * TAU, F.hue(c, k0 + i), r); }

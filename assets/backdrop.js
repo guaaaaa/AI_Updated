@@ -15,16 +15,18 @@
    once per frame. With reduced motion everything stays at the start.
    Layers, back to front: .bgx (fixed) holds .bgx-sky (the hour's sky and the tab's glows, plus the day's fingerprint at
    night: CSS gradients with eased edges) and the soft fields (at night the places on the way, the Milky Way and the
-   planet; by day the sheet of paper with its washes); .bgx-cut and .bgx-art (fixed) hold the stars and the dawn on
-   the planet's rim, or the vines. Few layers cover the whole screen (each is one more pass for the compositor): the
+   planet; by day the sheet of paper with its washes); .bgx-cut and .bgx-art (fixed) hold the dawn on the planet's rim
+   and the stars, or the vines. Few layers cover the whole screen (each is one more pass for the compositor): the
    stars beyond the far ones are sprites.
    Behind text that sits straight on the backdrop (headings, the day's summary, the footer) the stars dim and the paper
-   fades, so that text keeps its contrast, and that fade has to move with the text. A CSS mask as long as the page
+   fades, as far as each line's ink needs (keepDay, keepNight: a heading or a summary keeps most of the art, a grey
+   label far less), so that text keeps its contrast, and that fade has to move with the text. A CSS mask as long as the page
    would do it, but a browser that is busy may draw a frame before the mask's tiles are ready, and then the art is
    gone for that frame. So the art is blended instead, each box as a whole, and a "dimmer" lies on top inside each
    box: a small bitmap of the page's open text boxes with soft edges, which slides with the page.
-   At night .bgx-art adds its light to the sky (screen) and the dimmer is black, which adds nothing: under it the
-   stars only lose light. By day opaque paper has to cover the sheet, which no single blend does without changing the
+   At night .bgx-art adds the stars' light to the sky (screen) and the dimmer is black, which adds nothing: under it
+   the stars only lose light; .bgx-cut does the same for the dawn on the planet's rim, with a dimmer three times as
+   strong. By day opaque paper has to cover the sheet, which no single blend does without changing the
    paper's colours, so "paper over sheet" is split into its two halves: .bgx-cut multiplies the sheet by what the
    pieces leave of it (their shapes in black; its dimmer is white, which takes nothing away) and .bgx-art then adds
    the pieces' own colour (plus-lighter; its dimmer is black). Together that is exactly the paper laid on the sheet,
@@ -101,8 +103,32 @@
   }
 
   // ---------- text that sits straight on the backdrop (not the text on glass cards and controls)
-  function openTextBoxes() {         // their boxes in page coordinates, with room for a soft edge
-    const cache = new Map();
+  const linC = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+  const inkCols = new Map(), probe1 = Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d", { willReadFrequently: true });
+  function inkRGBA(str) {            // a computed colour as [r, g, b, a] (an oklch() one through a canvas); null if unreadable
+    let v = inkCols.get(str);
+    if (v !== undefined) return v;
+    const m = /^rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)$/.exec(str);
+    if (m) v = [+m[1], +m[2], +m[3], m[4] == null ? 1 : +m[4]];
+    else {
+      v = null;
+      try {
+        probe1.clearRect(0, 0, 1, 1); probe1.fillStyle = "#010203"; probe1.fillStyle = str;
+        if (probe1.fillStyle !== "#010203") { probe1.fillRect(0, 0, 1, 1); const d = probe1.getImageData(0, 0, 1, 1).data; v = [d[0], d[1], d[2], d[3] / 255]; }
+      } catch (e) { v = null; }
+    }
+    inkCols.set(str, v); return v;
+  }
+  function openTextBoxes() {         // their boxes in page coordinates, with room for a soft edge, and their ink
+    const cache = new Map(), inks = new Map();
+    // a line's ink: its colour's luminance, and whether it is large text; null for a see-through ink (what lies
+    // behind decides how it reads: it gets the scene's strongest fade)
+    const inkOf = (e) => {
+      if (inks.has(e)) return inks.get(e);
+      const cs = getComputedStyle(e), c = inkRGBA(cs.color), px = parseFloat(cs.fontSize) || 16;
+      const v = !c || c[3] < 0.999 ? null : { L: 0.2126 * linC(c[0]) + 0.7152 * linC(c[1]) + 0.0722 * linC(c[2]), big: px >= 24 || (px >= 18.66 && (+cs.fontWeight || 400) >= 700) };
+      inks.set(e, v); return v;
+    };
     const onSurface = (e) => {         // does e, or anything it sits in, paint its own background (or glass)?
       if (!e || e === document.body || e === R) return false;
       if (cache.has(e)) return cache.get(e);
@@ -118,27 +144,63 @@
       while (tw.nextNode()) {
         const n = tw.currentNode;
         if (!n.nodeValue.trim() || !n.parentElement || onSurface(n.parentElement)) continue;
+        const ink = inkOf(n.parentElement);
         range.selectNodeContents(n);
-        for (const b of range.getClientRects()) if (b.width >= 1) out.push([b.left + sx - pad, b.top + sy - pad * 0.7, b.width + 2 * pad, b.height + 1.4 * pad]);
+        for (const b of range.getClientRects()) if (b.width >= 1) out.push([b.left + sx - pad, b.top + sy - pad * 0.7, b.width + 2 * pad, b.height + 1.4 * pad, ink]);
       }
     }
     return out;
   }
-  // the art keeps k of its strength behind open text, with soft edges: the dimmer is a bitmap of the page at a tenth of
-  // its size (stretched over the page, which smooths it), clear but for the text's boxes, where it is `ink` (the
-  // colour that changes nothing in its box's blend) at 1 - k. It lies on top of the art in `parent` and slides with
-  // the page. A long page takes several.
-  const boxSig = (bs) => bs.map((b) => b.map(Math.round).join(",")).join(";");
-  function dimmer(k, ink, parent) {
+  // How much of its strength the art keeps behind a line of open text: as much as the line's ink can spare (the line
+  // keeps 4.5:1, large text 3:1, x 1.03, with the art at its strongest behind it), at most CAP (behind any words the
+  // art calms a little). By day the paper is laid on the sheet at k of its strength (each channel: sheet + k (paper -
+  // sheet)); measured over every hour, the sheet comes down to luminance 0.83 and the darkest paper to 0.36 (a garden's
+  // stems) or 0.2 (a cherry's bough). At night the stars add their light to a sky of up to 0.03, and a bright star's
+  // glow over the part of a line's box that counts comes to 0.3; the planet's dawn rim is about three times as bright
+  // and has a dimmer of its own, at a third. So the grey secondary ink keeps the fade it always had, while headings
+  // and summaries let three to six times as much of the art through.
+  const CAP = { day: 0.75, night: 0.45 };
+  const sRGB = (L) => (L <= 0.0031308 ? 12.92 * L : 1.055 * Math.pow(L, 1 / 2.4) - 0.055);
+  const need = (ink) => (ink.big ? 3 : 4.5) * 1.03;
+  function keepDay(ink, sheet, paper, floor) {
+    if (!ink) return floor;
+    const vB = sRGB(Math.max(0, need(ink) * (ink.L + 0.05) - 0.05)), vs = sRGB(sheet), vp = sRGB(paper);
+    return Math.min(CAP.day, Math.max(0.06, vB <= vp ? 1 : (vs - vB) / (vs - vp)));
+  }
+  const keepNight = (ink, floor) => (ink ? Math.min(CAP.night, Math.max(0.04, ((ink.L + 0.05) / need(ink) - 0.05 - 0.03) / 0.3)) : floor);
+  // The dimmer is a bitmap of the page at a tenth of its size (stretched over the page, which smooths it), clear but
+  // for the text's boxes, where it is `ink` (the colour that changes nothing in its box's blend) at 1 - keep(line's
+  // ink). It lies on top of the art in `parent` and slides with the page. A long page takes several.
+  // Where boxes of two strengths meet, the stronger fade holds: the strengths are laid from the lightest up, each
+  // cutting its boxes out of what lies there before it fills them. A box's edges are moved to the bitmap's grid (at
+  // most 5 px, inside its padding), so a px is in a box or not: a px that a box only partly covered would keep less
+  // fade than either strength after the cut, a seam ten page px wide.
+  const boxSig = (bs) => bs.map((b) => b.slice(0, 4).map(Math.round).join(",")).join(";");
+  function dimBits(g, groups, top, ink) {
+    const m = g.getTransform(), sx = m.a, sy = m.d;
+    g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = ink;
+    for (const [a, bs] of groups) {                                     // (the lightest fade first)
+      g.beginPath();
+      for (const [x, y, w, hh] of bs) {                                 // one path, so overlapping lines do not fade twice
+        const x0 = Math.round(x * sx), x1 = Math.round((x + w) * sx), y0 = Math.round((y - top) * sy), y1 = Math.round((y + hh - top) * sy);
+        if (x1 > x0 && y1 > y0) g.rect(x0, y0, x1 - x0, y1 - y0);
+      }
+      g.globalCompositeOperation = "destination-out"; g.globalAlpha = 1; g.fill("nonzero");
+      g.globalCompositeOperation = "source-over"; g.globalAlpha = a; g.fill("nonzero");
+    }
+  }
+  function dimmer(keep, ink, parent, name) {
     const CH = 30000;                // px of page per bitmap
     for (let c = 0; c * CH < docH; c++) {
-      const top = c * CH, h = Math.min(CH, docH - top), mine = boxes.filter((b) => b[1] < top + h && b[1] + b[3] > top);
-      if (!mine.length) continue;
-      const el = layer(`dim${ink}${c}`, parent, `${W}|${h}|${k}|${boxSig(mine)}`, W, h, 0.1, (g) => {
-        g.translate(0, -top); g.beginPath();
-        for (const [x, y, w, hh] of mine) g.rect(x, y, w, hh);          // one path, so overlapping lines do not fade twice
-        g.fillStyle = ink; g.globalAlpha = 1 - k; g.fill("nonzero");
-      });
+      const top = c * CH, h = Math.min(CH, docH - top), by = new Map();
+      for (const b of boxes) {
+        if (b[1] >= top + h || b[1] + b[3] <= top) continue;
+        const a = Math.round((1 - keep(b[4])) * 100) / 100;
+        if (a > 0) { if (!by.has(a)) by.set(a, []); by.get(a).push(b); }
+      }
+      if (!by.size) continue;
+      const groups = [...by].sort((p, q) => p[0] - q[0]);           // the lightest fade first
+      const el = layer(`${name}${c}`, parent, `${W}|${h}|${ink}|${groups.map(([a, bs]) => `${a}:${boxSig(bs)}`).join("|")}`, W, h, 0.1, (g) => dimBits(g, groups, top, ink));
       drive(el, [[0, ty(top)], [endY, ty(top - endY)]], true);      // also with reduced motion: it belongs to the text
     }
   }
@@ -395,9 +457,11 @@
   }
   const voyage = {
     id: "voyage", fp: true,
-    fade: 0.11,                      // behind words the stars and the dawn on the rim keep a ninth of their light
+    // behind words the stars keep what each line's ink can spare (keepNight; a see-through ink: a ninth), the dawn on
+    // the planet's rim a third of that: it lies in .bgx-cut, a second group that adds its light, with its own dimmer
+    keep: (ink) => keepNight(ink, 0.11),
     plan() {
-      blend("", "screen");
+      blend("screen", "screen");
       const J = Math.max(1, Math.min(pace, 3.5 * H));            // the journey takes this much scroll
       const wOf = (y) => { const p = Math.min(1, y / J), w0 = 1 - ss(0.1, 0.5, p), w2 = ss(0.52, 0.95, p); return [w0, Math.max(0, 1 - w0 - w2), w2]; };
       // the hour's sky stays underneath the start of the page, and sways a little
@@ -448,9 +512,10 @@
       starSprites("near", st.near);
       const Rs = 512;
       drive(layer("shade", artBox, "1", Math.ceil(2.2 * Rs), Math.ceil(1.1 * Rs), 1, (g) => { g.fillStyle = "#000"; g.beginPath(); g.arc(1.1 * Rs, 1.1 * Rs, Rs, 0, 7); g.fill(); }), pose(1.1 * Rs, 1.1 * Rs, Rs));
-      const rim = layer("rim", artBox, `${Rr}`, Math.ceil(1.8 * Rr), Math.ceil(1.08 * Rr), 1, (g) => planetRim(g, 1.08 * Rr, 1.08 * Rr, Rr));
+      const rim = layer("rim", cutBox, `${Rr}`, Math.ceil(1.8 * Rr), Math.ceil(1.08 * Rr), 1, (g) => planetRim(g, 1.08 * Rr, 1.08 * Rr, Rr));
       drive(rim, pose(1.08 * Rr, 1.08 * Rr, Rr)); drive(rim, lit);
-      dimmer(this.fade, "#000", artBox);
+      dimmer(this.keep, "#000", artBox, "dimA");
+      dimmer((ink) => this.keep(ink) / 3, "#000", cutBox, "dimR");
     },
   };
 
@@ -769,8 +834,9 @@
   const drop = (v) => { for (const s of v.back.concat(v.front)) for (const c of [s, s.flip, s.cut, s.flip.cut]) if (c) { c.remove(); c.width = c.height = 0; } };
   const collage = {
     id: "collage", fp: false,
-    // the paper fades behind open text, to 20% (a cherry's bough is darker: to 12%)
-    get fade() { return isSakura() ? 0.12 : 0.2; },
+    // behind words the paper keeps what each line's ink can spare (keepDay; a see-through ink: 20%, a cherry's bough
+    // is darker: 12%)
+    keep: (ink) => (isSakura() ? keepDay(ink, 0.83, 0.2, 0.12) : keepDay(ink, 0.83, 0.36, 0.2)),
     build() {
       const U = unit(), sk = isSakura(), v = vines, n = STRETCHES;
       // a stretch comes round again n stretches further down; by then it must have left the screen
@@ -797,7 +863,7 @@
       afterPaint(step);
     },
     plan() {
-      const sk = isSakura(), fade = () => { if (ADD) dimmer(this.fade, "#fff", cutBox); dimmer(this.fade, ADD ? "#000" : "#fff", artBox); };
+      const sk = isSakura(), fade = () => { if (ADD) dimmer(this.keep, "#fff", cutBox, "dimC"); dimmer(this.keep, ADD ? "#000" : "#fff", artBox, "dimA"); };
       blend(ADD ? "multiply" : "", ADD ? "plus-lighter" : "multiply");
       sky.style.opacity = "1"; sky.style.transform = "none";
       // the sheet of watercolour paper: warm (sakura: rosy) paper over the hour's sky, big faint washes on it (one
