@@ -1,5 +1,5 @@
 /* The cards' art: every card gets a BORDER ornament (on or outside its rim) and a BACKGROUND (inside the glass, behind
-   the text, parted around every line). The pair changes from card to card (a kit's deck), and within a piece the
+   the text). The pair changes from card to card (a kit's deck), and within a piece the
    placement, the colours and the arrangement change too (each card's own numbers). One kit per theme:
      Spring garden  "garden"  cut-paper flowers, as the page's collage
      Sakura         "sakura"  the same places, as cherry: boughs, blossom, loose petals
@@ -8,8 +8,9 @@
    Reading comes first:
      - art outside a card is checked against every line of text near it; a piece that would cover a word moves to
        another free place, and with none the card goes without it;
-     - art inside a card is parted round every line, button and chip by a feathered mask, so it dissolves under text
-       with no edge to see; behind a word it keeps 12-30% of its strength (the faint sheen 45%);
+     - art inside a card stays whole behind the text (an even parting shows as a pale band round the words): a
+       feathered mask takes away, px by px, only what a line's ink cannot spare, and what would take more than a
+       sliver of a data bar's contrast;
      - a bright point (a star, the sun's mark) behind a word is dimmed to a fixed budget;
      - a piece meant for a gap in a row is sized to the gap that card really has.
    Nothing here runs with the scroll: a card's art is painted once, in idle time, before the card reaches the screen
@@ -89,9 +90,9 @@
 
   // ---------- the night sky
   // Bright points are noted as they are painted (a star's core and spikes, a sun, a small moon): the centre, and the
-  // radius inside which the paint is too strong for a text mask to tame, in the canvas's px. A background keeps a part
-  // of its strength behind the text (its k); a bright point there would still show through the letters, so the engine
-  // cuts those out whole (knock()). Painting is synchronous, so one list at a time is enough.
+  // radius inside which the paint is too strong for a text mask to tame, in the canvas's px. A background stays whole
+  // behind the text; a bright point there would show through the letters, so the engine takes those down to a budget
+  // (knock()). Painting is synchronous, so one list at a time is enough.
   let REC = null;
   const note = (x, cx, cy, r, a = 1) => {
     a *= x.globalAlpha;
@@ -241,7 +242,7 @@
     const kitOf = () => V.kits[dark() ? "mix" : R.dataset.style === "sakura" ? "sakura" : "garden"];
     const S = new WeakMap();                           // each card's state
     const st = (card) => { let s = S.get(card); if (!s) S.set(card, s = { i: -1 }); return s; };
-    const stats = (V.stats = { plans: 0, planMs: 0, cards: 0, cardMs: 0, cardMax: 0, paints: 0, paintMs: 0, inks: 0, masks: 0, maskMs: 0, measMs: 0, looseMs: 0, findMs: 0, bytes: 0, slices: 0, forced: 0, held: 0, fxMs: 0, limMs: 0, limited: 0 });
+    const stats = (V.stats = { plans: 0, planMs: 0, cards: 0, cardMs: 0, cardMax: 0, paints: 0, paintMs: 0, inks: 0, masks: 0, bare: 0, maskMs: 0, measMs: 0, looseMs: 0, findMs: 0, bytes: 0, slices: 0, forced: 0, held: 0, fxMs: 0, limMs: 0, limited: 0 });
 
     // ---------- how much of the text's contrast the art may take
     // Text on the glass keeps 4.5:1 (large text 3:1) with the art behind it. What the art inside a card does to the
@@ -427,13 +428,18 @@
       return s.r;
     };
     // a card's lines of text, its buttons, chips and data bars (boxes) and its small images (marks), card-relative:
-    // [l, t, w, h]. The art inside parts round lines and boxes; the art outside keeps clear of all three.
-    const BOXES = "button, .chip, .crit-bar, .expo-bar, .score-bar, .div-bar", MARKS = "a .ico, img", HOVER = "h3 a";
+    // [l, t, w, h]. The art outside keeps clear of all three; the art inside is held back behind lines (as far as
+    // each one's ink needs) and data bars (BARS: add new kinds of data marks there).
+    const BARS = ".crit-bar, .expo-bar, .score-bar, .div-bar", BOXES = "button, .chip, " + BARS, MARKS = "a .ico, img", HOVER = "h3 a";
+    // a data bar is, to limit(), a mark in its fill's colour that keeps 3:1 (x 1.03) on the glass with the art behind
+    // it, as a graphic should (its value is also written beside it): only art as dark (night: as bright) as the bar
+    // itself gives way. A bar whose fill cannot be read counts as on a fill of its own (WEAK).
+    const BAR = { l: 0, big: false, own: true };
     // Its own clipping counts (a clamped summary), a scroller it sits in does not: that shows the rest when it is moved
     function measure(card) {
       const s = st(card);
       if (s.m && s.m.epoch === epoch) return s.m;
-      const rc = card.getBoundingClientRect(), lines = [], boxes = [], marks = [];
+      const rc = card.getBoundingClientRect(), lines = [], boxes = [], marks = [], bars = [];
       if (rc.width) {
         const clip = clipper(card.parentElement), tw = document.createTreeWalker(card, NodeFilter.SHOW_TEXT);
         // a line's ink: its colour's luminance, whether it is large text, and whether it stands on a fill of its own
@@ -445,6 +451,17 @@
           return f;
         };
         const lum = (c) => 0.2126 * lin(c[0]) + 0.7152 * lin(c[1]) + 0.0722 * lin(c[2]), dk = dark();
+        // a data bar's mark: the weakest of its solid fills (by day the lightest, at night the darkest)
+        const barInk = (e) => {
+          let l = null;
+          for (const f of [e, ...e.children]) {
+            const c = rgbaOf(getComputedStyle(f).backgroundColor);
+            if (!c || c[3] < 0.999) continue;
+            const v = lum(c);
+            l = l === null ? v : dk ? Math.min(l, v) : Math.max(l, v);
+          }
+          return l === null ? BAR : { l, big: true, own: false };
+        };
         const inkOf = (e) => {
           let k = inks.get(e);
           if (!k) {
@@ -470,13 +487,15 @@
         }
         for (const e of card.querySelectorAll(BOXES + ", " + MARKS)) {
           const b = e.getBoundingClientRect();
-          if (b.width && b.height) (e.matches(BOXES) ? boxes : marks).push([b.left - rc.left, b.top - rc.top, b.width, b.height]);
+          if (!b.width || !b.height) continue;
+          const q = [b.left - rc.left, b.top - rc.top, b.width, b.height];
+          if (e.matches(BOXES)) { boxes.push(q); if (e.matches(BARS)) bars.push([...q, barInk(e)]); } else marks.push(q);
         }
       }
       s.r = { epoch, x: rc.left + scrollX, y: rc.top + scrollY, w: rc.width, h: rc.height };
-      return (s.m = { ...s.r, lines, boxes, marks, rects: null });
+      return (s.m = { ...s.r, lines, boxes, marks, bars, rects: null });
     }
-    const inside = (m) => {                            // what a card's own art parts around: its lines, cut to the card, and its controls
+    const inside = (m) => {                            // a card's lines (with their ink), cut to the card, and its controls
       if (m.rects) return m.rects;
       const out = [];
       for (const [l, t, w, h, ink] of m.lines) { const x0 = Math.max(0, l), y0 = Math.max(0, t), x1 = Math.min(m.w, l + w), y1 = Math.min(m.h, t + h); if (x1 > x0 && y1 > y0) out.push([x0, y0, x1 - x0, y1 - y0, ink]); }
@@ -708,13 +727,10 @@
         node.style.backgroundSize = mine.map((p) => `${p.w}px ${p.h}px`).join(",");
         node.style.backgroundPosition = mine.map((p) => p.css).join(",");
       }
-      // the first inner piece says how the art parts round the text: k of its strength is left behind a line, f is
-      // the mask's feather (px), band: whole rows part it
-      // (gently: of what a piece would take away behind a line, 45% stays, over a feather a quarter wider; limit()
-      // then takes the art down only where a line's ink needs it)
+      // The art inside stays whole behind the text (an even parting shows as a pale band round the words): only what
+      // a line cannot bear goes, bright points behind it (HOT) and, px by px, whatever its ink cannot spare (limit()).
       const p0 = s.ins[0];
-      s.op = p0 && p0.op != null ? p0.op : 1; s.k = p0 && p0.k != null ? Math.round((p0.k + (1 - p0.k) * 0.45) * 100) / 100 : null;
-      s.f = ((p0 && p0.f) || 5) * 1.25; s.band = !!(p0 && p0.band);
+      s.op = p0 && p0.op != null ? p0.op : 1; s.mask = !!p0;
       s.lin.style.opacity = s.op; s.lin.classList.toggle("soft", !!(p0 && p0.soft));
       knock(card);
       if (!s.shown && !calm.matches && s.lin.animate) for (const n of [s.lin, s.lout]) n.animate({ opacity: [0, n === s.lin ? s.op : 1] }, { duration: 320, easing: "ease-out" });
@@ -732,42 +748,31 @@
       const mid = row.reduce((m, q) => m + q[1] + q[3] / 2, 0) / row.length;
       return { off: Math.round((W - best.c) / 4) * 4, w: Math.round(best.w), y: Math.round(last ? H - mid : mid) };
     }
-    // The art parts around every line of text: behind a line it keeps only k of its strength, and it comes back
-    // smoothly, with no edge to see (a quarter-size mask, smoothed again when it is stretched over the card).
+    // The mask over a card's inner art: a quarter of the card's size, smoothed again when it is stretched over the card.
+    // It takes away only what a line or a data bar cannot bear; with nothing to take, the card has no mask at all.
     const HOT = 0.07;                                  // the most light (as white, 0..1) a point may leave behind a line of text
     function knock(card) {
       const s = S.get(card);
       if (!s || !s.lin) return;
       s.dirty = false;
-      if (s.k == null) { s.lin.style.webkitMaskImage = s.lin.style.maskImage = ""; return; }
+      if (!s.mask) { s.lin.style.webkitMaskImage = s.lin.style.maskImage = ""; return; }
       const m = measure(card);
       if (!m.w) { s.dirty = true; return; }
-      const t0 = performance.now(), q = 0.25, mw = Math.ceil(m.w * q) + 1, mh = Math.ceil(m.h * q) + 1, kk = s.k;
+      const t0 = performance.now(), q = 0.25, mw = Math.ceil(m.w * q) + 1, mh = Math.ceil(m.h * q) + 1;
       const sx = mw / m.w, sy = mh / m.h;              // the mask is stretched over the card: its px per card px
-      const f = s.f, rects = inside(m);
-      // Cover: 1 behind a line of text, falling smoothly to 0 about 3.5 f to its sides and 2 f above and below (rows
-      // of text stand close). Each line's box is grown a little and blurred. The blur is a shadow's: the boxes are
-      // drawn off the canvas and only their shadows land on it; the canvas is taller than the mask by 1 / AY, so the
-      // same blur reaches less far up and down. band: a line parts the art across the card's whole width (for light
-      // that lies along the foot: it then fades evenly as it rises to the text).
-      const AY = 0.6, ch = Math.ceil(mh / AY) + 1, cy = ch / m.h, OFF = 8192, ex = 1.5 * f, ey = ex * AY;
-      const cov = Object.assign(document.createElement("canvas"), { width: mw, height: ch }), g = cov.getContext("2d");
-      g.shadowColor = "#000"; g.shadowBlur = 2 * f * sx; g.shadowOffsetX = OFF; g.fillStyle = "#000";
-      for (const [l, t, w, h] of rects) g.fillRect((s.band ? -4 * f : l - ex) * sx - OFF, (t - ey) * cy, (s.band ? m.w + 8 * f : w + 2 * ex) * sx, (h + 2 * ey) * cy);
+      const rects = inside(m);
       const cnv = Object.assign(document.createElement("canvas"), { width: mw, height: mh });
       const x = cnv.getContext("2d", { willReadFrequently: true }); x.fillStyle = "#000"; x.fillRect(0, 0, mw, mh);
       x.globalCompositeOperation = "destination-out";
-      x.globalAlpha = 1 - kk; x.drawImage(cov, 0, 0, mw, mh); x.globalAlpha = 1;
-      // A bright point behind a line of text (a star's core, a sun's ring) would still show through the letters at k
-      // of its strength: there it is taken down further, to what the text can bear. One that stands clear of the
-      // text stays whole.
+      // A bright point behind a line of text (a star's core, a sun's ring) would show through the letters: there it
+      // is taken down to what the text can bear. One that stands clear of the text stays whole.
       let n = 0;
       for (const p of s.ins || []) {
         const hs = (shop.get(p.key) || {}).hot;
         if (!hs || !hs.length) continue;
         const [bl, bt] = boxOf(p, m.w, m.h);
         for (const [hx, hy, hr, ha] of hs) {
-          const left = ha * kk * s.op;                   // the light it would leave behind the text
+          const left = ha * s.op;                        // the light it would leave behind the text
           if (left <= HOT) continue;
           const X = bl + hx, Y = bt + hy, mg = hr + 2;
           if (!rects.some(([l, t, w, h]) => X > l - mg && X < l + w + mg && Y > t - mg && Y < t + h + mg)) continue;
@@ -776,10 +781,12 @@
           x.fillStyle = gr; x.beginPath(); x.arc(X * sx, Y * sy, R0, 0, 7); x.fill(); n++;
         }
       }
+      const cut = limit(s, m, x, mw, mh, sx, sy, m.bars.length ? rects.concat(m.bars) : rects);
       card.dataset.artCut = n || "";                     // for the checks: how many bright points were taken down behind its text
-      card.dataset.artLim = limit(s, m, x, mw, mh, sx, sy, rects) || "";   // ... and how many px of the mask came down for an ink
-      s.lin.style.webkitMaskImage = s.lin.style.maskImage = `url(${cnv.toDataURL()})`;
-      stats.masks++; stats.maskMs += performance.now() - t0;
+      card.dataset.artLim = cut || "";                   // ... and how many px of the mask came down for an ink or a data bar
+      s.lin.style.webkitMaskImage = s.lin.style.maskImage = n || cut ? `url(${cnv.toDataURL()})` : "";
+      if (n || cut) stats.masks++; else stats.bare++;
+      stats.maskMs += performance.now() - t0;
     }
 
     // What the mask leaves behind a line may still be more than that line's ink can spare (see GLASS): px by px, the
@@ -943,8 +950,8 @@
       }
       if (!grown.length) return;
       stale();
-      // a card on screen has its art parted round its new text before the next frame is drawn; the rest is redone in idle time
-      for (const c of grown) { const s = S.get(c); if (s.lin && s.k != null) { if (onScreen(c)) knock(c); else s.dirty = true; } }
+      // a card on screen has its mask fitted to its new text before the next frame is drawn; the rest is redone in idle time
+      for (const c of grown) { const s = S.get(c); if (s.lin && s.mask) { if (onScreen(c)) knock(c); else s.dirty = true; } }
       later(150);
     });
     const own = (n) => n.nodeType === 1 && n.classList.contains("cardart");
@@ -982,7 +989,7 @@
 /* ---------------------------------------------------------------- the light kits: "garden" (cut-paper flowers, as the
    page's collage) and "sakura" (branches in blossom).
    Borders are drawn in the frame of a spot on the card's rim (see piece()): origin on the rim, +x along the edge, +y
-   into the card. Backgrounds lie inside the glass and part around the text. */
+   into the card. Backgrounds lie inside the glass, whole behind the text. */
 (() => {
   "use strict";
   const V = window.__cardArt, { A, piece, behind, rimPath, raw, free, clamp, stem, leaf, tape, tendril, bez, along } = V;
@@ -1412,7 +1419,7 @@
           F.cluster(x, ...side(1), 12, c, k0 + 1, r, { n: 5, rot: 0.6, pale: 1, sh, ang: along(side, 1) });
           F.bud(x, ...twig(1), along(twig, 1), 11, F.hue(c, k0 + 2), r, { pale: 1, sh });
           scatter(x, F, c, r, [hx - 60, hy - 24, hx - 22, hy + 20], 2, 6, k0, 1);
-        }, { op: 0.75, k: 0.17 })];
+        }, { op: 0.75 })];
       },
     },
     // 2 · a watercolour wash in a corner, with a couple of pressed leaves (garden) or blossoms (sakura)
@@ -1426,7 +1433,7 @@
           F.leaf(x, c, 28 * s, 60 * s, -0.5, 30 * s, F.pale[0], r, true, sh); F.leaf(x, c, 30 * s, 62 * s, 0.25, 24 * s, F.pale[1], r, true, sh);
           F.cluster(x, 30 * s, 56 * s, 10 * s, c, k0, r, { n: 5, rot: 0.5, pale: 1, sh, ang: -2.2 });
           scatter(x, F, c, r, [84 * s, 40 * s, 150 * s, 78 * s], 2, 5.5 * s, k0 + 1, 1);
-        }, { op: 0.8, k: 0.17, f: 8 })];
+        }, { op: 0.8 })];
       },
     },
     // 3 · petals drifting down one side of the card and along its foot
@@ -1444,7 +1451,7 @@
             F.petal(x, px, py, (4.4 + r() * 3.4) * (c.tight ? 0.85 : 1), r() * TAU, F.hue(c, k0 + i), r, 1);
           }
           if (F.id === "garden") for (let i = 0; i < 2; i++) F.cluster(x, W - 16 - r() * 26, H * (0.3 + 0.4 * i) + r() * 20, 5.6, c, k0 + i, r, { n: 5, pale: 1, sh: [3, 1.2, 0.1] });
-        }, { op: 0.9, k: 0.2 })];
+        }, { op: 0.9 })];
       },
     },
     // 4 · a botanical line drawing in the foot's gap: a tulip, a daisy or a leafy sprig (garden) / a cherry twig (sakura)
@@ -1507,7 +1514,7 @@
             curve(x, [[1, -4], [10, -14], [20, -30], [24, -44], [16, -34], [8, -20], [1, -4]]);
             curve(x, [[-1, -6], [-8, -14], [-17, -26], [-22, -38], [-13, -30], [-6, -20], [-1, -6]]);
           }
-        }, { op: 1, k: 0.2 })];
+        }, { op: 1 })];
       },
     },
     // 5 · a fern frond arching in from a corner (garden) / the soft shadow of a branch in blossom (sakura)
@@ -1526,7 +1533,7 @@
             bl(ex, ey, (10 + r() * 4) * s); bl(px + (ex - px) * 0.55 + sd * 7 * s, py + (ey - py) * 0.55 - 6 * s, (7 + r() * 3) * s);
           }
           for (let i = 0; i < 6; i++) { x.beginPath(); x.ellipse((40 + r() * 190) * s, (50 + r() * 90) * s, 4.4 * s, 2.8 * s, r() * 3, 0, 7); x.fill(); }
-        }, { op: 1, k: 0.3, soft: 1, f: 8 })];
+        }, { op: 1, soft: 1 })];
         const v = c.pick(3, 100);                          // a fern, a branch of round leaves, a spray of long ones
         return [piece("in", `fern-${v}-${s}-${seed}`, z, [0, 0, 190 * s, 120 * s], (x) => {
           const r = rng(seed), pt = bez([-8 * s, -6 * s], [48 * s, 4 * s], [104 * s, 34 * s], [166 * s, 92 * s]), sh = [3, 1.2, 0.09];
@@ -1540,7 +1547,7 @@
           }
           else for (let i = 0; i < 11; i++) { const t = 0.08 + i * 0.082, [px, py] = pt(t), sd = i % 2 ? 1 : -1; leaf(x, px, py, along(pt, t) + sd * 0.7, (31 - i * 1.3) * s, F.pale[i % 3], r, i < 6, sh, 0.17); }
           stem(x, pt, (t) => (1.9 - 1.3 * t) * s, F.paleStem, r, 40, sh);
-        }, { op: 0.72, k: 0.17 })];
+        }, { op: 0.72 })];
       },
     },
     // 6 · a dandelion clock at the foot (in the gap of the card's last row, else in a bottom corner), its seeds
@@ -1576,7 +1583,7 @@
             for (const d of [-0.9, -0.45, 0, 0.45, 0.9]) { x.beginPath(); x.moveTo(tx, ty); x.lineTo(tx + Math.cos(q + d) * 4.4 * k, ty + Math.sin(q + d) * 4.4 * k); x.stroke(); }
             x.beginPath(); x.ellipse(sx, sy, 1.5 * k, 0.8 * k, q, 0, 7); x.fill();
           }
-        }, { op: F.id === "sakura" ? 0.9 : 1, k: 0.22 })];
+        }, { op: F.id === "sakura" ? 0.9 : 1 })];
       },
     },
   });
@@ -1594,7 +1601,7 @@
    Borders are drawn in the frame of a spot on the card's rim (see piece()): origin on the rim, +x along the edge, +y
    into the card. Each is one gesture that runs with the rim (a line, a ribbon, a band of light), never a row of small
    objects; they keep to the rim and to the room beside the card, clear of the text. Backgrounds lie inside the glass,
-   thin out before they end, and part smoothly around the text. */
+   thin out before they end, and stay whole behind the text but for its bright points. */
 (() => {
   "use strict";
   const V = window.__cardArt, { A, piece, behind, raw, free, clamp, glow, spikes, speck, drawStar, moon, moonNow, CORNER } = V;
@@ -1858,7 +1865,7 @@
             if (px > 8 && py > 8 && f > 0.2) drawStar(x, ["round", "cross", "round", "sparkle", "double", "round", "ring", "six"][(i + c.sp) % 8], px, py, 2.4 + r() * 3, i % 3 === 1 ? SC[1 + ((i + c.sp) % 5)] : STAR, 0.3 + 0.6 * f);
           }
           edgeFade(x, w, h, 0.6, 0.55);
-        }, { op: 1, k: 0.22, f: 6 })];
+        }, { op: 1 })];
       },
     },
     // 2 · the sky unrolled along the foot: the equator, the ecliptic crossing it, and the sun and the moon where they
@@ -1878,7 +1885,7 @@
           glow(x, X(sun), Y(sun), 11, [255, 222, 150], 0.9);                                 // the sun: a ring with its point
           x.strokeStyle = "rgba(255,236,190,0.95)"; x.lineWidth = 1; arc(x, X(sun), Y(sun), 4.6); dot(x, X(sun), Y(sun), 1.3, "rgba(255,244,214,1)");
           moon(x, X(mn), Y(mn), 4.6, ph, { halo: 0, bead: true });
-        }, { op: 1, k: 0.22, f: 6 })];
+        }, { op: 1 })];
       },
     },
     // 3 · a constellation set in a corner, in its patch of sky: a little light about it, its field of faint stars
@@ -1893,7 +1900,7 @@
           for (let i = 0; i < 18; i++) speck(x, 8 + r() * (w - 16), 8 + r() * (h - 16), 0.4 + r() * r() * 0.8, 0.16 + r() * 0.3);
           figure(x, name, 30, 28, size - 6, c, { k: 0.85 });
           edgeFade(x, w, h, 0.74, 0.74);
-        }, { op: 0.95, k: 0.2, f: 6 })];
+        }, { op: 0.95 })];
       },
     },
     // 4 · an orrery: orbits round a sun that lies just off the card's corner, a planet on each
@@ -1913,7 +1920,7 @@
             else { const pr = (1.3 + r() * 1.2) * s, pa = 0.35 + 0.6 * f; V.hot(x, px, py, pr, pa); dot(x, px, py, pr, ink(pa)); }
           });
           edgeFade(x, w, h, 0.62, 0.58);
-        }, { op: 1, k: 0.22, f: 6 })];
+        }, { op: 1 })];
       },
     },
     // 5 · the sky turning about its pole: star trails in a corner, each a short stretch of its circle, the pole star
@@ -1936,7 +1943,7 @@
           }
           drawStar(x, ["cross", "sparkle", "six"][c.sp % 3], cx, cy, 4.2 * s, tintRGB(c, 0.84, 0.12), 0.9);
           edgeFade(x, w, h, 0.56, 0.52);
-        }, { op: 1, k: 0.22, f: 6 })];
+        }, { op: 1 })];
       },
     },
     // 6 · the analemma, lying in the gap of the card's last row: the sun's place at noon through the year, today's lit
@@ -1949,7 +1956,7 @@
           x.strokeStyle = ink(0.28); x.lineWidth = 0.8; x.beginPath(); for (let k = 0; k <= 104; k++) { const [px, py] = P(k / 2); if (k) x.lineTo(px, py); else x.moveTo(px, py); } x.stroke();
           for (let k = 0; k < 52; k++) { const [px, py] = P(k); dot(x, px, py, k % 13 === 0 ? 1.5 : 0.9, ink(k % 13 === 0 ? 0.8 : 0.5)); }
           const [sx, sy] = P(wk); glow(x, sx, sy, 8, [255, 222, 150], 0.95); dot(x, sx, sy, 1.6, "rgba(255,244,214,1)");
-        }, { op: 1, k: 0.3 })];
+        }, { op: 1 })];
       },
     },
   };
@@ -2151,7 +2158,7 @@
           drawStar(x, ["cross", "sparkle", "six"][c.sp % 3], w * 0.15, h * 0.18, 6 * s, STAR, 0.85);
           drawStar(x, "double", w * 0.4, h * 0.1, 3.4 * s, SC[1], 0.7);
           edgeFade(x, w, h, 0.6, 0.55);
-        }, { op: 1, k: 0.3, f: 9 })];
+        }, { op: 1 })];
       },
     },
     // 2 · the Milky Way crossing the card: a band of faint stars, lit from within, a dark lane down its middle
@@ -2167,7 +2174,7 @@
           for (let i = 0; i < Math.round(W * 0.55); i++) speck(x, (r() - 0.5) * L * 1.1, gauss(r) * bw * 0.36, 0.35 + r() * r() * 1.1, 0.2 + r() * 0.5);
           for (let i = 0; i < 4; i++) drawStar(x, ["sparkle", "cross", "round", "double"][(i + c.sp) % 4], (r() - 0.5) * L * 0.8, gauss(r) * bw * 0.3, 3 + r() * 2.4, i ? SC[(i + c.sp) % 6] : tintRGB(c, 0.86, 0.1), 0.8);
           x.restore();
-        }, { op: 1, k: 0.3 })];
+        }, { op: 1 })];
       },
     },
     // 3 · the moon rising behind the card's foot, in the gap of its last row: pale, its limb soft, in a glow of the
@@ -2183,7 +2190,7 @@
           through(x, m);                                 // its limb, softened
           x.save(); x.globalCompositeOperation = "source-atop"; x.fillStyle = tint(c, 0.8, 0.1, 0.2); x.fillRect(0, 0, W, Hh); x.restore();   // a little of the card's colour on it
           x.save(); x.globalCompositeOperation = "destination-over"; a.blob(x, cx, Hh - cap * 0.45, R0 * 1.9, cap + 38, tintRGB(c, 0.8, 0.08), 0.2); x.restore();   // its glow, under it
-        }, { op: 1, k: 0.12, f: 8 })];
+        }, { op: 1 })];
       },
     },
     // 4 · a field of stars, thick in one corner and thinning across the card
@@ -2200,7 +2207,7 @@
             const q = r() * 1.5, d = (0.07 + r() * 0.3) * D, px = clamp(fx + Math.cos(q) * d * (fx ? -1 : 1), 12, W - 12), py = clamp(fy + Math.sin(q) * d * (fy ? -1 : 1), 12, H - 12);
             drawStar(x, ["cross", "sparkle", "round", "six", "double", "ring", "eight"][(i * 3 + c.sp) % 7], px, py, 3.6 + r() * 3.4, [tintRGB(c, 0.84, 0.11), STAR, SC[2], SC[1], SC[3]][i], 0.85);
           }
-        }, { op: 1, k: 0.3 })];
+        }, { op: 1 })];
       },
     },
     // 5 · an afterglow along the foot, over a thin bright horizon
@@ -2209,12 +2216,12 @@
         const W = c.W, Hh = Math.round(Math.min(120, c.H * 0.6)), pal = c.pick(3, 90), at = [0.3, 0.7, 0.5][c.pick(3, 91)];
         return [raw(`after-${c.hue}-${W}x${Hh}-${pal}-${at}`, "bl", W, Hh, (x) => {
           const a = A(), cols = pal === 0 ? [tintRGB(c, 0.68, 0.17), tintRGB(c, 0.82, 0.12, 50)] : pal === 1 ? [a.rgbOf(0.66, 0.18, 5), a.rgbOf(0.84, 0.11, 28)] : [a.rgbOf(0.64, 0.15, 255), a.rgbOf(0.84, 0.1, 205)];
-          // (the light keeps low, under the card's last row; over it only a haze, which the row parts across its whole width)
+          // (the light keeps low, under the card's last row; over it only a haze)
           a.blob(x, W * at, Hh + 6, W * 0.6, Hh * 0.8, cols[0], 0.13); a.blob(x, W * at, Hh + 10, W * 0.5, 44, cols[0], 0.5); a.blob(x, W * at, Hh + 6, W * 0.26, 24, cols[1], 0.45);
           const g = x.createLinearGradient(0, 0, W, 0);
           g.addColorStop(0, a.rgba(cols[1], 0)); g.addColorStop(clamp(at - 0.22, 0.04, 0.9), a.rgba(cols[1], 0.5)); g.addColorStop(at, "rgba(255,255,255,0.92)"); g.addColorStop(clamp(at + 0.22, 0.1, 0.96), a.rgba(cols[1], 0.5)); g.addColorStop(1, a.rgba(cols[1], 0));
           x.strokeStyle = g; x.lineWidth = 1.1; x.beginPath(); x.moveTo(0, Hh - 3); x.quadraticCurveTo(W / 2, Hh - 10, W, Hh - 3); x.stroke();
-        }, { op: 1, k: 0.3, f: 9, band: true })];
+        }, { op: 1 })];
       },
     },
     // 6 · a sheen: two bands of light lying across the glass
@@ -2227,7 +2234,7 @@
             const g = x.createLinearGradient(off - bw, 0, off + bw, 0); g.addColorStop(0, ink(0)); g.addColorStop(0.5, ink(al)); g.addColorStop(1, ink(0));
             x.fillStyle = g; x.fillRect(off - bw, -2 * H - W, 2 * bw, 4 * H + 2 * W);
           }
-        }, { op: 1, k: 0.45, f: 12 })];
+        }, { op: 1 })];
       },
     },
     // 7 · a spiral galaxy seen at a slant: in a corner that is clear of text, else in the gap of the card's last row
@@ -2250,9 +2257,9 @@
         };
         if (c.cover && c.cover(z, w, h) > 0.1 && fg.ok && fg.w >= 170) {
           const W = c.W, R0 = Math.round(Math.min(70 * s + 8, fg.w * 0.34)), Hh = Math.round(Math.min(c.H, R0 * 1.5 + 30)), ext = R0 * Math.hypot(Math.sin(tilt), fl * Math.cos(tilt));
-          return [raw(`galaxy-f-${c.hue}-${W}-${Hh}-${fg.off}-${fg.dy}-${R0}-${tilt}-${seed}`, "bl", W, Hh, (x) => draw(x, W - fg.off, Hh - Math.max(fg.dy, ext + 5), R0, false), { op: 1, k: 0.3, f: 8 })];
+          return [raw(`galaxy-f-${c.hue}-${W}-${Hh}-${fg.off}-${fg.dy}-${R0}-${tilt}-${seed}`, "bl", W, Hh, (x) => draw(x, W - fg.off, Hh - Math.max(fg.dy, ext + 5), R0, false), { op: 1 })];
         }
-        return [piece("in", `galaxy-${c.hue}-${w}x${h}-${tilt}-${seed}`, z, [0, 0, w, h], (x) => draw(x, w * 0.4, h * 0.42, Math.min(w * 0.36, h * 0.62), true), { op: 1, k: 0.3, f: 8 })];
+        return [piece("in", `galaxy-${c.hue}-${w}x${h}-${tilt}-${seed}`, z, [0, 0, w, h], (x) => draw(x, w * 0.4, h * 0.42, Math.min(w * 0.36, h * 0.62), true), { op: 1 })];
       },
     },
   };

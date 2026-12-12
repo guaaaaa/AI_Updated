@@ -20,7 +20,8 @@
    stars beyond the far ones are sprites.
    Behind text that sits straight on the backdrop (headings, the day's summary, the footer) the stars dim and the paper
    fades, as far as each line's ink needs (keepDay, keepNight: a heading or a summary keeps most of the art, a grey
-   label far less), so that text keeps its contrast, and that fade has to move with the text. A CSS mask as long as the page
+   label less), so that text keeps its contrast, and that fade has to move with the text. By day that text is printed
+   on the paper (multiply: ink x paper, .bgx-ink), which darkens it over the art, so the paper there need hardly fade. A CSS mask as long as the page
    would do it, but a browser that is busy may draw a frame before the mask's tiles are ready, and then the art is
    gone for that frame. So the art is blended instead, each box as a whole, and a "dimmer" lies on top inside each
    box: a small bitmap of the page's open text boxes with soft edges, which slides with the page.
@@ -119,24 +120,96 @@
     }
     inkCols.set(str, v); return v;
   }
-  function openTextBoxes() {         // their boxes in page coordinates, with room for a soft edge, and their ink
-    const cache = new Map(), inks = new Map();
-    // a line's ink: its colour's luminance, and whether it is large text; null for a see-through ink (what lies
-    // behind decides how it reads: it gets the scene's strongest fade)
+  // By day a line of open text is printed: its element blends with multiply (style.css, .bgx-ink), so its letters show
+  // ink x what lies under them, as ink on a collage does. Over the art they darken with it, and the art behind them
+  // needs little or no fading (keepDay). Only where the blend reaches the backdrop: no element the line sits in may
+  // form a stacking context (the blend would end there), and the element must hold no surface of its own (a chip, a
+  // button, an image: the group would multiply that too). Not when more contrast or forced colours are asked for.
+  const MUL = !!(window.CSS && CSS.supports && CSS.supports("mix-blend-mode", "multiply"));
+  const plainInk = matchMedia("(prefers-contrast: more), (forced-colors: active)");
+  const has = (v, none) => !!v && v !== none;
+  const STACKS = (cs, own) => cs.position === "fixed" || cs.position === "sticky" || cs.zIndex !== "auto" || cs.opacity !== "1" || has(cs.transform, "none")
+    || has(cs.translate, "none") || has(cs.rotate, "none") || has(cs.scale, "none") || has(cs.filter, "none") || has(cs.backdropFilter || cs.webkitBackdropFilter, "none")
+    || has(cs.perspective, "none") || has(cs.clipPath, "none") || has(cs.maskImage || cs.webkitMaskImage, "none") || (has(cs.mixBlendMode, "normal") && !own)
+    || cs.isolation === "isolate" || /layout|paint|strict|content/.test(cs.contain || "") || has(cs.containerType, "normal") || has(cs.contentVisibility, "visible")
+    || has(cs.viewTransitionName, "none") || /transform|translate|rotate|scale|opacity|filter|perspective|mask|clip|isolation|blend|contain|z-index/.test(cs.willChange || "")
+    || cs.transformStyle === "preserve-3d" || has(cs.offsetPath, "none") || has(cs.webkitBoxReflect, "none") || has(cs.maskBorderSource || cs.webkitMaskBoxImageSource, "none");
+  const paints = (cs) => { const m = cs.backgroundColor.match(/[\d.]+/g); return has(cs.backdropFilter || cs.webkitBackdropFilter, "none") || cs.backgroundImage !== "none" || (!!m && (m.length < 4 || +m[3] > 0.02)); };
+  // a surface of its own inside a line's element: the group would multiply it too (a fill under text is then
+  // darkened with its text, and loses contrast). Its icons are ink (currentColor), any other picture is not.
+  const SURF = "img, picture, video, canvas, iframe, object, embed, button, input, select, textarea, svg:not(.ico)";
+  const pseudoPaints = (d) => { for (const w of ["::before", "::after"]) { const p = getComputedStyle(d, w); if (p.content !== "none" && p.content !== "normal" && paints(p)) return true; } return false; };
+  const holds = (e) => { if (pseudoPaints(e)) return true; for (const d of e.querySelectorAll("*")) if (d.matches(SURF) || paints(getComputedStyle(d)) || pseudoPaints(d)) return true; return false; };
+  // What decides a line's ink and whether it is printed, with the caches of one pass. `kept`: an element printed by
+  // the last plan counts as printed (the quick pass for new text, which only adds)
+  function sorter(kept) {
+    const cache = new Map(), inks = new Map(), stops = new Map(), printed = new Set();
+    const day = MUL && scene === collage && !plainInk.matches;
+    // can a blend from e reach the backdrop? 1: yes; 2: e already lies in a printed element; 0: a stacking context ends
+    // it (the multiply a printed element has from an earlier pass is no stacking context of the page's own)
+    const reach = (e) => {
+      for (let a = e.parentElement; a && a !== document.body && a !== R; a = a.parentElement) {
+        if (printed.has(a) || (kept && a.classList.contains("bgx-ink"))) return 2;
+        let v = stops.get(a);
+        if (v === undefined) stops.set(a, (v = STACKS(getComputedStyle(a), a.classList.contains("bgx-ink"))));
+        if (v) return 0;
+      }
+      return 1;
+    };
+    // a line's ink: its colour (and luminance), whether it is large text and whether it is printed; null for a
+    // see-through ink (what lies behind decides how it reads: it gets the strongest fade). An ink too light to read
+    // on white at 3:1 is never printed (multiply cannot lighten: it would sink into the paper), nor is an element
+    // with no box of its own (display: contents: there is nothing to blend)
     const inkOf = (e) => {
       if (inks.has(e)) return inks.get(e);
       const cs = getComputedStyle(e), c = inkRGBA(cs.color), px = parseFloat(cs.fontSize) || 16;
-      const v = !c || c[3] < 0.999 ? null : { L: 0.2126 * linC(c[0]) + 0.7152 * linC(c[1]) + 0.0722 * linC(c[2]), big: px >= 24 || (px >= 18.66 && (+cs.fontWeight || 400) >= 700) };
+      let v = null;
+      if (c && c[3] >= 0.999) {
+        const L = 0.2126 * linC(c[0]) + 0.7152 * linC(c[1]) + 0.0722 * linC(c[2]);
+        v = { L, rgb: [c[0], c[1], c[2]], big: px >= 24 || (px >= 18.66 && (+cs.fontWeight || 400) >= 700), printed: false };
+        const r = day && L <= 0.3 ? reach(e) : 0;
+        if (r === 2 || (r === 1 && cs.display !== "contents" && !holds(e))) {
+          v.printed = true;
+          if (r === 1) printed.add(e);
+        }
+      }
       inks.set(e, v); return v;
     };
     const onSurface = (e) => {         // does e, or anything it sits in, paint its own background (or glass)?
       if (!e || e === document.body || e === R) return false;
       if (cache.has(e)) return cache.get(e);
-      const cs = getComputedStyle(e), bf = cs.backdropFilter || cs.webkitBackdropFilter || "none";
-      const m = cs.backgroundColor.match(/[\d.]+/g);
-      const v = bf !== "none" || cs.backgroundImage !== "none" || (!!m && (m.length < 4 || +m[3] > 0.02)) || onSurface(e.parentElement);
+      const v = paints(getComputedStyle(e)) || onSurface(e.parentElement);
       cache.set(e, v); return v;
     };
+    return { inkOf, onSurface, printed };
+  }
+  // New text (a route, a search, a story opened) is printed before it is first painted: the plan that fits the fades
+  // to it comes 60-120 ms later, and until then it would show as plain ink, under fades meant for printed ink, and
+  // then change colour. Only marks: styles are read, nothing is laid out. Cards and their art are passed over.
+  const skipCard = (x) => (x.nodeType === 1 && (x.classList.contains("card") || x.classList.contains("cardart")) ? NodeFilter.FILTER_REJECT : x.nodeType === 3 ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP);
+  const quick = { runs: 0, ms: 0, max: 0 };           // (for the checks: the quick passes and their time)
+  function printNew(recs) {
+    if (!MUL || scene !== collage || plainInk.matches) return;
+    const t0 = performance.now();
+    let s = null;
+    for (const m of recs) for (const n of m.addedNodes) {
+      const e = n.nodeType === 1 ? n : n.nodeType === 3 ? n.parentElement : null;
+      if (!e || !e.isConnected || e.closest(".card, .cardart")) continue;
+      s = s || sorter(true);
+      const look = (t) => { if (t.nodeValue.trim() && t.parentElement && !s.onSurface(t.parentElement)) s.inkOf(t.parentElement); };
+      if (n.nodeType === 3) { look(n); continue; }
+      const tw = document.createTreeWalker(n, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, { acceptNode: skipCard });
+      while (tw.nextNode()) look(tw.currentNode);
+    }
+    if (!s) return;
+    for (const e of s.printed) e.classList.add("bgx-ink");
+    const dt = performance.now() - t0;
+    quick.runs++; quick.ms += dt; quick.max = Math.max(quick.max, dt);
+  }
+  // their boxes in page coordinates, with room for a soft edge, and their ink; with `mark`, the printed lines' elements
+  // get the class .bgx-ink (and lose it once they are no longer printed)
+  function openTextBoxes(mark) {
+    const { inkOf, onSurface, printed } = sorter(false);
     const range = document.createRange(), pad = 14, sx = window.scrollX, sy = window.scrollY, out = [];
     for (const root of [document.getElementById("main"), document.querySelector(".footer")]) {
       if (!root) continue;
@@ -149,24 +222,64 @@
         for (const b of range.getClientRects()) if (b.width >= 1) out.push([b.left + sx - pad, b.top + sy - pad * 0.7, b.width + 2 * pad, b.height + 1.4 * pad, ink]);
       }
     }
+    if (mark) {
+      for (const e of document.querySelectorAll(".bgx-ink")) if (!printed.has(e)) e.classList.remove("bgx-ink");
+      for (const e of printed) e.classList.add("bgx-ink");
+    }
     return out;
   }
   // How much of its strength the art keeps behind a line of open text: as much as the line's ink can spare (the line
-  // keeps 4.5:1, large text 3:1, x 1.03, with the art at its strongest behind it), at most CAP (behind any words the
-  // art calms a little). By day the paper is laid on the sheet at k of its strength (each channel: sheet + k (paper -
-  // sheet)); measured over every hour, the sheet comes down to luminance 0.83 and the darkest paper to 0.36 (a garden's
-  // stems) or 0.2 (a cherry's bough). At night the stars add their light to a sky of up to 0.03, and a bright star's
-  // glow over the part of a line's box that counts comes to 0.3; the planet's dawn rim is about three times as bright
-  // and has a dimmer of its own, at a third. So the grey secondary ink keeps the fade it always had, while headings
-  // and summaries let three to six times as much of the art through.
-  const CAP = { day: 0.75, night: 0.45 };
-  const sRGB = (L) => (L <= 0.0031308 ? 12.92 * L : 1.055 * Math.pow(L, 1 / 2.4) - 0.055);
+  // keeps 4.5:1, large text 3:1, x 1.03, with the art at its strongest behind it), at most CAP. By day the paper is
+  // laid on the sheet at k of its strength (each encoded channel: sheet + k (paper - sheet)), and the fade is solved
+  // over the scene's darkest papers and sheets (PAPER). Printed lines need far less of it: behind a garden's headings
+  // and summaries the art keeps all of its strength, behind its grey and coloured small print 66-89% (plain: 15-35%);
+  // behind a cherry's lines 46-97% (plain: 7-88%). At night the stars add their light to a sky of up to 0.03, and a
+  // bright star's glow over the part of a line's box that counts comes to 0.3; the planet's dawn rim is about three
+  // times as bright and has a dimmer of its own, at a third.
+  const CAP = { day: 1, night: 0.45 };
   const need = (ink) => (ink.big ? 3 : 4.5) * 1.03;
-  function keepDay(ink, sheet, paper, floor) {
-    if (!ink) return floor;
-    const vB = sRGB(Math.max(0, need(ink) * (ink.L + 0.05) - 0.05)), vs = sRGB(sheet), vp = sRGB(paper);
-    return Math.min(CAP.day, Math.max(0.06, vB <= vp ? 1 : (vs - vB) / (vs - vp)));
+  // A printed line's ink also keeps SAFE as plain ink with the fade it gets: in a browser whose blend does not reach
+  // the backdrop (only Chromium's is checked) it still reads at 3:1. This costs little: a garden's grey small print
+  // keeps 74% of the art (printed alone: 77%), a cherry's 48% and its links 46-57% (50%, 54-61%).
+  const SAFE = 3;
+  // By day: the art's darkest papers, and the darkest sheets they lie on (encoded sRGB, measured over every hour, tab
+  // and width with the text and the fades hidden; re-measure if the art or the sky changes). The papers are the ones
+  // that bind some ink: leaves, a lilac and a pink petal, a blue one in the garden; the cherry's boughs.
+  const PAPER = {
+    garden: { id: "g", sheets: [[250, 236, 218], [234, 238, 228], [221, 238, 225], [216, 238, 228], [232, 239, 239], [237, 238, 244], [241, 237, 242], [243, 237, 240]], papers: [[127, 173, 167], [126, 172, 140], [176, 150, 193], [208, 151, 172], [119, 177, 210]] },
+    sakura: { id: "s", sheets: [[251, 235, 223], [241, 240, 235], [240, 241, 239], [235, 243, 242], [236, 239, 243], [240, 237, 244], [244, 227, 240], [244, 225, 236]], papers: [[148, 121, 114], [138, 118, 115], [150, 114, 103], [136, 117, 118]] },
+  };
+  const lum = (r, g, b) => 0.2126 * linC(r) + 0.7152 * linC(g) + 0.0722 * linC(b);
+  const keeps = new Map();
+  // The share k of the art's strength that can stay behind a line and leave it the ratio n. Over a sheet S and a paper
+  // P the background is S + k (P - S) in each encoded channel (without plus-lighter the paper is multiplied onto the
+  // sheet: S x P); a printed line shows ink x background in each encoded channel (as browsers blend), a plain one its
+  // ink. The largest k that every pair allows (to 1/1000): for a dark ink the contrast falls as the paper comes in, so
+  // the k that pass run from 0 up (a light ink, which only forced colours give, gains from the art: it keeps all).
+  function keepOver(set, rgb, n, printed) {
+    const id = `${set.id}|${rgb}|${n}|${printed}`;
+    if (keeps.has(id)) return keeps.get(id);
+    let k = 1;
+    for (const S of set.sheets) for (const P0 of set.papers) {
+      const P = ADD ? P0 : [(S[0] * P0[0]) / 255, (S[1] * P0[1]) / 255, (S[2] * P0[2]) / 255];
+      const ok = (t) => {
+        const r = S[0] + t * (P[0] - S[0]), g = S[1] + t * (P[1] - S[1]), b = S[2] + t * (P[2] - S[2]), Lb = lum(r, g, b);
+        const Lt = printed ? lum((r * rgb[0]) / 255, (g * rgb[1]) / 255, (b * rgb[2]) / 255) : lum(rgb[0], rgb[1], rgb[2]);
+        return (Math.max(Lb, Lt) + 0.05) / (Math.min(Lb, Lt) + 0.05) >= n;
+      };
+      if (ok(k)) continue;
+      let lo = 0, up = k;
+      for (let i = 0; i < 10; i++) { const m = (lo + up) / 2; if (ok(m)) lo = m; else up = m; }
+      k = lo;
+    }
+    keeps.set(id, k); return k;
   }
+  const keepDay = (ink, set) => {
+    if (!ink) return 0.06;
+    let k = keepOver(set, ink.rgb, need(ink), ink.printed);
+    if (ink.printed) k = Math.min(k, keepOver(set, ink.rgb, SAFE, false));
+    return Math.min(CAP.day, Math.max(0.06, k));
+  };
   const keepNight = (ink, floor) => (ink ? Math.min(CAP.night, Math.max(0.04, ((ink.L + 0.05) / need(ink) - 0.05 - 0.03) / 0.3)) : floor);
   // The dimmer is a bitmap of the page at a tenth of its size (stretched over the page, which smooths it), clear but
   // for the text's boxes, where it is `ink` (the colour that changes nothing in its box's blend) at 1 - keep(line's
@@ -834,9 +947,8 @@
   const drop = (v) => { for (const s of v.back.concat(v.front)) for (const c of [s, s.flip, s.cut, s.flip.cut]) if (c) { c.remove(); c.width = c.height = 0; } };
   const collage = {
     id: "collage", fp: false,
-    // behind words the paper keeps what each line's ink can spare (keepDay; a see-through ink: 20%, a cherry's bough
-    // is darker: 12%)
-    keep: (ink) => (isSakura() ? keepDay(ink, 0.83, 0.2, 0.12) : keepDay(ink, 0.83, 0.36, 0.2)),
+    // behind words the paper keeps what each line's ink can spare (keepDay; a see-through ink: 6%)
+    keep: (ink) => keepDay(ink, isSakura() ? PAPER.sakura : PAPER.garden),
     build() {
       const U = unit(), sk = isSakura(), v = vines, n = STRETCHES;
       // a stretch comes round again n stretches further down; by then it must have left the screen
@@ -932,7 +1044,7 @@
     endY = TL && !RANGE ? maxY : capY;
     if (paced && performance.now() - clicked < 1500) added += maxY - was;     // the reader opened or closed something
     paced = true; pace = Math.max(0, maxY - added);
-    boxes = openTextBoxes();
+    boxes = openTextBoxes(true);
     scene.plan();
     for (const [parent, list] of used) {
       const cur = parent.children;
@@ -964,12 +1076,15 @@
   addEventListener("resize", () => later(120));
   darkMQ.addEventListener("change", build);
   still.addEventListener("change", plan);
+  plainInk.addEventListener("change", plan);         // (printed or plain ink: the fade behind the text changes with it)
   // a theme switch repaints at once (no frame of the other scheme's backdrop); tab, route and layout changes re-plan the
   // colours and the text that sits on the backdrop
   new MutationObserver((recs) => (recs.some((m) => m.attributeName === "data-theme" || m.attributeName === "data-style") ? build() : later(60)))
     .observe(R, { attributes: true, attributeFilter: ["data-theme", "data-style", "data-tab", "style"] });
   const main = document.getElementById("main");
   if (main) new MutationObserver(() => later(120)).observe(main, { childList: true });
+  const fresh = new MutationObserver(printNew);       // (a microtask: it runs before the new text is first painted)
+  for (const n of [main, document.querySelector(".footer")]) if (n) fresh.observe(n, { childList: true, subtree: true });
   const layout = document.querySelector(".layout");
   if (layout) new MutationObserver(() => later(60)).observe(layout, { attributes: true, attributeFilter: ["class"] });
   // the page grew or shrank (a story opened, more items loaded, the fonts arrived): the layers travel a new distance and
@@ -979,6 +1094,6 @@
   addEventListener("click", () => { clicked = performance.now(); setTimeout(() => { if (scene && boxSig(openTextBoxes()) !== boxSig(boxes)) plan(); }, 350); }, { passive: true });
   // sidebar.js paints the sidebar's window with the same cut-paper and colour helpers, and sets onFrame to follow the scroll
   const art = window.__bgxArt = { cutPiece, leafPts, ovalPts, wash, ellipsePts, rng, ok, rgbOf, rgba, blob, ss, safe, blossom, cherryBud, loosePetal, PINKS, isSakura, onFrame: null,
-    info: () => ({ scene: scene && scene.id, maxY, capY, endY, pace, docH, timeline: !!TL, range: RANGE, anims: anims.length, layers: [...pool.keys()] }) };
+    info: () => ({ scene: scene && scene.id, maxY, capY, endY, pace, docH, timeline: !!TL, range: RANGE, anims: anims.length, layers: [...pool.keys()], quick: { ...quick } }) };
   build();
 })();

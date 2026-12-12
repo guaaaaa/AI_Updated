@@ -534,8 +534,9 @@ body:has(.layout.wide) .filters-toggle { display: none; }
 
 /* ---------------------------------------------------------------- card art (cards.js)
    A card with art holds two layers of images: .cardart.in lies inside the glass, under the text (a negative layer in
-   the card's own stacking context: above its tint, below its words), clipped to its rounded shape and parted around
-   the text by a mask; .cardart.out reaches 48px past the card, over its rim, for what sits on or outside the border.
+   the card's own stacking context: above its tint, below its words), clipped to its rounded shape, and held back by
+   a mask only where a line's ink or a data bar cannot bear it; .cardart.out reaches 48px past the card, over its
+   rim, for what sits on or outside the border.
    Both are plain backgrounds: they scroll with the card, and nothing is drawn while the page moves. */
 .card.has-art { isolation: isolate; }
 .cardart { position: absolute; pointer-events: none; background-repeat: no-repeat; }
@@ -564,6 +565,10 @@ body { overflow-x: hidden; overflow-x: clip; }
    their colour, which together is the paper laid on the sheet). A dimmer inside each box, in the colour its blend
    ignores, takes the art away behind the text without showing itself. */
 .bgx-cut, .bgx-art { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; contain: strict; }
+/* by day open text is printed on the collage: ink x the paper under it, as ink on paper (backdrop.js marks the
+   elements whose blend reaches the backdrop and fades the art behind them only as far as the printed ink needs) */
+:root[data-backdrop="collage"] .bgx-ink { mix-blend-mode: multiply; }
+@media print, (prefers-contrast: more), (forced-colors: active) { :root[data-backdrop="collage"] .bgx-ink { mix-blend-mode: normal; } }
 /* at night a whisper of grain dithers the sky's big soft gradients (no 8-bit banding on wide screens): dark specks in
    plain alpha, painted with the sky (a layer of its own, or a blend mode, would cost the compositor a pass over the
    whole screen in every frame). By day the paper's mottling is painted on the sheet of paper (backdrop.js). */
@@ -600,7 +605,7 @@ body { overflow-x: hidden; overflow-x: clip; }
 @media (prefers-reduced-transparency: reduce) {
   :root[data-backdrop] :is(.card, .panel, .note, .viz-card, .stock-card) { background: oklch(var(--cg-solid-l) var(--cg-solid-c) var(--hh)); }
 }
-@media print { .bgx, .bgx-cut, .bgx-art { display: none; } }
+@media print, (forced-colors: active) { .bgx, .bgx-cut, .bgx-art { display: none; } }   /* (the system's colours stand on a plain page) */
 
 /* ---------------------------------------------------------------- story cards */
 .card { border-radius: 22px; padding: 18px 22px 16px; margin-bottom: 14px; transition: box-shadow 0.2s var(--ease); }

@@ -35,10 +35,22 @@ Live: https://guaaaaa.github.io/AI_Updated/ (`#/ai`, `#/business`, `#/science`, 
   which the browser runs on the compositor in step with the scroll, so the art cannot stick and then jump. Without
   scroll timelines the same animations are set once per frame; with reduced motion all stays at the start. Keep it
   so: no canvas drawing per frame, no CSS mask as long as the page.
+  By day open text is printed on the collage: backdrop.js gives each element that holds lines of it the class
+  `.bgx-ink` (style.css: `mix-blend-mode: multiply` under `data-backdrop="collage"`), so its letters show ink x the
+  paper under them and the art behind them needs little or no fading. Only where the blend reaches the backdrop: no
+  ancestor may form a stacking context (`STACKS` lists what does: add any new kind there; a hover or an animation that
+  makes one would need a re-plan, so avoid it) and the element may hold no surface (a chip, a button, a picture, a
+  painted pseudo-element: `holds`); never with `prefers-contrast: more`, forced colours (no backdrop art then) or
+  print. New text is printed before its first paint (`printNew`, a MutationObserver on `#main` and the footer: it only
+  reads styles); the debounced plan then fits the fades to it.
   The art dims behind text that sits on the sky only as far as that line's ink needs (`keep`: `keepDay`/`keepNight`
-  give the share kept so the ink holds 4.5:1, 3:1 if large, x 1.03, over the darkest paper by day or the bright stars
-  at night; at most 0.75 by day, 0.45 at night; an ink that is not opaque gets the old floor: 0.2 day, 0.12 Sakura,
-  0.11 night). The art is blended as a group (night: `.bgx-art` screen, and `.bgx-cut` screen for the dawn rim, which
+  give the share kept so the ink holds 4.5:1, 3:1 if large, x 1.03; by day `keepOver` solves it over `PAPER`, the
+  scene's darkest papers and sheets, measured over every hour, tab and width (re-measure if the art or the sky
+  changes), a printed ink as ink x background in each encoded channel, as browsers blend (without plus-lighter the
+  paper is multiplied onto the sheet, and is solved so); a printed line's ink also keeps 3:1 as plain ink (`SAFE`), so
+  a browser whose blend does not reach the backdrop (only Chromium's is checked) still shows it at 3:1; at night over
+  the bright stars; no cap by day, at most 0.45 at night; an ink that is not opaque gets the strongest fade: 0.06 by
+  day, 0.11 at night). The art is blended as a group (night: `.bgx-art` screen, and `.bgx-cut` screen for the dawn rim, which
   dims three times as much; day: `.bgx-cut` multiply + `.bgx-art` plus-lighter) and a "dimmer" bitmap of the page's
   open text boxes, grouped by what each keeps (box edges on the bitmap's grid, so where two strengths meet the
   stronger holds with no seam), slides with the page inside each group. The soft-field canvas is drawn small,
@@ -69,16 +81,18 @@ Live: https://guaaaaa.github.io/AI_Updated/ (`#/ai`, `#/business`, `#/science`, 
   a line of text, a control or a data bar (the piece moves to a free place, is tried smaller, or is left out). Borders
   are made easy to see before that guard reads them (`bolder`: by day a third more colour and a firmer shadow, and the
   light kits' borders are `BIG` (1.12x); at night strokes are drawn 0.55 px wider (`wider`) and the piece is laid over
-  itself at half strength). Inside art is parted round every line, control and data bar by a feathered mask (`BOXES`:
-  add new kinds of data marks there), gently: 45% of what a piece's own `k` would take away stays, over a feather a
-  quarter wider; bright points behind words are dimmed to a budget; a piece for a gap is sized to the gap. Behind each
-  line the art is then held, px by px, to what that line's ink can spare (`limit`): the ink keeps 4.5:1 (x 1.03) on
-  the glass at its worst (`GLASS`), or, for the secondary and coloured inks and text on a fill of its own, the art
-  takes at most `WEAK` (4.5%) of the contrast; the cut is feathered. Re-measure `GLASS` and `WEAK` if the glass, the
-  sky or an ink changes. Each piece is painted once, in idle time (nearest card first, no card begun after 6 ms of a
-  slice; without a scroll timeline only while the scroll rests), kept as a PNG blob and painted into the card's own
-  layer; nothing runs with the scroll. No art with `prefers-contrast: more`, forced colours, print or `?cards=0`;
-  `?b=`/`?g=` force one piece; `window.__cardArt` (`report()`, `stats`) is for checks.
+  itself at half strength). Inside art stays whole behind the text (no even parting round the lines: it shows as a
+  pale band); a mask takes away only what a line or a data bar cannot bear: bright points behind words and controls
+  are dimmed to a budget (`HOT`), and behind each line the art is held, px by px, to what that line's ink can spare
+  (`limit`): the ink keeps 4.5:1 (x 1.03) on the glass at its worst (`GLASS`), or, for the secondary and coloured inks
+  and text on a fill of its own, the art takes at most `WEAK` (4.5%) of the contrast; a data bar (`BARS`: add new
+  kinds of data marks there) keeps 3:1 (x 1.03) in its fill's colour. The cut is feathered; a card whose art needs no
+  cut gets no mask. A piece for a gap is sized to the gap.
+  Re-measure `GLASS` and `WEAK` if the glass, the sky or an ink changes. Each piece is painted once, in idle time
+  (nearest card first, no card begun after 6 ms of a slice; without a scroll timeline only while the scroll rests),
+  kept as a PNG blob and painted into the card's own layer; nothing runs with the scroll. No art with
+  `prefers-contrast: more`, forced colours, print or `?cards=0`; `?b=`/`?g=` force one piece; `window.__cardArt`
+  (`report()`, `stats`) is for checks.
   No `:has()` with `.card` as its subject in the CSS (an opened story is `.card.expanded`, set by app.js): with such
   a rule every element put into any card restyles all the cards on the page (3 ms a time on a long list).
 - `.claude/settings.json` keeps the scheduled runs lean: it turns off Claude Code features and tools the runs never
