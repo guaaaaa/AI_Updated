@@ -1,20 +1,37 @@
-/* The page's backdrop, drawn on canvases that move with the scroll; one design for each scheme.
+/* The page's backdrop: layers painted once and moved by the scroll; one design for each scheme.
    Dark mode, "Voyage": the page travels through the night sky. Stars at three depths and the Milky Way drift past at
-   their own speeds; the journey sets off above a planet's night side, whose glowing horizon sinks away, passes a
-   violet-teal nebula and ends in the deep field.
+   their own speeds; the journey sets off above a planet's night side, which recedes into a globe with dawn on its rim,
+   passes a violet-teal nebula and ends in the deep field.
    Light mode, "Painted-paper collage": climbing plants cut from sheets of watercolour paper that were painted first grow
    up both sides. Every piece has a crisp cut edge with a thin, uneven rim of the paper's white core and casts a soft
    shadow on what lies under it; inside, it shows the wash it was cut from. Two layers of vines slide at different speeds
    over a sheet of watercolour paper with big, faint washes.
    The light mode has a second style, "Sakura" (<html data-style="sakura">, the theme menu's choice): the same collage
    with cherry branches in blossom in place of the vines, on rosier paper.
-   Layers, back to front: .bgx-sky (the hour's sky and the tab's glows, plus the day's fingerprint at night: CSS
-   gradients with eased edges), .bgx-fx (soft fields, drawn small and stretched by the browser, then blurred a little by
-   style.css so the stretch leaves no grid) and .bgx-p (stars or paper, at up to 2x resolution).
-   Only the scroll position moves it, so nothing moves while you read; with reduced motion it stays at the start.
+   How it moves: nothing is drawn while you scroll. Every layer is a canvas painted once (again only when the window,
+   the scheme, the tab's hue or the page's length changes) and an animation on the page's scroll timeline slides, scales
+   or fades it. The browser runs those off the main thread, in step with the scroll itself, so the backdrop cannot fall
+   behind and catch up in a jump. Where scroll timelines are missing, the same animations are set to the scroll position
+   once per frame. With reduced motion everything stays at the start.
+   Layers, back to front: .bgx (fixed) holds .bgx-sky (the hour's sky and the tab's glows, plus the day's fingerprint at
+   night: CSS gradients with eased edges) and the soft fields (at night the places on the way, the Milky Way and the
+   planet; by day the sheet of paper with its washes); .bgx-cut and .bgx-art (fixed) hold the stars and the dawn on
+   the planet's rim, or the vines. Few layers cover the whole screen (each is one more pass for the compositor): the
+   stars beyond the far ones are sprites.
    Behind text that sits straight on the backdrop (headings, the day's summary, the footer) the stars dim and the paper
-   fades, so that text keeps its contrast. While it draws, <html> carries data-backdrop="voyage" or "collage":
-   style.css then hides the CSS sky (which stays as the fallback) and gives the cards the scheme's colours. */
+   fades, so that text keeps its contrast, and that fade has to move with the text. A CSS mask as long as the page
+   would do it, but a browser that is busy may draw a frame before the mask's tiles are ready, and then the art is
+   gone for that frame. So the art is blended instead, each box as a whole, and a "dimmer" lies on top inside each
+   box: a small bitmap of the page's open text boxes with soft edges, which slides with the page.
+   At night .bgx-art adds its light to the sky (screen) and the dimmer is black, which adds nothing: under it the
+   stars only lose light. By day opaque paper has to cover the sheet, which no single blend does without changing the
+   paper's colours, so "paper over sheet" is split into its two halves: .bgx-cut multiplies the sheet by what the
+   pieces leave of it (their shapes in black; its dimmer is white, which takes nothing away) and .bgx-art then adds
+   the pieces' own colour (plus-lighter; its dimmer is black). Together that is exactly the paper laid on the sheet,
+   at a fraction of its strength under the dimmers. A browser without plus-lighter multiplies the pieces onto the
+   sheet instead (a little darker).
+   While it runs, <html> carries data-backdrop="voyage" or "collage": style.css then hides the CSS sky (which stays as
+   the fallback) and gives the cards the scheme's colours. */
 (() => {
   "use strict";
   const R = document.documentElement;
@@ -53,20 +70,29 @@
   }
   const gauss = (r) => (r() + r() + r() + r() - 2) * 1.732;
 
-  // ---------- layers, made on the first frame
-  let bg = null, sky, fx, pc, F, P, failed = false;
+  // ---------- the frame the layers sit in, made on the first build
+  let bg = null, sky, cutBox, artBox, failed = false;
   function layers() {
     if (bg || failed) return !!bg;
-    const mk = (tag, cls) => { const e = document.createElement(tag); e.className = cls; return e; };
-    const box = mk("div", "bgx"), s = mk("div", "bgx-sky"), f = mk("canvas", "bgx-fx"), p = mk("canvas", "bgx-p");
-    F = f.getContext("2d"); P = p.getContext("2d");
-    if (!F || !P) { failed = true; return false; }
-    box.setAttribute("aria-hidden", "true"); box.append(s, f, p); document.body.append(box);
-    [bg, sky, fx, pc] = [box, s, f, p];
+    const probe = document.createElement("canvas");
+    if (!probe.getContext || !probe.getContext("2d")) { failed = true; return false; }
+    const mk = (cls, ...kids) => { const e = document.createElement("div"); e.className = cls; e.setAttribute("aria-hidden", "true"); e.append(...kids); return e; };
+    sky = mk("bgx-sky"); bg = mk("bgx", sky);
+    cutBox = mk("bgx-cut"); artBox = mk("bgx-art");  // the stars or the vines, which fade behind open text
+    document.body.append(bg, cutBox, artBox);
     return true;
   }
 
-  let W = 0, H = 0, dpr = 1, gh = 250, scene = null, builtKey = "";
+  // can the page add light without clipping its alpha? (by day the vines' colour is added to the sheet)
+  const ADD = !!(window.CSS && CSS.supports && CSS.supports("mix-blend-mode", "plus-lighter"));
+  const blend = (cut, art) => { cutBox.style.mixBlendMode = cut; artBox.style.mixBlendMode = art; };
+  let W = 0, H = 0, dpr = 1, gh = 250, scene = null;
+  // the scroll range; the same rounded up (layers are painted with that much room); where the keyframes end; the
+  // page's height; the page's open text
+  let maxY = 0, capY = 2000, endY = 2000, docH = 0, boxes = [];
+  // the journey's pace follows the page's length, but not the part of it that the reader adds by opening a story
+  // (what they see must not shift under them): the scroll range the journey is paced for, and what a click added
+  let pace = 0, added = 0, paced = false, clicked = -1e9;
   let sideL = 0;                     // the right edge of the glass sidebar on wide windows (art at the left starts there)
   const tabHue = () => parseFloat(R.style.getPropertyValue("--tab-hue")) || parseFloat(getComputedStyle(R).getPropertyValue("--th")) || 250;
   function measureSides() {
@@ -75,8 +101,7 @@
   }
 
   // ---------- text that sits straight on the backdrop (not the text on glass cards and controls)
-  let openText = [], mask = null;
-  function collectOpenText() {
+  function openTextBoxes() {         // their boxes in page coordinates, with room for a soft edge
     const cache = new Map();
     const onSurface = (e) => {         // does e, or anything it sits in, paint its own background (or glass)?
       if (!e || e === document.body || e === R) return false;
@@ -86,59 +111,36 @@
       const v = bf !== "none" || cs.backgroundImage !== "none" || (!!m && (m.length < 4 || +m[3] > 0.02)) || onSurface(e.parentElement);
       cache.set(e, v); return v;
     };
-    openText = [];
+    const range = document.createRange(), pad = 14, sx = window.scrollX, sy = window.scrollY, out = [];
     for (const root of [document.getElementById("main"), document.querySelector(".footer")]) {
       if (!root) continue;
       const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
       while (tw.nextNode()) {
         const n = tw.currentNode;
-        if (n.nodeValue.trim() && n.parentElement && !onSurface(n.parentElement)) openText.push(n);
+        if (!n.nodeValue.trim() || !n.parentElement || onSurface(n.parentElement)) continue;
+        range.selectNodeContents(n);
+        for (const b of range.getClientRects()) if (b.width >= 1) out.push([b.left + sx - pad, b.top + sy - pad * 0.7, b.width + 2 * pad, b.height + 1.4 * pad]);
       }
     }
+    return out;
   }
-  // the layer C keeps k of its strength behind open text, with soft edges (a tenth-size mask, smoothed when drawn)
-  const range = document.createRange();
-  // reuse: composite the mask the previous call built (same frame), at another strength
-  let fadeBands = [];
-  function fadeText(C, k, reuse = false) {
-    if (k >= 1 || !openText.length) return;
-    const q = 1 / 10;
-    if (!reuse) fadeBands = fadeMask(q);
-    if (!fadeBands.length) return;
-    C.save(); C.setTransform(dpr, 0, 0, dpr, 0, 0); C.globalCompositeOperation = "destination-out"; C.globalAlpha = 1 - k; C.imageSmoothingEnabled = true;
-    for (const [t0, t1, l0, l1] of fadeBands) {
-      const sx = Math.max(0, l0), sy = Math.max(0, t0), ex = Math.min(mask.width, l1), ey = Math.min(mask.height, t1);
-      if (ex > sx && ey > sy) C.drawImage(mask, sx, sy, ex - sx, ey - sy, sx / q, sy / q, (ex - sx) / q, (ey - sy) / q);
+  // the art keeps k of its strength behind open text, with soft edges: the dimmer is a bitmap of the page at a tenth of
+  // its size (stretched over the page, which smooths it), clear but for the text's boxes, where it is `ink` (the
+  // colour that changes nothing in its box's blend) at 1 - k. It lies on top of the art in `parent` and slides with
+  // the page. A long page takes several.
+  const boxSig = (bs) => bs.map((b) => b.map(Math.round).join(",")).join(";");
+  function dimmer(k, ink, parent) {
+    const CH = 30000;                // px of page per bitmap
+    for (let c = 0; c * CH < docH; c++) {
+      const top = c * CH, h = Math.min(CH, docH - top), mine = boxes.filter((b) => b[1] < top + h && b[1] + b[3] > top);
+      if (!mine.length) continue;
+      const el = layer(`dim${ink}${c}`, parent, `${W}|${h}|${k}|${boxSig(mine)}`, W, h, 0.1, (g) => {
+        g.translate(0, -top); g.beginPath();
+        for (const [x, y, w, hh] of mine) g.rect(x, y, w, hh);          // one path, so overlapping lines do not fade twice
+        g.fillStyle = ink; g.globalAlpha = 1 - k; g.fill("nonzero");
+      });
+      drive(el, [[0, ty(top)], [endY, ty(top - endY)]], true);      // also with reduced motion: it belongs to the text
     }
-    C.restore();
-  }
-  function fadeMask(q) {
-    const pad = 14, mw = Math.ceil(W * q) + 1, mh = Math.ceil(H * q) + 1;
-    if (!mask || mask.width !== mw || mask.height !== mh) { mask = document.createElement("canvas"); mask.width = mw; mask.height = mh; }
-    const g = mask.getContext("2d");
-    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, mw, mh); g.setTransform(q, 0, 0, q, 0, 0);
-    g.beginPath();                     // one path, so overlapping lines do not fade twice
-    const strips = [];                 // [top, bottom, left, right] in mask px, 2 px clear of the line's soft edge
-    for (const n of openText) {
-      range.selectNodeContents(n);
-      for (const b of range.getClientRects()) {
-        if (b.bottom < -pad || b.top > H + pad || b.width < 1) continue;
-        const x = b.left - pad, y = b.top - pad * 0.7, w = b.width + 2 * pad, h = b.height + 1.4 * pad;
-        g.rect(x, y, w, h);
-        strips.push([Math.floor(y * q) - 2, Math.ceil((y + h) * q) + 2, Math.floor(x * q) - 2, Math.ceil((x + w) * q) + 2]);
-      }
-    }
-    if (!strips.length) return [];
-    g.fillStyle = "#000"; g.fill("nonzero");
-    // the mask is clear outside the strips, so only they are composited (most of the screen is skipped); strips that
-    // overlap in height merge into one band, so no pixel is faded twice
-    strips.sort((a, b) => a[0] - b[0]);
-    const bands = [];
-    for (const t of strips) {
-      const l = bands[bands.length - 1];
-      if (l && t[0] <= l[1]) { l[1] = Math.max(l[1], t[1]); l[2] = Math.min(l[2], t[2]); l[3] = Math.max(l[3], t[3]); } else bands.push(t);
-    }
-    return bands;
   }
 
   // ---------- the sky layer: the CSS sky's glows with eased edges
@@ -177,25 +179,85 @@
     const g = c.getContext("2d"); g.setTransform(q, 0, 0, q, 0, 0);
     return [c, g];
   }
-  const setPx = (C, q) => C.setTransform(q, 0, 0, q, 0, 0);
-  // the soft-field canvas reaches FXM css px past the screen on every side, so its blur (style.css) has no edge on
-  // screen; this sets it up for drawing in screen coordinates and clears it
-  const FXM = 4;
-  function softField() {
-    const q = 1 / scene.fxs;
-    F.setTransform(q, 0, 0, q, FXM * q, FXM * q); F.clearRect(-FXM, -FXM, W + 2 * FXM, H + 2 * FXM);
+  // ---------- painted layers
+  // a layer is a canvas painted once (again only when `sig`, what it shows, changes); plan() lists the layers a scene
+  // needs, in order, and those no longer listed are dropped
+  const pool = new Map();
+  let used = new Map(), drives = [];
+  const place = (parent, el) => { if (!used.has(parent)) used.set(parent, []); used.get(parent).push(el); return el; };
+  function layer(name, parent, sig, w, h, q, paint) {   // w x h css px at q bitmap px per css px; paint(g) draws in css px
+    let L = pool.get(name);
+    if (!L) pool.set(name, (L = { el: document.createElement("canvas"), sig: null }));
+    const c = L.el;
+    if (L.sig !== sig) {
+      c.className = "bgx-l"; c.width = Math.max(1, Math.round(w * q)); c.height = Math.max(1, Math.round(h * q));
+      c.style.width = `${w}px`; c.style.height = `${h}px`;
+      const g = c.getContext("2d"); g.setTransform(c.width / w, 0, 0, c.height / h, 0, 0);
+      paint(g); L.sig = sig;
+    }
+    L.live = true;
+    return place(parent, c);
   }
-  // things set down an endless page: item k of a layer sits k*T + off down the page; the layer moves at `speed` x the
-  // scroll, so it is drawn at k*T + off - y*speed on screen
-  function tiles(y, T, speed, off, reach, fn) {
-    const s = y * speed, k0 = Math.floor((s - off - reach) / T), k1 = Math.ceil((s - off + H + reach) / T);
-    for (let k = k0; k <= k1; k++) fn(k, k * T + off - s);
+  function box(name, parent) {          // a plain element that holds layers and moves them together
+    let L = pool.get(name);
+    if (!L) { pool.set(name, (L = { el: document.createElement("div"), sig: "" })); L.el.className = "bgx-l"; }
+    L.live = true;
+    return place(parent, L.el);
+  }
+  // a soft field's bitmap: one px per css px (stretched further, smooth colour shows the bitmap's grid), fewer on a huge window
+  const softQ = (w, h) => Math.min(1, Math.sqrt(3e6 / (w * h)));
+
+  // ---------- motion
+  // every layer follows the scroll through animations on the page's scroll timeline; the keyframes are positions along
+  // the scroll, [y, { transform | opacity }]. The browser runs them on its compositor thread. Their range is given in
+  // px (0 to endY, further than the page goes), so they stay right when the page grows or shrinks; a browser without
+  // such ranges gets keyframes over the page's own length, and new ones when that changes.
+  const TL = (() => { try { return new ScrollTimeline({ source: R, axis: "block" }); } catch (e) { return null; } })();
+  const RANGE = !!TL && "rangeEnd" in Animation.prototype;
+  let anims = [];                    // { el, prop, sig, a }: the animations that run
+  const drive = (el, frames, always) => drives.push([el, frames, always]);
+  function run(el, frames, always, old) {
+    const prop = Object.keys(frames[0][1])[0];
+    el.style[prop] = frames[0][1][prop];                             // where it rests: the start of the page
+    if ((still.matches && !always) || endY < 1 || frames.length < 2 || !el.animate) return;
+    const sig = `${endY}|${frames.map(([y, v]) => `${+y.toFixed(2)}:${v[prop]}`).join("|")}`;
+    const i = old.findIndex((o) => o.el === el && o.prop === prop && o.sig === sig);
+    if (i >= 0) return anims.push(old.splice(i, 1)[0]);            // it already runs just so
+    const kf = []; let o = 0;
+    for (const [y, v] of frames) { o = Math.max(o, Math.min(1, y / endY)); kf.push(Object.assign({ offset: o }, v)); }
+    if (kf[0].offset > 0) kf.unshift(Object.assign({}, kf[0], { offset: 0 }));
+    if (kf[kf.length - 1].offset < 1) kf.push(Object.assign({}, kf[kf.length - 1], { offset: 1 }));
+    try {
+      const a = el.animate(kf, RANGE ? { timeline: TL, rangeStart: "0px", rangeEnd: `${endY}px`, fill: "both", easing: "linear" }
+        : TL ? { timeline: TL, fill: "both", easing: "linear" } : { duration: 1000, fill: "both", easing: "linear" });
+      if (!TL) a.pause();
+      anims.push({ el, prop, sig, a });
+    } catch (e) { /* the layer stays where it rests */ }
+  }
+  const ty = (v) => ({ transform: `translate3d(0, ${v.toFixed(2)}px, 0)` });
+  // n + 1 samples of fn between y0 and y1 (no further than the keyframes go)
+  function curve(y0, y1, n, fn) {
+    const out = [], b = Math.max(y0, Math.min(y1, endY));
+    for (let i = 0; i <= n; i++) { const y = y0 + ((b - y0) * i) / n; out.push([y, fn(y)]); }
+    return out;
+  }
+  // a layer that slides up at `speed` x the scroll and starts again from `hi` every `period` px of its travel (what it
+  // shows repeats at that period, or is off screen at that moment); it is at `hi` when it has travelled v0
+  function saw(speed, period, v0, hi, fmt = ty) {
+    const vmax = speed * endY, mod = (a, n) => ((a % n) + n) % n;
+    let v = 0, val = hi - mod(-v0, period);
+    const out = [[0, fmt(val)]];
+    for (;;) {
+      const left = val - (hi - period);            // travel left before it starts again
+      if (v + left >= vmax - 1e-6) { out.push([endY, fmt(val - (vmax - v))]); break; }
+      v += left; out.push([v / speed, fmt(hi - period)], [v / speed, fmt(hi)]); val = hi;
+    }
+    return out;
   }
 
   // ==================================================================== DARK · Voyage
   // ---------- stars at three depths
-  let stars = [];
-  const mwCache = new Map();
+  let starSet = null;
   function sprite(size, draw) {
     const c = document.createElement("canvas");
     c.width = c.height = Math.max(2, Math.ceil(size * dpr));
@@ -220,51 +282,66 @@
       g.fillStyle = core; g.beginPath(); g.arc(c, c, r, 0, 7); g.fill();
     });
   }
-  function makeStars() {
-    const r = rng(9008 + Math.round(W / 50)), area = (W * H) / 1e6, out = [];
-    const add = (n, f) => { for (let i = 0, k = Math.round(n * area); i < k; i++) out.push(f()); };
+  function starField() {             // the same stars on every visit, by the window's size
+    const key = `${W}|${H}|${dpr}`;
+    if (starSet && starSet.key === key) return starSet;
+    const r = rng(9008 + Math.round(W / 50)), area = (W * H) / 1e6, out = { key, far: [], mid: [], near: [] };
+    const add = (to, n, f) => { for (let i = 0, k = Math.round(n * area); i < k; i++) to.push(f()); };
     const cols = [[255, 255, 255], [212, 224, 255], [255, 241, 226], [226, 214, 255]];
     const far = cols.map((c) => star(0.75, c)), mid = cols.map((c) => star(1.05, c, true)), near = cols.map((c) => star(1.5, c, true, true));
     const one = (spr, s, a, tw) => ({ spr, x: r() * W, y: r() * (H + spr.css + 8), s, a, tw, ph: r() * 6.283, f: 0.002 + r() * 0.006, m: spr.css / 2 + 4 });
-    add(330, () => one(far[(r() * 4) | 0], 0.025 + r() * 0.02, 0.22 + r() * 0.5, 0.25));      // far: barely move
-    add(64, () => one(mid[(r() * 4) | 0], 0.07 + r() * 0.03, 0.45 + r() * 0.4, 0.4));
-    add(8, () => one(near[(r() * 4) | 0], 0.15 + r() * 0.05, 0.7 + r() * 0.3, 0.3));          // near: fastest, with spikes
-    return out;
+    add(out.far, 330, () => one(far[(r() * 4) | 0], 0.025 + r() * 0.02, 0.22 + r() * 0.5, 0.25));      // far: barely move
+    add(out.mid, 64, () => one(mid[(r() * 4) | 0], 0.07 + r() * 0.03, 0.45 + r() * 0.4, 0.4));
+    add(out.near, 8, () => one(near[(r() * 4) | 0], 0.15 + r() * 0.05, 0.7 + r() * 0.3, 0.3));         // near: fastest, with spikes
+    if (out.near.length > 48) out.near.length = 48;
+    return (starSet = out);
   }
-  function drawStars(y, below, keep = false) {
-    setPx(P, dpr); if (!keep) P.clearRect(0, 0, W, H);
-    for (const s of stars) {
-      const span = H + 2 * s.m;
-      let sy = (s.y - y * s.s) % span; if (sy < 0) sy += span; sy -= s.m;
-      if (below && sy > below(s.x) - 2) continue;        // behind the planet
-      const a = s.a * (1 - s.tw * (0.5 + 0.5 * Math.sin(s.ph + y * s.f)));   // a slow twinkle as you scroll
-      if (a < 0.02) continue;
-      P.globalAlpha = a; P.drawImage(s.spr, s.x - s.spr.css / 2, sy - s.spr.css / 2, s.spr.css, s.spr.css);
-    }
-    P.globalAlpha = 1;
+  // the far stars (hundreds of faint dots) are painted on one sheet, which slides at their speed and starts again
+  // after a screen's height (the sheet holds the field once more below itself, so the restart cannot be seen); it is
+  // only as tall as the page makes it travel
+  function starSheet(name, list, speed) {
+    if (!list.length) return;
+    const m = list[0].m, P = H + 2 * m, hc = Math.ceil(H + Math.min(P, speed * capY));
+    const q = Math.min(dpr, 1.5, Math.sqrt(9e6 / (W * hc)));     // the stars are soft dots: 1.5 px per css px is all they show
+    const el = layer(name, artBox, `${W}|${H}|${hc}|${q}`, W, hc, q, (g) => {
+      for (const s of list) {
+        g.globalAlpha = s.a * (1 - s.tw / 2);
+        for (let y = s.y - m; y < hc + m; y += P) g.drawImage(s.spr, s.x - s.spr.css / 2, y - s.spr.css / 2, s.spr.css, s.spr.css);
+      }
+    });
+    drive(el, saw(speed, P, 0, 0));
   }
-  // the Milky Way: overlapping soft glows along a diagonal with dark dust lanes, cached per band (it only moves)
-  function milkyWay(k) {
-    if (mwCache.has(k)) return mwCache.get(k);
+  // the middle and the near stars are single sprites: each keeps its own speed and its slow twinkle, and costs the
+  // compositor a few px instead of a screen
+  function starSprites(name, list) {
+    list.forEach((s, i) => {
+      const z = s.spr.css, span = H + 2 * s.m, el = box(`${name}${i}`, artBox);
+      if (!s.spr.url) s.spr.url = `url(${s.spr.toDataURL()})`;
+      el.style.width = el.style.height = `${z}px`; el.style.left = `${(s.x - z / 2).toFixed(1)}px`;
+      el.style.background = `${s.spr.url} 0 0 / 100% 100%`;
+      drive(el, saw(s.s, span, s.y, span - s.m - z / 2));
+      drive(el, curve(0, endY, Math.min(160, Math.ceil((endY * s.f) / 0.7) + 1), (y) => ({ opacity: (s.a * (1 - s.tw * (0.5 + 0.5 * Math.sin(s.ph + y * s.f)))).toFixed(3) })));
+    });
+  }
+  // the Milky Way: overlapping soft glows along a diagonal with dark dust lanes; band k (one every 3.4 screens)
+  function mwBand(k) {
     const r = rng(4242 + k * 31), ang = -0.32 + (r() - 0.5) * 0.18, len = W * 1.5;
-    const ext = (len / 2) * Math.abs(Math.sin(ang)) + 0.36 * H, w = W * 1.5;
-    const [c, g] = canvasOf(w, 2 * ext, 1 / 4);
-    g.translate(0.25 * W, ext);       // origin: the screen's left edge, on the band's centre line
-    const x0 = W / 2 - (Math.cos(ang) * len) / 2, y0 = -(Math.sin(ang) * len) / 2;
-    const hs = [safe(gh), 268, 250, safe(mixHue(gh, 330, 0.5))];
-    const n = Math.max(6, Math.round(22 * Math.min(1, len / (2.4 * H))));
-    for (let i = 0; i < n; i++) {
-      const t = i / (n - 1) + (r() - 0.5) * 0.04, x = x0 + Math.cos(ang) * len * t, yy = y0 + Math.sin(ang) * len * t + (r() - 0.5) * H * 0.05;
-      blob(g, x, yy, H * (0.16 + r() * 0.16), H * (0.06 + r() * 0.06), rgbOf(0.44 + r() * 0.08, 0.05 + r() * 0.04, hs[(r() * hs.length) | 0]), 0.13 + r() * 0.09, ang);
-    }
-    g.globalCompositeOperation = "destination-out";
-    for (let i = 0; i < 9; i++) {
-      const t = 0.08 + (i / 8) * 0.84, x = x0 + Math.cos(ang) * len * t, yy = y0 + Math.sin(ang) * len * t + (r() - 0.5) * H * 0.03;
-      blob(g, x, yy, H * (0.1 + r() * 0.1), H * (0.012 + r() * 0.014), [0, 0, 0], 0.35 + r() * 0.25, ang + (r() - 0.5) * 0.25);
-    }
-    const out = { c, ext, w };
-    mwCache.set(k, out); if (mwCache.size > 4) mwCache.delete(mwCache.keys().next().value);
-    return out;
+    const ext = (len / 2) * Math.abs(Math.sin(ang)) + 0.36 * H;
+    return { ext, paint(g) {
+      g.translate(0, ext);            // origin: the screen's left edge, on the band's centre line
+      const x0 = W / 2 - (Math.cos(ang) * len) / 2, y0 = -(Math.sin(ang) * len) / 2;
+      const hs = [safe(gh), 268, 250, safe(mixHue(gh, 330, 0.5))];
+      const n = Math.max(6, Math.round(22 * Math.min(1, len / (2.4 * H))));
+      for (let i = 0; i < n; i++) {
+        const t = i / (n - 1) + (r() - 0.5) * 0.04, x = x0 + Math.cos(ang) * len * t, yy = y0 + Math.sin(ang) * len * t + (r() - 0.5) * H * 0.05;
+        blob(g, x, yy, H * (0.16 + r() * 0.16), H * (0.06 + r() * 0.06), rgbOf(0.44 + r() * 0.08, 0.05 + r() * 0.04, hs[(r() * hs.length) | 0]), 0.13 + r() * 0.09, ang);
+      }
+      g.globalCompositeOperation = "destination-out";
+      for (let i = 0; i < 9; i++) {
+        const t = 0.08 + (i / 8) * 0.84, x = x0 + Math.cos(ang) * len * t, yy = y0 + Math.sin(ang) * len * t + (r() - 0.5) * H * 0.03;
+        blob(g, x, yy, H * (0.1 + r() * 0.1), H * (0.012 + r() * 0.014), [0, 0, 0], 0.35 + r() * 0.25, ang + (r() - 0.5) * 0.25);
+      }
+    } };
   }
   // ---------- the journey
   // the places on the way: [x, y, rx, ry (of the screen), L, C, hue, alpha]; hue 0 is the tab's, "teal" / "rose" lean
@@ -278,90 +355,102 @@
   // right (its radius shrinks evenly in log scale) and is done by the end of the page, or after 4.5 screens on a long
   // one; then it stays: on a wide window a globe whose upper part shows in the corner, on a narrow one a larger cap
   // that rises above the tab bar
+  const planetEnd = () => Math.max(H, Math.min(pace, 4.5 * H));
   function planetAt(y) {
     const R0 = Math.max(1.25 * W, 1.4 * H), x0 = 0.4 * W, t0 = 0.78 * H, narrow = W < 700;
     const R1 = narrow ? 0.85 * W : Math.min(0.4 * H, 0.27 * W);
     const x1 = narrow ? 0.78 * W : W - 0.5 * R1, t1 = H - (narrow ? 0.75 : 0.92) * R1;
-    const u = ss(0, 1, y / Math.max(H, Math.min(maxY, 4.5 * H)));   // by the page's end, or after 4.5 screens
+    const u = ss(0, 1, y / planetEnd());   // by the page's end, or after 4.5 screens
     const R = R0 * Math.pow(R1 / R0, u);
     return { R, cx: x0 + (x1 - x0) * u, cy: t0 + (t1 - t0) * u + R, u };
   }
-  // its night side: the body and the atmosphere glowing along the rim (on the soft-field canvas); as you travel (u > 0)
-  // the side toward the hidden sun, up and to the left, turns to twilight
+  // its night side: the body and the atmosphere glowing along the rim
   const SUN = -2.25;
-  function planetBody(cx, cy, R, u) {
-    const atm = F.createRadialGradient(cx, cy, R * 0.995, cx, cy, R * 1.1);
+  function planetBody(g, cx, cy, R) {
+    const atm = g.createRadialGradient(cx, cy, R * 0.995, cx, cy, R * 1.1);
     atm.addColorStop(0, ok(0.5, 0.09, 215, 0.5)); atm.addColorStop(0.08, ok(0.46, 0.1, safe(mixHue(gh, 220, 0.5)), 0.36));
     atm.addColorStop(0.3, ok(0.38, 0.1, safe(gh), 0.16)); atm.addColorStop(0.62, ok(0.32, 0.09, safe(gh), 0.05)); atm.addColorStop(1, ok(0.3, 0.08, safe(gh), 0));
-    F.fillStyle = atm; F.beginPath(); F.arc(cx, cy, R * 1.1, 0, 7); F.fill();
-    const body = F.createRadialGradient(cx, cy - R * 0.5, R * 0.2, cx, cy, R);
+    g.fillStyle = atm; g.beginPath(); g.arc(cx, cy, R * 1.1, 0, 7); g.fill();
+    const body = g.createRadialGradient(cx, cy - R * 0.5, R * 0.2, cx, cy, R);
     body.addColorStop(0, ok(0.11, 0.025, 260, 1)); body.addColorStop(0.95, ok(0.13, 0.035, 252, 1)); body.addColorStop(1, ok(0.19, 0.06, 225, 1));
-    F.fillStyle = body; F.beginPath(); F.arc(cx, cy, R, 0, 7); F.fill();
-    if (u < 0.02) return;
-    const k = ss(0.02, 0.6, u), lx = cx + Math.cos(SUN) * R, ly = cy + Math.sin(SUN) * R;
-    F.save(); F.beginPath(); F.arc(cx, cy, R, 0, 7); F.clip();
-    const tw = F.createRadialGradient(lx, ly, 0, lx, ly, R * 0.95);
-    tw.addColorStop(0, ok(0.36, 0.07, 228, 0.5 * k)); tw.addColorStop(0.25, ok(0.26, 0.06, 240, 0.28 * k)); tw.addColorStop(0.6, ok(0.18, 0.05, 250, 0.1 * k)); tw.addColorStop(1, ok(0.15, 0.04, 255, 0));
-    F.fillStyle = tw; F.fillRect(cx - R, cy - R, 2 * R, 2 * R);
-    F.restore();
+    g.fillStyle = body; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.fill();
   }
-  // dawn on the rim (on the sharp canvas, over the stars, so that like them it dims behind text): a thin lit crescent,
-  // brightest where the sun is about to rise, and the light scattered around that point
-  function planetRim(cx, cy, R, u) {
-    if (u < 0.02) return;
-    const k = ss(0.02, 0.6, u), lx = cx + Math.cos(SUN) * R, ly = cy + Math.sin(SUN) * R;
-    setPx(P, dpr);
-    const rim = P.createRadialGradient(lx, ly, 0, lx, ly, R * 1.3);
-    rim.addColorStop(0, ok(0.95, 0.04, 85, 0.95 * k)); rim.addColorStop(0.1, ok(0.82, 0.08, 205, 0.7 * k)); rim.addColorStop(0.4, ok(0.66, 0.1, 225, 0.28 * k)); rim.addColorStop(1, ok(0.55, 0.1, 235, 0));
-    P.strokeStyle = rim; P.lineWidth = Math.max(1.6, R * 0.007); P.beginPath(); P.arc(cx, cy, R * 1.002, 0, 7); P.stroke();
-    blob(P, lx, ly, R * 0.34, R * 0.09, rgbOf(0.84, 0.07, 210), 0.36 * k, SUN + Math.PI / 2);
-    blob(P, lx, ly, R * 0.1, R * 0.03, rgbOf(0.97, 0.05, 85), 0.6 * k, SUN + Math.PI / 2);
+  // as you travel, the side toward the hidden sun, up and to the left, turns to twilight (a layer that fades in)
+  function planetDusk(g, cx, cy, R) {
+    const lx = cx + Math.cos(SUN) * R, ly = cy + Math.sin(SUN) * R;
+    g.beginPath(); g.arc(cx, cy, R, 0, 7); g.clip();
+    const tw = g.createRadialGradient(lx, ly, 0, lx, ly, R * 0.95);
+    tw.addColorStop(0, ok(0.36, 0.07, 228, 0.5)); tw.addColorStop(0.25, ok(0.26, 0.06, 240, 0.28)); tw.addColorStop(0.6, ok(0.18, 0.05, 250, 0.1)); tw.addColorStop(1, ok(0.15, 0.04, 255, 0));
+    g.fillStyle = tw; g.fillRect(cx - R, cy - R, 2 * R, 2 * R);
+  }
+  // dawn on the rim (over the stars, and like them it dims behind text): a thin lit crescent, brightest where the sun
+  // is about to rise, and the light scattered around that point
+  function planetRim(g, cx, cy, R) {
+    const lx = cx + Math.cos(SUN) * R, ly = cy + Math.sin(SUN) * R;
+    const rim = g.createRadialGradient(lx, ly, 0, lx, ly, R * 1.3);
+    rim.addColorStop(0, ok(0.95, 0.04, 85, 0.95)); rim.addColorStop(0.1, ok(0.82, 0.08, 205, 0.7)); rim.addColorStop(0.4, ok(0.66, 0.1, 225, 0.28)); rim.addColorStop(1, ok(0.55, 0.1, 235, 0));
+    g.strokeStyle = rim; g.lineWidth = Math.max(1.6, R * 0.007); g.beginPath(); g.arc(cx, cy, R * 1.002, 0, 7); g.stroke();
+    blob(g, lx, ly, R * 0.34, R * 0.09, rgbOf(0.84, 0.07, 210), 0.36, SUN + Math.PI / 2);
+    blob(g, lx, ly, R * 0.1, R * 0.03, rgbOf(0.97, 0.05, 85), 0.6, SUN + Math.PI / 2);
   }
   const voyage = {
-    id: "voyage", fxs: 2, fp: true,
-    build() { stars = makeStars(); },
-    update() { mwCache.clear(); },   // the Milky Way takes the tab's hue
-    draw(y, p) {                     // y: scroll position; p: progress through the journey, 0..1
-      const w0 = 1 - ss(0.1, 0.5, p), w2 = ss(0.52, 0.95, p), w1 = Math.max(0, 1 - w0 - w2);
-      sky.style.opacity = (0.3 + 0.7 * w0).toFixed(3);    // the hour's sky stays underneath the start of the page
-      sky.style.transform = `translate3d(0, ${(-0.05 * H * Math.sin(y / (1.4 * H))).toFixed(1)}px, 0)`;
-      softField();
-      // each place's ground colour, so the hour's sky gives way gradually
-      [[w1, 0.15, 0.05, safe(mixHue(gh, 285, 0.6))], [w2, 0.13, 0.045, 262]].forEach(([wt, L, C, Hh]) => {
-        if (wt < 0.01) return;
-        const gr = F.createLinearGradient(0, 0, 0, H);
-        gr.addColorStop(0, ok(L, C, Hh, wt * 0.7)); gr.addColorStop(1, ok(L + 0.03, C, wrapH(Hh + 20), wt * 0.7));
-        F.fillStyle = gr; F.fillRect(-FXM, -FXM, W + 2 * FXM, H + 2 * FXM);
+    id: "voyage", fp: true,
+    fade: 0.11,                      // behind words the stars and the dawn on the rim keep a ninth of their light
+    plan() {
+      blend("", "screen");
+      const J = Math.max(1, Math.min(pace, 3.5 * H));            // the journey takes this much scroll
+      const wOf = (y) => { const p = Math.min(1, y / J), w0 = 1 - ss(0.1, 0.5, p), w2 = ss(0.52, 0.95, p); return [w0, Math.max(0, 1 - w0 - w2), w2]; };
+      // the hour's sky stays underneath the start of the page, and sways a little
+      drive(sky, curve(0, J, 40, (y) => ({ opacity: (0.3 + 0.7 * wOf(y)[0]).toFixed(3) })));
+      drive(sky, curve(0, endY, Math.min(240, Math.ceil(endY / (0.3 * H)) + 1), (y) => ty(-0.05 * H * Math.sin(y / (1.4 * H)))));
+      // the nebula, then the deep field: [ground L, C, hue; the journey's progress while it shows]. Each place is one
+      // painting: its ground colour, so the hour's sky gives way gradually, and its glows. It rises past as you travel
+      // through it, and is painted with the room that takes.
+      [[0.15, 0.05, safe(mixHue(gh, 285, 0.6)), 0.1, 0.95], [0.13, 0.045, 262, 0.52, 1]].forEach(([L, C, Hh, pa, pb], i) => {
+        const rise = (p) => (p - (i + 1) * 0.5) * -0.7 * H, mid = rise((pa + pb) / 2);
+        const y0 = -rise(pa), hB = Math.ceil(H - rise(pb) + rise(pa)), q = softQ(W, hB), Mx = Math.max(W, H);
+        const el = layer(`place${i}`, bg, `${W}|${H}|${gh}|${q}`, W, hB, q, (g) => {
+          g.translate(0, -y0);
+          const gr = g.createLinearGradient(0, -mid, 0, H - mid);
+          gr.addColorStop(0, ok(L, C, Hh, 0.7)); gr.addColorStop(1, ok(L + 0.03, C, wrapH(Hh + 20), 0.7));
+          g.fillStyle = gr; g.fillRect(0, y0, W, hB);
+          for (const [x, yy, rx, ry, L2, C2, hu, a] of VOY[i]) {
+            const H2 = hu === 0 ? safe(gh) : hu === "teal" ? safe(mixHue(gh, 195, 0.7)) : hu === "rose" ? safe(mixHue(gh, 345, 0.65)) : hu;
+            blob(g, x * W, yy * H, rx * Mx, ry * Mx, rgbOf(L2, C2, H2), a);
+          }
+        });
+        drive(el, [[0, ty(y0 + rise(0))], [J, ty(y0 + rise(1))]]);
+        drive(el, curve(0, J, 40, (y) => ({ opacity: wOf(y)[i + 1].toFixed(3) })));
       });
       // the Milky Way: far away, so it drifts slowly; a band every 3.4 screens
-      const period = 3.4 * H, off = y * 0.14;
-      for (let k = Math.floor((off - 2 * H) / period); k <= Math.ceil((off + 2 * H) / period); k++) {
-        const cy = k * period + 0.32 * H - off;
-        if (cy < -1.4 * H || cy > 2.4 * H) continue;
-        const b = milkyWay(k);
-        F.drawImage(b.c, -0.25 * W, cy - b.ext, b.w, 2 * b.ext);
+      for (let k = 0; k < 40; k++) {
+        const b = mwBand(k), c0 = k * 3.4 * H + 0.32 * H;
+        if (c0 - b.ext - 0.14 * capY > H) break;                  // the page never reaches this band
+        const h2 = Math.ceil(2 * b.ext), q = softQ(W, h2);
+        drive(layer(`mw${k}`, bg, `${W}|${H}|${gh}|${q}`, W, h2, q, b.paint), [[0, ty(c0 - b.ext)], [endY, ty(c0 - b.ext - 0.14 * endY)]]);
       }
-      // the nebula, then the deep field: each place rises past as you travel through it
-      [w1, w2].forEach((wt, i) => {
-        if (wt < 0.01) return;
-        const rise = (p - (i + 1) * 0.5) * -0.7 * H, Mx = Math.max(W, H);
-        for (const [x, yy, rx, ry, L, C, hu, a] of VOY[i]) {
-          const H2 = hu === 0 ? safe(gh) : hu === "teal" ? safe(mixHue(gh, 195, 0.7)) : hu === "rose" ? safe(mixHue(gh, 345, 0.65)) : hu;
-          blob(F, x * W, yy * H + rise, rx * Mx, ry * Mx, rgbOf(L, C, H2), a * wt);
-        }
-      });
       // where the journey starts: the planet's night side, its atmosphere glowing along the horizon. It does not sink
-      // away: as you travel it recedes toward the lower right and stays there, a globe with dawn breaking along its far rim
-      const pl = planetAt(y);
-      planetBody(pl.cx, pl.cy, pl.R, pl.u);
-      const below = (x) => { const dx = x - pl.cx; return Math.abs(dx) < pl.R ? pl.cy - Math.sqrt(pl.R * pl.R - dx * dx) : 9e9; };
-      // the dawn on the rim is far brighter than a star: behind words it fades twice (to 0.3 x 0.35), then the stars
-      // are laid over it and fade once
-      setPx(P, dpr); P.clearRect(0, 0, W, H);
-      const lit = pl.u >= 0.02;
-      if (lit) { planetRim(pl.cx, pl.cy, pl.R, pl.u); fadeText(P, 0.3); }
-      drawStars(y, below, true);
-      fadeText(P, 0.35, lit);         // a star right behind a small word (a dot, a comma) dims
+      // away: as you travel it recedes toward the lower right and stays there, a globe with dawn breaking along its far
+      // rim. One painting of its upper half, scaled and moved.
+      const Rr = Math.round(Math.min(planetAt(0).R / 2, 1100)), ys = curve(0, planetEnd(), 48, (y) => planetAt(y));
+      const pose = (ox, oy, r0) => ys.map(([y, p]) => [y, { transform: `translate(${(p.cx - (ox * p.R) / r0).toFixed(2)}px, ${(p.cy - (oy * p.R) / r0).toFixed(2)}px) scale(${(p.R / r0).toFixed(5)})` }]);
+      const lit = ys.map(([y, p]) => [y, { opacity: ss(0.02, 0.6, p.u).toFixed(3) }]);
+      const globe = box("planet", bg), bw = Math.ceil(2.2 * Rr), bh = Math.ceil(1.1 * Rr);
+      globe.style.width = `${bw}px`; globe.style.height = `${bh}px`;
+      drive(globe, pose(1.1 * Rr, 1.1 * Rr, Rr));
+      layer("body", globe, `${Rr}|${gh}`, bw, bh, 1, (g) => planetBody(g, 1.1 * Rr, 1.1 * Rr, Rr));
+      drive(layer("dusk", globe, `${Rr}`, bw, bh, 0.5, (g) => planetDusk(g, 1.1 * Rr, 1.1 * Rr, Rr)), lit);
+      // the light, added to all that: stars at three depths (on a huge window the middle ones share a sheet too); the
+      // planet's shade, which takes out the stars behind it; over it the dawn on its rim; and the dimmer
+      const st = starField();
+      starSheet("far", st.far, 0.035);
+      if (st.mid.length > 120) starSheet("mid", st.mid, 0.085); else starSprites("mid", st.mid);
+      starSprites("near", st.near);
+      const Rs = 512;
+      drive(layer("shade", artBox, "1", Math.ceil(2.2 * Rs), Math.ceil(1.1 * Rs), 1, (g) => { g.fillStyle = "#000"; g.beginPath(); g.arc(1.1 * Rs, 1.1 * Rs, Rs, 0, 7); g.fill(); }), pose(1.1 * Rs, 1.1 * Rs, Rs));
+      const rim = layer("rim", artBox, `${Rr}`, Math.ceil(1.8 * Rr), Math.ceil(1.08 * Rr), 1, (g) => planetRim(g, 1.08 * Rr, 1.08 * Rr, Rr));
+      drive(rim, pose(1.08 * Rr, 1.08 * Rr, Rr)); drive(rim, lit);
+      dimmer(this.fade, "#000", artBox);
     },
   };
 
@@ -644,96 +733,171 @@
     const b = document.createElement("canvas"); b.width = a.width; b.height = a.height;
     const gb = b.getContext("2d"); gb.setTransform(-1, 0, 0, 1, b.width, 0); gb.drawImage(a, 0, 0);
     a.flip = b; a.m = m; a.ml = ml - cx0 / dpr; a.cw = a.width / dpr; a.ch = a.height / dpr; a.T = T;
+    for (const c of [a, b]) {
+      if (ADD) {                           // its shape in black: what the piece leaves of the sheet under it
+        const k = c.cut = document.createElement("canvas"); k.width = c.width; k.height = c.height;
+        const gk = k.getContext("2d"); gk.drawImage(c, 0, 0); gk.globalCompositeOperation = "source-in"; gk.fillRect(0, 0, k.width, k.height);
+      }
+      for (const e of [c, c.cut]) if (e) { e.className = "bgx-l"; e.style.width = `${a.cw}px`; e.style.height = `${a.ch}px`; }
+    }
     return a;
   }
   // the art's scale: half the long side, but on a narrow screen at most 3/4 of its width (so it stays near the edges)
   const unit = () => Math.min(760, Math.max(300, Math.min(Math.max(W, H) * 0.5, W * 0.75)));
+  // the paper's mottling: soft noise, the same in every direction (no streaks, no specks), as a tile that repeats
+  // without a seam; a few percent of dark where the noise is high
+  let mottleTile = null;
+  function mottle() {
+    if (mottleTile) return mottleTile;
+    const n = 256, c = document.createElement("canvas"); c.width = c.height = n;
+    const g = c.getContext("2d"), img = g.createImageData(n, n), r = rng(4), sm = (t) => t * t * (3 - 2 * t);
+    const oct = [[13, 8], [27, 4], [53, 2], [107, 1]].map(([cells, amp]) => ({ cells, amp: amp / 15, v: Float32Array.from({ length: cells * cells }, r) }));
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+      let s = 0;
+      for (const o of oct) {
+        const fx = (x / n) * o.cells, fy = (y / n) * o.cells, x0 = fx | 0, y0 = fy | 0, x1 = (x0 + 1) % o.cells, y1 = (y0 + 1) % o.cells, tx = sm(fx - x0), t2 = sm(fy - y0);
+        s += o.amp * ((o.v[y0 * o.cells + x0] * (1 - tx) + o.v[y0 * o.cells + x1] * tx) * (1 - t2) + (o.v[y1 * o.cells + x0] * (1 - tx) + o.v[y1 * o.cells + x1] * tx) * t2);
+      }
+      img.data[(y * n + x) * 4 + 3] = 255 * Math.min(1, Math.max(0, 1.4 * s - 0.44));
+    }
+    g.putImageData(img, 0, 0);
+    return (mottleTile = c);
+  }
   const afterPaint = (fn) => requestAnimationFrame(() => setTimeout(fn, 0));   // once the next frame is on screen
   let vines = null, job = 0;                 // the painted tiles in use; the painting under way
+  const STRETCHES = 3;                       // painted stretches per depth: with three, none is needed in two places at once
+  const drop = (v) => { for (const s of v.back.concat(v.front)) for (const c of [s, s.flip, s.cut, s.flip.cut]) if (c) { c.remove(); c.width = c.height = 0; } };
   const collage = {
-    id: "collage", fxs: 6, fp: false,
+    id: "collage", fp: false,
+    // the paper fades behind open text, to 20% (a cherry's bough is darker: to 12%)
+    get fade() { return isSakura() ? 0.12 : 0.2; },
     build() {
-      const U = unit(), sk = isSakura(), v = vines;
+      const U = unit(), sk = isSakura(), v = vines, n = STRETCHES;
+      // a stretch comes round again n stretches further down; by then it must have left the screen
+      const fits = (s) => (n - 1) * s.T >= H + 2 * s.m;
       // a small change of height (a phone's toolbar sliding away) keeps the art: it only sets the vines' spacing
-      if (v && v.sk === sk && v.U === U && v.dpr === dpr && Math.abs(H - v.H) <= 0.25 * v.H) return;
-      if (v && v.sk !== sk) vines = null;    // the other style's plants leave at once, with its paper
+      if (v && v.sk === sk && v.U === U && v.dpr === dpr && Math.abs(H - v.H) <= 0.25 * v.H && v.back.concat(v.front).every(fits)) return;
+      if (v && v.sk !== sk) { drop(v); vines = null; }    // the other style's plants leave at once, with its paper
       // painting a tile takes a few dozen ms, so they are painted one at a time once the page is on screen (the page
       // never waits for them); until they are all done, the vines already there stay
       const me = ++job, set = { U, dpr, H, sk, front: [], back: [] }, art = sk ? sakuraArt : collageArt;
-      const todo = [[3, U, 0.9 * H, 1], [4, U, 0.9 * H, 1], [1, U * 0.85, 1.1 * H, 0], [2, U * 0.85, 1.1 * H, 0]];
-      if (sk) todo.push([5, U, 0.9 * H, 1], [6, U * 0.85, 1.1 * H, 0]);   // a third stretch at each depth: the four cherries
+      const T = (nominal, u) => Math.max(nominal, (1.25 * H + 0.48 * u) / (n - 1));   // (room for the window to grow a quarter)
+      const Tf = T(0.9 * H, U), Tb = T(1.1 * H, U * 0.85);
+      const todo = [[3, U, Tf, 1], [4, U, Tf, 1], [1, U * 0.85, Tb, 0], [2, U * 0.85, Tb, 0], [5, U, Tf, 1], [sk ? 6 : 7, U * 0.85, Tb, 0]];
       const step = () => {
         if (me !== job) return;              // a newer size or style took over
-        const [seed, u, T, depth] = todo.shift();
-        (depth ? set.front : set.back).push(collageTile(seed, u, T, depth, art));
+        const [seed, u, t, depth] = todo.shift();
+        (depth ? set.front : set.back).push(collageTile(seed, u, t, depth, art));
         if (todo.length) return afterPaint(step);
         const fresh = !vines;
-        vines = set; queue();
-        if (fresh && scene === collage && !still.matches && pc.animate) pc.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: "ease-out" });   // they arrive softly
+        if (vines) drop(vines);
+        vines = set; plan();
+        if (fresh && scene === collage && !still.matches && artBox.animate) for (const e of [cutBox, artBox]) e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: "ease-out" });   // they arrive softly
       };
       afterPaint(step);
     },
-    update() {},
-    draw(y) {
+    plan() {
+      const sk = isSakura(), fade = () => { if (ADD) dimmer(this.fade, "#fff", cutBox); dimmer(this.fade, ADD ? "#000" : "#fff", artBox); };
+      blend(ADD ? "multiply" : "", ADD ? "plus-lighter" : "multiply");
       sky.style.opacity = "1"; sky.style.transform = "none";
-      softField();
-      const sk = isSakura();
-      F.fillStyle = sk ? ok(0.985, 0.014, 15, 0.64) : ok(0.985, 0.012, 85, 0.6); F.fillRect(-FXM, -FXM, W + 2 * FXM, H + 2 * FXM);   // warm (sakura: rosy) paper over the hour's sky
-      tiles(y, 1.5 * H, 0.08, 0.2 * H, H, (k, sy) => {                          // big, faint washes far behind
-        const r = rng(k * 7 + 3), left = (k & 1) === 0, hu = (sk ? [350, 232, 8, 335] : [160, 230, 345, 290])[((k % 4) + 4) % 4];
-        blob(F, (left ? 0.08 : 0.92) * W, sy, 0.5 * Math.max(W, H), 0.42 * H, rgbOf(0.93, 0.045, hu), 0.55 + r() * 0.2, (r() - 0.5) * 0.6);
+      // the sheet of watercolour paper: warm (sakura: rosy) paper over the hour's sky, big faint washes on it (one
+      // every screen and a half, left and right in turn) and the paper's own mottling. Far behind, so it barely moves.
+      const hw = Math.ceil(H + 0.08 * capY), q = softQ(W, hw);
+      const sheet = layer("paper", bg, `${W}|${H}|${hw}|${q}|${sk}`, W, hw, q, (g) => {
+        g.fillStyle = sk ? ok(0.985, 0.014, 15, 0.64) : ok(0.985, 0.012, 85, 0.6); g.fillRect(0, 0, W, hw);
+        for (let k = -1; k * 1.5 * H + 0.2 * H < hw + H; k++) {
+          const r = rng(k * 7 + 3), left = (k & 1) === 0, hu = (sk ? [350, 232, 8, 335] : [160, 230, 345, 290])[((k % 4) + 4) % 4];
+          blob(g, (left ? 0.08 : 0.92) * W, k * 1.5 * H + 0.2 * H, 0.5 * Math.max(W, H), 0.42 * H, rgbOf(0.93, 0.045, hu), 0.55 + r() * 0.2, (r() - 0.5) * 0.6);
+        }
+        const t = mottle(), z = 480 / t.width;
+        g.scale(z, z); g.globalAlpha = 0.021; g.fillStyle = g.createPattern(t, "repeat"); g.fillRect(0, 0, W / z, hw / z);
       });
-      setPx(P, dpr); P.clearRect(0, 0, W, H);
-      if (!vines) return;
-      // each tile lands on whole device px at 1:1, which the browser copies without resampling
+      drive(sheet, [[0, ty(0)], [endY, ty(-0.08 * endY)]]);
+      if (!vines || vines.sk !== sk) return fade();
+      // the vines: every painted stretch is one layer (and its mirror image at the right, one stretch on). It slides up
+      // at its depth's speed and, once off the top, comes round again below the screen
       const snap = (v) => Math.round(v * dpr) / dpr;
-      const put = (set, k, sy, left, inset) => {
-        const s = set[((k % set.length) + set.length) % set.length], x = left ? sideL + inset - s.ml : W - inset + s.ml - s.cw;
-        P.drawImage(left ? s : s.flip, snap(x), snap(sy - s.m), s.cw, s.ch);
-      };
-      const { back, front } = vines, Tb = back[0].T, Tf = front[0].T;
-      tiles(y, Tb, 0.16, 0, back[0].m, (k, sy) => { put(back, k, sy, true, 0.035 * W); put(back, k + 1, sy, false, 0.035 * W); });
-      tiles(y, Tf, 0.34, 0.3 * H, front[0].m, (k, sy) => { put(front, k, sy, true, -0.01 * W); put(front, k + 1, sy, false, -0.01 * W); });
-      fadeText(P, sk ? 0.12 : 0.3);   // the paper fades behind open text, to 30% (a cherry's bough is darker: to 12%)
+      [[vines.back, 0.16, 0, 0.035 * W], [vines.front, 0.34, 0.3 * H, -0.01 * W]].forEach(([set, speed, off, inset]) => {
+        const n = set.length, T = set[0].T, lap = n * T;
+        set.forEach((s, j) => [true, false].forEach((left) => {
+          const c = left ? s : s.flip, x = `${snap(left ? sideL + inset - s.ml : W - inset + s.ml - s.cw)}px`;
+          const path = saw(speed, lap, (left ? j : j - 1) * T + off - s.m + s.ch, lap - s.ch);
+          for (const [e, to] of [[c.cut, cutBox], [c, artBox]]) if (e) { place(to, e); crisp.push(e); e.style.left = x; drive(e, path); }
+        }));
+      });
+      fade();
     },
   };
 
-  // ---------- frame and setup
-  let queued = false, rz = 0, maxY = 1;
+  // ---------- setup
+  let queued = false, rz = 0, pz = 0;
   function frame() {
     queued = false;
-    if (!scene) return;
-    const y = still.matches ? 0 : window.scrollY;
-    maxY = Math.max(1, R.scrollHeight - H);
-    scene.draw(y, Math.min(1, y / Math.min(maxY, 3.5 * H)));
+    if (!TL && anims.length) {       // no scroll timelines: set the animations to where the page is
+      const t = (1000 * Math.min(endY, Math.max(0, window.scrollY))) / endY;
+      for (const o of anims) o.a.currentTime = t;
+    }
     if (art.onFrame) art.onFrame();   // the sidebar's window follows the same frame
   }
   const queue = () => { if (scene && !queued) { queued = true; requestAnimationFrame(frame); } };
 
-  function build() {
+  // painted paper has crisp cut edges, and a layer the compositor has slid mostly sits between two rows of px, which
+  // softens them: once the scroll has come to rest, each stretch is nudged (less than a px) onto whole device px
+  let crisp = [], settleT = 0;
+  function settle() {
+    const d = window.devicePixelRatio || 1;
+    for (const el of crisp) {
+      const m = /matrix\(([^)]+)\)/.exec(getComputedStyle(el).transform), y = m ? +m[1].split(",")[5] : 0;
+      el.style.translate = `0 ${(Math.round(y * d) / d - y).toFixed(3)}px`;
+    }
+  }
+  const settleSoon = () => { clearTimeout(settleT); settleT = setTimeout(settle, 140); };
+
+  // lay the scene's layers out for the page as it is now: the art it holds, the text that sits on it, and (where the
+  // keyframes cannot be given in px) how far each layer travels. Layers and animations that are still right stay.
+  function plan() {
+    clearTimeout(pz);
+    if (!scene) return;
+    const old = anims, was = maxY;
+    anims = []; drives = []; used = new Map([[bg, [sky]], [cutBox, []], [artBox, []]]);
+    for (const L of pool.values()) L.live = false;
+    crisp = [];
+    docH = Math.max(H, R.scrollHeight); maxY = Math.max(0, docH - H); capY = Math.ceil(Math.max(1, maxY) / 2000) * 2000;
+    endY = TL && !RANGE ? maxY : capY;
+    if (paced && performance.now() - clicked < 1500) added += maxY - was;     // the reader opened or closed something
+    paced = true; pace = Math.max(0, maxY - added);
+    boxes = openTextBoxes();
+    scene.plan();
+    for (const [parent, list] of used) {
+      const cur = parent.children;
+      if (cur.length !== list.length || list.some((e, i) => cur[i] !== e)) parent.replaceChildren(...list);
+    }
+    for (const [name, L] of pool) if (!L.live) { if (L.el.getContext) L.el.width = L.el.height = 0; pool.delete(name); }
+    for (const [el, frames, always] of drives) run(el, frames, always, old);
+    for (const o of old) o.a.cancel();
+    frame(); settleSoon();
+  }
+  const planSoon = () => { clearTimeout(pz); pz = setTimeout(plan, 80); };
+
+  function build() {                 // the scheme, the window or the tab changed
     clearTimeout(rz);
     if (!layers()) return;           // no canvas: the CSS sky stays
     const next = isDark() ? voyage : collage;
     W = innerWidth; H = innerHeight; dpr = Math.min(2, window.devicePixelRatio || 1);
     R.dataset.backdrop = next.id; scene = next;
+    paced = false; added = 0;        // a new page, window or scheme: the journey is paced afresh
     gh = safe(tabHue());
-    measureSides(); collectOpenText();
-    const key = `${next.id}|${isSakura()}|${W}|${H}|${dpr}`;
-    if (key !== builtKey) {
-      fx.width = Math.ceil((W + 2 * FXM) / next.fxs); fx.height = Math.ceil((H + 2 * FXM) / next.fxs);
-      pc.width = Math.round(W * dpr); pc.height = Math.round(H * dpr);
-      next.build(); builtKey = key;
-    }
-    next.update();
+    measureSides();
+    if (next.build) next.build();
     paintSky();
-    frame();
+    plan();
   }
   const later = (ms) => { clearTimeout(rz); rz = setTimeout(build, ms); };
 
-  addEventListener("scroll", queue, { passive: true });
+  addEventListener("scroll", () => { queue(); if (crisp.length) settleSoon(); }, { passive: true });
   addEventListener("resize", () => later(120));
   darkMQ.addEventListener("change", build);
-  still.addEventListener("change", queue);
+  still.addEventListener("change", plan);
   // a theme switch repaints at once (no frame of the other scheme's backdrop); tab, route and layout changes re-plan the
   // colours and the text that sits on the backdrop
   new MutationObserver((recs) => (recs.some((m) => m.attributeName === "data-theme" || m.attributeName === "data-style") ? build() : later(60)))
@@ -742,7 +906,13 @@
   if (main) new MutationObserver(() => later(120)).observe(main, { childList: true });
   const layout = document.querySelector(".layout");
   if (layout) new MutationObserver(() => later(60)).observe(layout, { attributes: true, attributeFilter: ["class"] });
+  // the page grew or shrank (a story opened, more items loaded, the fonts arrived): the layers travel a new distance and
+  // the text has moved; a click can also move text without changing the page's height
+  if (window.ResizeObserver) new ResizeObserver(planSoon).observe(document.body);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(planSoon);
+  addEventListener("click", () => { clicked = performance.now(); setTimeout(() => { if (scene && boxSig(openTextBoxes()) !== boxSig(boxes)) plan(); }, 350); }, { passive: true });
   // sidebar.js paints the sidebar's window with the same cut-paper and colour helpers, and sets onFrame to follow the scroll
-  const art = window.__bgxArt = { cutPiece, leafPts, ovalPts, wash, ellipsePts, rng, ok, rgbOf, rgba, blob, ss, safe, blossom, cherryBud, loosePetal, PINKS, isSakura, onFrame: null };
+  const art = window.__bgxArt = { cutPiece, leafPts, ovalPts, wash, ellipsePts, rng, ok, rgbOf, rgba, blob, ss, safe, blossom, cherryBud, loosePetal, PINKS, isSakura, onFrame: null,
+    info: () => ({ scene: scene && scene.id, maxY, capY, endY, pace, docH, timeline: !!TL, range: RANGE, anims: anims.length, layers: [...pool.keys()] }) };
   build();
 })();

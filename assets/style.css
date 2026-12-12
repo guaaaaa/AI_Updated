@@ -103,7 +103,7 @@
     --fill-2: rgba(140, 140, 170, 0.22);
     --fill-3: rgba(140, 140, 170, 0.12);
     --cell: #1e1f2f;
-    --seg-on: rgba(255, 255, 255, 0.15);
+    --seg-on: rgba(255, 255, 255, 0.10);   /* (0.15 left the label 4.42:1 where the glass is lightest) */
     --seg-on-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
 
     --g-fill: oklch(0.27 0.06 var(--th) / 0.5);
@@ -154,7 +154,7 @@
   --fill-2: rgba(140, 140, 170, 0.22);
   --fill-3: rgba(140, 140, 170, 0.12);
   --cell: #1e1f2f;
-  --seg-on: rgba(255, 255, 255, 0.15);
+  --seg-on: rgba(255, 255, 255, 0.10);
   --seg-on-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
 
   --g-fill: oklch(0.27 0.06 var(--th) / 0.5);
@@ -268,18 +268,22 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .side-hits { position: absolute; inset: 0; pointer-events: none; }
 .side-hit { position: absolute; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; pointer-events: auto; }
 /* night: the astrolabe's layers over the plate. The rete (twice: under and over the Earth's shade) is geared to the
-   scroll by a scroll timeline, so it turns with the scroll itself and cannot lag behind the page; --turn-end is the
-   angle at the page's end (sidebar.js). Without scroll timelines, or with Reduce Motion, the script sets --turn. */
+   scroll by a scroll timeline, so it turns with the scroll itself and cannot lag behind the page. The animation runs
+   over a fixed 10,000,000 px of scroll (sidebar.js SPAN; --turn-end is the angle there), so the turn for a given
+   scroll does not depend on the page's length. Without scroll timelines, or with Reduce Motion, the script sets
+   --turn. The page star's tail (.side-tail) is one more layer that turns with the rete, inside a box whose mask
+   (sidebar.js) shows only the way the star has come: nothing is drawn while the page scrolls. */
 .side-sky { position: absolute; pointer-events: none; }
 .side-sky > canvas, .side-rete > canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 .side-rete { position: absolute; inset: 0; transform-origin: var(--ox) var(--oy); transform: rotate(var(--turn, 0deg)); will-change: transform; }
+.side-tail { position: absolute; inset: 0; transition: opacity 0.18s linear; }
 .side-up { position: absolute; width: 0; height: 0; transform: rotate(calc(-1 * var(--turn, 0deg))); will-change: transform; }   /* stays upright on the rete */
 @keyframes side-turn { from { transform: rotate(0deg); } to { transform: rotate(var(--turn-end, 0deg)); } }
 @keyframes side-unturn { from { transform: rotate(0deg); } to { transform: rotate(calc(-1 * var(--turn-end, 0deg))); } }
-@supports (animation-timeline: scroll()) {
+@supports (animation-timeline: scroll()) and (animation-range: 0px 100px) {
   @media (prefers-reduced-motion: no-preference) {
-    .side-rete { animation: side-turn linear both; animation-timeline: scroll(root block); }
-    .side-up { animation: side-unturn linear both; animation-timeline: scroll(root block); }
+    .side-rete { animation: side-turn linear both; animation-timeline: scroll(root block); animation-range: 0px 10000000px; }
+    .side-up { animation: side-unturn linear both; animation-timeline: scroll(root block); animation-range: 0px 10000000px; }
   }
 }
 /* a star answers the pointer (or its nav item) with a light of its colour */
@@ -521,29 +525,50 @@ body:has(.layout.wide) .filters-toggle { display: none; }
 /* dark: the corner glow is the deep version of the category colour */
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.card, .panel, .note, .viz-card, .stock-card) { --cg-glow-layer: var(--glow-deep); } }
 :root[data-theme="dark"] :is(.card, .panel, .note, .viz-card, .stock-card) { --cg-glow-layer: var(--glow-deep); }
-/* the opened story keeps its long text on a slightly denser pane */
-.card:has(.body:not([hidden])) { --cg-plus: 0.14; }
+/* the opened story keeps its long text on a slightly denser pane (a class set by app.js: as :has(.body:not([hidden]))
+   this rule made every element put into any card restyle all the cards on the page) */
+.card.expanded { --cg-plus: 0.14; }
 /* glass inside glass: lighter, unblurred wells */
 .sm-panel, .field-tile { background: var(--cg-inner); box-shadow: inset 0 0 0 0.5px var(--cg-inner-line); }
 .note { border-radius: 18px; padding: 14px 16px; color: var(--label-2); font-size: 15px; line-height: 1.6; }
 
+/* ---------------------------------------------------------------- card art (cards.js)
+   A card with art holds two layers of images: .cardart.in lies inside the glass, under the text (a negative layer in
+   the card's own stacking context: above its tint, below its words), clipped to its rounded shape and parted around
+   the text by a mask; .cardart.out reaches 48px past the card, over its rim, for what sits on or outside the border.
+   Both are plain backgrounds: they scroll with the card, and nothing is drawn while the page moves. */
+.card.has-art { isolation: isolate; }
+.cardart { position: absolute; pointer-events: none; background-repeat: no-repeat; }
+.cardart.in { inset: 0; z-index: -1; border-radius: inherit; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.cardart.out { inset: -48px; z-index: 1; }
+/* under the glass: softened, as the frost would show it */
+.cardart.in.soft { filter: blur(1.3px) saturate(0.85); }
+:root[data-backdrop="voyage"] .cardart.in.soft { filter: blur(1.6px) brightness(0.9); }
+/* the ornaments never widen the page (on the narrow layout they are cut at the screen's edge by the column itself:
+   a clip on <body> alone still leaves the page wider than a phone's screen, and the phone zooms out to fit it) */
+body { overflow-x: hidden; overflow-x: clip; }
+@media (max-width: 899px) { .layout { overflow-x: clip; } }
+@media print, (prefers-contrast: more), (forced-colors: active) { .cardart { display: none; } }
+
 /* ---------------------------------------------------------------- backdrop (backdrop.js)
-   backdrop.js draws the page's backdrop on canvases and sets data-backdrop on <html> while it does: "voyage" (a voyage
-   through the night sky) in dark mode, "collage" (painted-paper vines) in light mode. The CSS sky above then steps
-   aside (it stays as the fallback) and the content glass takes the scheme's colours. */
+   backdrop.js paints the page's backdrop once, on canvases that animations on the scroll timeline then move (nothing
+   is drawn while the page scrolls), and sets data-backdrop on <html> while it does: "voyage" (a voyage through the
+   night sky) in dark mode, "collage" (painted-paper vines) in light mode. The CSS sky above then steps aside (it
+   stays as the fallback) and the content glass takes the scheme's colours. */
 .bgx { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; contain: strict; background-color: var(--base); }
 .bgx-sky { position: absolute; inset: -7vh -3vw; background: var(--fp, none), var(--tab-scene), var(--sky, var(--scene)); background-color: var(--base); will-change: transform, opacity; }
-.bgx canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-/* the soft fields are drawn small and stretched, and a stretched canvas shows a faint grid on smooth colours (sharpest
-   on a dark sky); a slight blur takes it out. The canvas reaches 4px past the screen, so the blur has no edge. */
-.bgx .bgx-fx { inset: -4px; width: calc(100% + 8px); height: calc(100% + 8px); filter: blur(1px); }
-/* a whisper of grain dithers the big soft gradients (no 8-bit banding on wide screens) */
-.bgx::after { content: ""; position: absolute; inset: 0; opacity: 0.05; mix-blend-mode: overlay;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
-/* by day the backdrop is a sheet of watercolour paper: a soft, even mottling (the same in every direction: no streaks,
-   no specks) */
-:root[data-backdrop="collage"] .bgx::after { opacity: 0.16; mix-blend-mode: multiply;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.028' numOctaves='4' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .56  0 0 0 0 .53  0 0 0 0 .48  0 0 0 .7 -.22'/%3E%3C/filter%3E%3Crect width='480' height='480' filter='url(%23p)'/%3E%3C/svg%3E"); }
+/* a painted layer: backdrop.js sizes it, paints it once and gives it an animation on the scroll timeline */
+.bgx-l { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform, opacity; }
+/* the art that fades behind open text: two boxes that backdrop.js blends as a whole (it sets their mix-blend-mode:
+   at night .bgx-art adds the stars' light; by day .bgx-cut takes the vines' shapes out of the sheet and .bgx-art adds
+   their colour, which together is the paper laid on the sheet). A dimmer inside each box, in the colour its blend
+   ignores, takes the art away behind the text without showing itself. */
+.bgx-cut, .bgx-art { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; contain: strict; }
+/* at night a whisper of grain dithers the sky's big soft gradients (no 8-bit banding on wide screens): dark specks in
+   plain alpha, painted with the sky (a layer of its own, or a blend mode, would cost the compositor a pass over the
+   whole screen in every frame). By day the paper's mottling is painted on the sheet of paper (backdrop.js). */
+:root[data-backdrop="voyage"] .bgx-sky { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+  var(--fp, none), var(--tab-scene), var(--sky, var(--scene)); background-color: var(--base); }
 :root[data-backdrop] body::before, :root[data-backdrop] body::after { content: none; }
 /* no brown at night: dark orange reads as brown on a night sky, so Business's hue and the peach story groups step to
    rose-copper (their dots and labels keep peach) */
@@ -575,7 +600,7 @@ body:has(.layout.wide) .filters-toggle { display: none; }
 @media (prefers-reduced-transparency: reduce) {
   :root[data-backdrop] :is(.card, .panel, .note, .viz-card, .stock-card) { background: oklch(var(--cg-solid-l) var(--cg-solid-c) var(--hh)); }
 }
-@media print { .bgx { display: none; } }
+@media print { .bgx, .bgx-cut, .bgx-art { display: none; } }
 
 /* ---------------------------------------------------------------- story cards */
 .card { border-radius: 22px; padding: 18px 22px 16px; margin-bottom: 14px; transition: box-shadow 0.2s var(--ease); }
@@ -1055,7 +1080,7 @@ body:has(.layout.wide) .filters-toggle { display: none; }
   .today-grid {
     grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%;
     overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 16px;
-    margin: 0 -16px; padding: 2px 16px 14px; scrollbar-width: none;
+    margin: -22px -16px -10px; padding: 24px 16px; scrollbar-width: none;   /* room above and below for what sits on the cards' edges (a scroller clips the rest) */
   }
   .today-grid::-webkit-scrollbar { display: none; }
   .today-grid .card { scroll-snap-align: start; }

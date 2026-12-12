@@ -358,8 +358,9 @@
       const hidden = body.hidden = !body.hidden;
       toggle.textContent = hidden ? "Read Summary" : "Show Less";
       toggle.setAttribute("aria-expanded", String(!hidden));
+      toggle.closest(".card").classList.toggle("expanded", !hidden);   // (the opened story's pane is denser: style.css)
     });
-    return el("article", { class: `card ${isNews ? "news" : "paper"}`, id: `item-${item.id}`, dataset: { g: isNews ? "news" : S.groupOf[item.primary_tag] || "" } },
+    return el("article", { class: `card ${isNews ? "news" : "paper"}${open ? " expanded" : ""}`, id: `item-${item.id}`, dataset: { g: isNews ? "news" : S.groupOf[item.primary_tag] || "" } },
       el("div", { class: "card-top" }, el("span", { class: "kind", text: isNews ? item.category : item.primary_tag }), el("span", { class: "card-date", text: when })),
       el("h3", {}, href ? el("a", { href, target: "_blank", rel: "noopener", text: item.title }) : item.title),
       el("p", { class: "tldr", text: item.tldr }),

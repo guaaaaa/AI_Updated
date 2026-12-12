@@ -24,14 +24,22 @@ Live: https://guaaaaa.github.io/AI_Updated/ (`#/ai`, `#/business`, `#/science`, 
   The page backdrop is layered: a sky that follows the hour in New York (`data-sky-light`/`data-sky-dark`, set in
   index.html), the tab's hue (`hue` in config/domains.json -> app.js `--tab-hue` -> `--th`), and the day's story
   fingerprint (`--fp`, one glow per story group, app.js `paintBackdrop`), plus iridescent glass edges.
-  `assets/backdrop.js` draws it on canvases that move with the scroll and sets `data-backdrop` on <html>: dark is
+  `assets/backdrop.js` draws it and sets `data-backdrop` on <html>: dark is
   "voyage" (stars at three depths, the Milky Way, a nebula, and a planet's horizon that recedes as you scroll into a
   globe that stays in the lower right with dawn on its rim; the cards get a night two-tone wash and Business and the
   peach story groups turn rose-copper, no brown at night); light is "collage" (painted-paper vines on watercolour paper
-  in two depths, painted once per size in the background, one tile per frame; calm glass cards; no story fingerprint;
-  the Sakura style paints cherry boughs on rosy paper instead, `sakuraArt`).
-  The art dims behind text that sits on the sky; its soft-field canvas is drawn small, stretched and blurred 1px in
-  style.css (without the blur, laptop screens show the stretch as a grid).
+  in two depths; calm glass cards; no story fingerprint; the Sakura style paints cherry boughs on rosy paper instead,
+  `sakuraArt`).
+  Nothing is drawn while you scroll: every layer is a canvas painted once (again only when the window, the scheme, the
+  tab's hue or the page's length changes) and moved by a Web Animation on the page's `ScrollTimeline` (px ranges),
+  which the browser runs on the compositor in step with the scroll, so the art cannot stick and then jump. Without
+  scroll timelines the same animations are set once per frame; with reduced motion all stays at the start. Keep it
+  so: no canvas drawing per frame, no CSS mask as long as the page.
+  The art dims behind text that sits on the sky (`fade`: to 0.11 of its light at night, 0.2 by day, 0.12 in Sakura):
+  the art is blended as a group (night: `.bgx-art` screen; day: `.bgx-cut` multiply + `.bgx-art` plus-lighter) and a
+  "dimmer" bitmap of the page's open text boxes slides with the page inside each group. The soft-field canvas is drawn
+  small, stretched and blurred 1px in style.css (without the blur, laptop screens show the stretch as a grid).
+  `window.__bgxArt.info()` is for checks.
 - UI follows Apple's design guidelines. CSS: `style.css` (everything but colours: glass sidebar + toolbar from 900px,
   else a floating tab bar + search button; Apple label/fill tokens; cards as Liquid Glass tinted by the tab's hue), then
   `themes.css`. Icons: `assets/icons.js` (Phosphor, MIT). Text on glass keeps >= 4.5:1 in every sky phase. When a
@@ -42,12 +50,30 @@ Live: https://guaaaaa.github.io/AI_Updated/ (`#/ai`, `#/business`, `#/science`, 
   glass). At its foot by day: the hour's cut-paper landscape (Sakura: a snow peak, cherry trees and a bough), the
   page's headings as flowers that open as you reach them, and a herbarium label; at night: an astrolabe set for New
   York (sun, moon in its phase, ecliptic where they are now) whose rete carries one star per nav item. The rete turns
-  only with the scroll, at one fixed gear (0.05 deg per px, a CSS scroll-driven animation on the compositor; without
-  it JS sets `--turn`); a page change moves the lit star with a spark and a ring, never a turn. No caption, cord or
-  pointers on the astrolabe. Stars, marks and flowers are click targets; names on the canvas sit on a dark backing
+  only with the scroll, at one fixed gear (0.05 deg per px: a CSS scroll-driven animation over a fixed 10,000,000 px
+  range, on the compositor; without it JS sets `--turn`); the page star's tail is a painted layer that turns with the
+  rete inside a masked box; a page change moves the lit star with a spark and a ring, never a turn. No caption, cord
+  or pointers on the astrolabe. Stars, marks and flowers are click targets; names on the canvas sit on a dark backing
   (>= 4.5:1); `window.__sideWin` is for checks. The selected nav item and the phone tab bar's selected tab are
   translucent Liquid Glass chips. The Filters column (`#sidebar`) is as tall as the window and scrolls under the
   toolbar (no clip line below it).
+  Card art (`assets/cards.js`, loaded last): every `#main .card` gets a border ornament (`.cardart.out`, up to 48px
+  outside the rim) and a background (`.cardart.in`, behind the text) from the theme's kit: Spring garden "garden",
+  Sakura "sakura", Night sky "mix" (11 borders, 13 backgrounds). Pairs come from the kit's deck, so neighbours
+  differ; placement, colours and arrangement vary per card. A card that holds a chart, a sparkline, a table, a
+  canvas or the sliders gets none (`skip`: data stays clean). Reading comes first, in code: outside art never covers
+  a line of text, a control or a data bar (the piece moves to a free place, is tried smaller, or is left out); inside art is parted
+  round every line, control and data bar by a feathered mask (`BOXES`: add new kinds of data marks there); bright
+  points behind words are dimmed to a budget; a piece for a gap is sized to the gap. Behind each line the art is
+  then held, px by px, to what that line's ink can spare (`limit`): the ink keeps 4.5:1 (x 1.03) on the glass at its
+  worst (`GLASS`), or, for the secondary and coloured inks and text on a fill of its own, the art takes at most
+  `WEAK` (4.5%) of the contrast; the cut is feathered. Re-measure `GLASS` and `WEAK` if the glass, the sky or an ink
+  changes. Each piece is painted once, in idle time (nearest card first, no card begun after 6 ms of a slice;
+  without a scroll timeline only while the scroll rests), kept as a PNG blob and painted into the card's own layer;
+  nothing runs with the scroll. No art with `prefers-contrast: more`, forced colours, print or `?cards=0`;
+  `?b=`/`?g=` force one piece; `window.__cardArt` (`report()`, `stats`) is for checks.
+  No `:has()` with `.card` as its subject in the CSS (an opened story is `.card.expanded`, set by app.js): with such
+  a rule every element put into any card restyles all the cards on the page (3 ms a time on a long list).
 - `.claude/settings.json` keeps the scheduled runs lean: it turns off Claude Code features and tools the runs never
   use (about 18k fewer tokens in every request) and keeps large command output inline. Keep `Bash`, `Read`, `Write`,
   `Edit`, `WebSearch` and `ToolSearch` available.

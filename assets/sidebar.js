@@ -105,8 +105,11 @@
   // Earth's shade the figure and its stars (they dim when they set), over it what the pointer meets and the names.
   const sky = el("div", { className: "side-sky", hidden: true }), track = el("canvas"), veil = el("canvas", { className: "side-veil" });
   const reteA = el("div", { className: "side-rete" }), reteCv = el("canvas"), reteB = el("div", { className: "side-rete" });
-  reteA.append(reteCv); sky.append(track, reteA, veil, reteB);
-  for (const c of [cv, track, reteCv, veil]) c.setAttribute("aria-hidden", "true");
+  // the page star's tail turns with the rete too; the box it turns in shows it only along the way the star has come
+  const tail = el("div", { className: "side-tail" }), tailRot = el("div", { className: "side-rete" }), tailCv = el("canvas");
+  tailRot.append(tailCv); tail.append(tailRot);
+  reteA.append(reteCv); sky.append(track, tail, reteA, veil, reteB);
+  for (const c of [cv, track, tailCv, reteCv, veil]) c.setAttribute("aria-hidden", "true");
   foot.append(cv, sky, hits, cap); side.append(foot);
   side.classList.add("has-win");
   const say = (head, sub) => cap.replaceChildren(el("b", { textContent: head }), el("span", { textContent: sub }));
@@ -178,8 +181,10 @@
   // two share a circle, so one star's path never runs through another's place.
   const RETE = [[-74, 0.6], [-58, 0.84], [-44, 0.52], [-30, 0.76], [-17, 0.44], [-4, 0.68], [14, 0.36]];
   // The rete is geared to the scroll: GEAR degrees clockwise for every px, on every page (a full turn in 7200 px).
-  // The same scroll is always the same turn, whatever the page's length, and nothing else ever turns it.
-  const GEAR = 0.05;
+  // The same scroll is always the same turn, whatever the page's length, and nothing else ever turns it. The scroll
+  // timeline's animation (style.css) runs over SPAN px of scroll, far more than any page has, and ends at --turn-end.
+  const GEAR = 0.05, SPAN = 1e7;
+  sky.style.setProperty("--turn-end", `${GEAR * SPAN}deg`);
   function skyNow() {      // local sidereal time, and where the sun and the moon are (hour angle, declination)
     const { h, now } = nyNow();
     const realH = +new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", hourCycle: "h23" }).format(now);
@@ -200,7 +205,7 @@
   // Where the browser has scroll timelines the turn is a scroll-driven animation (style.css): it runs with the scroll
   // itself, off the main thread, so it cannot lag behind the page. Elsewhere, and with Reduce Motion (the rete then
   // stays where it is), the script sets the angle.
-  const timeline = typeof CSS !== "undefined" && CSS.supports && CSS.supports("animation-timeline: scroll()");
+  const timeline = typeof CSS !== "undefined" && CSS.supports && CSS.supports("animation-timeline: scroll()") && CSS.supports("animation-range: 0px 100px");
   const byHand = () => !timeline || still.matches;
   let reteKey = "", btns = [], names = [], lit = null, pageOn = -2, born = false, busyTill = 0, lastDeg = null, navAt = -1e9;
   function boxCanvas(c, bx, by, S) {                     // a canvas over the instrument's box, drawn in the window's coordinates
@@ -337,7 +342,7 @@
     const on = items.findIndex((a) => a.dataset.view === R.dataset.tab), pg = on >= 0 ? stars[on] : null, old = was && was.frame === frameAstro ? was : null;
     // (a heading already in view at the top of the page is a mark at the star's own place, reached from the start)
     const heads = (pg ? sections() : []).map((s) => ({ ...s, y: s.y < 80 ? 0 : s.y })).map((s) => ({ ...s, q: pg.h + GEAR * RAD * s.y })).filter((s) => s.q < 0.94 * pg.H0).map((s) => ({ ...s, p: at(s.q, pg.r) }));
-    sc = { dark: true, frame: frameAstro, secs: [], stars, on, heads, cx, cy, Rp, Rr, keep: [cx, cy, Rr + 9], at, hzY, hzR, bx, by, S, tx: boxCanvas(track, bx, by, S), key: "", maxY: -1, taken: [],
+    sc = { dark: true, frame: frameAstro, secs: [], stars, on, heads, cx, cy, Rp, Rr, keep: [cx, cy, Rr + 9], at, hzY, hzR, bx, by, S, tx: boxCanvas(track, bx, by, S), key: "", way: "", lit: -1, taken: [],
       hover: old && old.hover < stars.length ? old.hover : -1, pos: old ? old.pos : {}, path: pg ? pg.r : 0, beads: [[...sunP, 9], [...moonP, mr + 5]] };
     sc.marks = heads.map((hd) => {
       const b = el("button", { className: "side-hit side-mark", tabIndex: -1 }), t = el("span", { className: "side-tag", textContent: hd.label });
@@ -348,6 +353,7 @@
       return b;
     });
     hits.replaceChildren(...sc.marks);
+    paintTail();
     sc.marks.forEach((b, j) => {                         // a mark's name shows when it is pointed at; its side is chosen once
       const t = b.firstChild, others = [...heads.filter((_, k) => k !== j).map((hd) => [hd.p[0], hd.p[1], 7]), ...sc.beads];
       t.dataset.side = String(sideOf(heads[j].p[0], heads[j].p[1], t.offsetWidth - 8, others, `m${j}`));
@@ -441,38 +447,46 @@
   function reveal() {
     if (still.matches || !sky.animate) return;
     busyTill = Math.max(busyTill, performance.now() + 380);
-    for (const part of [track, reteA, reteB, hits]) part.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 340, easing: "ease-out" });
+    for (const part of [track, tailRot, reteA, reteB, hits]) part.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 340, easing: "ease-out" });
   }
-  function drawTrack(turn) {   // the page star's path: dotted where this page will take it, solid where it has been
-    const { stars, on, cx, cy, bx, by, S, tx: x, maxY } = sc, Q = Math.PI / 2;
+  // The page star's path. Nothing of it is drawn while the page scrolls: the way ahead (dotted) is fixed on the plate,
+  // and the way the star has come is its tail, a bright arc painted once behind the star on a layer that turns with
+  // the rete. The tail's box (which does not turn) shows it only between where the star set out (or rose) and where
+  // it sets, so the tail grows out of the star's first place as you scroll and goes down with it.
+  function paintTail() {
+    const { stars, on, cx, cy, bx, by, S } = sc, x = boxCanvas(tailCv, bx, by, S), Q = Math.PI / 2;
+    if (on < 0) return;
+    // (no longer than the part of the circle that is below the horizon: its far end must not come round again)
+    const s = stars[on], L = Math.min(1.75, TAU - 2 * s.H0 - 0.09), con = x.createConicGradient ? x.createConicGradient(s.h - L - Q, cx, cy) : null, c = (a) => ok(0.86, 0.07, 210, a);
+    if (con) for (const [t, a] of [[0, 0], [0.45, 0.2], [0.8, 0.5], [1, 0.86], [1.05, 0.86]]) con.addColorStop((t * L) / TAU, c(a));
+    x.strokeStyle = con || c(0.5); x.lineWidth = 1.5; x.lineCap = "round";
+    x.beginPath(); x.arc(cx, cy, s.r, s.h - L - Q, s.h - Q); x.stroke();
+  }
+  function drawWay(first, maxY) {   // first: the star has not set since the top of the page
+    const { stars, on, cx, cy, bx, by, S, tx: x } = sc, Q = Math.PI / 2, deg = (q) => `${+(q / RAD).toFixed(2)}deg`;
     x.clearRect(bx, by, S, S);
     if (on < 0) return;
     // the way ahead runs from the star's place to where the page ends, or to the horizon if the page is longer
     // (on a very long page the star goes round: from then on its whole arc above the horizon is the way)
-    const s = stars[on], raw = s.h + turn, h = wrap(raw), first = raw < s.H0, from = first ? s.h : -s.H0, to = first ? Math.min(s.h + GEAR * RAD * maxY, s.H0) : s.H0;
+    const s = stars[on], from = first ? s.h : -s.H0, to = first ? Math.min(s.h + GEAR * RAD * maxY, s.H0) : s.H0;
     if (to - from > 0.01) {
       x.save(); x.setLineDash([1.4, 4.2]); x.lineCap = "round"; x.strokeStyle = "rgba(212,223,255,0.46)"; x.lineWidth = 1.2;
       x.beginPath(); x.arc(cx, cy, s.r, from - Q, to - Q); x.stroke(); x.restore();
     }
-    // the way it has come since the top of the page (or since it last rose), brightening toward the star; it
-    // fades as the star goes down
-    const a = ss(s.H0, s.H0 - 0.2, h);
-    if (Math.abs(h) >= s.H0 || h - from < 0.004 || a < 0.01) return;
-    const con = x.createConicGradient ? x.createConicGradient(from - Q, cx, cy) : null;
-    if (con) { con.addColorStop(0, ok(0.86, 0.07, 210, 0.16 * a)); con.addColorStop(Math.min(1, (h - from) / TAU), ok(0.86, 0.07, 210, 0.86 * a)); }
-    x.strokeStyle = con || ok(0.86, 0.07, 210, 0.6 * a); x.lineWidth = 1.5; x.lineCap = "round";
-    x.beginPath(); x.arc(cx, cy, s.r, from - Q, h - Q); x.stroke();
+    tail.style.webkitMaskImage = tail.style.maskImage = `conic-gradient(from ${deg(from)} at ${cx - bx}px ${cy - by}px, #000 0 ${deg(s.H0 - from)}, transparent 0)`;
   }
   function frameAstro() {
     const maxY = Math.max(0, R.scrollHeight - innerHeight), y = still.matches ? 0 : clamp(scrollY, 0, maxY), deg = GEAR * y;
-    if (maxY !== sc.maxY) { sc.maxY = maxY; sc.key = ""; sky.style.setProperty("--turn-end", `${+(GEAR * maxY).toFixed(3)}deg`); }   // the scroll timeline's last keyframe
     if (lastDeg !== null && !still.matches && Math.abs(deg - lastDeg) > (performance.now() - navAt < 1500 ? 1 : 12)) reveal();
     if (byHand() && deg !== lastDeg) sky.style.setProperty("--turn", `${deg}deg`);
     lastDeg = deg;
+    const s = sc.on >= 0 ? sc.stars[sc.on] : null, raw = s ? s.h + deg * RAD : 0, h = wrap(raw), first = !s || raw < s.H0;
+    const way = `${maxY}|${first}`, lit = s && Math.abs(h) < s.H0 ? Math.round(ss(s.H0, s.H0 - 0.2, h) * 20) / 20 : 0;   // the tail goes out as the star goes down
+    if (way !== sc.way) { sc.way = way; drawWay(first, maxY); }
+    if (lit !== sc.lit) { sc.lit = lit; tail.style.opacity = lit; }
     const cur = sc.heads.reduce((c, s, i) => (y >= s.y - 2 ? i : c), -1), key = `${Math.round(y * 2)}|${cur}|${sc.hover}`;
     if (key === sc.key) return;
     sc.key = key;
-    drawTrack(deg * RAD);
     sc.marks.forEach((b, j) => b.classList.toggle("done", j <= cur));   // the headings reached so far
     placeNames(deg * RAD);
   }
