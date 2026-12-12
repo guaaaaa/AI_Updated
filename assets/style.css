@@ -258,45 +258,110 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .side-nav a.nav-sub.on { color: var(--label); }
 .nav-group { margin: 14px 10px 4px; font: 600 12px/16px var(--font); color: var(--label-2); letter-spacing: 0.01em; }
 
-/* the sidebar's window (sidebar.js): below the last nav item the glass is clear, and the window shows the hour's
-   cut-paper landscape by day and an astrolabe by night. The sidebar's frost moves to a layer that ends where the
-   window begins (--win-top); the canvas, its click targets and the caption fill the rest. */
-.side-layer { display: none; }
+/* the sidebar is one piece (sidebar.js): one pane of glass from top to bottom, frosted by day and clear over the stars
+   at night, with no sill. Behind the nav a canvas (.side-back) carries the sky of the art up the bar's whole height;
+   below the last nav item the window (.side-win) shows the hour's cut-paper landscape by day and an astrolabe by
+   night, with its click targets and the day's caption. */
+.side-layer, .side-back { display: none; }
 .side-win { position: relative; flex: 1 1 auto; min-height: 0; margin: 2px -10px -12px; border-radius: 0 0 28px 28px; overflow: hidden; }
 .side-art { position: absolute; inset: 0; width: 100%; height: 100%; }
 .side-hits { position: absolute; inset: 0; pointer-events: none; }
 .side-hit { position: absolute; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; pointer-events: auto; }
+/* night: the astrolabe's layers over the plate. The rete (twice: under and over the Earth's shade) is geared to the
+   scroll by a scroll timeline, so it turns with the scroll itself and cannot lag behind the page; --turn-end is the
+   angle at the page's end (sidebar.js). Without scroll timelines, or with Reduce Motion, the script sets --turn. */
+.side-sky { position: absolute; pointer-events: none; }
+.side-sky > canvas, .side-rete > canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.side-rete { position: absolute; inset: 0; transform-origin: var(--ox) var(--oy); transform: rotate(var(--turn, 0deg)); will-change: transform; }
+.side-up { position: absolute; width: 0; height: 0; transform: rotate(calc(-1 * var(--turn, 0deg))); will-change: transform; }   /* stays upright on the rete */
+@keyframes side-turn { from { transform: rotate(0deg); } to { transform: rotate(var(--turn-end, 0deg)); } }
+@keyframes side-unturn { from { transform: rotate(0deg); } to { transform: rotate(calc(-1 * var(--turn-end, 0deg))); } }
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .side-rete { animation: side-turn linear both; animation-timeline: scroll(root block); }
+    .side-up { animation: side-unturn linear both; animation-timeline: scroll(root block); }
+  }
+}
+/* a star answers the pointer (or its nav item) with a light of its colour */
+.side-star::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; opacity: 0; transition: opacity 0.16s ease;
+  background: radial-gradient(closest-side, #fff 0 8%, rgb(var(--c) / 0.8) 20%, rgb(var(--c) / 0.2) 54%, rgb(var(--c) / 0)); }
+.side-star:is(:hover, .hot)::before { opacity: 1; }
+/* the page's star: a brighter light on its seat; it goes out and lights up when the page changes */
+.side-on > canvas { position: absolute; left: -28px; top: -28px; width: 56px; height: 56px; transition: opacity 0.22s ease, scale 0.36s cubic-bezier(0.3, 1.45, 0.5, 1); }
+.side-on:is(.new, .gone) > canvas { opacity: 0; scale: 0.45; }
+.side-ring, .side-spark { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+.side-ring::before { content: ""; position: absolute; left: -18px; top: -18px; width: 36px; height: 36px; box-sizing: border-box; border-radius: 50%; border: 1.2px solid rgb(var(--c)); animation: side-ring 0.76s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+@keyframes side-ring { from { transform: scale(0.2); opacity: 0.95; } to { transform: scale(1.5); opacity: 0; } }
+.side-spark::before { content: ""; position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(closest-side, #fff 0 18%, rgba(214, 228, 255, 0.55) 46%, rgba(214, 228, 255, 0)); }
+/* the page's headings on its star's path: a ring until the star has passed it */
+.side-mark::before { content: ""; position: absolute; left: 50%; top: 50%; width: 5.4px; height: 5.4px; margin: -2.7px; box-sizing: border-box; border-radius: 50%;
+  background: rgba(12, 16, 44, 0.9); border: 1px solid rgba(218, 227, 255, 0.72); transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
+.side-mark.done::before { background: rgba(226, 246, 252, 0.96); border-color: rgba(226, 246, 252, 0.96); }
+.side-mark:hover::before { background: #fff; border-color: #fff; box-shadow: 0 0 0 3px rgba(190, 232, 245, 0.22), 0 0 10px 2px rgba(190, 232, 245, 0.55); }
+/* a name on the instrument: light letters on a soft dark backing (>= 4.5:1 over anything). data-side: where it sits
+   beside its point (sidebar.js picks the side that is clear) */
+.side-tag { position: absolute; left: 0; top: 0; padding: 4px; border-radius: 7px; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity 0.16s ease;
+  font: 600 10px/12px var(--font); text-transform: uppercase; color: rgba(242, 245, 255, 0.97); background: rgba(6, 8, 26, 0.9); box-shadow: 0 0 4px 1px rgba(6, 8, 26, 0.9); }
+.side-mark > .side-tag { left: 12px; top: 12px; }
+.side-tag[data-side="0"] { translate: 8px -21px; }
+.side-tag[data-side="1"] { translate: calc(-100% - 8px) -21px; }
+.side-tag[data-side="2"] { translate: 8px 2px; }
+.side-tag[data-side="3"] { translate: calc(-100% - 8px) 2px; }
+.side-tag[data-side="4"] { translate: -50% -27px; }
+.side-tag[data-side="5"] { translate: -50% 8px; }
+.side-tag[data-side="6"] { translate: 10px -10px; }
+.side-tag[data-side="7"] { translate: calc(-100% - 10px) -10px; }
+.side-name:is(.on, .show) > .side-tag, .side-mark:hover > .side-tag { opacity: 1; }
+.side-name.on > .side-tag { transition: opacity 0.16s ease, translate 0.22s ease; }   /* the page star's name changes sides as it travels */
+.side-win.bare .side-tag { color: transparent; }
+@media (prefers-reduced-motion: reduce) { .side-on > canvas, .side-tag, .side-mark::before, .side-star::before { transition: none !important; } }
 .side-nav a.hot:not(.on) { background: var(--fill-3); }   /* its star is pointed at */
 .side-cap { position: absolute; left: 18px; right: 16px; bottom: 16px; display: flex; flex-direction: column; gap: 1px; font: 500 12px/16px var(--font); color: var(--label-2); }
 .side-cap:empty { display: none; }
 .side-cap b { font: 600 13px/17px var(--font); color: var(--label); letter-spacing: -0.005em; }
 .side-win[data-small="1"] .side-cap span { display: none; }
 :root[data-backdrop] .nav-sidebar.has-win { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
-:root[data-backdrop] .side-layer { display: block; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1; }
-:root[data-backdrop] .side-clear { -webkit-backdrop-filter: blur(1.5px) saturate(135%); backdrop-filter: blur(1.5px) saturate(135%); }
-:root[data-backdrop] .side-frost { bottom: auto; height: var(--win-top, 70%); border-radius: 28px 28px 0 0; background: var(--g-fill); -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur); }
-/* the window's sill: a hairline of light where the frost ends */
-:root[data-backdrop] .side-win::before { content: ""; position: absolute; z-index: 1; left: 12px; right: 12px; top: 0; height: 1px; pointer-events: none;
-  background: linear-gradient(90deg, transparent, var(--win-sill) 16%, var(--win-sill) 84%, transparent); }
-:root[data-backdrop="voyage"] { --win-sill: rgba(225, 232, 255, 0.34); }
-:root[data-backdrop="collage"] { --win-sill: rgba(255, 255, 255, 0.95); }
-:root[data-backdrop="collage"] .side-win::before { box-shadow: 0 1px 3px rgba(70, 52, 34, 0.12); }
-/* night: the sky darkens toward the caption; the selected item is a chip of lit glass */
-:root[data-backdrop="voyage"] .side-clear { background: linear-gradient(transparent 55%, oklch(0.14 0.04 268 / 0.5)); }
-:root[data-backdrop="voyage"] .side-cap { text-shadow: 0 1px 8px oklch(0.12 0.04 268 / 0.9); }
-:root[data-backdrop="voyage"] .side-nav a.on { background: linear-gradient(180deg, rgba(228, 234, 255, 0.18), rgba(228, 234, 255, 0.07)); box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.4), inset 0 0 0 0.5px rgba(255, 255, 255, 0.07); }
-/* day: the caption is a herbarium label, the selected item a slip of paper */
-:root[data-backdrop="collage"] .side-clear { background: rgba(255, 252, 246, 0.16); }
+:root[data-backdrop] :is(.side-layer, .side-back) { display: block; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1; }
+:root[data-backdrop] .side-back { width: 100%; height: 100%; }
+/* day: the whole bar is frosted glass. Night: it is clear glass with a wash of the sky's own dark (and, behind the
+   list, the veil that .side-back paints), so the stars pass behind it and the words stay readable */
+:root[data-backdrop="collage"] .side-clear, :root[data-backdrop="voyage"] .side-frost { display: none; }
+:root[data-backdrop] .side-frost { background: var(--g-fill); -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur); }
+:root[data-backdrop] .side-clear {
+  -webkit-backdrop-filter: blur(1.5px) saturate(135%); backdrop-filter: blur(1.5px) saturate(135%);
+  background: linear-gradient(oklch(0.15 0.045 268 / 0.5), oklch(0.15 0.045 268 / 0.4) 52%, oklch(0.13 0.04 268 / 0.56));
+}
+/* the selected item: a chip of Liquid Glass. It is partly transparent: what lies behind it (the bar's light, a cloud,
+   a star) shows through, softened and a little brighter; its rim is the site's iridescent edge; under it a soft
+   shadow in the tab's colour. Sidebar items, and the phone's tab bar (below) */
+:root[data-backdrop] .side-nav a.on {
+  position: relative;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.2) 58%, oklch(0.96 0.04 var(--th) / 0.3));
+  -webkit-backdrop-filter: blur(6px) saturate(185%) brightness(1.04); backdrop-filter: blur(6px) saturate(185%) brightness(1.04);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -0.5px 0 rgba(255, 255, 255, 0.55), inset 0 -9px 12px -9px oklch(0.84 0.08 var(--th) / 0.5),
+    0 1px 1.5px rgba(40, 36, 70, 0.1), 0 7px 16px -7px oklch(0.45 0.09 var(--th) / 0.42);
+}
+:root[data-backdrop="voyage"] .side-nav a.on {
+  background: linear-gradient(180deg, rgba(232, 238, 255, 0.24), rgba(232, 238, 255, 0.08) 60%, oklch(0.72 0.11 var(--th) / 0.16));
+  -webkit-backdrop-filter: blur(6px) saturate(170%) brightness(1.18); backdrop-filter: blur(6px) saturate(170%) brightness(1.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.46), inset 0 -0.5px 0 rgba(255, 255, 255, 0.14), inset 0 -10px 14px -10px oklch(0.78 0.12 var(--th) / 0.32),
+    0 8px 18px -9px rgba(0, 0, 6, 0.7);
+}
+:root[data-backdrop] :is(.side-nav, .tabbar) a.on::after {   /* the rim */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; background: var(--edge);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+}
+/* day: the caption is a herbarium label */
 :root[data-backdrop="collage"] .side-cap { left: 14px; right: auto; bottom: 14px; max-width: calc(100% - 28px); padding: 8px 12px 9px; border-radius: 2px; background: #fffdf7; color: #5a5a60; transform: rotate(-0.9deg);
   box-shadow: 0 0 0 1.5px #fff, inset 0 0 0 4px #fffdf7, inset 0 0 0 4.8px rgba(90, 72, 50, 0.4), 0 2px 4px rgba(70, 52, 34, 0.16), 0 8px 16px -6px rgba(70, 52, 34, 0.26); }
 :root[data-backdrop="collage"] .side-cap b { text-transform: uppercase; letter-spacing: 0.075em; font-size: 11.5px; line-height: 16px; color: #2c2c30; }
 :root[data-backdrop="collage"] .side-cap :is(b, span) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-:root[data-backdrop="collage"] .side-nav a.on { background: #fffdf9; box-shadow: 0 0 0 1px #fff, 0 1px 2px rgba(70, 52, 34, 0.14), 0 4px 10px -3px rgba(70, 52, 34, 0.22); }
 @media (prefers-reduced-transparency: reduce) {   /* the sidebar stays solid; the art sits on it */
   :root[data-backdrop] .nav-sidebar.has-win { background: var(--cell); }
   :root[data-backdrop] .side-layer { display: none; }
+  :root[data-backdrop] :is(.side-nav, .tabbar) a.on { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--fill-2); }
 }
-@media print { .side-win { display: none; } }
+@media print { .side-win, .side-back { display: none; } }
 
 /* topic tiles: the topic's hue as a small rounded-square glyph (white glyph >= 3.5:1) */
 .tile-ico {
@@ -323,7 +388,35 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 }
 .toolbar .icon-btn:hover { background: var(--fill-2); transform: none; }
 .filters-toggle.active::after { content: ""; position: absolute; top: 5px; right: 5px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
-.filters-toggle[aria-expanded="true"] { background: var(--fill-2); }
+.toolbar .icon-btn[aria-expanded="true"] { background: var(--fill-2); }
+/* a pull-down menu under a toolbar button (menus.md): glass, one radio item per choice with its checkmark leading */
+.menu {
+  top: 62px; right: 16px; z-index: 45; min-width: 216px; padding: 6px; border-radius: 18px;
+  display: flex; flex-direction: column; gap: 1px; transform-origin: calc(100% - 22px) 0;
+}
+.menu[hidden] { display: none; }
+.menu.closing { pointer-events: none; }
+.menu-title { padding: 6px 10px 4px; font: 600 12px/16px var(--font); color: var(--label-2); letter-spacing: 0.01em; }
+.menu-item {
+  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 36px; padding: 4px 10px 4px 8px;
+  border: 0; border-radius: 12px; background: none; color: var(--label); font: 500 15px/20px var(--font); text-align: left;
+}
+.menu-item:hover, .menu-item:focus-visible { background: var(--fill-2); }
+.menu-item:focus-visible { outline-offset: -3px; }
+.menu-item[aria-checked="true"] { font-weight: 600; }
+.menu-check { width: 16px; height: 16px; flex: none; display: grid; place-items: center; color: var(--accent); font-size: 15px; visibility: hidden; }
+.menu-item[aria-checked="true"] .menu-check { visibility: visible; }
+.menu-label { flex: 1; }
+.menu-sep { height: 1px; margin: 5px 10px; background: var(--separator); }
+/* each theme's swatch: leaf and petal, blossom pinks, the night sky with a star, half day and half night */
+.menu-swatch {
+  width: 18px; height: 18px; flex: none; border-radius: 50%;
+  box-shadow: inset 0 0 0 0.5px color-mix(in oklab, var(--label) 36%, transparent), 0 1px 2px rgba(20, 20, 50, 0.14);
+}
+.menu-item[data-pick="light"] .menu-swatch { background: linear-gradient(135deg, oklch(0.88 0.1 150) 50%, oklch(0.9 0.085 20) 50%); }
+.menu-item[data-pick="sakura"] .menu-swatch { background: linear-gradient(135deg, oklch(0.96 0.03 350) 50%, oklch(0.84 0.1 356) 50%); }
+.menu-item[data-pick="dark"] .menu-swatch { background: radial-gradient(circle at 66% 34%, #fff 0 1.4px, transparent 2px), linear-gradient(135deg, oklch(0.48 0.14 286), oklch(0.22 0.08 268)); }
+.menu-item[data-pick="auto"] .menu-swatch { background: linear-gradient(90deg, oklch(0.95 0.025 150) 50%, oklch(0.32 0.1 276) 50%); }
 /* small paging buttons: the quieter fill and the primary label colour keep their chevrons over 4.5:1 on any glass */
 .icon-btn.small { height: 26px; min-width: 26px; padding: 0 8px; border: 0; background: var(--fill-3); color: var(--label); font-size: 14px; }
 .icon-btn.small:disabled { opacity: .35; cursor: default; transform: none; }
@@ -333,10 +426,12 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .layout { max-width: 1080px; margin: 0 auto; padding: 66px 24px 56px; display: grid; grid-template-columns: minmax(0, 740px); justify-content: center; gap: 24px; }
 .layout.wide { grid-template-columns: minmax(0, 900px); }
 .layout.filters-open { grid-template-columns: minmax(0, 720px) 288px; }
-/* the filters: an inspector column (wide), a sheet (narrow) */
+/* the filters: an inspector column (wide), a sheet (narrow). The column's scroll area is as tall as the window
+   (it starts in the layout's top padding), so its panels slide under the toolbar and soften at the scroll edge like
+   the page's own content, and leave at the window's foot: no line cuts them off part-way */
 .sidebar {
-  order: 2; position: sticky; top: 66px; align-self: start; max-height: calc(100vh - 78px); overflow: auto;
-  display: none; flex-direction: column; gap: 12px; padding: 2px 4px 12px; margin: -2px -4px 0;
+  order: 2; position: sticky; top: 0; align-self: start; max-height: 100vh; overflow: auto;
+  display: none; flex-direction: column; gap: 12px; padding: 68px 4px 24px; margin: -66px -4px 0;
   scrollbar-width: thin; scrollbar-color: transparent transparent;
 }
 .sidebar.open { display: flex; }
@@ -919,6 +1014,9 @@ body:has(.layout.wide) .filters-toggle { display: none; }
   .toolbar { top: 8px; right: 12px; padding: 3px; }
   .toolbar .icon-btn { width: 40px; height: 40px; font-size: 21px; }
   .toolbar .icon-btn::after { content: ""; position: absolute; inset: -2px; }
+  .menu { top: 60px; right: 12px; min-width: 236px; transform-origin: calc(100% - 23px) 0; }
+  .menu-item { min-height: 44px; padding: 6px 12px 6px 10px; font-size: 17px; line-height: 22px; }   /* 44pt targets on touch layouts */
+  .menu-title { font-size: 13px; line-height: 18px; }
 
   /* tab bar: three tabs in one capsule, search in its own circle at the trailing end (tab-bars.md › Phone) */
   .tabbar {
@@ -932,6 +1030,14 @@ body:has(.layout.wide) .filters-toggle { display: none; }
   .tabbar a:hover { text-decoration: none; }
   .tabbar a .ico { font-size: 27px; }
   .tabbar a.on { color: var(--accent); background: var(--g-sel); }
+  :root[data-backdrop] .tabbar a.on {       /* the selected tab: the same chip of glass as in the sidebar */
+    position: relative; background: linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.18) 60%, oklch(0.96 0.04 var(--th) / 0.28));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -8px 12px -9px oklch(0.84 0.08 var(--th) / 0.5), 0 5px 12px -6px oklch(0.45 0.09 var(--th) / 0.4);
+  }
+  :root[data-backdrop="voyage"] .tabbar a.on {
+    background: linear-gradient(180deg, rgba(232, 238, 255, 0.22), rgba(232, 238, 255, 0.07) 62%, oklch(0.72 0.11 var(--th) / 0.16));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 -9px 13px -10px oklch(0.78 0.12 var(--th) / 0.3), 0 6px 14px -8px rgba(0, 0, 6, 0.7);
+  }
   .tab-search {
     display: grid; place-items: center; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom));
     width: 64px; height: 64px; padding: 0; border-radius: 50%; color: var(--label); font-size: 26px;

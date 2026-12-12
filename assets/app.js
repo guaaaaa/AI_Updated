@@ -533,6 +533,64 @@
     $("#main").replaceChildren(...out);
   }
 
+  // ---------- the theme menu: Spring garden and Sakura (both light), Night sky (dark), or the device's setting.
+  // <html> carries the choice (data-theme, plus data-style="sakura"), as index.html's first script sets it from storage.
+  function wireTheme() {
+    const D = document.documentElement, btn = $("#themeBtn"), menu = $("#themeMenu"), still = matchMedia("(prefers-reduced-motion: reduce)");
+    const chosen = () => (D.dataset.theme === "dark" ? "dark" : D.dataset.theme === "light" ? (D.dataset.style === "sakura" ? "sakura" : "light") : "auto");
+    const items = [["light", "Spring garden"], ["sakura", "Sakura"], ["dark", "Night sky"], ["auto", "Match system"]].map(([id, label]) =>
+      el("button", { class: "menu-item", type: "button", role: "menuitemradio", tabindex: "-1", dataset: { pick: id }, onclick: () => { pick(id); close(true); } },
+        el("span", { class: "menu-check" }, ico("check-bold")), el("span", { class: "menu-label", text: label }), el("span", { class: "menu-swatch" })));
+    menu.replaceChildren(el("div", { class: "menu-title", "aria-hidden": "true", text: "Theme" }), ...items.slice(0, 3), el("div", { class: "menu-sep", role: "separator" }), items[3]);
+    const mark = () => { const c = chosen(); for (const b of items) b.setAttribute("aria-checked", String(b.dataset.pick === c)); };
+    function pick(id) {
+      if (id === "sakura") D.dataset.style = "sakura"; else delete D.dataset.style;
+      if (id === "auto") delete D.dataset.theme; else D.dataset.theme = id === "dark" ? "dark" : "light";
+      try { if (id === "auto") localStorage.removeItem("theme"); else localStorage.setItem("theme", id); } catch (e) { /* storage unavailable */ }
+      mark();
+    }
+    let leaving = null;
+    const isOpen = () => btn.getAttribute("aria-expanded") === "true";
+    function open(last) {
+      if (leaving) { leaving.cancel(); leaving = null; }
+      mark(); menu.hidden = false; menu.classList.remove("closing"); btn.setAttribute("aria-expanded", "true");
+      if (!still.matches && menu.animate) menu.animate([{ opacity: 0, transform: "scale(0.9)" }, { opacity: 1, transform: "none" }], { duration: 180, easing: "cubic-bezier(0.2, 0.9, 0.3, 1)" });
+      (last ? items[items.length - 1] : items.find((b) => b.getAttribute("aria-checked") === "true") || items[0]).focus({ preventScroll: true });
+    }
+    function close(refocus) {
+      if (!isOpen()) return;
+      btn.setAttribute("aria-expanded", "false");
+      if (refocus) btn.focus({ preventScroll: true });
+      if (still.matches || !menu.animate) { menu.hidden = true; return; }
+      menu.classList.add("closing");               // it takes no clicks while it fades, and stays faded until it is put away
+      const a = leaving = menu.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, easing: "ease-in", fill: "forwards" });
+      a.onfinish = () => { if (leaving !== a) return; menu.hidden = true; menu.classList.remove("closing"); leaving = null; a.cancel(); };
+    }
+    btn.addEventListener("click", () => (isOpen() ? close(false) : open(false)));
+    btn.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+      e.preventDefault(); open(e.key === "ArrowUp");
+    });
+    menu.addEventListener("keydown", (e) => {
+      const i = items.indexOf(document.activeElement), n = items.length;
+      let to = -1;
+      if (e.key === "ArrowDown") to = (i + 1) % n;
+      else if (e.key === "ArrowUp") to = (i + n - 1) % n;
+      else if (e.key === "Home") to = 0;
+      else if (e.key === "End") to = n - 1;
+      else if (e.key === "Escape") { e.preventDefault(); close(true); return; }
+      else if (e.key === "Tab") { close(false); return; }
+      else if (e.key.length === 1 && /\S/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {   // a letter: the next item that starts with it
+        const k = e.key.toLowerCase();
+        for (let j = 1; j <= n && to < 0; j++) if (items[(i + j + n) % n].textContent.trim().toLowerCase().startsWith(k)) to = (i + j + n) % n;
+      }
+      if (to >= 0) { e.preventDefault(); items[to].focus({ preventScroll: true }); }
+    });
+    document.addEventListener("pointerdown", (e) => { if (isOpen() && !menu.contains(e.target) && !btn.contains(e.target)) close(false); });
+    addEventListener("hashchange", () => close(false));
+    mark();
+  }
+
   // ---------- wiring
   function wire() {
     let t;
@@ -570,12 +628,7 @@
     let remembered = null;
     try { remembered = localStorage.getItem("filters"); } catch (e) { /* storage unavailable */ }
     if (remembered === "open" && window.innerWidth >= 900) setFilters(true, false);
-    $("#themeToggle").addEventListener("click", () => {
-      const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-      const next = cur === "dark" ? "light" : "dark";
-      document.documentElement.dataset.theme = next;
-      try { localStorage.setItem("theme", next); } catch (e) { /* storage unavailable */ }
-    });
+    wireTheme();
     document.addEventListener("keydown", (e) => {
       if (e.target.matches("input, textarea, select") || !S.current || S.current.view !== "day") return;
       const i = S.dates.indexOf(S.current.date);
@@ -603,7 +656,7 @@
       .map(([k, href, icon, label]) => el("a", { href, dataset: { tab: k, icon } }, ico(icon), el("span", { text: label }))));
     $("#tabSearch").append(ico("magnifying-glass"));
     $("#filtersToggle").append(ico("sliders-horizontal"));
-    $("#themeToggle").append(ico("circle-half"));
+    $("#themeBtn").append(ico("palette"));
     const feeds = $("#feeds");
     if (feeds) feeds.replaceChildren("RSS: ", el("a", { href: "data/feeds/all.xml", text: "all tabs" }),
       ...S.domains.flatMap((d) => [" · ", el("a", { href: d.feed || `data/feeds/${d.id}.xml`, text: d.name })]));

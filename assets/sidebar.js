@@ -1,13 +1,19 @@
-/* The sidebar's window: the space below the last nav item, left clear of the frosted glass (wide layout only).
-   night  an astrolabe hung in the window and set for New York: the plate (horizon, circles of altitude, tropics) is cut
-          for the city's latitude, and the ecliptic, the sun and the moon (in its phase) lie where they are at this hour.
-          The rete is the site's: one star per nav item, in its colour. It turns as you scroll, so the page's star rises
-          on the left, crosses the meridian and sets on the right; the marks on its path are the page's headings. The
-          rete has some weight: it follows the scroll like a damped spring and swings round when the page changes.
-          Click a star or a mark to go there; point at a nav item and its star is named, point at a star and its nav
-          item answers. A window too short for the instrument shows tonight's moon.
+/* The sidebar as one piece (wide layout only): one pane of glass from top to bottom (frosted by day, clear over the
+   stars at night) with no sill, and the art in the space below the last nav item. A canvas behind the nav carries
+   that art's sky up the bar's whole height: by day the hour's light and a few paper clouds, at night stars and a
+   veil of the sky's own dark behind the list; all of it keeps clear of the words.
+   night  an astrolabe set for New York: the plate (horizon, circles of altitude, tropics) is cut for the city's
+          latitude, and the ecliptic, the sun and the moon (in its phase) lie where they are at this hour.
+          The rete is the site's: one star per nav item, in the nav's order and colours; the page's own is the
+          bright one. It is geared to the scroll: every px turns it clockwise by the same angle on every page, so
+          the page's star leaves its place and crosses the sky as you read. Its path shows the way it has come, the
+          page's headings (marks) and where the page ends. A change of page never turns the rete: a spark runs along
+          the figure to the new page's star, which lights with a ring. Click a star or a mark to go there; point at a
+          nav item and its star is named, point at a star and its nav item answers. A window too short for the
+          instrument shows tonight's moon.
    day    the hour's cut-paper landscape; the page's headings are flowers on the near hill, each one opening as you
-          reach it (click one to go there). The caption is a herbarium label.
+          reach it (click one to go there). The caption is a herbarium label. In the Sakura style the hills are in
+          blossom under a far peak, and the headings are the buds on a cherry branch that comes in across the top.
    It paints with backdrop.js's helpers (window.__bgxArt) and follows its frames. ?hour=H previews another hour (as in
    index.html), ?moon=0..1 a phase of the moon. */
 (() => {
@@ -15,7 +21,7 @@
   const R = document.documentElement, qs = new URLSearchParams(location.search), art = window.__bgxArt;
   const side = document.querySelector(".nav-sidebar");
   if (!art || !side) return;
-  const { ok, rgbOf, rgba, safe, blob, rng, ss, cutPiece, leafPts, ovalPts, ellipsePts, wash } = art;
+  const { ok, rgbOf, rgba, safe, blob, rng, ss, cutPiece, leafPts, ovalPts, ellipsePts, wash, blossom, cherryBud, loosePetal, PINKS, isSakura } = art;
   const dark = () => R.dataset.backdrop === "voyage";
   const el = (tag, props) => Object.assign(document.createElement(tag), props);
   const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -89,39 +95,47 @@
   }
 
   // ---------- the window: two glass layers behind the sidebar's content (frosted down to the window, clear over it),
-  // and below the nav the art, the click targets on it and the caption
+  // and below the nav the art, the click targets on it and the day's caption
   const clear = el("div", { className: "side-layer side-clear" }), frost = el("div", { className: "side-layer side-frost" });
-  side.prepend(clear, frost);
+  const back = el("canvas", { className: "side-back" });   // behind the nav, for the bar's whole height
+  back.setAttribute("aria-hidden", "true");
+  side.prepend(clear, frost, back);
   const foot = el("div", { className: "side-win" }), cv = el("canvas", { className: "side-art" }), hits = el("div", { className: "side-hits" }), cap = el("div", { className: "side-cap" });
-  cv.setAttribute("aria-hidden", "true");
-  foot.append(cv, hits, cap); side.append(foot);
+  // night: the layers of the instrument that lie over the plate. The rete is two layers that turn as one: under the
+  // Earth's shade the figure and its stars (they dim when they set), over it what the pointer meets and the names.
+  const sky = el("div", { className: "side-sky", hidden: true }), track = el("canvas"), veil = el("canvas", { className: "side-veil" });
+  const reteA = el("div", { className: "side-rete" }), reteCv = el("canvas"), reteB = el("div", { className: "side-rete" });
+  reteA.append(reteCv); sky.append(track, reteA, veil, reteB);
+  for (const c of [cv, track, reteCv, veil]) c.setAttribute("aria-hidden", "true");
+  foot.append(cv, sky, hits, cap); side.append(foot);
   side.classList.add("has-win");
   const say = (head, sub) => cap.replaceChildren(el("b", { textContent: head }), el("span", { textContent: sub }));
-  const hook = window.__sideWin = { bare: false };       // for the checks; bare: names are drawn without their letters
-  let fw = 0, fh = 0, g = null, painted = "", pageH = 0, sc = null;
-  let shown = null, vel = 0, goal = 0, at0 = 0, follow = 0, lastP = 0;   // the rete: its turn as drawn, its speed, where it is going; the loop that brings it there
+  const hook = window.__sideWin = { bare: false };       // for the checks; bare: names are shown without their letters
+  let fw = 0, fh = 0, g = null, painted = "", pageH = 0, sc = null, gb = null, bw = 0, bh = 0;
   function fit() {
     const r = foot.getBoundingClientRect(), d = DPR();
     fw = Math.round(r.width); fh = Math.round(r.height);
     const cw = Math.max(1, Math.round(fw * d)), ch = Math.max(1, Math.round(fh * d));
     if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; painted = ""; }   // a resize clears it
     g = cv.getContext("2d"); g.setTransform(d, 0, 0, d, 0, 0);
-    side.style.setProperty("--win-top", `${Math.round(foot.offsetTop)}px`);   // where the frost ends and the window begins
+    bw = side.clientWidth; bh = side.clientHeight;
+    const w = Math.max(1, Math.round(bw * d)), h = Math.max(1, Math.round(bh * d));
+    if (back.width !== w || back.height !== h) { back.width = w; back.height = h; painted = ""; }
+    gb = back.getContext("2d"); gb.setTransform(d, 0, 0, d, 0, 0);
   }
-  // the page's sections: where each heading comes up in the scroll (0 = top, 1 = bottom)
+  // the page's sections: where each heading comes up in the scroll (y in px; t: 0 = top, 1 = bottom)
   function sections() {
     const maxY = Math.max(1, R.scrollHeight - innerHeight), out = [];
     for (const h of document.querySelectorAll("#main h2")) {
       const label = h.textContent.trim();
       if (!label || label.length > 32 || !h.getClientRects().length) continue;
-      const y = h.getBoundingClientRect().top + scrollY - innerHeight * 0.3;   // reached once it is in the top third
-      out.push({ el: h, label, t: clamp(y / maxY, 0, 1) });
+      const y = clamp(h.getBoundingClientRect().top + scrollY - innerHeight * 0.3, 0, maxY);   // reached once it is in the top third
+      out.push({ el: h, label, y, t: y / maxY });
     }
     return out.slice(0, 7);
   }
   const current = (p) => (sc ? sc.secs.reduce((c, s, i) => (p >= s.t - 0.002 ? i : c), -1) : -1);
   const smooth = () => (still.matches ? "auto" : "smooth");
-
   // ---------- night
   function drawMoon(g, x, y, r, ph, bead) {
     const waxing = ph < 0.5, lit = (1 - Math.cos(2 * Math.PI * ph)) / 2;
@@ -147,34 +161,25 @@
   }
   // a window too short for the instrument: tonight's moon and a few stars
   function paintMoon() {
-    const { t } = nyNow(), m = moonPhase(new Date()), mr = clamp(fh * 0.09, 14, 24), mx = fw * 0.28, my = clamp(fh * 0.22, mr * 2.2, fh * 0.42);
-    const bg = sprite(fw, fh, (b) => {
-      drawMoon(b, mx, my, mr, m.ph);
-      const rr = rng(5);
-      for (let i = 0; i < 11; i++) {                  // a few nearer stars, crisp over the glass
-        const sx = fw * (0.08 + rr() * 0.84), sy = fh * (0.05 + rr() * 0.62), sz = 0.5 + rr() * 0.8;
-        if (Math.hypot(sx - mx, sy - my) < mr * 2.4) continue;
-        glow(b, sx, sy, sz * 4, [220, 230, 255], 0.85);
-      }
-    });
-    sc = { dark: true, frame: frameMoon, bg, secs: [], hover: -1, key: "" };
-    say(m.name, `${Math.round(m.lit * 100)}% lit · ${t} in New York`);
-  }
-  function frameMoon() {
-    if (sc.key) return;
-    sc.key = "moon";
-    g.clearRect(0, 0, fw, fh); g.drawImage(sc.bg, 0, 0, fw, fh);
+    const m = moonPhase(new Date()), mr = clamp(fh * 0.11, 12, 24), mx = fw * 0.3, my = clamp(fh * 0.42, mr * 2, fh - mr * 2);
+    g.clearRect(0, 0, fw, fh);
+    drawMoon(g, mx, my, mr, m.ph);
+    sc = { dark: true, frame: () => {}, secs: [], hover: -1, keep: [mx, my, mr * 2.4] };   // keep: the bar's stars stay off it
   }
 
-  // ---------- night: an astrolabe hung in the window, set for New York
+  // ---------- night: an astrolabe set for New York
   // South is at the top, east on the left, as on the instrument: the sky turns clockwise. Everything is placed by
   // the same projection (from the south celestial pole onto the equator's plane), so the sun and the moon cross the
   // horizon's arc when they really rise and set over the city.
   const LAT = (40.71 * Math.PI) / 180, LON = -74.006, EPS = (23.439 * Math.PI) / 180, TAU = 2 * Math.PI;
-  // the rete's stars, one per nav item in order: the angle on the rete (degrees) and the distance from the pole (of
-  // the plate's radius). Seven stars in a zigzag chain, like the Plough wheeling round the pole; all of them rise
-  // and set at this latitude.
-  const RETE = [[-54, 0.8], [-31, 0.6], [-13, 0.76], [8, 0.52], [27, 0.69], [45, 0.48], [60, 0.73]];
+  // The rete's stars, one per nav item in order: where each stands while a page is at its top (its hour angle in
+  // degrees: 0 on the meridian, east negative) and its distance from the pole (of the plate's radius). A zigzag
+  // chain that has just risen in the east: each star is up for a long way from there (80 to 156 degrees), and no
+  // two share a circle, so one star's path never runs through another's place.
+  const RETE = [[-74, 0.6], [-58, 0.84], [-44, 0.52], [-30, 0.76], [-17, 0.44], [-4, 0.68], [14, 0.36]];
+  // The rete is geared to the scroll: GEAR degrees clockwise for every px, on every page (a full turn in 7200 px).
+  // The same scroll is always the same turn, whatever the page's length, and nothing else ever turns it.
+  const GEAR = 0.05;
   function skyNow() {      // local sidereal time, and where the sun and the moon are (hour angle, declination)
     const { h, now } = nyNow();
     const realH = +new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", hourCycle: "h23" }).format(now);
@@ -188,46 +193,46 @@
     return { lst, at, lamM, betM, sun: at(sunLon(date) * RAD), moon: at(lamM, betM), m };
   }
   function astroFit() {    // the instrument's centre and radius in this window; null when there is no room for it
-    const room = (capH) => {
-      let top = 22, Rr = Math.min(fw / 2 - 15, (fh - capH - top - 6) / 2);
-      if (Rr < 62) { top = 8; Rr = Math.min(fw / 2 - 15, (fh - capH - top - 4) / 2); }   // a short window: no throne
-      return { top, Rr, capH };
-    };
-    let f = room(fh < 150 ? 40 : 58);
-    if (f.Rr < 46 && f.capH === 58) f = room(40);        // a caption of one line leaves the room
-    if (f.Rr < 46) return null;
-    const Rr = Math.min(f.Rr, 112);
-    return { cx: fw / 2, cy: f.top + Rr + Math.max(0, fh - f.capH - f.top - 2 * Rr) * 0.35, Rr, throne: f.top === 22, capH: f.capH };
+    const Rr = Math.min(fw / 2 - 14, (fh - 20) / 2, 112);
+    return Rr < 46 ? null : { cx: fw / 2, cy: 10 + Rr + (fh - 20 - 2 * Rr) * 0.42, Rr };
   }
-  function paintAstro() {
-    const fit = astroFit();
-    if (!fit) return false;
-    if (fit.capH === 40) foot.dataset.small = "1";       // the caption keeps its first line only
-    const { cx, cy, Rr, throne, capH } = fit, sky = skyNow(), { t } = nyNow(), fine = Rr >= 78;   // fine: room for the finer engraving
-    const Rp = Rr - 11, Rc = Rp - 7, Req = Rc / Math.tan((Math.PI / 2 + EPS) / 2);   // the plate; the tropic of Capricorn; the equator
+  const wrap = (q) => q - TAU * Math.round(q / TAU);     // an angle, to within half a turn of zero
+  // Where the browser has scroll timelines the turn is a scroll-driven animation (style.css): it runs with the scroll
+  // itself, off the main thread, so it cannot lag behind the page. Elsewhere, and with Reduce Motion (the rete then
+  // stays where it is), the script sets the angle.
+  const timeline = typeof CSS !== "undefined" && CSS.supports && CSS.supports("animation-timeline: scroll()");
+  const byHand = () => !timeline || still.matches;
+  let reteKey = "", btns = [], names = [], lit = null, pageOn = -2, born = false, busyTill = 0, lastDeg = null, navAt = -1e9;
+  function boxCanvas(c, bx, by, S) {                     // a canvas over the instrument's box, drawn in the window's coordinates
+    const d = DPR(), n = Math.round(S * d);
+    if (c.width !== n) c.width = c.height = n;
+    const x = c.getContext("2d"); x.setTransform(d, 0, 0, d, -bx * d, -by * d); x.clearRect(bx, by, S, S);
+    return x;
+  }
+  function paintAstro(was) {
+    const A = astroFit();
+    if (!A) return false;
+    const { cx, cy, Rr } = A, now = skyNow(), fine = Rr >= 78;                  // fine: room for the finer engraving
+    const Rp = Rr - 11, Rc = Rp * 0.93, Req = Rc / Math.tan((Math.PI / 2 + EPS) / 2);   // the plate; the tropic of Capricorn; the equator
     const rOf = (dec) => Req * Math.tan((Math.PI / 2 - dec) / 2);
     const at = (ha, r) => [cx + r * Math.sin(ha), cy - r * Math.cos(ha)];
     const alm = (alt) => { const k = Math.sin(LAT) + Math.sin(alt); return [cy - (Req * Math.cos(LAT)) / k, (Req * Math.cos(alt)) / k]; };   // a circle of altitude: its centre's y, its radius
     const [hzY, hzR] = alm(0), up = (x, y) => Math.hypot(x - cx, y - hzY) < hzR;
-    const sunP = at(sky.sun.ha, rOf(sky.sun.dec)), moonP = at(sky.moon.ha, rOf(sky.moon.dec)), mr = clamp(Rr * 0.082, 6, 9);
-    const bg = sprite(fw, fh, (b) => {
-      const circle = (r, x = cx, y = cy) => { b.beginPath(); b.arc(x, y, r, 0, TAU); };
-      const line = (x0, y0, x1, y1) => { b.beginPath(); b.moveTo(x0, y0); b.lineTo(x1, y1); b.stroke(); };
-      const rr = rng(5);
-      for (let i = 0; i < 12; i++) {                    // a few nearer stars round the instrument, crisp over the glass
-        const sx = fw * (0.05 + rr() * 0.9), sy = fh * (0.02 + rr() * 0.84), sz = 0.5 + rr() * 0.7;
-        if (Math.hypot(sx - cx, sy - cy) > Rr + 7 && sy < fh - capH) glow(b, sx, sy, sz * 4, [220, 230, 255], 0.8);
-      }
-      if (throne) {                                     // the cord it hangs by (from the window's sill), the ring, the throne
-        const ty = cy - Rr;
-        b.strokeStyle = "rgba(215,225,255,0.3)"; b.lineWidth = 1; line(cx, 0, cx, ty - 17.5);
-        b.strokeStyle = "rgba(228,234,255,0.72)"; b.lineWidth = 1.3; circle(4.6, cx, ty - 13); b.stroke();
-        b.beginPath(); b.moveTo(cx - 14, ty + 1.5); b.bezierCurveTo(cx - 9, ty - 2.5, cx - 6.5, ty - 3, cx - 4.2, ty - 8.6);
-        b.lineTo(cx + 4.2, ty - 8.6); b.bezierCurveTo(cx + 6.5, ty - 3, cx + 9, ty - 2.5, cx + 14, ty + 1.5); b.closePath();
-        b.fillStyle = "rgba(190,205,255,0.16)"; b.fill(); b.strokeStyle = "rgba(228,234,255,0.6)"; b.lineWidth = 1; b.stroke();
-      }
+    const sunP = at(now.sun.ha, rOf(now.sun.dec)), moonP = at(now.moon.ha, rOf(now.moon.dec)), mr = clamp(Rr * 0.082, 6, 9);
+    const S = 2 * Rr + 8, bx = Math.round(cx - S / 2), by = Math.round(cy - S / 2);   // the box of the layers over the plate
+    Object.assign(sky.style, { left: `${bx}px`, top: `${by}px`, width: `${S}px`, height: `${S}px` });
+    sky.style.setProperty("--ox", `${cx - bx}px`); sky.style.setProperty("--oy", `${cy - by}px`);
+    sky.hidden = false;
+    const pen = (b) => ({ circle: (r, x = cx, y = cy) => { b.beginPath(); b.arc(x, y, r, 0, TAU); }, line: (x0, y0, x1, y1) => { b.beginPath(); b.moveTo(x0, y0); b.lineTo(x1, y1); b.stroke(); } });
+    const earth = (b) => { b.beginPath(); b.rect(cx - Rp - 2, cy - Rp - 2, 2 * Rp + 4, 2 * Rp + 4); b.arc(cx, hzY, hzR, 0, TAU, true); };   // the plate below the horizon
+
+    {                                                    // ---- the plate: it never moves
+      const b = g, { circle, line } = pen(b);
+      b.clearRect(0, 0, fw, fh);
       // the limb: a rim of glass with the scale of hours (noon at the top), its edge iridescent like the cards'
-      b.beginPath(); b.arc(cx, cy, Rr, 0, TAU); b.arc(cx, cy, Rp + 1, 0, TAU, true); b.fillStyle = "rgba(175,195,255,0.075)"; b.fill();
+      const lg = b.createRadialGradient(cx, cy, Rp, cx, cy, Rr);
+      lg.addColorStop(0, "rgba(175,195,255,0.045)"); lg.addColorStop(1, "rgba(188,205,255,0.11)");
+      b.beginPath(); b.arc(cx, cy, Rr, 0, TAU); b.arc(cx, cy, Rp + 1, 0, TAU, true); b.fillStyle = lg; b.fill();
       for (let i = 0; i < 72; i++) {
         if (!fine && i % 3) continue;
         const q = (i / 72) * TAU, c = Math.sin(q), s0 = -Math.cos(q), l = i % 18 === 0 ? Rr - Rp - 3 : i % 3 === 0 ? 5 : 2.6;
@@ -239,7 +244,7 @@
       if (con) for (const [o, L, C, H, al] of [[0, 0.96, 0.03, 250, 0.95], [0.16, 0.87, 0.09, 205, 0.8], [0.36, 0.8, 0.1, th, 0.62], [0.55, 0.84, 0.08, 300, 0.45], [0.74, 0.86, 0.08, 350, 0.6], [0.9, 0.92, 0.05, 85, 0.75], [1, 0.96, 0.03, 250, 0.95]]) con.addColorStop(o, ok(L, C, H, al));
       b.strokeStyle = con || "rgba(228,234,255,0.7)"; b.lineWidth = 1.4; circle(Rr - 0.7); b.stroke();
 
-      b.save(); circle(Rp); b.clip();                    // ---- the plate
+      b.save(); circle(Rp); b.clip();
       const gl = b.createRadialGradient(cx - Rp * 0.4, cy - Rp * 0.55, Rp * 0.1, cx, cy, Rp * 1.1);   // glass, faintly lit from the upper left
       gl.addColorStop(0, "rgba(200,212,255,0.085)"); gl.addColorStop(1, "rgba(150,170,255,0.02)");
       b.fillStyle = gl; b.fillRect(cx - Rp, cy - Rp, 2 * Rp, 2 * Rp);
@@ -247,194 +252,229 @@
       b.lineWidth = 0.8; b.strokeStyle = "rgba(205,216,255,0.13)";
       for (const alt of fine ? [15, 30, 45, 60, 75] : [30, 60]) { const [y, r] = alm((alt * Math.PI) / 180); circle(r, cx, y); b.stroke(); }
       speck(b, cx, alm(Math.PI / 2 - 1e-6)[0], 1.1, 0.5);                     // the zenith
-      // below the horizon: the Earth, dark, with first light along its rim (the backdrop's planet, in small)
-      b.beginPath(); b.rect(cx - Rp - 2, cy - Rp - 2, 2 * Rp + 4, 2 * Rp + 4); b.arc(cx, hzY, hzR, 0, TAU, true);
+      // below the horizon the Earth, dark (the shade over the rete darkens it once more, and the stars that have set)
+      earth(b);
       const eg = b.createLinearGradient(0, hzY + hzR, 0, cy + Rp);
-      eg.addColorStop(0, ok(0.17, 0.05, 262, 0.74)); eg.addColorStop(1, ok(0.1, 0.035, 262, 0.9));
+      eg.addColorStop(0, ok(0.17, 0.05, 262, 0.42)); eg.addColorStop(1, ok(0.1, 0.035, 262, 0.78));
       b.fillStyle = eg; b.fill("evenodd");
-      b.save(); circle(hzR, cx, hzY); b.clip();          // the rim's glow reaches up into the sky only
-      for (const [w, al] of [[16, 0.045], [9, 0.07], [4, 0.1]]) { b.strokeStyle = ok(0.84, 0.09, 210, al); b.lineWidth = w; circle(hzR, cx, hzY); b.stroke(); }
-      b.restore();
-      b.strokeStyle = ok(0.9, 0.07, 205, 0.9); b.lineWidth = 1.2; circle(hzR, cx, hzY); b.stroke();
-      if (fine) { const [y, r] = alm((-18 * Math.PI) / 180); b.save(); b.setLineDash([2, 3.4]); b.strokeStyle = ok(0.8, 0.06, 225, 0.26); b.lineWidth = 0.8; circle(r, cx, y); b.stroke(); b.restore(); }   // where twilight ends
       // the equator and the tropics, the meridian and the east-west line
       b.lineWidth = 0.8;
       b.strokeStyle = "rgba(205,216,255,0.2)"; circle(Req); b.stroke();
       b.strokeStyle = "rgba(205,216,255,0.13)"; circle(rOf(EPS)); b.stroke(); circle(Rc); b.stroke();
       b.strokeStyle = "rgba(205,216,255,0.12)"; line(cx, cy - Rp, cx, cy + Rp); b.strokeStyle = "rgba(205,216,255,0.08)"; line(cx - Rp, cy, cx + Rp, cy);
       // the ecliptic, where it lies at this hour, marked every 30 degrees
-      const ec = at(sky.lst - 1.5 * Math.PI, Req * Math.tan(EPS)), eR = Req / Math.cos(EPS);
+      const ec = at(now.lst - 1.5 * Math.PI, Req * Math.tan(EPS)), eR = Req / Math.cos(EPS);
       b.strokeStyle = ok(0.84, 0.08, 292, 0.1); b.lineWidth = 3.4; circle(eR, ...ec); b.stroke();
       b.strokeStyle = ok(0.88, 0.07, 292, 0.5); b.lineWidth = 1; circle(eR, ...ec); b.stroke();
       for (let k = 0; fine && k < 12; k++) {
-        const e = sky.at((k / 12) * TAU), [x, y] = at(e.ha, rOf(e.dec)), q = Math.atan2(y - ec[1], x - ec[0]);
+        const e = now.at((k / 12) * TAU), [x, y] = at(e.ha, rOf(e.dec)), q = Math.atan2(y - ec[1], x - ec[0]);
         line(x - Math.cos(q) * 2.4, y - Math.sin(q) * 2.4, x + Math.cos(q) * 2.4, y + Math.sin(q) * 2.4);
       }
-      b.restore();                                       // ---- (the plate)
+      b.restore();
+      // the rule, laid over the sun: a hairline, and where it meets the limb a mark that reads the hour
+      const q = now.sun.ha;
+      b.strokeStyle = "rgba(226,233,255,0.2)"; b.lineWidth = 1; line(cx, cy, ...at(q, Rp + 1));
+      b.strokeStyle = "rgba(240,244,255,0.95)"; b.lineWidth = 1.7; b.lineCap = "round"; line(...at(q, Rp + 3), ...at(q, Rr - 2.6)); b.lineCap = "butt";
+    }
 
-      // the rule, laid over the sun: it reads the hour on the limb
-      const q = sky.sun.ha;
-      b.strokeStyle = "rgba(226,233,255,0.24)"; b.lineWidth = 1; line(cx, cy, ...at(q, Rp + 1));
-      b.fillStyle = "rgba(236,241,255,0.95)"; b.beginPath(); b.moveTo(...at(q, Rr - 6.5)); b.lineTo(...at(q - 3.6 / Rr, Rr + 1.5)); b.lineTo(...at(q + 3.6 / Rr, Rr + 1.5)); b.closePath(); b.fill();
+    {                                                    // ---- over the rete: the Earth's shade, the horizon's rim, the sun, the moon, the pin
+      const b = boxCanvas(veil, bx, by, S), { circle } = pen(b);
+      b.save(); circle(Rp); b.clip();
+      earth(b); b.fillStyle = ok(0.13, 0.045, 262, 0.55); b.fill("evenodd");
+      b.save(); circle(hzR, cx, hzY); b.clip();          // first light along the rim reaches up into the sky only (the backdrop's planet, in small)
+      for (const [w, al] of [[16, 0.045], [9, 0.07], [4, 0.1]]) { b.strokeStyle = ok(0.84, 0.09, 210, al); b.lineWidth = w; circle(hzR, cx, hzY); b.stroke(); }
+      b.restore();
+      b.strokeStyle = ok(0.9, 0.07, 205, 0.9); b.lineWidth = 1.2; circle(hzR, cx, hzY); b.stroke();
+      if (fine) { const [y, r] = alm((-18 * Math.PI) / 180); b.setLineDash([2, 3.4]); b.strokeStyle = ok(0.8, 0.06, 225, 0.26); b.lineWidth = 0.8; circle(r, cx, y); b.stroke(); b.setLineDash([]); }   // where twilight ends
+      b.restore();
       // the sun and the moon, where they are
       const sunUp = up(...sunP);
       if (sunUp) glow(b, ...sunP, 17, rgbOf(0.9, 0.09, 85), 0.6);
       b.fillStyle = ok(0.95, 0.07, 88, sunUp ? 1 : 0.85); circle(2.5, ...sunP); b.fill();
       b.strokeStyle = ok(0.93, 0.07, 88, sunUp ? 0.9 : 0.62); b.lineWidth = 1; circle(5.2, ...sunP); b.stroke();
       {                                                  // the moon: its lit side turned along the ecliptic toward the sun
-        const wax = sky.m.ph < 0.5, n = sky.at(sky.lamM + (wax ? -0.04 : 0.04), sky.betM), [nx, ny] = at(n.ha, rOf(n.dec));
+        const wax = now.m.ph < 0.5, n = now.at(now.lamM + (wax ? -0.04 : 0.04), now.betM), [nx, ny] = at(n.ha, rOf(n.dec));
         b.save(); b.translate(...moonP); b.rotate(Math.atan2(ny - moonP[1], nx - moonP[0])); b.globalAlpha = up(...moonP) ? 1 : 0.7;
-        drawMoon(b, 0, 0, mr, wax ? sky.m.ph : 1 - sky.m.ph, true); b.restore();
+        drawMoon(b, 0, 0, mr, wax ? now.m.ph : 1 - now.m.ph, true); b.restore();
       }
-      // the index at the top of the meridian, and the pin at the pole
-      b.fillStyle = ok(0.88, 0.09, 205, 0.95); b.beginPath(); b.moveTo(cx - 3.8, cy - Rp - 1); b.lineTo(cx + 3.8, cy - Rp - 1); b.lineTo(cx, cy - Rp + 5.5); b.closePath(); b.fill();
-      b.fillStyle = "rgba(232,238,255,0.92)"; circle(1.8); b.fill(); b.strokeStyle = "rgba(226,233,255,0.5)"; b.lineWidth = 1; circle(4.3); b.stroke();
-    });
+      b.fillStyle = "rgba(232,238,255,0.92)"; circle(1.8); b.fill(); b.strokeStyle = "rgba(226,233,255,0.5)"; b.lineWidth = 1; circle(4.3); b.stroke();   // the pin at the pole
+    }
 
-    // the rete: the nav's items as stars; the page's own star, its arc above the horizon and the headings on it
+    // ---- the rete: the nav's items as stars on a line in the nav's order
     const items = [...document.querySelectorAll("#viewNav a")].filter((a) => !a.classList.contains("nav-sub")).slice(0, RETE.length);
     const stars = items.map((a, i) => {
       const ti = a.querySelector(".tile-ico"), hue = ti && ti.classList.contains("today") ? 45 : parseFloat(ti && getComputedStyle(ti).getPropertyValue("--nh")) || 250;
-      const r = RETE[i][1] * Rp, dec = Math.PI / 2 - 2 * Math.atan(r / Req);
-      return { link: a, label: a.textContent.trim(), col: rgbOf(0.86, 0.11, safe(hue)), a: (RETE[i][0] * Math.PI) / 180, r, H0: Math.acos(clamp(-Math.tan(LAT) * Math.tan(dec), -1, 1)) };
+      const r = RETE[i][1] * Rp, dec = Math.PI / 2 - 2 * Math.atan(r / Req), h = RETE[i][0] * RAD;
+      return { link: a, label: a.textContent.trim(), col: rgbOf(0.86, 0.11, safe(hue)), h, r, H0: Math.acos(clamp(-Math.tan(LAT) * Math.tan(dec), -1, 1)), p: at(h, r) };
     });
-    const on = items.findIndex((a) => a.dataset.view === R.dataset.tab), secs = on >= 0 ? sections() : [];
-    const heads = secs.map((s) => ({ ...s, p: at((2 * s.t - 1) * 0.9 * stars[on].H0, stars[on].r) }));
-    sc = { dark: true, frame: frameAstro, pos: {}, names: {}, taken: [], trail: Array.from({ length: 49 }, (_, i) => ok(0.86, 0.07, 210, 0.16 + 0.7 * (i / 48))), bg, secs, stars, on, heads, cx, cy, Rp, Rr, at, up, hzY, hzR, hover: -1, key: "", path: on >= 0 ? stars[on].r : 0,
-      beads: [[...sunP, 9], [...moonP, mr + 5]] };
-    const hit = (label, go, id) => {
-      const b = el("button", { className: "side-hit", tabIndex: -1 });   // no title: the name appears on the instrument
-      b.setAttribute("aria-label", `Go to ${label}`); b.style.left = b.style.top = "0";
-      const mark = (yes) => { if (id < 100 && stars[id]) stars[id].link.classList.toggle("hot", yes); };   // its nav item answers
-      b.onclick = () => { mark(false); go(); }; b.onmouseenter = () => { sc.hover = id; mark(true); tick(); }; b.onmouseleave = () => { sc.hover = -1; mark(false); tick(); };
+    {
+      const b = boxCanvas(reteCv, bx, by, S);
+      b.lineWidth = 1; b.lineJoin = "round"; b.strokeStyle = "rgba(218,227,255,0.38)";
+      b.beginPath(); stars.forEach((s, i) => (i ? b.lineTo(...s.p) : b.moveTo(...s.p))); b.stroke();
+      for (const s of stars) glow(b, ...s.p, 8, s.col, 1);
+    }
+    const key = `${bx},${by},${S}|${stars.map((s) => `${s.label}:${s.col}`).join()}`;
+    if (key !== reteKey) {                               // its click targets and names are built once per size
+      reteKey = key; pageOn = -2; lit = null;
+      btns = stars.map((s, i) => {
+        const b = el("button", { className: "side-hit side-star", tabIndex: -1 });   // no title: the name appears on the instrument
+        b.setAttribute("aria-label", `Go to ${s.label}`);
+        b.style.left = `${s.p[0] - bx - 12}px`; b.style.top = `${s.p[1] - by - 12}px`; b.style.setProperty("--c", s.col.join(" "));
+        b.onclick = () => { point(-1); if (i === sc.on) scrollTo({ top: 0, behavior: smooth() }); else s.link.click(); };
+        b.onmouseenter = () => point(i); b.onmouseleave = () => point(-1);
+        return b;
+      });
+      names = stars.map((s) => {
+        const n = el("div", { className: "side-up side-name" }), t = el("span", { className: "side-tag", textContent: s.label });
+        n.style.left = `${s.p[0] - bx}px`; n.style.top = `${s.p[1] - by}px`; t.dataset.side = "0"; n.append(t);
+        return n;
+      });
+      reteA.replaceChildren(reteCv); reteB.replaceChildren(...btns, ...names);
+    }
+    names.forEach((n) => { n.firstChild.w = n.firstChild.offsetWidth - 8; });   // the names' widths (the font may have loaded since)
+
+    // ---- the page: its star, and on that star's path the page's headings as far as the star is up
+    const on = items.findIndex((a) => a.dataset.view === R.dataset.tab), pg = on >= 0 ? stars[on] : null, old = was && was.frame === frameAstro ? was : null;
+    // (a heading already in view at the top of the page is a mark at the star's own place, reached from the start)
+    const heads = (pg ? sections() : []).map((s) => ({ ...s, y: s.y < 80 ? 0 : s.y })).map((s) => ({ ...s, q: pg.h + GEAR * RAD * s.y })).filter((s) => s.q < 0.94 * pg.H0).map((s) => ({ ...s, p: at(s.q, pg.r) }));
+    sc = { dark: true, frame: frameAstro, secs: [], stars, on, heads, cx, cy, Rp, Rr, keep: [cx, cy, Rr + 9], at, hzY, hzR, bx, by, S, tx: boxCanvas(track, bx, by, S), key: "", maxY: -1, taken: [],
+      hover: old && old.hover < stars.length ? old.hover : -1, pos: old ? old.pos : {}, path: pg ? pg.r : 0, beads: [[...sunP, 9], [...moonP, mr + 5]] };
+    sc.marks = heads.map((hd) => {
+      const b = el("button", { className: "side-hit side-mark", tabIndex: -1 }), t = el("span", { className: "side-tag", textContent: hd.label });
+      b.setAttribute("aria-label", `Go to ${hd.label}`);
+      b.style.left = `${hd.p[0] - 12}px`; b.style.top = `${hd.p[1] - 12}px`;
+      b.onclick = () => hd.el.scrollIntoView({ behavior: smooth(), block: "start" });
+      b.append(t);
       return b;
-    };
-    sc.btn = stars.map((s, i) => hit(s.label, () => (i === on ? scrollTo({ top: 0, behavior: smooth() }) : s.link.click()), i));
-    hits.replaceChildren(...sc.btn, ...heads.map((hd, j) => {
-      const b = hit(hd.label, () => hd.el.scrollIntoView({ behavior: smooth(), block: "start" }), 100 + j);
-      b.style.transform = `translate(${Math.round(hd.p[0] - 12)}px,${Math.round(hd.p[1] - 12)}px)`;
-      return b;
-    }));
-    say(sky.m.name, `${Math.round(sky.m.lit * 100)}% lit · ${t} in New York`);
+    });
+    hits.replaceChildren(...sc.marks);
+    sc.marks.forEach((b, j) => {                         // a mark's name shows when it is pointed at; its side is chosen once
+      const t = b.firstChild, others = [...heads.filter((_, k) => k !== j).map((hd) => [hd.p[0], hd.p[1], 7]), ...sc.beads];
+      t.dataset.side = String(sideOf(heads[j].p[0], heads[j].p[1], t.offsetWidth - 8, others, `m${j}`));
+    });
+    setPage();
+    if (!born) { born = true; reveal(); }
     return true;
   }
-  // a name beside a point on the instrument: where it clears the limb's scale, the page star's path, the horizon's
-  // rim, the other stars, the sun and the moon. A soft dark backing keeps it readable over the fine lines.
-  const NAME_FONT = "600 10px Inter, system-ui, sans-serif";
-  function nameAt(x, y, txt, avoid, keep, id) {
-    const bare = !!hook.bare, nk = `${txt}|${bare}`;
-    if (!sc.names[nk]) {
-      g.font = NAME_FONT;
-      const tw = g.measureText(txt).width;
-      sc.names[nk] = sprite(tw + 28, 34, (b) => {
-        // a soft dark backing the size of the name and 4 px more, so the letters keep their contrast over a star,
-        // the horizon's rim or the scale (it is the shadow of a shape drawn far off to the side; it fades over 4 px)
-        const d = b.getTransform().a;
-        b.save(); b.shadowColor = "rgba(6,8,26,0.94)"; b.shadowBlur = 4 * d; b.shadowOffsetX = 4000 * d; b.fillStyle = "#000";
-        b.beginPath(); if (b.roundRect) b.roundRect(10 - 4000, 7, tw + 8, 20, 7); else b.rect(10 - 4000, 7, tw + 8, 20);
-        b.fill(); b.restore();
-        b.font = NAME_FONT; b.textBaseline = "middle";
-        if (!bare) { b.fillStyle = "rgba(242,245,255,0.97)"; b.fillText(txt, 14, 17); }
-      });
-      sc.names[nk].tw = tw;
-    }
-    const sp = sc.names[nk], w = sp.tw, { cx, cy, Rp, hzY, hzR, path } = sc;
+
+  // A name beside a point on the instrument takes the side that clears the limb's scale, the page star's path, the
+  // horizon's rim, the other stars, the sun and the moon, and keeps it until another side is clearly better. The
+  // names are text on a soft dark backing (style.css), so the letters keep their contrast over anything.
+  function sideOf(x, y, w, avoid, id) {
+    const { cx, cy, Rp, hzY, hzR, path } = sc;
     const clash = (lx, ly) => {
       let n = 0;
       for (let k = 0; k <= 6; k++) for (const dy of [-6, 0, 6]) {
         const px = lx + (w * k) / 6, py = ly + dy, d = Math.hypot(px - cx, py - cy);
         if (d > Rp - 3) n += 3;
-        if (path && Math.abs(d - path) < 5) n += 2;
+        if (path && Math.abs(d - path) < 6) n += 3;
         if (Math.abs(Math.hypot(px - cx, py - hzY) - hzR) < 5) n += 2;
       }
       for (const [ox, oy, or] of avoid) if (Math.hypot(clamp(ox, lx, lx + w) - ox, clamp(oy, ly - 6, ly + 6) - oy) < or) n += 6;
       for (const [tx, ty, tw, th] of sc.taken) if (lx < tx + tw + 5 && lx + w + 5 > tx && ly - 6 < ty + th + 4 && ly + 6 + 4 > ty) n += 12;   // another name
       return n;
     };
-    // it keeps its side of the star while the star moves, until another side is clearly better
+    // (the text's left edge and its middle line, for each side; style.css places the tags to match)
     const [[lx, ly], , pick] = [[x + 12, y - 11], [x - 12 - w, y - 11], [x + 12, y + 12], [x - 12 - w, y + 12], [x - w / 2, y - 17], [x - w / 2, y + 18], [x + 14, y], [x - 14 - w, y]]
-      .map((c, i) => [c, (c[0] < 4 || c[0] + w > fw - 4 || c[1] < 8 || c[1] > fh - 62 ? 1e4 : 0) + clash(...c) * 10 + i - (sc.pos[id] === i ? 45 : 0), i]).sort((p, q) => p[1] - q[1])[0];
+      .map((c, i) => [c, (c[0] < 4 || c[0] + w > fw - 4 || c[1] < 8 || c[1] > fh - 8 ? 1e4 : 0) + clash(...c) * 10 + i - (sc.pos[id] === i ? 45 : 0), i]).sort((p, q) => p[1] - q[1])[0];
     sc.pos[id] = pick;
     sc.taken.push([lx, ly - 6, w, 12]);
-    if (keep) sc.label = [lx, ly - 6, w, 12];
-    g.drawImage(sp, Math.round(lx) - 14, Math.round(ly) - 17, sp.w, sp.h);
+    return pick;
   }
-  const wrap = (q) => q - TAU * Math.round(q / TAU);     // an angle, to within half a turn of zero
-  // The rete has some weight: it follows the scroll like a critically damped spring (it settles in about 0.4 s),
-  // so a change of page or a jump down the page swings it round, the short way, instead of snapping it there.
-  const W0 = 17;
-  const atRest = () => Math.abs(wrap(goal - shown)) < 0.0015 && Math.abs(vel) < 0.02;
-  function advance(dt) {                                 // the spring over dt seconds, in steps of 8 ms at most
-    const n = Math.max(1, Math.ceil(dt / 0.008)), h = dt / n;
-    for (let i = 0; i < n; i++) { vel += (-W0 * W0 * wrap(shown - goal) - 2 * W0 * vel) * h; shown += vel * h; }
-    if (atRest()) { shown = goal; vel = 0; }
-  }
-  function followOn(now) {
-    follow = 0;
-    if (!sc || sc.frame !== frameAstro || shown === null) return;
-    advance(Math.min(0.12, Math.max(0, now - at0) / 1000)); at0 = now;
-    if (!atRest()) follow = requestAnimationFrame(followOn); else sc.key = "";   // the frame at rest is drawn exactly there
-    drawAstro();
-  }
-  function frameAstro(p) {
-    const { stars, on } = sc;
-    // where the rete should be: the page's star goes from just above the eastern horizon to just above the western
-    // one (with Reduce Motion, or on a page too short to scroll, it stays on the meridian)
-    const pp = still.matches || R.scrollHeight - innerHeight < 40 ? 0.5 : p;
-    goal = on >= 0 ? (2 * pp - 1) * 0.9 * stars[on].H0 - stars[on].a : (2 * pp - 1) * 1.3;
-    lastP = p;
-    if (shown === null || still.matches) { shown = goal; vel = 0; }
-    else if (!follow && !atRest()) { at0 = performance.now(); follow = requestAnimationFrame(followOn); }
-    drawAstro();
-  }
-  function drawAstro() {
-    const { bg, stars, on, heads, cx, cy, at, up, hzY, hzR, hover } = sc, turn = shown;
-    const step = Math.round(turn * 250), P = stars.map((s) => at(s.a + turn, s.r));
-    if (!follow && sc.btnAt !== step) {                  // the buttons go to their stars once the rete is at rest
-      sc.btnAt = step;
-      sc.btn.forEach((b, i) => { b.style.transform = `translate(${Math.round(P[i][0] - 12)}px,${Math.round(P[i][1] - 12)}px)`; });
+  function placeNames(turn) {                            // the page star's name, and the name of the star pointed at
+    const { stars, on, hover, heads, beads, at } = sc, P = stars.map((s) => at(s.h + turn, s.r));
+    const pts = [...P.map(([x, y]) => [x, y, 11]), ...heads.map((hd) => [hd.p[0], hd.p[1], 7]), ...beads];
+    sc.taken = [];
+    for (const i of [on, hover].filter((k, n, all) => k >= 0 && all.indexOf(k) === n)) {
+      const t = names[i].firstChild, side = String(sideOf(P[i][0], P[i][1], t.w, pts.filter((_, k) => k !== i), i));
+      if (t.dataset.side !== side) t.dataset.side = side;
     }
-    const cur = current(lastP), key = `${step}|${cur}|${hover}|${!!hook.bare}`;
+  }
+  function point(i) {                                    // a star under the pointer, or its nav item: it shines and is named, and the other answers
+    if (!sc || !sc.stars || sc.hover === i) return;
+    const mark = (k, yes) => { if (k >= 0 && btns[k]) { btns[k].classList.toggle("hot", yes); names[k].classList.toggle("show", yes); sc.stars[k].link.classList.toggle("hot", yes); } };
+    mark(sc.hover, false); sc.hover = i; mark(i, true);
+    sc.key = ""; tick();
+  }
+
+  // ---------- night: what moves
+  // The page's star is a brighter light on its seat. When the page changes the rete does not turn: the old light
+  // goes out, a spark runs along the figure to the new page's star, and that one lights with a ring.
+  const seat = (i) => [sc.stars[i].p[0] - sc.bx, sc.stars[i].p[1] - sc.by];
+  function ring(i) {
+    const p = el("div", { className: "side-ring" }), [x, y] = seat(i);
+    p.style.left = `${x}px`; p.style.top = `${y}px`; p.style.setProperty("--c", sc.stars[i].col.join(" "));
+    reteB.append(p); setTimeout(() => p.remove(), 900);
+  }
+  function spark(a, b) {                                 // from star a to star b along the figure; returns how long it takes (ms)
+    const pts = [];
+    for (let i = a; ; i += Math.sign(b - a)) { pts.push(seat(i)); if (i === b) break; }
+    const len = pts.map((p, i) => (i ? Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) : 0)), total = len.reduce((s, v) => s + v, 0) || 1;
+    let run = 0;
+    const frames = pts.map((p, i) => { run += len[i]; return { transform: `translate(${p[0]}px,${p[1]}px)`, offset: run / total }; });
+    const dot = el("div", { className: "side-spark" }), ms = Math.min(460, 180 + 60 * (pts.length - 1));
+    reteB.append(dot);
+    if (!dot.animate) { dot.remove(); return 0; }
+    dot.animate(frames, { duration: ms, easing: "ease-in-out", fill: "both" }).onfinish = () => dot.remove();
+    return ms;
+  }
+  function setPage() {
+    const { stars, on } = sc;
+    if (on === pageOn && (on < 0 || (lit && lit.isConnected))) return;
+    const from = pageOn, old = lit, first = !born, move = !still.matches && from >= 0 && on >= 0 && !!old && old.isConnected;
+    pageOn = on; lit = null;
+    names.forEach((n) => n.classList.remove("on"));
+    if (old) { old.classList.add("gone"); setTimeout(() => old.remove(), 340); }
+    if (on < 0) return;
+    const s = stars[on], d = DPR(), me = lit = el("div", { className: "side-up side-on" }), c = el("canvas", { width: Math.ceil(56 * d), height: Math.ceil(56 * d) }), x = c.getContext("2d");
+    x.setTransform(d, 0, 0, d, 0, 0); glow(x, 28, 28, 15, s.col, 1); spikes(x, 28, 28, 14, s.col);
+    me.style.left = `${s.p[0] - sc.bx}px`; me.style.top = `${s.p[1] - sc.by}px`; me.append(c); reteA.append(me);
+    const show = (flash) => { if (lit !== me) return; me.classList.remove("new"); names[on].classList.add("on"); if (flash) ring(on); };
+    if (still.matches || !(move || first)) { show(false); return; }
+    me.classList.add("new");
+    const wait = move ? spark(from, on) : 120;
+    busyTill = performance.now() + wait + 800;
+    setTimeout(() => show(true), wait);
+  }
+  // The rete was moved at once (a new page starts at its top, a jump down the page): it comes back out of nothing
+  // from that very frame on, so it is never seen to leap.
+  function reveal() {
+    if (still.matches || !sky.animate) return;
+    busyTill = Math.max(busyTill, performance.now() + 380);
+    for (const part of [track, reteA, reteB, hits]) part.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 340, easing: "ease-out" });
+  }
+  function drawTrack(turn) {   // the page star's path: dotted where this page will take it, solid where it has been
+    const { stars, on, cx, cy, bx, by, S, tx: x, maxY } = sc, Q = Math.PI / 2;
+    x.clearRect(bx, by, S, S);
+    if (on < 0) return;
+    // the way ahead runs from the star's place to where the page ends, or to the horizon if the page is longer
+    // (on a very long page the star goes round: from then on its whole arc above the horizon is the way)
+    const s = stars[on], raw = s.h + turn, h = wrap(raw), first = raw < s.H0, from = first ? s.h : -s.H0, to = first ? Math.min(s.h + GEAR * RAD * maxY, s.H0) : s.H0;
+    if (to - from > 0.01) {
+      x.save(); x.setLineDash([1.4, 4.2]); x.lineCap = "round"; x.strokeStyle = "rgba(212,223,255,0.46)"; x.lineWidth = 1.2;
+      x.beginPath(); x.arc(cx, cy, s.r, from - Q, to - Q); x.stroke(); x.restore();
+    }
+    // the way it has come since the top of the page (or since it last rose), brightening toward the star; it
+    // fades as the star goes down
+    const a = ss(s.H0, s.H0 - 0.2, h);
+    if (Math.abs(h) >= s.H0 || h - from < 0.004 || a < 0.01) return;
+    const con = x.createConicGradient ? x.createConicGradient(from - Q, cx, cy) : null;
+    if (con) { con.addColorStop(0, ok(0.86, 0.07, 210, 0.16 * a)); con.addColorStop(Math.min(1, (h - from) / TAU), ok(0.86, 0.07, 210, 0.86 * a)); }
+    x.strokeStyle = con || ok(0.86, 0.07, 210, 0.6 * a); x.lineWidth = 1.5; x.lineCap = "round";
+    x.beginPath(); x.arc(cx, cy, s.r, from - Q, h - Q); x.stroke();
+  }
+  function frameAstro() {
+    const maxY = Math.max(0, R.scrollHeight - innerHeight), y = still.matches ? 0 : clamp(scrollY, 0, maxY), deg = GEAR * y;
+    if (maxY !== sc.maxY) { sc.maxY = maxY; sc.key = ""; sky.style.setProperty("--turn-end", `${+(GEAR * maxY).toFixed(3)}deg`); }   // the scroll timeline's last keyframe
+    if (lastDeg !== null && !still.matches && Math.abs(deg - lastDeg) > (performance.now() - navAt < 1500 ? 1 : 12)) reveal();
+    if (byHand() && deg !== lastDeg) sky.style.setProperty("--turn", `${deg}deg`);
+    lastDeg = deg;
+    const cur = sc.heads.reduce((c, s, i) => (y >= s.y - 2 ? i : c), -1), key = `${Math.round(y * 2)}|${cur}|${sc.hover}`;
     if (key === sc.key) return;
     sc.key = key;
-    g.clearRect(0, 0, fw, fh); g.drawImage(bg, 0, 0, fw, fh);
-    // the figure: a line through the stars in the nav's order, fainter under the Earth
-    const fig = () => { g.beginPath(); P.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke(); };
-    g.lineWidth = 1; g.lineJoin = "round";
-    g.save(); g.beginPath(); g.arc(cx, hzY, hzR, 0, TAU); g.clip(); g.strokeStyle = "rgba(218,227,255,0.36)"; fig(); g.restore();
-    g.save(); g.beginPath(); g.rect(0, 0, fw, fh); g.arc(cx, hzY, hzR, 0, TAU, true); g.clip("evenodd"); g.strokeStyle = "rgba(218,227,255,0.14)"; fig(); g.restore();
-    if (on >= 0) {
-      // the page star's arc from rising to setting, dotted; the way travelled, solid and brightening toward the star
-      const s = stars[on], h0 = -0.9 * s.H0, h1 = Math.min(wrap(s.a + turn), s.H0), Q = Math.PI / 2;
-      g.save(); g.setLineDash([1.4, 4.2]); g.lineCap = "round"; g.strokeStyle = "rgba(212,223,255,0.42)"; g.lineWidth = 1.2;
-      g.beginPath(); g.arc(cx, cy, s.r, -s.H0 - Q, s.H0 - Q); g.stroke(); g.restore();
-      const m = Math.max(1, Math.round((h1 - h0) / 0.07));
-      g.lineCap = "round"; g.lineWidth = 1.5;
-      for (let i = 1; i <= m && h1 - h0 > 0.004; i++) {
-        g.strokeStyle = sc.trail[Math.round((48 * i) / m)];
-        g.beginPath(); g.arc(cx, cy, s.r, h0 + ((h1 - h0) * (i - 1)) / m - Q, h0 + ((h1 - h0) * i) / m - Q); g.stroke();
-      }
-      heads.forEach((hd, j) => {                         // the page's headings: marks on the path, lit once reached
-        const [x, y] = hd.p, hot = hover === 100 + j;
-        if (hot) glow(g, x, y, 9, [190, 232, 245]);
-        if (j <= cur || hot) { g.fillStyle = "rgba(226,246,252,0.96)"; g.beginPath(); g.arc(x, y, 2.3, 0, 7); g.fill(); }
-        else { g.fillStyle = "rgba(12,16,44,0.9)"; g.beginPath(); g.arc(x, y, 2.6, 0, 7); g.fill(); g.strokeStyle = "rgba(218,227,255,0.7)"; g.lineWidth = 1; g.stroke(); }
-      });
-    }
-    // the stars: lit above the horizon, rings under it; the page's own shines
-    stars.forEach((s, i) => {
-      const [x, y] = P[i], big = i === on, hot = i === hover;
-      if (!big && !hot && !up(x, y)) { g.strokeStyle = rgba(s.col, 0.55); g.lineWidth = 1; g.beginPath(); g.arc(x, y, 2.8, 0, 7); g.stroke(); return; }
-      glow(g, x, y, big ? 15 : hot ? 11 : 8, s.col, 1);
-      if (big || hot) spikes(g, x, y, big ? 14 : 9, s.col);
-    });
-    // names: the page's star always, and whatever the pointer is on
-    const pts = [...P.map(([x, y]) => [x, y, 11]), ...heads.map((hd) => [hd.p[0], hd.p[1], 7]), ...sc.beads];
-    const others = (k) => pts.filter((_, i) => i !== k);
-    sc.label = null; sc.taken = [];
-    if (on >= 0) nameAt(P[on][0], P[on][1], stars[on].label.toUpperCase(), others(on), true, on);
-    if (hover >= 100 && heads[hover - 100]) nameAt(...heads[hover - 100].p, heads[hover - 100].label.toUpperCase(), others(stars.length + hover - 100), on < 0, hover);
-    else if (hover >= 0 && hover !== on && stars[hover]) nameAt(P[hover][0], P[hover][1], stars[hover].label.toUpperCase(), others(hover), on < 0, hover);
+    drawTrack(deg * RAD);
+    sc.marks.forEach((b, j) => b.classList.toggle("done", j <= cur));   // the headings reached so far
+    placeNames(deg * RAD);
   }
 
   // ---------- day: the hour's cut-paper landscape, and the sections as flowers on the near hill
@@ -450,16 +490,65 @@
     for (let i = 0; i < 10; i++) { const q = -Math.PI / 2 + (i / 10) * 6.2832, k = i % 2 ? 0.45 : 1; pts.push([x + Math.cos(q) * rr * k, y + Math.sin(q) * rr * k]); }
     return pts;
   }
+  // Sakura: the same hour's sky over hills in blossom and a far peak; a branch comes in across the top of the window,
+  // and the page's sections are the buds at its twigs' ends, each opening as you reach it
+  function sakuraScene(b, { W, Hh, hz, hill, r, P, n, heads }) {
+    const fromLeft = (P.sun || P.moon)[0] > 0.5;            // the branch comes in from the corner away from the sun
+    const base = hz + 14, px = W * (fromLeft ? 0.3 : 0.7), pk = hz - Math.min(Hh * 0.2, 70), bw = W * 0.36;
+    const prof = (t) => [px - bw + 2 * bw * t, base - (base - pk) * Math.pow(1 - Math.abs(t - 0.5) * 2, 1.35)];
+    const cone = [[px - bw, base]]; for (let i = 0; i <= 24; i++) cone.push(prof(i / 24)); cone.push([px + bw, base]);
+    cutPiece(b, cone, [0.9, 0.03, 262], r, [5, 1.6, 0.1]);                               // a far peak
+    const cap = []; for (let i = 0; i <= 12; i++) cap.push(prof(0.384 + (0.232 * i) / 12));
+    const [cx1, cy1] = cap[12], [cx0] = cap[0];
+    for (let j = 1; j < 6; j++) cap.push([cx1 + ((cx0 - cx1) * j) / 6, cy1 + (j % 2 ? 4.5 : -2)]);
+    cutPiece(b, cap, [0.985, 0.006, 250], r, [3, 1, 0.1]);                               // its snow
+    hill(hz, 9, 3.6, 0.4, [0.905, 0.04, 348], [5, 1.6, 0.1]);                            // far slopes, pink with blossom
+    const mid = hill(hz + Hh * 0.07, 11, 4.6, 2.0, [0.86, 0.055, 152], [6, 2.2, 0.14]);
+    for (const [tx, ts] of [[0.62, 1], [0.77, 0.78], [0.2, 0.74], [0.42, 0.6]]) {         // cherry trees: clouds of blossom on a trunk
+      const x = W * tx, y = mid(x) + 3, cr = 13 * ts;
+      cutPiece(b, leafPts(x, y + 2, -Math.PI / 2, cr * 1.7, 2, 0, 8), [0.6, 0.045, 40], r, [2, 1, 0.12]);
+      for (const [dx, dy, k, col] of [[-0.55, -1.25, 0.7, [0.9, 0.065, 350]], [0.52, -1.35, 0.75, [0.925, 0.05, 358]], [0, -1.78, 0.85, [0.94, 0.045, 345]]])
+        cutPiece(b, ovalPts(x + dx * cr, y + dy * cr, cr * k, cr * k * 0.92, 0, 26), col, r, [4, 1.6, 0.15]);
+    }
+    const near = hill(hz + Hh * 0.17, 10, 3.2, 4.0, [0.8, 0.085, 140], [7, 2.8, 0.18]);
+    const r3 = rng(41);
+    for (let i = 0; i < 10; i++) {                                                        // petals on the near hill and on the air
+      const x = W * (0.06 + 0.88 * r3()), y = i < 4 ? near(x) + 7 + r3() * 14 : hz * (0.4 + 0.55 * r3());
+      loosePetal(b, x, y, 2.6 + r3() * 1.6, r3() * 6.2832, PINKS[i % 5], r, 0);
+    }
+    const X = (u) => (fromLeft ? u : 1 - u) * W, y0 = Math.min(34, Hh * 0.12), dir = fromLeft ? 1 : -1;
+    const B = [[X(-0.06), y0 * 0.3], [X(0.22), y0 * 1.75], [X(0.5), y0 * 0.85], [X(0.88), y0 * 2.05]];
+    const pt = (t) => { const u = 1 - t; return [0, 1].map((k) => u * u * u * B[0][k] + 3 * u * u * t * B[1][k] + 3 * u * t * t * B[2][k] + t * t * t * B[3][k]); };
+    const ang = (t) => { const [ax, ay] = pt(Math.max(0, t - 0.01)), [bx, by] = pt(Math.min(1, t + 0.01)); return Math.atan2(by - ay, bx - ax); };
+    const count = n || 5, ends = [];
+    for (let i = 0; i < count; i++) {
+      const t = count === 1 ? 0.55 : 0.16 + (0.8 * i) / (count - 1), [bx, by] = pt(t), down = i % 2 === 0 || by < 22;
+      const q = ang(t) + (down ? 1 : -1) * dir * (0.85 + ((i * 7) % 5) * 0.07), len = (down ? 20 : 15) + ((i * 5) % 3) * 4;
+      ends.push({ bx, by, q, x: bx + Math.cos(q) * len, y: by + Math.sin(q) * len, len });
+    }
+    for (const e of ends) cutPiece(b, leafPts(e.bx, e.by, e.q, e.len, 1.5, 0, 8), [0.64, 0.045, 38], r, [2, 1, 0.13]);   // twigs, under the branch
+    const one = [], two = [];
+    for (let i = 0; i <= 30; i++) { const t = i / 30, [bx, by] = pt(t), q = ang(t), w = 4.4 - 3.2 * t; one.push([bx + Math.sin(q) * w, by - Math.cos(q) * w]); two.push([bx - Math.sin(q) * w, by + Math.cos(q) * w]); }
+    cutPiece(b, [...one, ...two.reverse()], [0.6, 0.045, 40], r, [4, 1.8, 0.17]);
+    for (const [t, sd] of [[0.06, 1], [0.3, -1], [0.62, -1]]) {                          // small blossoms and buds on the branch itself
+      const [bx, by] = pt(t), q = ang(t) + sd * dir * 1.2;
+      if (by + Math.sin(q) * 10 > 7) blossom(b, bx + Math.cos(q) * 9, by + Math.sin(q) * 9, 6.2, PINKS[(t * 50) % 5 | 0], r, { rot: t * 9 });
+      cherryBud(b, bx + Math.cos(q + 0.9) * 4, by + Math.sin(q + 0.9) * 4, q + 0.9, 7, 350, r);
+    }
+    ends.forEach((e, i) => {
+      const s0 = 0.9 + 0.14 * ((i * 5) % 3) / 2, hue = PINKS[i % 5];
+      if (n) heads.push({ x: e.x, y: e.y, hue, s: s0, ang: e.q, sakura: true });
+      else if (i % 2) cherryBud(b, e.x, e.y, e.q, 11, hue, r); else blossom(b, e.x, e.y, 10.5 * s0, hue, r, { rot: i });
+    });
+  }
   function paintLight() {
     const ph = R.dataset.skyLight || "day", P = PHASE[ph] || PHASE.day, r = rng(77), hue = tabHue();
     const secs = fh < 170 ? [] : sections(), n = secs.length, heads = [];
     const W = fw, Hh = fh, hz = Hh * 0.6;              // hz: where the far hills meet the sky
     const bg = sprite(fw, fh, (b) => {
-      // the sky: a glow of the hour's colours around the sun (or the moon), a paler band along the horizon
-      const [s0, s1] = P.sky, sun = P.sun || [P.moon[0], P.moon[1]];
+      // the sun (or the moon); the sky's light around it is the bar's own, so that it has no edge (barDay)
+      const sun = P.sun || [P.moon[0], P.moon[1]];
       const sx = W * sun[0], sy = Math.min(hz - 30, Hh * sun[1]);
-      for (let i = 0; i < 3; i++) wash(b, ellipsePts(sx, sy, W * (0.42 + i * 0.2), Hh * (0.16 + i * 0.07), 0, 12, 0.16, r), rgbOf(...(i ? s1 : s0)), r, 5, 0.06, 3, 0);
-      wash(b, ellipsePts(W * 0.5, hz, W * 0.8, Hh * 0.08, 0, 12, 0.12, r), rgbOf(...s1), r, 5, 0.08, 3, 0);
       const sh = [5, 2, 0.16];
       if (P.sun) cutPiece(b, ovalOf(sx, sy, Math.min(22, W * 0.09)), P.sun.slice(2), r, sh);
       else {
@@ -478,6 +567,7 @@
         cutPiece(b, pts, col, r, s);
         return fy;
       };
+      if (isSakura()) return sakuraScene(b, { W, Hh, hz, hill, r, P, n, heads });
       hill(hz, 9, 3.6, 0.4, [0.89, 0.04, 200], [5, 1.6, 0.1]);
       const mid = hill(hz + Hh * 0.07, 11, 4.6, 2.0, [0.85, 0.06, 168], [6, 2.2, 0.14]);
       for (const [tx, ts] of [[0.62, 1], [0.74, 0.8], [0.18, 0.7]]) {        // round paper trees
@@ -499,10 +589,17 @@
         else flower(b, hx, hy, 10 * s0f, hh, r, 5, 0.3);
       }
     });
-    // each head twice, painted once: the closed bud and the open flower
+    // each head twice, painted once: the closed bud and the open flower. ax, ay: where the bud's sprite is held
     const r2 = rng(31);
     heads.forEach((h, i) => {
       h.t = secs[i].t;
+      if (h.sakura) {
+        h.ax = 17; h.ay = 17;
+        h.bud = sprite(34, 34, (x) => cherryBud(x, 17, 17, h.ang, 12 * h.s, h.hue, r2));
+        h.open = sprite(40, 40, (x) => blossom(x, 20, 20, 12.5 * h.s, h.hue, r2, { rot: 0.3 + i }));
+        return;
+      }
+      h.ax = 15; h.ay = 25;
       h.bud = sprite(30, 30, (x) => bud(x, 15, 25, -Math.PI / 2 - 0.08, 15 * h.s, h.hue, r2));
       h.open = sprite(40, 40, (x) => flower(x, 20, 20, 13 * h.s, h.hue, r2, 5, 0.3));
     });
@@ -531,13 +628,126 @@
     g.clearRect(0, 0, fw, fh); g.drawImage(bg, 0, 0, fw, fh);
     heads.forEach((h, i) => {                        // a bud until its section comes up, then it opens
       const k = ks[i], big = i === cur || i === hover ? 1.16 : 1;
-      if (k < 1) { g.globalAlpha = 1 - k; g.drawImage(h.bud, h.x - 15, h.y - 25, 30, 30); g.globalAlpha = 1; }
+      if (k < 1) { g.globalAlpha = 1 - k; g.drawImage(h.bud, h.x - h.ax, h.y - h.ay, h.bud.w, h.bud.h); g.globalAlpha = 1; }
       if (k > 0) {
         const s = (0.45 + 0.55 * k) * big;
         g.save(); g.translate(h.x, h.y - 1); g.rotate((1 - k) * -0.7); g.scale(s, s); g.globalAlpha = Math.min(1, k * 1.5);
         g.drawImage(h.open, -20, -20, 40, 40); g.restore();
       }
     });
+  }
+
+  // ---------- the bar's own sky, behind the nav for its whole height (.side-back); painted with the window, never per frame
+  function barBoxes() {       // where the bar's words, icons and fields are (bar px)
+    const o = side.getBoundingClientRect(), out = [], rg = document.createRange();
+    const add = (b) => { if (b.width > 0 && b.height > 0) out.push([b.left - o.left, b.top - o.top, b.right - o.left, b.bottom - o.top]); };
+    const tw = document.createTreeWalker(side, NodeFilter.SHOW_TEXT);
+    while (tw.nextNode()) {
+      const n = tw.currentNode;
+      if (!n.nodeValue.trim() || !n.parentElement || n.parentElement.closest(".side-win")) continue;
+      rg.selectNodeContents(n); for (const b of rg.getClientRects()) add(b);
+    }
+    for (const e of side.querySelectorAll(".logo, .tile-ico, .ico, .side-search > *")) if (!e.closest(".side-win")) add(e.getBoundingClientRect());
+    return out;
+  }
+  const boxFree = (boxes, l, t, r2, b, m) => boxes.every(([bl, bt, br, bb]) => r2 < bl - m || l > br + m || b < bt - m || t > bb + m);
+  function bar() {
+    gb.clearRect(0, 0, bw, bh);
+    if (!bw || !bh) return;
+    if (dark()) { shade(); barNight(); } else barDay();
+  }
+  // Night: the pane is clear, so the backdrop passes behind the bar. Behind the list (from the top of the bar to just
+  // under its last item) lies an even veil of the sky's own dark that thins out below, so whatever passes is quiet
+  // where the bar is read, and there is still no edge. The list never moves, so the veil costs nothing per frame.
+  function shade() {
+    const nav = document.getElementById("viewNav"), o = side.getBoundingClientRect();
+    const end = (nav ? nav.getBoundingClientRect().bottom - o.top : bh * 0.55) + 8, tail = Math.min(96, Math.max(40, bh - end - 150)), H2 = end + tail;
+    const col = "9,11,32", a = 0.58, gr = gb.createLinearGradient(0, 0, 0, H2);
+    gr.addColorStop(0, `rgba(${col},${a})`); gr.addColorStop(Math.max(0, (end - 24) / H2), `rgba(${col},${a})`);
+    for (const [u, k] of [[0.3, 0.74], [0.55, 0.4], [0.8, 0.13]]) gr.addColorStop((end - 24 + (tail + 24) * u) / H2, `rgba(${col},${(a * k).toFixed(3)})`);
+    gr.addColorStop(1, `rgba(${col},0)`);
+    gb.fillStyle = gr; gb.fillRect(0, 0, bw, H2);
+  }
+  // a star of one kind: round (a core in its halo), cross / six / eight (with that many spikes), sparkle (four points
+  // of light), ring (a halo ring), double (a companion beside it). s: the halo's radius
+  function drawStar(x, kind, cx, cy, s, rgb, a = 1, rot = 0) {
+    const ray = (q, L, w = 1, al = 0.9) => {
+      const dx = Math.cos(q) * L, dy = Math.sin(q) * L, gr = x.createLinearGradient(cx - dx, cy - dy, cx + dx, cy + dy);
+      gr.addColorStop(0, rgba(rgb, 0)); gr.addColorStop(0.5, `rgba(255,255,255,${al * a})`); gr.addColorStop(1, rgba(rgb, 0));
+      x.strokeStyle = gr; x.lineWidth = w; x.beginPath(); x.moveTo(cx - dx, cy - dy); x.lineTo(cx + dx, cy + dy); x.stroke();
+    };
+    if (kind === "sparkle") {
+      glow(x, cx, cy, s * 0.95, rgb, 0.45 * a);
+      const gr = x.createRadialGradient(cx, cy, 0, cx, cy, s * 1.3), tip = (i) => { const q = rot - Math.PI / 2 + (i * Math.PI) / 2, L = (i % 2 ? 0.74 : 1.3) * s; return [cx + Math.cos(q) * L, cy + Math.sin(q) * L]; };
+      gr.addColorStop(0, `rgba(255,255,255,${a})`); gr.addColorStop(0.35, rgba(rgb, 0.95 * a)); gr.addColorStop(1, rgba(rgb, 0.25 * a));
+      x.fillStyle = gr; x.beginPath(); x.moveTo(...tip(0));
+      for (let i = 0; i < 4; i++) { const m = rot - Math.PI / 2 + (i + 0.5) * (Math.PI / 2); x.quadraticCurveTo(cx + Math.cos(m) * s * 0.1, cy + Math.sin(m) * s * 0.1, ...tip(i + 1)); }
+      x.closePath(); x.fill(); return;
+    }
+    glow(x, cx, cy, s, rgb, a);
+    if (kind === "cross") { ray(rot, s * 1.7); ray(rot + Math.PI / 2, s * 1.7); }
+    else if (kind === "six") { for (let i = 0; i < 3; i++) ray(rot + Math.PI / 2 + (i * Math.PI) / 3, s * 1.8, 0.9); }
+    else if (kind === "eight") { ray(rot, s * 2); ray(rot + Math.PI / 2, s * 2); ray(rot + Math.PI / 4, s * 1.15, 0.8, 0.6); ray(rot - Math.PI / 4, s * 1.15, 0.8, 0.6); }
+    else if (kind === "ring") { x.strokeStyle = rgba(rgb, 0.45 * a); x.lineWidth = 0.8; x.beginPath(); x.arc(cx, cy, s * 0.92, 0, 7); x.stroke(); }
+    else if (kind === "double") glow(x, cx + s * 0.8, cy - s * 0.5, s * 0.6, [255, 226, 200], 0.9 * a);
+  }
+  const TINT = [[255, 255, 255], [212, 224, 255], [170, 205, 255], [255, 220, 165], [255, 190, 196], [180, 238, 232], [214, 196, 255]];
+  // night: stars on the pane, placed round the words, the selected item's chip and the instrument (or the moon)
+  function barNight() {
+    const boxes = barBoxes(), r = rng(611), area = (bw * bh) / 1e6, o = side.getBoundingClientRect();
+    const keep = sc && sc.keep ? [foot.offsetLeft + sc.keep[0], foot.offsetTop + sc.keep[1], sc.keep[2]] : null;
+    const free = (x, y, m) => x > m + 3 && x < bw - m - 3 && y > m + 4 && y < bh - m - 4 && boxFree(boxes, x, y, x, y, m) && (!keep || Math.hypot(x - keep[0], y - keep[1]) > keep[2] + m);
+    for (let i = 0, t = 0, n = Math.round(area * 120); i < n && t < n * 10; t++) {   // the faint ones
+      const x = r() * bw, y = r() * bh, rr = 1.5 + r() * 1.9;
+      if (!free(x, y, rr + 3)) continue;
+      i++; glow(gb, x, y, rr, TINT[(r() * TINT.length) | 0], 0.4 + r() * 0.5);
+    }
+    const kinds = ["sparkle", "cross", "ring", "double", "six", "sparkle", "round", "eight"], onA = document.querySelector("#viewNav a.on");
+    if (onA) { const q = onA.getBoundingClientRect(); boxes.push([q.left - o.left, q.top - o.top, q.right - o.left, q.bottom - o.top]); }   // the selected item's glass stays calm
+    for (let i = 0, t = 0, n = Math.round(area * 26); i < n && t < n * 14; t++) {     // the brighter ones, of several kinds
+      const x = r() * bw, y = r() * bh, s2 = 3 + r() * 2.4, k = kinds[i % kinds.length];
+      if (!free(x, y, s2 * (k === "eight" || k === "six" || k === "cross" ? 2 : 1.3) + 5)) continue;
+      drawStar(gb, k, x, y, s2, TINT[1 + ((i * 3) % 6)], 0.72 + r() * 0.2, i % 3 ? 0 : 0.4); i++;
+    }
+  }
+  // day: the light round the sun goes on up the whole bar; a few paper clouds (blue hour: paper stars) where there
+  // are no words
+  function cloudPts(cx, cy, w, h, n) {      // a paper cloud: a flat base under n round tops
+    const base = cy + h / 2, cs = [], pts = [];
+    for (let i = 0; i < n; i++) {
+      const t = (i + 0.5) / n, k = Math.sin(Math.PI * t), rr = (w / n) * (0.6 + 0.3 * k);
+      cs.push([cx - w / 2 + w * t, base - h * (0.6 + 0.4 * k) + rr, rr]);
+    }
+    const x0 = cs[0][0] - cs[0][2], x1 = cs[n - 1][0] + cs[n - 1][2];
+    pts.push([x0 + 2, base]);
+    for (let i = 0; i <= 64; i++) {
+      const x = x0 + ((x1 - x0) * i) / 64; let y = base;
+      for (const [px, py, pr] of cs) if (Math.abs(x - px) < pr) y = Math.min(y, py - Math.sqrt(pr * pr - (x - px) * (x - px)));
+      pts.push([x, y]);
+    }
+    pts.push([x1 - 2, base]);
+    return pts;
+  }
+  function barDay() {
+    const ph = R.dataset.skyLight || "day", P = PHASE[ph] || PHASE.day, r = rng(177), boxes = barBoxes();
+    const [s0, s1] = P.sky, sun = P.sun || P.moon, top = foot.offsetTop;
+    if (fh >= 90) {           // the scene's sky: a glow of the hour's colours round the sun (or the moon), a paler band along the horizon
+      const W = fw, Hh = fh, hz = Hh * 0.6, sx = W * sun[0], sy = Math.min(hz - 30, Hh * sun[1]);
+      gb.save(); gb.translate(foot.offsetLeft, top);
+      for (let i = 0; i < 3; i++) wash(gb, ellipsePts(sx, sy, W * (0.42 + i * 0.2), Hh * (0.16 + i * 0.07), 0, 12, 0.16, r), rgbOf(...(i ? s1 : s0)), r, 5, 0.06, 3, 0);
+      wash(gb, ellipsePts(W * 0.5, hz, W * 0.8, Hh * 0.08, 0, 12, 0.12, r), rgbOf(...s1), r, 5, 0.08, 3, 0);
+      gb.restore();
+    }
+    for (let i = 0; i < 4; i++)   // and on up the bar, thinner with height
+      wash(gb, ellipsePts(bw * (i % 2 ? 0.22 : 0.78), top * (0.86 - i * 0.25), bw * 0.72, top * 0.2, 0, 12, 0.16, r), rgbOf(...(i % 2 ? s0 : s1)), r, 4, 0.05 - i * 0.008, 3, 0);
+    const placed = [];
+    for (let t = 0; t < 500 && placed.length < 3; t++) {
+      const w = ph === "blue" ? 9 : 30 + r() * 18, h = ph === "blue" ? 9 : w * 0.42, x = 12 + w / 2 + r() * (bw - 24 - w), y = 20 + r() * Math.max(1, top - 46);
+      if (!boxFree(boxes, x - w / 2, y - h / 2, x + w / 2, y + h / 2, 8) || placed.some(([, py]) => Math.abs(py - y) < 84)) continue;
+      placed.push([x, y]);
+      if (ph === "blue") cutPiece(gb, starPts(x, y, 3.4 + r() * 1.6), [0.97, 0.03, 95], r, [3, 1, 0.14]);
+      else cutPiece(gb, cloudPts(x, y, w, h, 3 + (placed.length % 2)), ph === "dawn" ? [0.975, 0.022, 40] : ph === "golden" ? [0.978, 0.024, 72] : [0.992, 0.006, 240], r, [5, 2, 0.13]);
+    }
   }
 
   // ---------- per frame (the backdrop calls this after it draws) and on demand
@@ -550,21 +760,24 @@
     if (!R.dataset.backdrop) return;
     fit();
     pageH = R.scrollHeight;
-    const key = `${R.dataset.backdrop}|${fw}x${fh}|${tabHue()}|${R.dataset.skyLight}|${R.dataset.skyDark}|${location.hash}|${pageH}|${(document.querySelector("#viewNav a.on") || {}).textContent}`;
+    const key = `${R.dataset.backdrop}|${isSakura()}|${fw}x${fh}|${tabHue()}|${R.dataset.skyLight}|${R.dataset.skyDark}|${location.hash}|${pageH}|${(document.querySelector("#viewNav a.on") || {}).textContent}`;
     if (!force && key === painted) return;
     painted = key;
     foot.dataset.small = fh < 150 ? "1" : "";
-    const was = sc && sc.frame === frameAstro && sc.hover < 100 ? sc.hover : -1;   // a star that is pointed at stays so through a repaint
+    foot.classList.toggle("bare", !!hook.bare);
+    const was = sc;
     sc = null; hits.replaceChildren(); cap.replaceChildren();
-    if (fh < 90) { g.clearRect(0, 0, fw, fh); return; }
-    if (!dark()) paintLight(); else if (!paintAstro()) paintMoon();
-    if (sc.frame !== frameAstro) { shown = null; vel = 0; } else if (was >= 0 && was < sc.stars.length) sc.hover = was;
-    if (!dark()) caption(current(clamp(scrollY / Math.max(1, R.scrollHeight - innerHeight), 0, 1)));
+    if (fh < 90 || !dark() || !paintAstro(was)) {         // no instrument here: its layers are put away
+      sky.hidden = true; reteKey = ""; born = false;
+      if (fh < 90) { g.clearRect(0, 0, fw, fh); bar(); return; }
+      if (dark()) paintMoon(); else { paintLight(); caption(current(clamp(scrollY / Math.max(1, R.scrollHeight - innerHeight), 0, 1))); }
+    }
+    bar();
     tick();
   }
   const later = debounce(() => paint());
   art.onFrame = tick;
-  new MutationObserver(() => later(30)).observe(R, { attributes: true, attributeFilter: ["data-backdrop", "data-tab", "data-sky-light", "data-sky-dark", "style"] });
+  new MutationObserver(() => later(30)).observe(R, { attributes: true, attributeFilter: ["data-backdrop", "data-style", "data-tab", "data-sky-light", "data-sky-dark", "style"] });
   new ResizeObserver(() => later(60)).observe(foot);
   const main = document.getElementById("main");
   if (main) new MutationObserver(() => later(150)).observe(main, { childList: true });
@@ -573,18 +786,21 @@
     new MutationObserver(() => later(30)).observe(nav, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
     // a nav item under the pointer, or focused: its star shines and is named
     const starOf = (t) => { const a = t && t.closest ? t.closest("a") : null; return a && nav.contains(a) && sc && sc.stars ? sc.stars.findIndex((s) => s.link === a) : -1; };
-    const point = (i) => { if (sc && sc.stars && sc.hover !== i && (i >= 0 || sc.hover < 100)) { sc.hover = i; tick(); } };
     nav.addEventListener("mouseover", (e) => { const i = starOf(e.target); if (i >= 0) point(i); });
     nav.addEventListener("mouseout", (e) => { if (starOf(e.target) >= 0 && starOf(e.relatedTarget) < 0) point(-1); });
     nav.addEventListener("focusin", (e) => { const i = starOf(e.target); if (i >= 0) point(i); });
     nav.addEventListener("focusout", (e) => { if (starOf(e.target) >= 0) point(-1); });
   }
-  // the caption tells the time, and the sky turns
+  // a new page puts the scroll back at the top: the rete goes there unseen (frameAstro)
+  addEventListener("hashchange", () => { navAt = performance.now(); tick(); });
+  still.addEventListener("change", () => paint(true));
+  // the sky turns, and the day's label tells the time
   setInterval(() => { if (!document.hidden) paint(true); }, 60000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) paint(true); });
-  // for the checks: repaint now; whether the rete is at rest; where the names on the instrument are (page px)
+  // for the checks: repaint now; whether the instrument is at rest; where the names shown on it are (page px)
   hook.paint = () => paint(true);
-  hook.settled = () => !follow;
-  hook.labels = () => { const b = cv.getBoundingClientRect(); return sc && sc.dark && sc.taken ? sc.taken.map(([x, y, w, h]) => [b.left + x, b.top + y, w, h]) : []; };
+  hook.settled = () => performance.now() > busyTill;
+  hook.labels = () => [...foot.querySelectorAll(".side-tag")].filter((t) => +getComputedStyle(t).opacity > 0.5).map((t) => { const b = t.getBoundingClientRect(); return [b.left, b.top, b.width, b.height]; });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => paint(true));   // the words have their final widths: the bar's sky parts round them
   later(0);
 })();

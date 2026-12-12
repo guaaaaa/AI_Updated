@@ -6,6 +6,8 @@
    up both sides. Every piece has a crisp cut edge with a thin, uneven rim of the paper's white core and casts a soft
    shadow on what lies under it; inside, it shows the wash it was cut from. Two layers of vines slide at different speeds
    over a sheet of watercolour paper with big, faint washes.
+   The light mode has a second style, "Sakura" (<html data-style="sakura">, the theme menu's choice): the same collage
+   with cherry branches in blossom in place of the vines, on rosier paper.
    Layers, back to front: .bgx-sky (the hour's sky and the tab's glows, plus the day's fingerprint at night: CSS
    gradients with eased edges), .bgx-fx (soft fields, drawn small and stretched by the browser, then blurred a little by
    style.css so the stretch leaves no grid) and .bgx-p (stars or paper, at up to 2x resolution).
@@ -19,6 +21,7 @@
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   const darkMQ = matchMedia("(prefers-color-scheme: dark)");
   const isDark = () => (R.dataset.theme ? R.dataset.theme === "dark" : darkMQ.matches);
+  const isSakura = () => R.dataset.style === "sakura" && !isDark();
 
   // ---------- colour: OKLCH -> sRGB
   const lin2s = (x) => { x = Math.min(1, Math.max(0, x)); return Math.round(255 * (x <= 0.0031308 ? 12.92 * x : 1.055 * Math.pow(x, 1 / 2.4) - 0.055)); };
@@ -525,19 +528,119 @@
       cutPiece(g, ovalPts(px, py, pr * 0.34, pr * 0.32, rot, 24), tone([0.87, 0.11, 92]), r, [4, 1.6, 0.16], -20);
     }
   }
+  // ---------- cherry blossom (the Sakura style; the sidebar's window paints with these too)
+  // a cherry petal: rounded, with a notch at its tip
+  function notchPts(cx, cy, L, Wd, ang, n = 7) {
+    const c = Math.cos(ang), s = Math.sin(ang), out = [];
+    const at = (sg, t) => {              // one side of the petal: a cubic from its base to the tip's shoulder
+      const m = 1 - t, u = 3 * m * m * t * L * 0.3 + 3 * m * t * t * L * 0.86 + t * t * t * L, v = sg * Wd * (3 * m * m * t * 0.78 + 3 * m * t * t * 0.82 + t * t * t * 0.24);
+      return [cx + c * u - s * v, cy + s * u + c * v];
+    };
+    for (let i = 0; i <= n; i++) out.push(at(-1, i / n));
+    out.push([cx + c * L * 0.85, cy + s * L * 0.85]);
+    for (let i = n; i >= 0; i--) out.push(at(1, i / n));
+    return out;
+  }
+  const PINKS = [350, 358, 342, 4, 336];
+  // five notched petals, a deeper heart, a few stamens. o.pale: pressed and faded (the far layer); o.deep: a deeper
+  // pink; o.white; o.rot; o.sh: its shadow
+  function blossom(x, cx, cy, fr, hue, r, o = {}) {
+    const pale = o.pale || 0, deep = o.deep || 0, sh = o.sh || [3, 1.2, 0.14], rot = o.rot ?? r() * 6.2832;
+    const L = o.white ? 0.975 : 0.935 + pale * 0.02 - deep * 0.045, C = o.white ? 0.012 : (0.045 + deep * 0.04) * (1 - pale * 0.45);
+    for (let i = 0; i < 5; i++) { const q = rot + (i / 5) * 6.2832; cutPiece(x, notchPts(cx + Math.cos(q) * fr * 0.08, cy + Math.sin(q) * fr * 0.08, fr, fr * 0.56, q), [L - (i % 2) * 0.012, C, hue + (i % 2) * 6], r, sh, 14); }
+    if (measuring) return;
+    x.save(); x.fillStyle = ok(0.76 + pale * 0.1, 0.12 * (1 - pale * 0.5), 2, 0.8); x.beginPath();
+    for (let i = 0; i < 10; i++) { const q = rot + (i / 10) * 6.2832 + 0.314, k = i % 2 ? 0.11 : 0.34; x.lineTo(cx + Math.cos(q) * fr * k, cy + Math.sin(q) * fr * k); }
+    x.closePath(); x.fill();
+    if (fr >= 5) { x.fillStyle = ok(0.9, 0.12 * (1 - pale * 0.4), 95, 0.95); for (let i = 0; i < 5; i++) { const q = rot + (i / 5) * 6.2832 + 0.314; x.beginPath(); x.arc(cx + Math.cos(q) * fr * 0.4, cy + Math.sin(q) * fr * 0.4, Math.max(0.55, fr * 0.06), 0, 7); x.fill(); } }
+    x.restore();
+  }
+  function doubleBlossom(x, cx, cy, fr, hue, r, o = {}) {   // yae: a second, smaller ring of petals over the first
+    const pale = o.pale || 0, sh = o.sh || [3, 1.2, 0.14], rot = o.rot ?? r() * 6.2832;
+    for (let i = 0; i < 6; i++) { const q = rot + (i / 6) * 6.2832; cutPiece(x, notchPts(cx + Math.cos(q) * fr * 0.1, cy + Math.sin(q) * fr * 0.1, fr * 0.96, fr * 0.5, q), [0.895 + pale * 0.03 - (i % 2) * 0.012, 0.08 * (1 - pale * 0.45), hue + (i % 2) * 6], r, sh, 14); }
+    for (let i = 0; i < 5; i++) { const q = rot + 0.5 + (i / 5) * 6.2832; cutPiece(x, notchPts(cx + Math.cos(q) * fr * 0.04, cy + Math.sin(q) * fr * 0.04, fr * 0.6, fr * 0.36, q, 5), [0.94 + pale * 0.02, 0.048 * (1 - pale * 0.45), hue + 4], r, [sh[0] * 0.6, sh[1] * 0.6, sh[2] * 0.8], 14); }
+    if (measuring) return;
+    x.save(); x.fillStyle = ok(0.8 + pale * 0.08, 0.11 * (1 - pale * 0.5), 5, 0.85); x.beginPath(); x.arc(cx, cy, Math.max(0.8, fr * 0.12), 0, 7); x.fill(); x.restore();
+  }
+  function halfOpen(x, cx, cy, fr, hue, r, o = {}) {        // seen from the side, half open: three petals in a calyx
+    const ang = o.ang ?? -Math.PI / 2, pale = o.pale || 0, deep = o.deep || 0, sh = o.sh || [3, 1.2, 0.14];
+    const bx = cx - Math.cos(ang) * fr * 0.55, by = cy - Math.sin(ang) * fr * 0.55;
+    for (const d of [0, -0.5, 0.5]) cutPiece(x, notchPts(bx, by, fr * (d ? 1.2 : 1.3), fr * 0.48, ang + d), [(d ? 0.925 : 0.95) + pale * 0.02 - deep * 0.035, (d ? 0.055 : 0.04) * (1 + deep * 0.6) * (1 - pale * 0.45), hue + (d ? 0 : 6)], r, sh, 14);
+    for (const d of [-0.5, 0.5]) cutPiece(x, leafPts(bx, by, ang + d, fr * 0.55, fr * 0.16, 0, 6), [0.68 + pale * 0.12, 0.075 * (1 - pale * 0.4), 28], r, [sh[0] * 0.7, sh[1] * 0.7, sh[2]]);
+  }
+  function cherryBud(x, bx, by, ang, s, hue, r, o = {}) {   // a round bud in a small red-brown calyx
+    const c = Math.cos(ang), sn = Math.sin(ang), pale = o.pale || 0, sh = o.sh || [2.5, 1, 0.13];
+    cutPiece(x, ovalPts(bx + c * s * 0.5, by + sn * s * 0.5, s * 0.44, s * 0.36, ang, 20, 0.3), [0.86 + pale * 0.05, 0.085 * (1 - pale * 0.4), hue], r, sh, 14);
+    for (const d of [-0.5, 0.5]) cutPiece(x, leafPts(bx, by, ang + d, s * 0.42, s * 0.13, 0, 6), [0.68 + pale * 0.12, 0.075 * (1 - pale * 0.4), 28], r, sh);
+  }
+  function loosePetal(x, cx, cy, s, rot, hue, r, pale = 0) {
+    cutPiece(x, notchPts(cx - Math.cos(rot) * s * 0.5, cy - Math.sin(rot) * s * 0.5, s * 1.25, s * 0.66, rot, 6), [0.94 + pale * 0.015, 0.045 * (1 - pale * 0.4), hue], r, [2.5, 1, 0.11], 14);
+  }
+  // one blossom of a branch's cherry, kind: 0 somei (pale pink, five petals), 1 yae (double, deeper), 2 white,
+  // 3 open and half-open together. i: its place in the cluster (the first is the largest)
+  function cherry(x, cx, cy, fr, hue, r, o, kind, i, k) {
+    if (kind === 1) doubleBlossom(x, cx, cy, fr * 1.05, hue, r, o);
+    else if (kind === 3 && i) halfOpen(x, cx, cy, fr * 0.95, hue, r, { deep: 1, ...o });
+    else blossom(x, cx, cy, fr, hue, r, { deep: kind === 2 ? 0 : (k + i) % 3 === 1 ? 1 : 0, white: kind === 2, ...o });
+  }
+  // a stretch of cherry branch in place of the vine: twigs that end in clusters of blossom, buds, a few young leaves,
+  // petals on the air
+  function sakuraArt(g, seed, U, T, depth, m, ml) {
+    const r = rng(seed * 83 + 13), kind = [0, 1, 1, 2, 3, 0][(seed - 1) % 6], pink = (k) => PINKS[((k % 5) + 5) % 5];
+    const A = U * 0.05, x0 = ml + U * 0.07, xs = (v) => x0 + A * Math.sin((6.2832 * v) / T + 0.6) + A * 0.3 * Math.sin((12.566 * v) / T);
+    const dxs = (v) => ((A * 6.2832) / T) * Math.cos((6.2832 * v) / T + 0.6) + ((A * 0.3 * 12.566) / T) * Math.cos((12.566 * v) / T);
+    const Y = (v) => m + v, k = depth ? 1 : 0.86, lift = depth ? 0 : 0.035, fd = depth ? 1 : 0.72;
+    const sh = depth ? [7, 3.2, 0.19] : [5, 2.2, 0.13];
+    const ext = Math.min(0.1 * T, 0.8 * m), sw = depth ? 10 : 8, left = [], right = [];
+    for (let v = -ext; v <= T + ext + 0.1; v += 8) {
+      const taper = Math.min(1, (v + ext) / ext, (T + ext - v) / ext), half = (sw / 2) * (0.3 + 0.7 * taper) * (1 + 0.16 * Math.sin(v / 29 + seed));
+      const d = dxs(v), l = Math.hypot(1, d), nx = 1 / l, ny = -d / l;
+      left.push([xs(v) - nx * half, Y(v) - ny * half]); right.push([xs(v) + nx * half, Y(v) + ny * half]);
+    }
+    const n = 4 + ((r() * 2) | 0), nodes = [];
+    for (let i = 0; i < n; i++) {
+      const v = (T * (i + 0.3 + r() * 0.4)) / n, side = i % 2 ? 1 : -1, a = -Math.PI / 2 + side * (0.8 + r() * 0.45), L = U * (0.1 + r() * 0.08) * k;
+      nodes.push({ px: xs(v), py: Y(v), a, L, side, ex: xs(v) + Math.cos(a) * L, ey: Y(v) + Math.sin(a) * L });
+    }
+    for (const q of nodes) {                    // the twigs lie under the branch: strips that bow a little and taper
+      const w0 = depth ? 3.2 : 2.6, bow = q.L * 0.09 * q.side, mx = (q.px + q.ex) / 2 + Math.sin(q.a) * bow, my = (q.py + q.ey) / 2 - Math.cos(q.a) * bow, one = [], two = [];
+      for (let i = 0; i <= 10; i++) {
+        const t = i / 10, u = 1 - t, bx = u * u * q.px + 2 * u * t * mx + t * t * q.ex, by = u * u * q.py + 2 * u * t * my + t * t * q.ey, w = w0 * (1 - 0.62 * t);
+        one.push([bx - Math.sin(q.a) * w, by + Math.cos(q.a) * w]); two.push([bx + Math.sin(q.a) * w, by - Math.cos(q.a) * w]);
+      }
+      cutPiece(g, [...one, ...two.reverse()], [0.66 + lift, 0.045 * fd, 36], r, [sh[0] * 0.6, sh[1] * 0.6, sh[2]]);
+    }
+    cutPiece(g, [...left, ...right.reverse()], [0.62 + lift, 0.045 * fd, 40], r, [sh[0] * 0.7, sh[1] * 0.7, sh[2]]);
+    const opt = { sh: [sh[0] * 0.7, sh[1] * 0.6, sh[2]], pale: depth ? 0 : 0.5 };
+    nodes.forEach((q, i) => {
+      const fr = U * (0.04 + r() * 0.012) * k;
+      if (r() < 0.55) cutPiece(g, leafPts(q.px, q.py, q.a + q.side * 1.25, U * 0.078 * k, U * 0.023 * k, 0.04 * q.side), [0.8 + lift, 0.075 * fd, 112 + r() * 26], r, sh);
+      const q0 = r() * 6.2832, cnt = 2 + (r() < 0.55 ? 1 : 0);    // the cluster at the twig's end
+      for (let j = cnt - 1; j >= 0; j--) {
+        const qq = q0 + j * 2.2, d = j ? fr * 1.25 : 0;
+        cherry(g, q.ex + Math.cos(qq) * d, q.ey + Math.sin(qq) * d, fr * (j ? 0.82 : 1), pink(seed + i + j), r, { ...opt, ang: qq }, kind, j, i);
+      }
+      cherryBud(g, q.ex + Math.cos(q0 + 4.1) * fr * 1.2, q.ey + Math.sin(q0 + 4.1) * fr * 1.2, q0 + 4.1, fr * 0.9, pink(seed + i + 1), r, opt);
+      if (i % 2 === 0) cherryBud(g, (q.px + q.ex) / 2, (q.py + q.ey) / 2, q.a - q.side * 0.9, fr * 0.8, pink(seed + i + 2), r, opt);
+    });
+    for (let i = 0; i < 4; i++) {               // petals on the air
+      const v = r() * T;
+      loosePetal(g, xs(v) + (r() - 0.25) * U * 0.2, Y(v), U * 0.017 * k, r() * 6.2832, pink(i), r, depth ? 0 : 0.5);
+    }
+  }
   // a tile: laid out once without paint to find how far its art reaches, then painted on a canvas cropped to that (most
   // of the room left for leaves is empty), in whole device px so that a frame copies it 1:1; plus a mirrored copy for
   // the right-hand side
-  function collageTile(seed, U, T, depth) {
+  function collageTile(seed, U, T, depth, art) {
     const m = U * 0.24, ml = U * 0.22, w = U * 0.5 + ml, h = T + 2 * m;   // ml: room for leaves that lean out
     reach = [Infinity, -Infinity]; measuring = true;
-    collageArt(NO_PAINT, seed, U, T, depth, m, ml);
+    art(NO_PAINT, seed, U, T, depth, m, ml);
     measuring = false;
     const cx0 = Math.max(0, Math.floor(reach[0] * dpr)), cx1 = Math.min(Math.ceil(w * dpr), Math.ceil(reach[1] * dpr));
     reach = null;
     const a = document.createElement("canvas"); a.width = cx1 - cx0; a.height = Math.ceil(h * dpr);
     const g = a.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, -cx0, 0);
-    collageArt(g, seed, U, T, depth, m, ml);
+    art(g, seed, U, T, depth, m, ml);
     const b = document.createElement("canvas"); b.width = a.width; b.height = a.height;
     const gb = b.getContext("2d"); gb.setTransform(-1, 0, 0, 1, b.width, 0); gb.drawImage(a, 0, 0);
     a.flip = b; a.m = m; a.ml = ml - cx0 / dpr; a.cw = a.width / dpr; a.ch = a.height / dpr; a.T = T;
@@ -550,18 +653,23 @@
   const collage = {
     id: "collage", fxs: 6, fp: false,
     build() {
-      const U = unit(), v = vines;
+      const U = unit(), sk = isSakura(), v = vines;
       // a small change of height (a phone's toolbar sliding away) keeps the art: it only sets the vines' spacing
-      if (v && v.U === U && v.dpr === dpr && Math.abs(H - v.H) <= 0.25 * v.H) return;
-      // painting a tile takes a few dozen ms, so the four are painted one at a time once the page is on screen (the
-      // page never waits for them); until they are all done, the vines already there stay
-      const me = ++job, set = { U, dpr, H, front: [], back: [] };
+      if (v && v.sk === sk && v.U === U && v.dpr === dpr && Math.abs(H - v.H) <= 0.25 * v.H) return;
+      if (v && v.sk !== sk) vines = null;    // the other style's plants leave at once, with its paper
+      // painting a tile takes a few dozen ms, so they are painted one at a time once the page is on screen (the page
+      // never waits for them); until they are all done, the vines already there stay
+      const me = ++job, set = { U, dpr, H, sk, front: [], back: [] }, art = sk ? sakuraArt : collageArt;
       const todo = [[3, U, 0.9 * H, 1], [4, U, 0.9 * H, 1], [1, U * 0.85, 1.1 * H, 0], [2, U * 0.85, 1.1 * H, 0]];
+      if (sk) todo.push([5, U, 0.9 * H, 1], [6, U * 0.85, 1.1 * H, 0]);   // a third stretch at each depth: the four cherries
       const step = () => {
-        if (me !== job) return;              // a newer size took over
+        if (me !== job) return;              // a newer size or style took over
         const [seed, u, T, depth] = todo.shift();
-        (depth ? set.front : set.back).push(collageTile(seed, u, T, depth));
-        if (todo.length) afterPaint(step); else { vines = set; queue(); }
+        (depth ? set.front : set.back).push(collageTile(seed, u, T, depth, art));
+        if (todo.length) return afterPaint(step);
+        const fresh = !vines;
+        vines = set; queue();
+        if (fresh && scene === collage && !still.matches && pc.animate) pc.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: "ease-out" });   // they arrive softly
       };
       afterPaint(step);
     },
@@ -569,9 +677,10 @@
     draw(y) {
       sky.style.opacity = "1"; sky.style.transform = "none";
       softField();
-      F.fillStyle = ok(0.985, 0.012, 85, 0.6); F.fillRect(-FXM, -FXM, W + 2 * FXM, H + 2 * FXM);   // warm paper over the hour's sky
+      const sk = isSakura();
+      F.fillStyle = sk ? ok(0.985, 0.014, 15, 0.64) : ok(0.985, 0.012, 85, 0.6); F.fillRect(-FXM, -FXM, W + 2 * FXM, H + 2 * FXM);   // warm (sakura: rosy) paper over the hour's sky
       tiles(y, 1.5 * H, 0.08, 0.2 * H, H, (k, sy) => {                          // big, faint washes far behind
-        const r = rng(k * 7 + 3), left = (k & 1) === 0, hu = [160, 230, 345, 290][((k % 4) + 4) % 4];
+        const r = rng(k * 7 + 3), left = (k & 1) === 0, hu = (sk ? [350, 232, 8, 335] : [160, 230, 345, 290])[((k % 4) + 4) % 4];
         blob(F, (left ? 0.08 : 0.92) * W, sy, 0.5 * Math.max(W, H), 0.42 * H, rgbOf(0.93, 0.045, hu), 0.55 + r() * 0.2, (r() - 0.5) * 0.6);
       });
       setPx(P, dpr); P.clearRect(0, 0, W, H);
@@ -579,13 +688,13 @@
       // each tile lands on whole device px at 1:1, which the browser copies without resampling
       const snap = (v) => Math.round(v * dpr) / dpr;
       const put = (set, k, sy, left, inset) => {
-        const s = set[((k % 2) + 2) % 2], x = left ? sideL + inset - s.ml : W - inset + s.ml - s.cw;
+        const s = set[((k % set.length) + set.length) % set.length], x = left ? sideL + inset - s.ml : W - inset + s.ml - s.cw;
         P.drawImage(left ? s : s.flip, snap(x), snap(sy - s.m), s.cw, s.ch);
       };
       const { back, front } = vines, Tb = back[0].T, Tf = front[0].T;
       tiles(y, Tb, 0.16, 0, back[0].m, (k, sy) => { put(back, k, sy, true, 0.035 * W); put(back, k + 1, sy, false, 0.035 * W); });
       tiles(y, Tf, 0.34, 0.3 * H, front[0].m, (k, sy) => { put(front, k, sy, true, -0.01 * W); put(front, k + 1, sy, false, -0.01 * W); });
-      fadeText(P, 0.3);               // the paper fades behind open text, to 30%
+      fadeText(P, sk ? 0.12 : 0.3);   // the paper fades behind open text, to 30% (a cherry's bough is darker: to 12%)
     },
   };
 
@@ -609,7 +718,7 @@
     R.dataset.backdrop = next.id; scene = next;
     gh = safe(tabHue());
     measureSides(); collectOpenText();
-    const key = `${next.id}|${W}|${H}|${dpr}`;
+    const key = `${next.id}|${isSakura()}|${W}|${H}|${dpr}`;
     if (key !== builtKey) {
       fx.width = Math.ceil((W + 2 * FXM) / next.fxs); fx.height = Math.ceil((H + 2 * FXM) / next.fxs);
       pc.width = Math.round(W * dpr); pc.height = Math.round(H * dpr);
@@ -627,13 +736,13 @@
   still.addEventListener("change", queue);
   // a theme switch repaints at once (no frame of the other scheme's backdrop); tab, route and layout changes re-plan the
   // colours and the text that sits on the backdrop
-  new MutationObserver((recs) => (recs.some((m) => m.attributeName === "data-theme") ? build() : later(60)))
-    .observe(R, { attributes: true, attributeFilter: ["data-theme", "data-tab", "style"] });
+  new MutationObserver((recs) => (recs.some((m) => m.attributeName === "data-theme" || m.attributeName === "data-style") ? build() : later(60)))
+    .observe(R, { attributes: true, attributeFilter: ["data-theme", "data-style", "data-tab", "style"] });
   const main = document.getElementById("main");
   if (main) new MutationObserver(() => later(120)).observe(main, { childList: true });
   const layout = document.querySelector(".layout");
   if (layout) new MutationObserver(() => later(60)).observe(layout, { attributes: true, attributeFilter: ["class"] });
   // sidebar.js paints the sidebar's window with the same cut-paper and colour helpers, and sets onFrame to follow the scroll
-  const art = window.__bgxArt = { cutPiece, leafPts, ovalPts, wash, ellipsePts, rng, ok, rgbOf, rgba, blob, ss, safe, onFrame: null };
+  const art = window.__bgxArt = { cutPiece, leafPts, ovalPts, wash, ellipsePts, rng, ok, rgbOf, rgba, blob, ss, safe, blossom, cherryBud, loosePetal, PINKS, isSakura, onFrame: null };
   build();
 })();
