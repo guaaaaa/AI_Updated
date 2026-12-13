@@ -51,11 +51,22 @@ Live: https://guaaaaa.github.io/AI_Updated/ (`#/ai`, `#/business`, `#/science`, 
   a browser whose blend does not reach the backdrop (only Chromium's is checked) still shows it at 3:1; at night over
   the bright stars; no cap by day, at most 0.45 at night; an ink that is not opaque gets the strongest fade: 0.06 by
   day, 0.11 at night). The art is blended as a group (night: `.bgx-art` screen, and `.bgx-cut` screen for the dawn rim, which
-  dims three times as much; day: `.bgx-cut` multiply + `.bgx-art` plus-lighter) and a "dimmer" bitmap of the page's
-  open text boxes, grouped by what each keeps (box edges on the bitmap's grid, so where two strengths meet the
-  stronger holds with no seam), slides with the page inside each group. The soft-field canvas is drawn small,
-  stretched and blurred 1px in style.css (without the blur, laptop screens show the stretch as a grid).
-  `window.__bgxArt.info()` is for checks.
+  dims three times as much; day: `.bgx-cut` multiply + `.bgx-art` plus-lighter) and a "dimmer" slides with the page
+  inside each group. The fade hugs the letters, never a box: each open line's text is drawn in its own font
+  (stretched to the line's measured width, else its box; icons from their paths) on half-size canvases (`Q`, one per
+  cluster of lines whose halos meet), and a distance field makes the fade whole within `HALO` (3.5 css px) of the
+  letters, then a Gaussian shoulder (`TAIL` 2 px, cut at `REACH`); where two strengths meet the stronger holds. Without
+  a scroll timeline the backdrop trails the text by a frame, so there the fade reaches 8 px further up and down
+  (`lagY`). Each dimmer's holder `${name}H` (driven with the page) keeps a fixed set of canvases ("slots", as many as
+  the clusters that can lie within `VIEW` x 2 screens of the screen); `fit`, in idle time as the page scrolls, gives a
+  cluster that comes near the slot whose cluster lies farthest away. Keep it so: a canvas put into or taken out of
+  the backdrop mid-scroll makes Chromium lay out its layers again and raster the sky afresh (wheel input stalls), and
+  one canvas per cluster made hundreds of layers on the archive. A slot is known by what it shows (positions relative
+  to the cluster, which is placed at its exact place), so a plan that only moves text paints nothing. Contrast is
+  measured within 2 css px of a line's letters (that halo is the text's background); a click re-plans only if where the
+  text lies changed (`openTextBoxes(false, true)`). The soft-field canvas is drawn small, stretched and blurred 1px in
+  style.css (without the blur, laptop screens show the stretch as a grid). `window.__bgxArt.info()` is for checks
+  (`halo`: the fade's runs, time, canvases painted, slots, held, clusters).
 - UI follows Apple's design guidelines. CSS: `style.css` (everything but colours: glass sidebar + toolbar from 900px,
   else a floating tab bar + search button; Apple label/fill tokens; cards as Liquid Glass tinted by the tab's hue), then
   `themes.css`. Icons: `assets/icons.js` (Phosphor, MIT). Text on glass keeps >= 4.5:1 in every sky phase. When a

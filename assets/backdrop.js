@@ -20,11 +20,12 @@
    stars beyond the far ones are sprites.
    Behind text that sits straight on the backdrop (headings, the day's summary, the footer) the stars dim and the paper
    fades, as far as each line's ink needs (keepDay, keepNight: a heading or a summary keeps most of the art, a grey
-   label less), so that text keeps its contrast, and that fade has to move with the text. By day that text is printed
-   on the paper (multiply: ink x paper, .bgx-ink), which darkens it over the art, so the paper there need hardly fade. A CSS mask as long as the page
+   label less), so that text keeps its contrast. By day that text is printed on the paper (multiply: ink x paper,
+   .bgx-ink), which darkens it over the art, so the paper there need hardly fade. The fade hugs the letters (a soft
+   halo round each line's letters, never a box), and it has to move with the text. A CSS mask as long as the page
    would do it, but a browser that is busy may draw a frame before the mask's tiles are ready, and then the art is
    gone for that frame. So the art is blended instead, each box as a whole, and a "dimmer" lies on top inside each
-   box: a small bitmap of the page's open text boxes with soft edges, which slides with the page.
+   box: small canvases of the halos round the open text near the screen, in a holder that slides with the page.
    At night .bgx-art adds the stars' light to the sky (screen) and the dimmer is black, which adds nothing: under it
    the stars only lose light; .bgx-cut does the same for the dawn on the planet's rim, with a dimmer three times as
    strong. By day opaque paper has to cover the sheet, which no single blend does without changing the
@@ -181,7 +182,7 @@
       const v = paints(getComputedStyle(e)) || onSurface(e.parentElement);
       cache.set(e, v); return v;
     };
-    return { inkOf, onSurface, printed };
+    return { inkOf, onSurface, printed, inks };
   }
   // New text (a route, a search, a story opened) is printed before it is first painted: the plan that fits the fades
   // to it comes 60-120 ms later, and until then it would show as plain ink, under fades meant for printed ink, and
@@ -206,27 +207,133 @@
     const dt = performance.now() - t0;
     quick.runs++; quick.ms += dt; quick.max = Math.max(quick.max, dt);
   }
-  // their boxes in page coordinates, with room for a soft edge, and their ink; with `mark`, the printed lines' elements
-  // get the class .bgx-ink (and lose it once they are no longer printed)
-  function openTextBoxes(mark) {
-    const { inkOf, onSurface, printed } = sorter(false);
-    const range = document.createRange(), pad = 14, sx = window.scrollX, sy = window.scrollY, out = [];
+  // The lines a text node is laid out in: each line's box (from its first to its last letter, as tall as the font's
+  // ascent and descent) and its text as shown (CSS's spaces collapsed, the case transformed). One Range per letter is
+  // read only at a line's two ends and, for a node over several lines, in a binary search for where each line begins.
+  // A line whose letters cannot be told (its pieces lie at other heights: a drop cap) is given its box instead.
+  const shown = (t, cs) => {
+    t = /^pre/.test(cs.whiteSpace) ? t : t.replace(/[ \t\n\r\f]+/g, " ");     // (a no-break or thin space stays)
+    const tt = cs.textTransform;
+    return tt === "uppercase" ? t.toUpperCase() : tt === "lowercase" ? t.toLowerCase() : tt === "capitalize" ? t.replace(/(^|\s)(\S)/g, (m, a, b) => a + b.toUpperCase()) : t;
+  };
+  function piecesOf(n, range) {                       // a node's boxes on the page, one per line, top to bottom
+    range.selectNodeContents(n);
+    const frs = [];
+    for (const r of range.getClientRects()) {
+      if (r.width < 1 || r.height < 1) continue;
+      const f = frs.find((q) => Math.abs(q.top - r.top) < 1);        // (pieces on one line count as one)
+      if (f) { f.left = Math.min(f.left, r.left); f.right = Math.max(f.right, r.right); } else frs.push({ left: r.left, right: r.right, top: r.top, bottom: r.bottom });
+    }
+    return frs.sort((p, q) => p.top - q.top);
+  }
+  function linesOf(n, range, cs, frs) {
+    const raw = n.nodeValue, out = [], vis = [];
+    for (let i = 0; i < raw.length; i++) {
+      const c = raw.charCodeAt(i);
+      if (c >= 0xdc00 && c <= 0xdfff) continue;                        // (the second half of a pair)
+      if (!/\s/.test(raw[i])) vis.push(i);
+    }
+    if (!vis.length || !frs.length) return out;
+    const end = (i) => { const c = raw.charCodeAt(i); return c >= 0xd800 && c <= 0xdbff ? i + 2 : i + 1; };
+    const at = (i) => {                      // a letter's box (after a hyphenation break, the hyphen's box comes first)
+      range.setStart(n, i); range.setEnd(n, end(i));
+      const rs = range.getClientRects();
+      return rs.length ? rs[rs.length - 1] : range.getBoundingClientRect();
+    };
+    const starts = [0];
+    for (let j = 1; j < frs.length; j++) {                           // the first letter below the middle of two lines
+      const cut = (frs[j - 1].top + frs[j - 1].bottom + frs[j].top + frs[j].bottom) / 4;
+      let lo = starts[j - 1], hi = vis.length;
+      while (lo < hi) { const m = (lo + hi) >> 1, r = at(vis[m]); if ((r.top + r.bottom) / 2 > cut) hi = m; else lo = m + 1; }
+      starts.push(lo);
+    }
+    starts.push(vis.length);
+    for (let j = 0; j < frs.length; j++) {
+      const a = starts[j], b = starts[j + 1] - 1, f = frs[j];
+      if (b < a) { out.push({ l: f.left, r: f.right, t: f.top, b: f.bottom, s: null }); continue; }
+      const ra = at(vis[a]), rb = at(vis[b]);
+      let l = ra.left, r = rb.right;
+      if (!(r - l >= 1) || l < f.left - 2 || r > f.right + 2) { l = f.left; r = f.right; }
+      let s = shown(raw.slice(vis[a], end(vis[b])), cs);
+      if (s.endsWith("\u00ad")) s = s.slice(0, -1) + "-";               // (broken at a soft hyphen: it shows)
+      out.push({ l, r, t: f.top, b: f.bottom, s });
+    }
+    return out;
+  }
+  // what clips an element's text: the box of its nearest ancestors that hide their overflow or clip (intersected),
+  // or EMPTY when nothing of it shows (a screen reader's text); null when nothing clips it
+  const EMPTY = { left: 0, top: 0, right: 0, bottom: 0, empty: true };
+  function clipper(stop) {
+    const memo = new Map();
+    const of = (e) => {
+      if (!e || e === stop || e === document.body) return null;
+      if (memo.has(e)) return memo.get(e);
+      const cs = getComputedStyle(e), up = of(e.parentElement);
+      let v = up;
+      if (cs.overflowX !== "visible" || cs.overflowY !== "visible" || cs.clipPath !== "none" || (cs.clip && cs.clip !== "auto")) {
+        const b = e.getBoundingClientRect(), r = up || { left: -Infinity, top: -Infinity, right: Infinity, bottom: Infinity };
+        v = { left: Math.max(b.left, r.left), top: Math.max(b.top, r.top), right: Math.min(b.right, r.right), bottom: Math.min(b.bottom, r.bottom) };
+        if (up === EMPTY || v.right - v.left < 2 || v.bottom - v.top < 2) v = EMPTY;
+      }
+      memo.set(e, v); return v;
+    };
+    return of;
+  }
+  const RTL = /[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufefc]/;   // right-to-left letters
+  const fontOf = (cs) => `${cs.fontStyle !== "normal" ? cs.fontStyle + " " : ""}${cs.fontVariantCaps === "small-caps" ? "small-caps " : ""}${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+  // The open text's lines in page coordinates: [x, y, w, h, ink, glyphs], glyphs being the line's text and font (or an
+  // icon's outline: the icons that sit in a line of text, which are ink too). With `mark`, the printed lines' elements
+  // get the class .bgx-ink (and lose it once they are no longer printed). The list's `where` says where the text lies
+  // and what it says, without reading a letter's box: with `quick`, that is all that is made (a click compares it).
+  function openTextBoxes(mark, quick) {
+    const { inkOf, onSurface, printed, inks } = sorter(false);
+    const range = document.createRange(), sx = window.scrollX, sy = window.scrollY, out = [], where = [];
+    // a line in page coordinates, cut to what shows of it: its letters, or (cut short, or its letters not known) the
+    // box of the part that shows
+    const put = (l, t, r, b, ink, clip, gl) => {
+      if (clip) {
+        if (clip === EMPTY || r <= clip.left || l >= clip.right || b <= clip.top || t >= clip.bottom) return;
+        if (l < clip.left - 1 || r > clip.right + 1 || t < clip.top - 1 || b > clip.bottom + 1) {
+          l = Math.max(l, clip.left); r = Math.min(r, clip.right); t = Math.max(t, clip.top); b = Math.min(b, clip.bottom); gl = { box: 1 };
+        }
+      }
+      out.push([l + sx, t + sy, r - l, b - t, ink, gl]);
+    };
     for (const root of [document.getElementById("main"), document.querySelector(".footer")]) {
       if (!root) continue;
+      const clipOf = clipper(root.parentElement);
       const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
       while (tw.nextNode()) {
-        const n = tw.currentNode;
-        if (!n.nodeValue.trim() || !n.parentElement || onSurface(n.parentElement)) continue;
-        const ink = inkOf(n.parentElement);
-        range.selectNodeContents(n);
-        for (const b of range.getClientRects()) if (b.width >= 1) out.push([b.left + sx - pad, b.top + sy - pad * 0.7, b.width + 2 * pad, b.height + 1.4 * pad, ink]);
+        const n = tw.currentNode, e = n.parentElement;
+        if (!n.nodeValue.trim() || !e || onSurface(e)) continue;
+        const ink = inkOf(e), cs = getComputedStyle(e);
+        if (cs.visibility !== "visible") continue;
+        const frs = piecesOf(n, range);
+        if (!frs.length) continue;
+        where.push(n.nodeValue + frs.map((f) => `@${Math.round(f.left + sx)},${Math.round(f.top + sy)},${Math.round(f.right - f.left)}`).join(""));
+        if (quick) continue;
+        // (justified lines widen their spaces only: their letters cannot be drawn by stretching the line, so their box)
+        const font = fontOf(cs), clip = clipOf(e), just = /justify/.test(cs.textAlign);
+        const gl = { font, ls: cs.letterSpacing, ws: cs.wordSpacing, dir: cs.direction, caps: cs.fontVariantCaps };
+        for (const p of linesOf(n, range, cs, frs)) put(p.l, p.t, p.r, p.b, ink, clip, p.s == null || just || RTL.test(p.s) ? { box: 1 } : { ...gl, s: p.s });
+      }
+      for (const ic of root.querySelectorAll("svg.ico")) {
+        const host = ic.parentElement, ink = host ? inks.get(host) : undefined;
+        if (ink === undefined) continue;                                // (no line of text beside it: a control's icon)
+        const b = ic.getBoundingClientRect(), vb = ic.viewBox && ic.viewBox.baseVal;
+        if (b.width < 1 || b.height < 1 || getComputedStyle(ic).visibility !== "visible") continue;
+        where.push(`icon@${Math.round(b.left + sx)},${Math.round(b.top + sy)},${Math.round(b.width)}`);
+        if (quick) continue;
+        const d = [...ic.querySelectorAll("path")].map((p) => p.getAttribute("d")).filter(Boolean);
+        put(b.left, b.top, b.right, b.bottom, ink, clipOf(ic), { icon: d, vb: vb && vb.width ? [vb.x, vb.y, vb.width, vb.height] : [0, 0, 256, 256] });
       }
     }
     if (mark) {
       for (const e of document.querySelectorAll(".bgx-ink")) if (!printed.has(e)) e.classList.remove("bgx-ink");
       for (const e of printed) e.classList.add("bgx-ink");
     }
-    return out;
+    out.where = where.join("\n");
+    return quick ? out.where : out;
   }
   // How much of its strength the art keeps behind a line of open text: as much as the line's ink can spare (the line
   // keeps 4.5:1, large text 3:1, x 1.03, with the art at its strongest behind it), at most CAP. By day the paper is
@@ -281,42 +388,207 @@
     return Math.min(CAP.day, Math.max(0.06, k));
   };
   const keepNight = (ink, floor) => (ink ? Math.min(CAP.night, Math.max(0.04, ((ink.L + 0.05) / need(ink) - 0.05 - 0.03) / 0.3)) : floor);
-  // The dimmer is a bitmap of the page at a tenth of its size (stretched over the page, which smooths it), clear but
-  // for the text's boxes, where it is `ink` (the colour that changes nothing in its box's blend) at 1 - keep(line's
-  // ink). It lies on top of the art in `parent` and slides with the page. A long page takes several.
-  // Where boxes of two strengths meet, the stronger fade holds: the strengths are laid from the lightest up, each
-  // cutting its boxes out of what lies there before it fills them. A box's edges are moved to the bitmap's grid (at
-  // most 5 px, inside its padding), so a px is in a box or not: a px that a box only partly covered would keep less
-  // fade than either strength after the cut, a seam ten page px wide.
-  const boxSig = (bs) => bs.map((b) => b.slice(0, 4).map(Math.round).join(",")).join(";");
-  function dimBits(g, groups, top, ink) {
-    const m = g.getTransform(), sx = m.a, sy = m.d;
-    g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = ink;
-    for (const [a, bs] of groups) {                                     // (the lightest fade first)
-      g.beginPath();
-      for (const [x, y, w, hh] of bs) {                                 // one path, so overlapping lines do not fade twice
-        const x0 = Math.round(x * sx), x1 = Math.round((x + w) * sx), y0 = Math.round((y - top) * sy), y1 = Math.round((y + hh - top) * sy);
-        if (x1 > x0 && y1 > y0) g.rect(x0, y0, x1 - x0, y1 - y0);
+  // The dimmer: the art fades behind a line only round its letters, so no box shows behind the text. Each line's text
+  // is drawn into the dimmer as it stands on the page (in its font, stretched to the line's measured width; an icon by
+  // its outline; a line whose text would need more than a few % of stretching, or that the canvas cannot draw as the
+  // page does, by its box), and the art there takes `ink` (the colour that changes nothing in its group's blend) at
+  // 1 - keep(line's ink): whole within HALO css px of a letter, then less and less over a soft shoulder (a Gaussian of
+  // TAIL px, cut at REACH), so that no edge shows and the art runs on between the lines. Where two strengths meet, the
+  // stronger holds. Lines whose halos meet form a cluster, drawn on one canvas placed where it lies on the page, in a
+  // holder that slides with the page (it keeps canvases for the clusters near the screen: see fit). The canvases hold
+  // Q px per css px (the halo is soft, and the browser stretches them smoothly); every px a letter touches by more than
+  // INK/255 counts as ink, and HALO allows for the stretch: within 2 css px of a letter the fade keeps at least 95% of
+  // its strength (98% at the 2nd percentile, Inter at 11-34 px). The contrast checks measure a line there, around its
+  // letters: a halo is the text's background (WCAG), and the art beyond it is not. (A tight shoulder looked most
+  // natural in a blind comparison: wider ones spread into bands, and none showed a box.)
+  const HALO = 3.5, TAIL = 2, REACH = HALO + 3 * TAIL, Q = 0.5, INK = 24;
+  // Without a scroll timeline the backdrop is moved from script, a frame after the text: there the fade reaches 8 css
+  // px further above and below the letters, so that a line keeps its fade while the page moves (up to 8 px a frame).
+  const lagY = () => (TL ? 0 : 8);
+  function clustersOf(items, ry) {                   // the lines whose halos meet, together (ry: their reach up and down)
+    const cl = [];
+    for (const it of items.slice().sort((p, q) => p[1] - q[1])) {
+      const x0 = it[0] - REACH, y0 = it[1] - ry, x1 = it[0] + it[2] + REACH, y1 = it[1] + it[3] + ry;
+      let host = null;
+      for (let i = cl.length - 1; i >= 0; i--) {
+        const c = cl[i];
+        if (x0 >= c.x1 || x1 <= c.x0 || y0 >= c.y1 || y1 <= c.y0) continue;
+        if (!host) { host = c; c.items.push(it); c.x0 = Math.min(c.x0, x0); c.y0 = Math.min(c.y0, y0); c.x1 = Math.max(c.x1, x1); c.y1 = Math.max(c.y1, y1); continue; }
+        host.items.push(...c.items); host.x0 = Math.min(host.x0, c.x0); host.y0 = Math.min(host.y0, c.y0); host.x1 = Math.max(host.x1, c.x1); host.y1 = Math.max(host.y1, c.y1);
+        cl.splice(i, 1);
       }
-      g.globalCompositeOperation = "destination-out"; g.globalAlpha = 1; g.fill("nonzero");
-      g.globalCompositeOperation = "source-over"; g.globalAlpha = a; g.fill("nonzero");
+      if (!host) cl.push({ x0, y0, x1, y1, items: [it] });
+    }
+    return cl;
+  }
+  let inkPad = null;
+  function drawInk(g, it, x0, y0, S) {                 // a line's letters (or an icon), solid, in the canvas's px
+    const [x, y, w, h, , gl] = it;
+    if (gl.s && (!gl.caps || gl.caps === "normal" || gl.caps === "small-caps" || "fontVariantCaps" in g)) {
+      g.font = gl.font; g.direction = gl.dir === "rtl" ? "rtl" : "ltr"; g.textAlign = "left";
+      if ("letterSpacing" in g) g.letterSpacing = gl.ls && gl.ls !== "normal" ? gl.ls : "0px";
+      if ("wordSpacing" in g) g.wordSpacing = gl.ws && gl.ws !== "normal" ? gl.ws : "0px";
+      if ("fontVariantCaps" in g) try { g.fontVariantCaps = gl.caps || "normal"; } catch (e) { /* a value the canvas lacks */ }
+      const m = g.measureText(gl.s), k = m.width > 0 ? w / m.width : 0;
+      if (k > 0.92 && k < 1.09) {
+        const asc = m.fontBoundingBoxAscent > 0 ? m.fontBoundingBoxAscent : h * 0.8;
+        g.setTransform(k * S, 0, 0, S, (x - x0) * S, (y - y0 + asc) * S); g.fillText(gl.s, 0, 0); g.setTransform(1, 0, 0, 1, 0, 0);
+        return;
+      }
+    } else if (gl.icon && gl.icon.length) {
+      const [vx, vy, vw, vh] = gl.vb, sx = w / vw, sy = h / vh;
+      g.setTransform(sx * S, 0, 0, sy * S, (x - x0 - vx * sx) * S, (y - y0 - vy * sy) * S);
+      for (const d of gl.icon) try { g.fill(new Path2D(d)); } catch (e) { /* a path the canvas cannot read */ }
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      return;
+    }
+    g.setTransform(S, 0, 0, S, 0, 0); g.fillRect(x - x0, y - y0, w, h); g.setTransform(1, 0, 0, 1, 0, 0);   // (a box, or a font that would not match)
+  }
+  // the letters reach r px further up and down (D: 0 on a letter)
+  function stretchY(D, w, h, r) {
+    for (let x = 0; x < w; x++) {
+      let last = -1e9;
+      for (let y = 0, i = x; y < h; y++, i += w) { if (D[i] === 0) last = y; else if (y - last <= r) D[i] = 1; }
+      last = 1e9;
+      for (let y = h - 1, i = x + (h - 1) * w; y >= 0; y--, i -= w) { if (D[i] === 0) last = y; else if (last - y <= r) D[i] = 1; }
+    }
+    for (let i = 0; i < D.length; i++) if (D[i] === 1) D[i] = 0;
+  }
+  // every px's distance from the nearest letter, in thirds of a px: two passes of a 3-4 chamfer
+  function chamfer(D, w, h) {
+    for (let y = 0; y < h; y++) for (let x = 0, i = y * w; x < w; x++, i++) {
+      let v = D[i];
+      if (!v) continue;
+      if (x > 0) v = Math.min(v, D[i - 1] + 3);
+      if (y > 0) { v = Math.min(v, D[i - w] + 3); if (x > 0) v = Math.min(v, D[i - w - 1] + 4); if (x < w - 1) v = Math.min(v, D[i - w + 1] + 4); }
+      D[i] = v;
+    }
+    for (let y = h - 1; y >= 0; y--) for (let x = w - 1, i = y * w + w - 1; x >= 0; x--, i--) {
+      let v = D[i];
+      if (!v) continue;
+      if (x < w - 1) v = Math.min(v, D[i + 1] + 3);
+      if (y < h - 1) { v = Math.min(v, D[i + w] + 3); if (x < w - 1) v = Math.min(v, D[i + w + 1] + 4); if (x > 0) v = Math.min(v, D[i + w - 1] + 4); }
+      D[i] = v;
     }
   }
+  const halo = { runs: 0, ms: 0, px: 0, canvases: 0 };   // (for the checks)
+  // the shoulder: the share of a line's fade at a distance from its letters (in thirds of a canvas px, as the chamfer
+  // counts them)
+  const SHOULDER = (() => {
+    const n = Math.ceil(3 * REACH * Q), t = new Float32Array(n + 1);
+    for (let i = 0; i <= n; i++) { const d = i / (3 * Q) - HALO; t[i] = d <= 0 ? 1 : Math.exp(-(d * d) / (2 * TAIL * TAIL)); }
+    return t;
+  })();
+  const itemSig = (it, x0, y0) => `${+(it[0] - x0).toFixed(1)},${+(it[1] - y0).toFixed(1)},${+it[2].toFixed(1)},${+it[3].toFixed(1)},${it[5].s != null ? [it[5].s, it[5].font, it[5].ls, it[5].ws, it[5].dir, it[5].caps].join("|") : it[5].icon ? it[5].icon.join(" ") : "box"}`;
+  // the fade's strength px by px (0..255) over a cluster: for each strength, the distance of every px from its letters
+  // through the shoulder; the strongest holds. (A distance field is kept for the pass in `memo`: at night the rim's
+  // dimmer has the same letters at other strengths.)
+  function haloAlpha(items, x0, y0, w, h, ly, memo) {
+    const t0 = performance.now(), n = w * h, far = SHOULDER.length - 1, A = new Uint8ClampedArray(n), lut = new Uint8Array(far + 1);
+    const levels = new Map();
+    for (const it of items) { if (!levels.has(it[6])) levels.set(it[6], []); levels.get(it[6]).push(it); }
+    for (const [a, its] of levels) {
+      const key = `${ly}|${w}x${h}|${its.map((it) => itemSig(it, x0, y0)).join(";")}`;
+      let D = memo.get(key);
+      if (!D) {
+        if (!inkPad) inkPad = document.createElement("canvas");
+        if (inkPad.width < w || inkPad.height < h) { inkPad.width = Math.max(inkPad.width, w); inkPad.height = Math.max(inkPad.height, h); }
+        const g = inkPad.getContext("2d", { willReadFrequently: true });
+        g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h); g.fillStyle = "#000";
+        for (const it of its) drawInk(g, it, x0, y0, Q);
+        const px = g.getImageData(0, 0, w, h).data;
+        D = new Uint16Array(n);
+        for (let i = 0, j = 3; i < n; i++, j += 4) D[i] = px[j] > INK ? 0 : 60000;
+        if (ly) stretchY(D, w, h, Math.round(ly * Q));
+        chamfer(D, w, h);
+        memo.set(key, D); halo.px += n;
+      }
+      for (let i = 0; i <= far; i++) lut[i] = Math.round(255 * a * SHOULDER[i]);
+      for (let i = 0; i < n; i++) { const d = D[i]; if (d <= far && lut[d] > A[i]) A[i] = lut[d]; }
+    }
+    halo.runs++; halo.ms += performance.now() - t0;
+    return A;
+  }
+  // A dimmer's clusters are listed at each plan, and its holder keeps a fixed set of canvases (slots), as many as the
+  // clusters that can lie within VIEW * 2 screens of the screen at once. Each slot shows a cluster where it lies on the
+  // page; as the page scrolls, in idle time, a cluster that comes within VIEW screens and has no slot takes the one
+  // whose cluster lies farthest away (painted afresh and moved). So the compositor moves a few canvases however long
+  // the page (an archive has a heading for every day), and none is put in or taken out while the page scrolls (the
+  // browser would lay out its layers again, and paint the sky afresh, mid-scroll). A slot is known by what it shows:
+  // a plan that only moves a cluster moves its slot and paints nothing.
+  const VIEW = 1, halos = new Map();                 // name -> { hold, rgb, cs (clusters by top), slots: [{ el, c }], live }
+  let fitT = 0;
   function dimmer(keep, ink, parent, name) {
-    const CH = 30000;                // px of page per bitmap
-    for (let c = 0; c * CH < docH; c++) {
-      const top = c * CH, h = Math.min(CH, docH - top), by = new Map();
-      for (const b of boxes) {
-        if (b[1] >= top + h || b[1] + b[3] <= top) continue;
-        const a = Math.round((1 - keep(b[4])) * 100) / 100;
-        if (a > 0) { if (!by.has(a)) by.set(a, []); by.get(a).push(b); }
-      }
-      if (!by.size) continue;
-      const groups = [...by].sort((p, q) => p[0] - q[0]);           // the lightest fade first
-      const el = layer(`${name}${c}`, parent, `${W}|${h}|${ink}|${groups.map(([a, bs]) => `${a}:${boxSig(bs)}`).join("|")}`, W, h, 0.1, (g) => dimBits(g, groups, top, ink));
-      drive(el, [[0, ty(top)], [endY, ty(top - endY)]], true);      // also with reduced motion: it belongs to the text
+    const items = [];
+    for (const b of boxes) { const a = Math.round((1 - keep(b[4])) * 100) / 100; if (a > 0) items.push([b[0], b[1], b[2], b[3], b[4], b[5], a]); }
+    if (!items.length) return;
+    const hold = box(`${name}H`, parent), ly = lagY(), u = 1 / Q, rgb = ink === "#fff" ? 255 : 0;
+    drive(hold, [[0, ty(0)], [endY, ty(-endY)]], true);              // also with reduced motion: it belongs to the text
+    let d = halos.get(name);
+    if (!d) halos.set(name, (d = { slots: [] }));
+    d.hold = hold; d.rgb = rgb; d.live = true;
+    const dup = new Map();
+    d.cs = clustersOf(items, REACH + ly).map((c) => {
+      const w = Math.ceil((c.x1 - c.x0) / u) * u, h = Math.ceil((c.y1 - c.y0) / u) * u;
+      const what = `${ly}|${w}x${h}|${c.items.map((it) => `${it[6]}:${itemSig(it, c.x0, c.y0)}`).join(";")}`, k = (dup.get(what) || 0) + 1;
+      dup.set(what, k);
+      return { x: c.x0, y: c.y0, w, h, ly, items: c.items, what, id: `${rgb}|${what}#${k}` };
+    }).sort((p, q) => p.y - q.y);
+    const byId = new Map(d.cs.map((c) => [c.id, c]));
+    for (const sl of d.slots) {                       // a slot keeps its cluster if that is still there (moved, perhaps)
+      const c = sl.c && byId.get(sl.c.id);
+      if (c) { if (c.x !== sl.c.x) sl.el.style.left = `${c.x}px`; if (c.y !== sl.c.y) sl.el.style.top = `${c.y}px`; sl.c = c; }
+      else if (sl.c) { sl.c = null; sl.el.width = sl.el.height = 1; sl.el.style.width = sl.el.style.height = "1px"; }
     }
+    // as many slots as clusters can meet a stretch of the page 1 + 4 VIEW screens tall (what fit holds at most)
+    const span = H * (1 + 4 * VIEW), cs = d.cs;
+    let need = 1;
+    for (const c of cs) for (const s of [c.y - span + 0.5, c.y + c.h - 0.5]) {
+      let n = 0;
+      for (const e of cs) if (e.y < s + span && e.y + e.h > s) n++;
+      if (n > need) need = n;
+    }
+    if (d.slots.length < need) {
+      while (d.slots.length < need) { const el = document.createElement("canvas"); el.className = "bgx-l"; el.width = el.height = 1; el.style.width = el.style.height = "1px"; d.slots.push({ el, c: null }); }
+    } else if (d.slots.length > need + 4) {           // (far fewer needed: the free ones go first, then the farthest)
+      const top = window.scrollY, dist = (sl) => (!sl.c ? Infinity : sl.c.y + sl.c.h < top ? top - sl.c.y - sl.c.h : Math.max(0, sl.c.y - top - H));
+      d.slots.sort((a, b) => dist(a) - dist(b));
+      for (const sl of d.slots.splice(need)) sl.el.width = sl.el.height = 0;
+    }
+    const els = d.slots.map((sl) => sl.el), cur = hold.children;
+    if (cur.length !== els.length || els.some((e, i) => cur[i] !== e)) hold.replaceChildren(...els);
   }
+  function paintInto(sl, c, rgb, memo) {             // a slot takes a cluster: its halo, where it lies
+    const fw = c.w * Q, fh = c.h * Q, el = sl.el;
+    let A = memo.a.get(c.what);
+    if (!A) memo.a.set(c.what, (A = haloAlpha(c.items, c.x, c.y, fw, fh, c.ly, memo.f)));
+    el.width = fw; el.height = fh; el.style.width = `${c.w}px`; el.style.height = `${c.h}px`; el.style.left = `${c.x}px`; el.style.top = `${c.y}px`;
+    const g = el.getContext("2d"), img = g.createImageData(fw, fh), o = img.data;
+    for (let k = 0, j = 0; k < A.length; k++, j += 4) { o[j] = o[j + 1] = o[j + 2] = rgb; o[j + 3] = A[k]; }
+    g.putImageData(img, 0, 0); halo.canvases++;
+    sl.c = c;
+  }
+  function fit() {                                    // every cluster near the screen has its slot
+    fitT = 0;
+    const near = VIEW * H, top = window.scrollY, lo = top - near, hi = top + H + near, memo = { a: new Map(), f: new Map() };
+    const dist = (c) => (c.y + c.h < top ? top - c.y - c.h : Math.max(0, c.y - top - H));
+    let painted = 0;
+    for (const d of halos.values()) {
+      const held = new Set();
+      for (const sl of d.slots) if (sl.c) held.add(sl.c.id);
+      for (const c of d.cs) {
+        if (c.y >= hi) break;
+        if (c.y + c.h <= lo || held.has(c.id)) continue;
+        let best = null, far = -1;
+        for (const sl of d.slots) { const f = sl.c ? dist(sl.c) : Infinity; if (f > far) { far = f; best = sl; } }
+        if (!best || (best.c && far <= near)) break;   // (every slot shows a cluster near the screen: never with enough)
+        if (best.c) held.delete(best.c.id);
+        paintInto(best, c, d.rgb, memo); painted++; held.add(c.id);
+      }
+    }
+    if (painted && inkPad) inkPad.width = inkPad.height = 0;
+  }
+  const fitSoon = () => { if (!fitT && halos.size) fitT = window.requestIdleCallback ? requestIdleCallback(fit, { timeout: 100 }) : setTimeout(fit, 50); };
 
   // ---------- the sky layer: the CSS sky's glows with eased edges
   // themes.css ends every glow with a straight fade to "transparent 62%", which leaves a faint ring on a dark sky.
@@ -1045,12 +1317,15 @@
     if (paced && performance.now() - clicked < 1500) added += maxY - was;     // the reader opened or closed something
     paced = true; pace = Math.max(0, maxY - added);
     boxes = openTextBoxes(true);
+    for (const d of halos.values()) d.live = false;
     scene.plan();
+    for (const [name, d] of halos) if (!d.live) { for (const sl of d.slots) sl.el.width = sl.el.height = 0; halos.delete(name); }
     for (const [parent, list] of used) {
       const cur = parent.children;
       if (cur.length !== list.length || list.some((e, i) => cur[i] !== e)) parent.replaceChildren(...list);
     }
     for (const [name, L] of pool) if (!L.live) { if (L.el.getContext) L.el.width = L.el.height = 0; pool.delete(name); }
+    fit();
     for (const [el, frames, always] of drives) run(el, frames, always, old);
     for (const o of old) o.a.cancel();
     frame(); settleSoon();
@@ -1072,7 +1347,7 @@
   }
   const later = (ms) => { clearTimeout(rz); rz = setTimeout(build, ms); };
 
-  addEventListener("scroll", () => { queue(); if (crisp.length) settleSoon(); }, { passive: true });
+  addEventListener("scroll", () => { queue(); if (crisp.length) settleSoon(); fitSoon(); }, { passive: true });
   addEventListener("resize", () => later(120));
   darkMQ.addEventListener("change", build);
   still.addEventListener("change", plan);
@@ -1091,9 +1366,10 @@
   // the text has moved; a click can also move text without changing the page's height
   if (window.ResizeObserver) new ResizeObserver(planSoon).observe(document.body);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(planSoon);
-  addEventListener("click", () => { clicked = performance.now(); setTimeout(() => { if (scene && boxSig(openTextBoxes()) !== boxSig(boxes)) plan(); }, 350); }, { passive: true });
+  addEventListener("click", () => { clicked = performance.now(); setTimeout(() => { if (scene && openTextBoxes(false, true) !== boxes.where) plan(); }, 350); }, { passive: true });
   // sidebar.js paints the sidebar's window with the same cut-paper and colour helpers, and sets onFrame to follow the scroll
   const art = window.__bgxArt = { cutPiece, leafPts, ovalPts, wash, ellipsePts, rng, ok, rgbOf, rgba, blob, ss, safe, blossom, cherryBud, loosePetal, PINKS, isSakura, onFrame: null,
-    info: () => ({ scene: scene && scene.id, maxY, capY, endY, pace, docH, timeline: !!TL, range: RANGE, anims: anims.length, layers: [...pool.keys()], quick: { ...quick } }) };
+    info: () => ({ scene: scene && scene.id, maxY, capY, endY, pace, docH, timeline: !!TL, range: RANGE, anims: anims.length, layers: [...pool.keys()], quick: { ...quick },
+      halo: Object.assign({ ...halo }, { slots: [...halos.values()].reduce((n, d) => n + d.slots.length, 0), held: [...halos.values()].reduce((n, d) => n + d.slots.filter((sl) => sl.c).length, 0), clusters: [...halos.values()].reduce((n, d) => n + d.cs.length, 0) }) }) };
   build();
 })();
