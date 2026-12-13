@@ -214,7 +214,7 @@
   const shown = (t, cs) => {
     t = /^pre/.test(cs.whiteSpace) ? t : t.replace(/[ \t\n\r\f]+/g, " ");     // (a no-break or thin space stays)
     const tt = cs.textTransform;
-    return tt === "uppercase" ? t.toUpperCase() : tt === "lowercase" ? t.toLowerCase() : tt === "capitalize" ? t.replace(/(^|\s)(\S)/g, (m, a, b) => a + b.toUpperCase()) : t;
+    return tt === "uppercase" ? t.toUpperCase() : tt === "lowercase" ? t.toLowerCase() : t;
   };
   function piecesOf(n, range) {                       // a node's boxes on the page, one per line, top to bottom
     range.selectNodeContents(n);
@@ -226,18 +226,19 @@
     }
     return frs.sort((p, q) => p.top - q.top);
   }
+  const hyphen = (cs) => (not(cs.hyphenateCharacter, "auto") ? cs.hyphenateCharacter.replace(/^["']|["']$/g, "") : "\u2010");
   function linesOf(n, range, cs, frs) {
     const raw = n.nodeValue, out = [], vis = [];
     for (let i = 0; i < raw.length; i++) {
       const c = raw.charCodeAt(i);
-      if (c >= 0xdc00 && c <= 0xdfff) continue;                        // (the second half of a pair)
+      if ((c & 0xfc00) === 0xdc00 && (raw.charCodeAt(i - 1) & 0xfc00) === 0xd800) continue;   // (a pair's second half)
       if (!/\s/.test(raw[i])) vis.push(i);
     }
     if (!vis.length || !frs.length) return out;
-    const end = (i) => { const c = raw.charCodeAt(i); return c >= 0xd800 && c <= 0xdbff ? i + 2 : i + 1; };
+    const end = (i) => ((raw.charCodeAt(i) & 0xfc00) === 0xd800 && (raw.charCodeAt(i + 1) & 0xfc00) === 0xdc00 ? i + 2 : i + 1);
+    const rects = (i) => { range.setStart(n, i); range.setEnd(n, end(i)); return range.getClientRects(); };
     const at = (i) => {                      // a letter's box (after a hyphenation break, the hyphen's box comes first)
-      range.setStart(n, i); range.setEnd(n, end(i));
-      const rs = range.getClientRects();
+      const rs = rects(i);
       return rs.length ? rs[rs.length - 1] : range.getBoundingClientRect();
     };
     const starts = [0];
@@ -251,35 +252,73 @@
     for (let j = 0; j < frs.length; j++) {
       const a = starts[j], b = starts[j + 1] - 1, f = frs[j];
       if (b < a) { out.push({ l: f.left, r: f.right, t: f.top, b: f.bottom, s: null }); continue; }
-      const ra = at(vis[a]), rb = at(vis[b]);
+      const ra = at(vis[a]), rz = rects(vis[b]), rb = rz.length ? rz[rz.length - 1] : range.getBoundingClientRect(), nx = end(vis[b]);
+      const hy = cs.hyphens === "auto" && raw[vis[b]] !== "\u00ad" && ((rz.length > 1 && Math.abs(rz[rz.length - 2].top - rb.top) < 1 && rb.left >= rz[rz.length - 2].right - 1) ||
+        (j < frs.length - 1 && nx < raw.length && !/\s/.test(raw[nx])));
       let l = ra.left, r = rb.right;
       if (!(r - l >= 1) || l < f.left - 2 || r > f.right + 2) { l = f.left; r = f.right; }
       let s = shown(raw.slice(vis[a], end(vis[b])), cs);
-      if (s.endsWith("\u00ad")) s = s.slice(0, -1) + "-";               // (broken at a soft hyphen: it shows)
-      out.push({ l, r, t: f.top, b: f.bottom, s });
+      if (s.endsWith("\u00ad")) s = s.slice(0, -1) + hyphen(cs);       // (broken at a soft hyphen: it shows)
+      out.push({ l, r, t: f.top, b: f.bottom, s, hy: hy ? hyphen(cs) : "" });
     }
     return out;
   }
-  // what clips an element's text: the box of its nearest ancestors that hide their overflow or clip (intersected),
-  // or EMPTY when nothing of it shows (a screen reader's text); null when nothing clips it
+  // what clips an element's text: the box of its ancestors that clip their overflow (each axis on its own: overflow-x:
+  // clip leaves the lines below), clip-path or clip, or contain paint, intersected; EMPTY when nothing of it shows (a
+  // screen reader's text); null when nothing clips it. An element out of the flow is clipped by the overflow of the
+  // boxes from its containing block up only (the boxes between it and that clip it with clip-path alone).
   const EMPTY = { left: 0, top: 0, right: 0, bottom: 0, empty: true };
+  const not = (v, d) => v != null && v !== "" && v !== d;     // (a style that is set, and not to its default)
+  const ALL = { left: -Infinity, top: -Infinity, right: Infinity, bottom: Infinity };
+  const meet = (p, q) => {                         // (null: no clip)
+    if (p === EMPTY || q === EMPTY) return EMPTY;
+    if (!p || !q) { if (!(p = p || q)) return null; q = ALL; }
+    const v = { left: Math.max(p.left, q.left), top: Math.max(p.top, q.top), right: Math.min(p.right, q.right), bottom: Math.min(p.bottom, q.bottom) };
+    return v.right - v.left < 2 || v.bottom - v.top < 2 ? EMPTY : v;
+  };
+  const shapes = (cs) => cs.clipPath !== "none" || not(cs.clip, "auto") || /paint|strict|content/.test(cs.contain) || /auto|hidden/.test(cs.contentVisibility || "");
+  const holdsOut = (cs, fixed) => (!fixed && cs.position !== "static") || cs.transform !== "none" || cs.perspective !== "none" || cs.filter !== "none" ||
+    not(cs.backdropFilter, "none") || not(cs.translate, "none") || not(cs.rotate, "none") || not(cs.scale, "none") || not(cs.containerType, "normal") ||
+    /paint|layout|strict|content/.test(cs.contain) || /auto|hidden/.test(cs.contentVisibility || "") || /transform|translate|rotate|scale|perspective|filter/.test(cs.willChange);
   function clipper(stop) {
     const memo = new Map();
+    const top = (e) => !e || e === stop || e === document.body;
+    const own = (e, cs) => {                         // the box an element clips what it holds to (null: none)
+      const all = shapes(cs), cx = all || cs.overflowX !== "visible", cy = all || cs.overflowY !== "visible";
+      if (!cx && !cy) return null;
+      const b = e.getBoundingClientRect(), mg = /(-?[\d.]+)px/.exec(cs.overflowClipMargin || ""), m = (o) => (!all && o === "clip" && mg ? Math.max(0, +mg[1]) : 0);
+      return { left: cx ? b.left - m(cs.overflowX) : -Infinity, right: cx ? b.right + m(cs.overflowX) : Infinity, top: cy ? b.top - m(cs.overflowY) : -Infinity, bottom: cy ? b.bottom + m(cs.overflowY) : Infinity };
+    };
     const of = (e) => {
-      if (!e || e === stop || e === document.body) return null;
+      if (top(e)) return null;
       if (memo.has(e)) return memo.get(e);
-      const cs = getComputedStyle(e), up = of(e.parentElement);
-      let v = up;
-      if (cs.overflowX !== "visible" || cs.overflowY !== "visible" || cs.clipPath !== "none" || (cs.clip && cs.clip !== "auto")) {
-        const b = e.getBoundingClientRect(), r = up || { left: -Infinity, top: -Infinity, right: Infinity, bottom: Infinity };
-        v = { left: Math.max(b.left, r.left), top: Math.max(b.top, r.top), right: Math.min(b.right, r.right), bottom: Math.min(b.bottom, r.bottom) };
-        if (up === EMPTY || v.right - v.left < 2 || v.bottom - v.top < 2) v = EMPTY;
-      }
+      const cs = getComputedStyle(e), pos = cs.position;
+      let up;
+      if (pos === "absolute" || pos === "fixed") {
+        let a = e.parentElement, cut = null;
+        for (; !top(a); a = a.parentElement) {
+          const as = getComputedStyle(a);
+          if (holdsOut(as, pos === "fixed")) break;
+          if (shapes(as)) cut = meet(cut, a.getBoundingClientRect());
+        }
+        up = meet(cut, top(a) ? null : of(a));
+      } else up = of(e.parentElement);
+      const o = own(e, cs), v = o ? meet(o, up || ALL) : up;
       memo.set(e, v); return v;
     };
     return of;
   }
   const RTL = /[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufefc]/;   // right-to-left letters
+  // the canvas draws text as the page does unless it is justified (its spaces widen), its case is transformed other
+  // than to upper or lower (capitalize: the browser finds the words), or a font feature has no canvas setting (these
+  // widen some letters, not all, which stretching the line cannot mend)
+  const canDraw = (cs) => !/justify/.test(`${cs.textAlign} ${cs.textAlignLast || ""}`) && /^(none|uppercase|lowercase)$/.test(cs.textTransform) &&
+    !not(cs.fontVariantNumeric, "normal") && !not(cs.fontFeatureSettings, "normal") && !not(cs.fontVariationSettings, "normal") &&
+    !not(cs.fontVariantLigatures, "normal") && !not(cs.fontVariantPosition, "normal") && !not(cs.fontVariantEastAsian, "normal") &&
+    !not(cs.fontVariantAlternates, "normal") && !not(cs.fontSizeAdjust, "none") && !not(cs.webkitTextStrokeWidth, "0px") && stretchOf(cs) != null;
+  const STRETCH = { "50%": "ultra-condensed", "62.5%": "extra-condensed", "75%": "condensed", "87.5%": "semi-condensed", "100%": "normal", "112.5%": "semi-expanded", "125%": "expanded", "150%": "extra-expanded", "200%": "ultra-expanded" };
+  const stretchOf = (cs) => (!cs.fontStretch || cs.fontStretch === "normal" ? "normal" : STRETCH[cs.fontStretch] || (/^[a-z-]+$/.test(cs.fontStretch) ? cs.fontStretch : null));
+  const RENDER = { auto: "auto", optimizespeed: "optimizeSpeed", optimizelegibility: "optimizeLegibility", geometricprecision: "geometricPrecision" };
   const fontOf = (cs) => `${cs.fontStyle !== "normal" ? cs.fontStyle + " " : ""}${cs.fontVariantCaps === "small-caps" ? "small-caps " : ""}${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
   // The open text's lines in page coordinates: [x, y, w, h, ink, glyphs], glyphs being the line's text and font (or an
   // icon's outline: the icons that sit in a line of text, which are ink too). With `mark`, the printed lines' elements
@@ -293,9 +332,10 @@
     const put = (l, t, r, b, ink, clip, gl) => {
       if (clip) {
         if (clip === EMPTY || r <= clip.left || l >= clip.right || b <= clip.top || t >= clip.bottom) return;
-        if (l < clip.left - 1 || r > clip.right + 1 || t < clip.top - 1 || b > clip.bottom + 1) {
+        const side = l < clip.left - 1 || r > clip.right + 1, across = t < clip.top - 1 || b > clip.bottom + 1;
+        if (side || (across && gl.s == null)) {
           l = Math.max(l, clip.left); r = Math.min(r, clip.right); t = Math.max(t, clip.top); b = Math.min(b, clip.bottom); gl = { box: 1 };
-        }
+        } else if (across) gl = { ...gl, cut: [Math.max(t, clip.top) + sy, Math.min(b, clip.bottom) + sy] };
       }
       out.push([l + sx, t + sy, r - l, b - t, ink, gl]);
     };
@@ -312,10 +352,12 @@
         if (!frs.length) continue;
         where.push(n.nodeValue + frs.map((f) => `@${Math.round(f.left + sx)},${Math.round(f.top + sy)},${Math.round(f.right - f.left)}`).join(""));
         if (quick) continue;
-        // (justified lines widen their spaces only: their letters cannot be drawn by stretching the line, so their box)
-        const font = fontOf(cs), clip = clipOf(e), just = /justify/.test(cs.textAlign);
-        const gl = { font, ls: cs.letterSpacing, ws: cs.wordSpacing, dir: cs.direction, caps: cs.fontVariantCaps };
-        for (const p of linesOf(n, range, cs, frs)) put(p.l, p.t, p.r, p.b, ink, clip, p.s == null || just || RTL.test(p.s) ? { box: 1 } : { ...gl, s: p.s });
+        const font = fontOf(cs), clip = clipOf(e), draw = canDraw(cs);
+        const gl = { font, ls: cs.letterSpacing, ws: cs.wordSpacing, dir: cs.direction, caps: cs.fontVariantCaps, kern: cs.fontKerning || "auto",
+          tr: RENDER[(cs.textRendering || "auto").toLowerCase()] || "auto", fs: draw ? stretchOf(cs) : "normal" };
+        let ps;
+        try { ps = linesOf(n, range, cs, frs); } catch (err) { ps = frs.map((f) => ({ l: f.left, r: f.right, t: f.top, b: f.bottom, s: null })); }   // (its boxes)
+        for (const p of ps) put(p.l, p.t, p.r, p.b, ink, clip, p.s == null || !draw || RTL.test(p.s) ? { box: 1 } : { ...gl, s: p.s, hy: p.hy });
       }
       for (const ic of root.querySelectorAll("svg.ico")) {
         const host = ic.parentElement, ink = host ? inks.get(host) : undefined;
@@ -424,15 +466,23 @@
   let inkPad = null;
   function drawInk(g, it, x0, y0, S) {                 // a line's letters (or an icon), solid, in the canvas's px
     const [x, y, w, h, , gl] = it;
-    if (gl.s && (!gl.caps || gl.caps === "normal" || gl.caps === "small-caps" || "fontVariantCaps" in g)) {
+    if (gl.s && (!gl.caps || gl.caps === "normal" || gl.caps === "small-caps" || "fontVariantCaps" in g) && (gl.kern === "auto" || "fontKerning" in g) &&
+        (gl.tr === "auto" || "textRendering" in g) && (gl.fs === "normal" || "fontStretch" in g)) {
       g.font = gl.font; g.direction = gl.dir === "rtl" ? "rtl" : "ltr"; g.textAlign = "left";
+      if ("fontKerning" in g) g.fontKerning = gl.kern;
+      if ("textRendering" in g) g.textRendering = gl.tr;
+      if ("fontStretch" in g) g.fontStretch = gl.fs;
       if ("letterSpacing" in g) g.letterSpacing = gl.ls && gl.ls !== "normal" ? gl.ls : "0px";
       if ("wordSpacing" in g) g.wordSpacing = gl.ws && gl.ws !== "normal" ? gl.ws : "0px";
       if ("fontVariantCaps" in g) try { g.fontVariantCaps = gl.caps || "normal"; } catch (e) { /* a value the canvas lacks */ }
-      const m = g.measureText(gl.s), k = m.width > 0 ? w / m.width : 0;
+      let s = gl.s, m = g.measureText(s);
+      if (gl.hy) { const m2 = g.measureText(s + gl.hy); if (Math.abs(w - m2.width) < Math.abs(w - m.width)) { s += gl.hy; m = m2; } }
+      const k = m.width > 0 ? w / m.width : 0;
       if (k > 0.92 && k < 1.09) {
         const asc = m.fontBoundingBoxAscent > 0 ? m.fontBoundingBoxAscent : h * 0.8;
-        g.setTransform(k * S, 0, 0, S, (x - x0) * S, (y - y0 + asc) * S); g.fillText(gl.s, 0, 0); g.setTransform(1, 0, 0, 1, 0, 0);
+        if (gl.cut) { g.save(); g.beginPath(); g.rect(0, (gl.cut[0] - y0) * S, g.canvas.width, (gl.cut[1] - gl.cut[0]) * S); g.clip(); }
+        g.setTransform(k * S, 0, 0, S, (x - x0) * S, (y - y0 + asc) * S); g.fillText(s, 0, 0); g.setTransform(1, 0, 0, 1, 0, 0);
+        if (gl.cut) g.restore();
         return;
       }
     } else if (gl.icon && gl.icon.length) {
@@ -442,7 +492,8 @@
       g.setTransform(1, 0, 0, 1, 0, 0);
       return;
     }
-    g.setTransform(S, 0, 0, S, 0, 0); g.fillRect(x - x0, y - y0, w, h); g.setTransform(1, 0, 0, 1, 0, 0);   // (a box, or a font that would not match)
+    const ya = gl.cut ? Math.max(y, gl.cut[0]) : y, yb = gl.cut ? Math.min(y + h, gl.cut[1]) : y + h;   // (a box, or a font that would not match)
+    if (yb > ya) { g.setTransform(S, 0, 0, S, 0, 0); g.fillRect(x - x0, ya - y0, w, yb - ya); g.setTransform(1, 0, 0, 1, 0, 0); }
   }
   // the letters reach r px further up and down (D: 0 on a letter)
   function stretchY(D, w, h, r) {
@@ -479,7 +530,7 @@
     for (let i = 0; i <= n; i++) { const d = i / (3 * Q) - HALO; t[i] = d <= 0 ? 1 : Math.exp(-(d * d) / (2 * TAIL * TAIL)); }
     return t;
   })();
-  const itemSig = (it, x0, y0) => `${+(it[0] - x0).toFixed(1)},${+(it[1] - y0).toFixed(1)},${+it[2].toFixed(1)},${+it[3].toFixed(1)},${it[5].s != null ? [it[5].s, it[5].font, it[5].ls, it[5].ws, it[5].dir, it[5].caps].join("|") : it[5].icon ? it[5].icon.join(" ") : "box"}`;
+  const itemSig = (it, x0, y0) => `${+(it[0] - x0).toFixed(1)},${+(it[1] - y0).toFixed(1)},${+it[2].toFixed(1)},${+it[3].toFixed(1)},${it[5].s != null ? [it[5].s, it[5].font, it[5].ls, it[5].ws, it[5].dir, it[5].caps, it[5].kern, it[5].tr, it[5].fs, it[5].hy].join("|") : it[5].icon ? it[5].icon.join(" ") : "box"}${it[5].cut ? `|cut${+(it[5].cut[0] - y0).toFixed(1)}:${+(it[5].cut[1] - y0).toFixed(1)}` : ""}`;
   // the fade's strength px by px (0..255) over a cluster: for each strength, the distance of every px from its letters
   // through the shoulder; the strongest holds. (A distance field is kept for the pass in `memo`: at night the rim's
   // dimmer has the same letters at other strengths.)
@@ -512,10 +563,12 @@
   // A dimmer's clusters are listed at each plan, and its holder keeps a fixed set of canvases (slots), as many as the
   // clusters that can lie within VIEW * 2 screens of the screen at once. Each slot shows a cluster where it lies on the
   // page; as the page scrolls, in idle time, a cluster that comes within VIEW screens and has no slot takes the one
-  // whose cluster lies farthest away (painted afresh and moved). So the compositor moves a few canvases however long
-  // the page (an archive has a heading for every day), and none is put in or taken out while the page scrolls (the
-  // browser would lay out its layers again, and paint the sky afresh, mid-scroll). A slot is known by what it shows:
-  // a plan that only moves a cluster moves its slot and paints nothing.
+  // whose cluster lies farthest away (painted afresh and moved). A jump (an anchor, End, a drag of the scrollbar) can
+  // land past that margin: then the clusters on the screen are given their slots at once, in the scroll event, before
+  // the frame is painted (bare), and the margin is left to idle time. So the compositor moves a few canvases however
+  // long the page (an archive has a heading for every day), and none is put in or taken out while the page scrolls
+  // (the browser would lay out its layers again, and paint the sky afresh, mid-scroll). A slot is known by what it
+  // shows: a plan that only moves a cluster moves its slot and paints nothing.
   const VIEW = 1, halos = new Map();                 // name -> { hold, rgb, cs (clusters by top), slots: [{ el, c }], live }
   let fitT = 0;
   function dimmer(keep, ink, parent, name) {
@@ -568,9 +621,10 @@
     g.putImageData(img, 0, 0); halo.canvases++;
     sl.c = c;
   }
-  function fit() {                                    // every cluster near the screen has its slot
-    fitT = 0;
-    const near = VIEW * H, top = window.scrollY, lo = top - near, hi = top + H + near, memo = { a: new Map(), f: new Map() };
+  function fit(onScreen = false) {                    // every cluster near the screen (or on it) has its slot
+    if (!onScreen && fitT) { if (window.cancelIdleCallback) cancelIdleCallback(fitT); else clearTimeout(fitT); fitT = 0; }
+    const near = VIEW * H, top = window.scrollY, lo = onScreen ? top : top - near, hi = onScreen ? top + H : top + H + near;
+    const memo = { a: new Map(), f: new Map() };
     const dist = (c) => (c.y + c.h < top ? top - c.y - c.h : Math.max(0, c.y - top - H));
     let painted = 0;
     for (const d of halos.values()) {
@@ -578,17 +632,27 @@
       for (const sl of d.slots) if (sl.c) held.add(sl.c.id);
       for (const c of d.cs) {
         if (c.y >= hi) break;
-        if (c.y + c.h <= lo || held.has(c.id)) continue;
+        if (c.y + c.h <= lo || held.has(c.id) || c.bad) continue;
         let best = null, far = -1;
         for (const sl of d.slots) { const f = sl.c ? dist(sl.c) : Infinity; if (f > far) { far = f; best = sl; } }
         if (!best || (best.c && far <= near)) break;   // (every slot shows a cluster near the screen: never with enough)
         if (best.c) held.delete(best.c.id);
-        paintInto(best, c, d.rgb, memo); painted++; held.add(c.id);
+        try { paintInto(best, c, d.rgb, memo); painted++; held.add(c.id); } catch (err) { best.c = null; best.el.width = best.el.height = 1; c.bad = true; }
       }
     }
     if (painted && inkPad) inkPad.width = inkPad.height = 0;
   }
-  const fitSoon = () => { if (!fitT && halos.size) fitT = window.requestIdleCallback ? requestIdleCallback(fit, { timeout: 100 }) : setTimeout(fit, 50); };
+  const fitIdle = () => { fitT = 0; fit(); };
+  const fitSoon = () => { if (!fitT && halos.size) fitT = window.requestIdleCallback ? requestIdleCallback(fitIdle, { timeout: 100 }) : setTimeout(fitIdle, 50); };
+  function bare() {                                   // a cluster on the screen that no slot shows (after a jump)
+    const top = window.scrollY, bot = top + H;
+    for (const d of halos.values())
+      for (const c of d.cs) {
+        if (c.y >= bot) break;
+        if (c.y + c.h > top && !c.bad && !d.slots.some((sl) => sl.c === c)) return true;
+      }
+    return false;
+  }
 
   // ---------- the sky layer: the CSS sky's glows with eased edges
   // themes.css ends every glow with a straight fade to "transparent 62%", which leaves a faint ring on a dark sky.
@@ -1308,6 +1372,7 @@
   function plan() {
     clearTimeout(pz);
     if (!scene) return;
+    const next = openTextBoxes(true);                 // (read first: should it fail, the last plan stays as it was)
     const old = anims, was = maxY;
     anims = []; drives = []; used = new Map([[bg, [sky]], [cutBox, []], [artBox, []]]);
     for (const L of pool.values()) L.live = false;
@@ -1316,7 +1381,7 @@
     endY = TL && !RANGE ? maxY : capY;
     if (paced && performance.now() - clicked < 1500) added += maxY - was;     // the reader opened or closed something
     paced = true; pace = Math.max(0, maxY - added);
-    boxes = openTextBoxes(true);
+    boxes = next;
     for (const d of halos.values()) d.live = false;
     scene.plan();
     for (const [name, d] of halos) if (!d.live) { for (const sl of d.slots) sl.el.width = sl.el.height = 0; halos.delete(name); }
@@ -1347,7 +1412,7 @@
   }
   const later = (ms) => { clearTimeout(rz); rz = setTimeout(build, ms); };
 
-  addEventListener("scroll", () => { queue(); if (crisp.length) settleSoon(); fitSoon(); }, { passive: true });
+  addEventListener("scroll", () => { queue(); if (crisp.length) settleSoon(); if (bare()) fit(true); fitSoon(); }, { passive: true });
   addEventListener("resize", () => later(120));
   darkMQ.addEventListener("change", build);
   still.addEventListener("change", plan);

@@ -55,11 +55,19 @@ Live: https://guaaaaa.github.io/AI_Updated/ (`#/ai`, `#/business`, `#/science`, 
   inside each group. The fade hugs the letters, never a box: each open line's text is drawn in its own font
   (stretched to the line's measured width, else its box; icons from their paths) on half-size canvases (`Q`, one per
   cluster of lines whose halos meet), and a distance field makes the fade whole within `HALO` (3.5 css px) of the
-  letters, then a Gaussian shoulder (`TAIL` 2 px, cut at `REACH`); where two strengths meet the stronger holds. Without
+  letters, then a Gaussian shoulder (`TAIL` 2 px, cut at `REACH`); where two strengths meet the stronger holds. Letters
+  are drawn only where the canvas can mirror the page (`canDraw`): justified lines, `capitalize`, font features or
+  variations, `font-size-adjust` and text stroke get the line's box; kerning, text rendering and font stretch are
+  copied (a canvas without the setting gets the box); a hyphen the browser adds is drawn if the width says so. Clips
+  (`clipper`) are per axis, and for an element out of the flow taken from its containing block up; a line clipped
+  above or below keeps its letters within the band that shows (`cut`), one clipped at a side gets the box of what
+  shows. A text node whose letters cannot be read gets its boxes, a cluster whose paint fails is skipped (`bad`), and
+  `plan` reads the text before it resets anything. Without
   a scroll timeline the backdrop trails the text by a frame, so there the fade reaches 8 px further up and down
   (`lagY`). Each dimmer's holder `${name}H` (driven with the page) keeps a fixed set of canvases ("slots", as many as
   the clusters that can lie within `VIEW` x 2 screens of the screen); `fit`, in idle time as the page scrolls, gives a
-  cluster that comes near the slot whose cluster lies farthest away. Keep it so: a canvas put into or taken out of
+  cluster that comes near the slot whose cluster lies farthest away; a jump past that margin (End, a dragged scroll
+  bar) gives the clusters on screen theirs at once, in the scroll event (`bare`). Keep it so: a canvas put into or taken out of
   the backdrop mid-scroll makes Chromium lay out its layers again and raster the sky afresh (wheel input stalls), and
   one canvas per cluster made hundreds of layers on the archive. A slot is known by what it shows (positions relative
   to the cluster, which is placed at its exact place), so a plan that only moves text paints nothing. Contrast is
