@@ -585,20 +585,23 @@
     return A;
   }
   // A dimmer's clusters are listed at each plan, and its holder keeps a fixed set of canvases (slots), as many as the
-  // clusters that can lie within VIEW * 2 screens of the screen at once, plus those of the page's first and last
-  // screens, which keep theirs for good (pin: End, Home and a drag to either end land on painted fades). Each slot
-  // shows a cluster where it lies on the page; in idle time, a few ms at a time and nearest first, a cluster that comes
-  // within VIEW screens and has no slot takes the one whose cluster lies farthest away (painted afresh and moved). The
-  // browser scrolls on its compositor, a frame ahead of the page's own work, so the scroll event itself keeps AHEAD
-  // screens above and below the screen painted (bare, then fit(AHEAD * H): a fling or a jump outruns idle time), as a
-  // plan does (the rest, and the pins, follow in idle time); a jump that still lands past that shows its text unfaded
-  // for a frame or so. So the compositor moves a few canvases however long the page (an archive has a heading for every
-  // day), and none is put in or taken out while the page scrolls (the browser would lay out its layers again, and paint
-  // the sky afresh, mid-scroll). A slot is known by what it shows: a plan that only moves a cluster moves its slot and
-  // paints nothing. Once #main's content is replaced (a route) its clusters are out of date (gone) and are not painted
-  // until the next plan.
+  // clusters that can lie within 2 VIEW screens of the screen at once (twice what fit holds: text scrolled back to is
+  // often still painted), plus those of the page's first and last screens, which keep theirs for good (pin: End, Home
+  // and a drag to either end land on painted fades). Each slot shows a cluster where it lies on the page; in idle
+  // time, a few ms at a time and nearest first over all the dimmers, a cluster that comes within VIEW screens and has
+  // no slot takes the one whose cluster lies farthest away (painted afresh and moved). The browser scrolls on its
+  // compositor, a frame ahead of the page's own work, so the scroll event itself keeps AHEAD screens above and below
+  // the screen painted, and, the way the page goes, what lies within 1.25 times as far as it moved since the last
+  // event (VIEW screens at most; a jump of over 2.5 screens is not followed): a drag or a fling outruns idle time
+  // (bare, then fit). A plan paints AHEAD screens at once too; the rest, and the pins, follow in idle time. A jump
+  // that still lands past that shows its text unfaded for a frame or so. So the compositor moves a few canvases
+  // however long the page (an archive has a heading for every day), and none is put in or taken out while the page
+  // scrolls (the browser would lay out its layers again, and paint the sky afresh, mid-scroll). A slot is known by
+  // what it shows: a plan that only moves a cluster moves its slot and paints nothing. Once #main's content is
+  // replaced (a route) its clusters are out of date (gone): nothing is painted until a plan has gone through (one that
+  // throws leaves gone set).
   const VIEW = 2, AHEAD = 0.5, halos = new Map();    // name -> { hold, rgb, cs (clusters by top), slots: [{ el, c }], live }
-  let fitT = 0, gone = false;
+  let fitT = 0, gone = false, lastTop = 0;
   function dimmer(keep, ink, parent, name) {
     const items = [];
     for (const b of boxes) { const a = Math.round((1 - keep(b[4])) * 100) / 100; if (a > 0) items.push([b[0], b[1], b[2], b[3], b[4], b[5], a]); }
@@ -621,8 +624,9 @@
       if (c) { if (c.x !== sl.c.x) sl.el.style.left = `${c.x}px`; if (c.y !== sl.c.y) sl.el.style.top = `${c.y}px`; sl.c = c; }
       else if (sl.c) { sl.c = null; sl.el.width = sl.el.height = 1; sl.el.style.width = sl.el.style.height = "1px"; }
     }
-    // as many slots as clusters can meet a stretch of the page 1 + 4 VIEW screens tall (what fit holds at most), and
-    // one for each pinned cluster
+    // as many slots as free clusters can meet a stretch of 1 + 4 VIEW screens, and one for each pinned cluster. fit
+    // holds only the band VIEW screens above and below the screen (1 + 2 VIEW screens and a px, edges and all), so a
+    // cluster it wants always finds a slot; the rest keep what they last showed, and text scrolled back to is painted
     const span = H * (1 + 4 * VIEW), cs = d.cs, free = cs.filter((c) => !c.pin);
     let need = 1;
     for (const c of free) for (const s of [c.y - span + 0.5, c.y + c.h - 0.5]) {
@@ -652,35 +656,38 @@
     g.putImageData(img, 0, 0); halo.canvases++;
     sl.c = c;
   }
-  // every cluster within reach px of the screen has its slot; in idle time (idle), every pinned one too, a few ms at a
-  // time (the rest in the next idle time), nearest first
-  function fit(reach, idle = false) {
-    const near = VIEW * H, top = window.scrollY, lo = top - reach, hi = top + H + reach, until = idle ? performance.now() + 6 : Infinity;
-    const memo = { a: new Map(), f: new Map() };
+  // every cluster within reach px above the screen, and below px under it, has its slot; in idle time (idle), every
+  // pinned one too, a few ms at a time (a paint that fails counts; the rest in the next idle time). Nearest first, over
+  // all the dimmers. Idle time takes the scroll position that the last scroll event or plan read: reading it afresh can
+  // make the browser lay the page out there and then.
+  function fit(reach, idle = false, below = reach) {
+    const until = idle ? performance.now() + 6 : Infinity, top = idle ? lastTop : window.scrollY;
+    const near = VIEW * H, lo = top - reach, hi = top + H + below, memo = { a: new Map(), f: new Map() };
     const away = (c) => (c.y + c.h < top ? top - c.y - c.h : Math.max(0, c.y - top - H)), dist = (c) => (c.pin ? 0 : away(c));
-    let painted = 0, more = false;
+    const want = [], full = new Set();
     for (const d of halos.values()) {
-      const held = new Set(), want = [];
+      const held = new Set();
       for (const sl of d.slots) if (sl.c) held.add(sl.c.id);
-      for (const c of d.cs) if (!held.has(c.id) && !c.bad && ((idle && c.pin) || (c.y < hi && c.y + c.h > lo))) want.push(c);
-      want.sort((p, q) => away(p) - away(q));
-      for (const c of want) {
-        if (painted && performance.now() > until) { more = true; break; }
-        let best = null, far = -1;
-        for (const sl of d.slots) { const f = sl.c ? dist(sl.c) : Infinity; if (f > far) { far = f; best = sl; } }
-        if (!best || (best.c && far <= near)) break;   // (every slot shows a cluster near the screen: never with enough)
-        if (best.c) held.delete(best.c.id);
-        try { paintInto(best, c, d.rgb, memo); painted++; held.add(c.id); } catch (err) { best.c = null; best.el.width = best.el.height = 1; c.bad = true; }
-      }
-      if (more) break;
+      for (const c of d.cs) if (!held.has(c.id) && !c.bad && ((idle && c.pin) || (c.y < hi && c.y + c.h > lo))) want.push([d, c]);
     }
-    if (painted && inkPad) inkPad.width = inkPad.height = 0;
+    want.sort((p, q) => away(p[1]) - away(q[1]));
+    let tried = 0, more = false;
+    for (const [d, c] of want) {
+      if (full.has(d)) continue;
+      if (tried && performance.now() > until) { more = true; break; }
+      let best = null, far = -1;
+      for (const sl of d.slots) { const f = sl.c ? dist(sl.c) : Infinity; if (f > far) { far = f; best = sl; } }
+      if (!best || (best.c && far <= near)) { full.add(d); continue; }   // (every slot holds a near one: never with enough)
+      tried++;
+      try { paintInto(best, c, d.rgb, memo); } catch (err) { best.c = null; best.el.width = best.el.height = 1; c.bad = true; }
+    }
+    if (tried && inkPad) inkPad.width = inkPad.height = 0;   // (the scratch canvas goes, painted or not)
     if (more) fitSoon();
   }
   const fitIdle = () => { fitT = 0; if (!gone) fit(VIEW * H, true); };
   const fitSoon = () => { if (!fitT && !gone && halos.size) fitT = window.requestIdleCallback ? requestIdleCallback(fitIdle, { timeout: 100 }) : setTimeout(fitIdle, 50); };
-  function bare(ahead) {                              // a cluster within ahead px of the screen that no slot shows
-    const top = window.scrollY, lo = top - ahead, hi = top + H + ahead;
+  function bare(ahead, below = ahead) {               // a cluster within ahead px above the screen (below px under it)
+    const top = window.scrollY, lo = top - ahead, hi = top + H + below;   // that no slot shows
     for (const d of halos.values())
       for (const c of d.cs) {
         if (c.y >= hi) break;
@@ -1416,7 +1423,7 @@
     endY = TL && !RANGE ? maxY : capY;
     if (paced && performance.now() - clicked < 1500) added += maxY - was;     // the reader opened or closed something
     paced = true; pace = Math.max(0, maxY - added);
-    boxes = next; gone = false;
+    boxes = next;
     for (const d of halos.values()) d.live = false;
     scene.plan();
     for (const [name, d] of halos) if (!d.live) { for (const sl of d.slots) sl.el.width = sl.el.height = 0; halos.delete(name); }
@@ -1425,6 +1432,7 @@
       if (cur.length !== list.length || list.some((e, i) => cur[i] !== e)) parent.replaceChildren(...list);
     }
     for (const [name, L] of pool) if (!L.live) { if (L.el.getContext) L.el.width = L.el.height = 0; pool.delete(name); }
+    gone = false; lastTop = window.scrollY;           // (only a plan that goes through: one that throws leaves gone)
     fit(AHEAD * H); fitSoon();                        // (the screen now, the margin and the pins in idle time)
     for (const [el, frames, always] of drives) run(el, frames, always, old);
     for (const o of old) o.a.cancel();
@@ -1447,7 +1455,16 @@
   }
   const later = (ms) => { clearTimeout(rz); rz = setTimeout(build, ms); };
 
-  addEventListener("scroll", () => { queue(); if (crisp.length) settleSoon(); if (!gone && bare(AHEAD * H)) fit(AHEAD * H); fitSoon(); }, { passive: true });
+  addEventListener("scroll", () => {
+    queue(); if (crisp.length) settleSoon();
+    // what lies within AHEAD screens gets its fade at once and, the way the page goes, what lies within 1.25 x its last
+    // step (the next frame's screen, if it keeps on so; VIEW screens at most, and none after a jump)
+    const y = window.scrollY, v = y - lastTop, on = Math.abs(v) > 2.5 * H ? 0 : Math.min(VIEW * H, 1.25 * Math.abs(v));
+    lastTop = y;
+    const up = Math.max(AHEAD * H, v < 0 ? on : 0), down = Math.max(AHEAD * H, v > 0 ? on : 0);
+    if (!gone && bare(up, down)) fit(up, false, down);
+    fitSoon();
+  }, { passive: true });
   addEventListener("resize", () => later(120));
   darkMQ.addEventListener("change", build);
   still.addEventListener("change", plan);

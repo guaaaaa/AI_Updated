@@ -70,21 +70,26 @@ Live: https://guaaaaa.github.io/AI_Updated/ (`#/ai`, `#/business`, `#/science`, 
   paint fails is skipped (`bad`), and `plan` reads the text before it resets anything. Without
   a scroll timeline the backdrop trails the text by a frame, so there the fade reaches 8 px further up and down
   (`lagY`). Each dimmer's holder `${name}H` (driven with the page) keeps a fixed set of canvases ("slots", as many as
-  the clusters that can lie within `VIEW` (2) x 2 screens of the screen, plus one for each cluster of the page's first
-  and last screens, which keep theirs for good (`pin`): End, Home and a drag to either end land on painted fades).
-  `fit`, in idle time (slices of 6 ms, nearest first), gives a cluster that comes within `VIEW` screens the slot whose
-  cluster lies farthest away; the scroll event, and a plan, give the clusters within `AHEAD` (half a screen) of the
-  screen theirs at once (`bare`). The compositor draws keyboard, wheel, drag and touch scrolls a frame before the main
-  thread hears of them, so a fling past the margin can still show a line unfaded for a frame: check this in drawn
-  frames (a CDP screencast), not in rAF. After a route change the clusters are out of date (`gone`, set by the #main
-  observer): nothing is painted until the next plan. Keep it so: a canvas put into or taken out of
-  the backdrop mid-scroll makes Chromium lay out its layers again and raster the sky afresh (wheel input stalls), and
-  one canvas per cluster made hundreds of layers on the archive. A slot is known by what it shows (positions relative
-  to the cluster, which is placed at its exact place), so a plan that only moves text paints nothing. Contrast is
-  measured within 2 css px of a line's letters (that halo is the text's background); a click re-plans only if where the
-  text lies changed (`openTextBoxes(false, true)`). The soft-field canvas is drawn small, stretched and blurred 1px in
-  style.css (without the blur, laptop screens show the stretch as a grid). `window.__bgxArt.info()` is for checks
-  (`halo`: the fade's runs, time, canvases painted, slots, held, clusters).
+  the clusters that can lie within `VIEW` (2) x 2 screens of the screen (twice the band `fit` holds: text scrolled
+  back to is often still painted), plus one for each cluster of the page's first and last screens, which keep theirs
+  for good (`pin`): End, Home and a drag to either end land on painted fades). `fit`, in idle time (slices of 6 ms, a
+  paint that fails counting too; nearest first over all the dimmers), gives a cluster that comes within `VIEW` screens
+  the slot whose cluster lies farthest away; idle time takes the scroll position the last scroll event or plan read
+  (`lastTop`: reading it afresh can make the browser lay the page out). The scroll event, and a plan, give the
+  clusters within `AHEAD` (half a screen) of the screen theirs at once (`bare`); the scroll event also gives theirs to
+  those that lie, the way the page goes, within 1.25 x the distance it moved since the last scroll event (`VIEW`
+  screens at most; none after a jump of over 2.5 screens), so a dragged scroll bar or a fast wheel finds the next
+  frame's fades painted. The compositor draws keyboard, wheel, drag and touch scrolls a frame before the main thread
+  hears of them, so a jump past the margin can still show a line unfaded for a frame: check this in drawn frames (a
+  CDP screencast), not in rAF. After a route change the clusters are out of date (`gone`, set by the #main observer,
+  cleared only when a plan goes through): nothing is painted until then, and the last plan's fades stay put. Keep it
+  so: a canvas put into or taken out of the backdrop mid-scroll makes Chromium lay out its layers again and raster the
+  sky afresh (wheel input stalls), and one canvas per cluster made hundreds of layers on the archive. A slot is known
+  by what it shows (positions relative to the cluster, which is placed at its exact place), so a plan that only moves
+  text paints nothing. Contrast is measured within 2 css px of a line's letters (that halo is the text's background);
+  a click re-plans only if where the text lies changed (`openTextBoxes(false, true)`). The soft-field canvas is drawn
+  small, stretched and blurred 1px in style.css (without the blur, laptop screens show the stretch as a grid).
+  `window.__bgxArt.info()` is for checks (`halo`: the fade's runs, time, canvases painted, slots, held, clusters).
 - UI follows Apple's design guidelines. CSS: `style.css` (everything but colours: glass sidebar + toolbar from 900px,
   else a floating tab bar + search button; Apple label/fill tokens; cards as Liquid Glass tinted by the tab's hue), then
   `themes.css`. Icons: `assets/icons.js` (Phosphor, MIT). Text on glass keeps >= 4.5:1 in every sky phase. When a
