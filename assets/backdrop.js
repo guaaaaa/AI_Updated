@@ -1457,8 +1457,10 @@
 
   addEventListener("scroll", () => {
     queue(); if (crisp.length) settleSoon();
-    // what lies within AHEAD screens gets its fade at once and, the way the page goes, what lies within 1.25 x its last
-    // step (the next frame's screen, if it keeps on so; VIEW screens at most, and none after a jump)
+    // what lies within AHEAD screens gets its fade at once and, the way the page goes, what lies within 1.25 x its
+    // last step (the next frame's screen, if it keeps on so; VIEW screens at most, and none after a jump). A step the
+    // layout makes (scroll anchoring, a rotation) is followed as a drag: a few paints early, which the next plan
+    // mostly keeps
     const y = window.scrollY, v = y - lastTop, on = Math.abs(v) > 2.5 * H ? 0 : Math.min(VIEW * H, 1.25 * Math.abs(v));
     lastTop = y;
     const up = Math.max(AHEAD * H, v < 0 ? on : 0), down = Math.max(AHEAD * H, v > 0 ? on : 0);
