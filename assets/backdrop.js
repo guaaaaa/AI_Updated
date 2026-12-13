@@ -263,10 +263,12 @@
     }
     return out;
   }
-  // what clips an element's text: the box of its ancestors that clip their overflow (each axis on its own: overflow-x:
-  // clip leaves the lines below), clip-path or clip, or contain paint, intersected; EMPTY when nothing of it shows (a
-  // screen reader's text); null when nothing clips it. An element out of the flow is clipped by the overflow of the
-  // boxes from its containing block up only (the boxes between it and that clip it with clip-path alone).
+  // what clips an element's text: the boxes of its ancestors that clip their overflow (each axis on its own: overflow-x:
+  // clip leaves the lines below; at the padding box, or at overflow-clip-margin's box and margin where overflow is clip
+  // or paint is contained), clip-path or clip (the border box), intersected; EMPTY when nothing of it shows (a screen
+  // reader's text, content-visibility: hidden); null when nothing clips it. A box-less element (display: contents)
+  // clips nothing. An element out of the flow is clipped by the boxes from its containing block up only (the boxes
+  // between it and that clip it with clip-path or clip alone).
   const EMPTY = { left: 0, top: 0, right: 0, bottom: 0, empty: true };
   const not = (v, d) => v != null && v !== "" && v !== d;     // (a style that is set, and not to its default)
   const ALL = { left: -Infinity, top: -Infinity, right: Infinity, bottom: Infinity };
@@ -276,18 +278,32 @@
     const v = { left: Math.max(p.left, q.left), top: Math.max(p.top, q.top), right: Math.min(p.right, q.right), bottom: Math.min(p.bottom, q.bottom) };
     return v.right - v.left < 2 || v.bottom - v.top < 2 ? EMPTY : v;
   };
-  const shapes = (cs) => cs.clipPath !== "none" || not(cs.clip, "auto") || /paint|strict|content/.test(cs.contain) || /auto|hidden/.test(cs.contentVisibility || "");
-  const holdsOut = (cs, fixed) => (!fixed && cs.position !== "static") || cs.transform !== "none" || cs.perspective !== "none" || cs.filter !== "none" ||
-    not(cs.backdropFilter, "none") || not(cs.translate, "none") || not(cs.rotate, "none") || not(cs.scale, "none") || not(cs.containerType, "normal") ||
-    /paint|layout|strict|content/.test(cs.contain) || /auto|hidden/.test(cs.contentVisibility || "") || /transform|translate|rotate|scale|perspective|filter/.test(cs.willChange);
+  const shapes = (cs) => cs.display !== "contents" && (cs.clipPath !== "none" || not(cs.clip, "auto"));
+  // (a preserve-3d box holds them only where it clips them itself: there every engine clips, while under an outer clip
+  // WebKit shows them whole, and a fade cut short there would leave letters bare)
+  const holdsOut = (cs, fixed) => cs.display !== "contents" && ((!fixed && cs.position !== "static") || cs.transform !== "none" || cs.perspective !== "none" ||
+    cs.filter !== "none" || not(cs.backdropFilter, "none") || not(cs.translate, "none") || not(cs.rotate, "none") || not(cs.scale, "none") ||
+    (cs.transformStyle === "preserve-3d" && (cs.overflowX !== "visible" || cs.overflowY !== "visible")) || not(cs.offsetPath, "none") ||
+    /paint|layout|strict|content/.test(cs.contain) ||
+    /auto|hidden/.test(cs.contentVisibility || "") || /transform|translate|rotate|scale|perspective|filter|offset-path/.test(cs.willChange));
   function clipper(stop) {
     const memo = new Map();
     const top = (e) => !e || e === stop || e === document.body;
     const own = (e, cs) => {                         // the box an element clips what it holds to (null: none)
-      const all = shapes(cs), cx = all || cs.overflowX !== "visible", cy = all || cs.overflowY !== "visible";
-      if (!cx && !cy) return null;
-      const b = e.getBoundingClientRect(), mg = /(-?[\d.]+)px/.exec(cs.overflowClipMargin || ""), m = (o) => (!all && o === "clip" && mg ? Math.max(0, +mg[1]) : 0);
-      return { left: cx ? b.left - m(cs.overflowX) : -Infinity, right: cx ? b.right + m(cs.overflowX) : Infinity, top: cy ? b.top - m(cs.overflowY) : -Infinity, bottom: cy ? b.bottom + m(cs.overflowY) : Infinity };
+      if (cs.display === "contents") return null;
+      if (cs.contentVisibility === "hidden") return EMPTY;
+      const pc = /paint|strict|content/.test(cs.contain) || cs.contentVisibility === "auto", shape = shapes(cs);
+      const cx = pc || cs.overflowX !== "visible", cy = pc || cs.overflowY !== "visible";
+      if (!cx && !cy && !shape) return null;
+      const b = e.getBoundingClientRect(), mg = cs.overflowClipMargin || "", px = (v) => parseFloat(v) || 0;
+      const ref = /content-box/.test(mg) ? 2 : /border-box/.test(mg) ? 0 : 1, m = Math.max(0, px((/(-?[\d.]+)px/.exec(mg) || [])[1]));
+      const edge = (o) => (pc || o === "clip" ? [ref, m] : [1, 0]);    // [its box: 0 border, 1 padding, 2 content; margin]
+      const inset = (side, r) => (r > 0 ? px(cs[`border${side}Width`]) : 0) + (r > 1 ? px(cs[`padding${side}`]) : 0);
+      const [rx, mx] = edge(cs.overflowX), [ry, my] = edge(cs.overflowY);
+      const v = { left: cx ? b.left + inset("Left", rx) - mx : -Infinity, right: cx ? b.right - inset("Right", rx) + mx : Infinity,
+        top: cy ? b.top + inset("Top", ry) - my : -Infinity, bottom: cy ? b.bottom - inset("Bottom", ry) + my : Infinity };
+      if (shape) { v.left = Math.max(v.left, b.left); v.right = Math.min(v.right, b.right); v.top = Math.max(v.top, b.top); v.bottom = Math.min(v.bottom, b.bottom); }
+      return v;
     };
     const of = (e) => {
       if (top(e)) return null;
@@ -341,11 +357,19 @@
     };
     for (const root of [document.getElementById("main"), document.querySelector(".footer")]) {
       if (!root) continue;
-      const clipOf = clipper(root.parentElement);
+      const clipOf = clipper(root.parentElement), anyShut = !!root.querySelector("details:not([open])");
+      const shut = (e) => {                          // inside a closed <details>, outside its summary: not shown
+        if (!anyShut) return false;
+        for (let a = e; a && a !== root; a = a.parentElement) {
+          const d = a.parentElement;
+          if (d && d.localName === "details" && !d.open && a !== d.querySelector(":scope > summary")) return true;
+        }
+        return false;
+      };
       const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
       while (tw.nextNode()) {
         const n = tw.currentNode, e = n.parentElement;
-        if (!n.nodeValue.trim() || !e || onSurface(e)) continue;
+        if (!n.nodeValue.trim() || !e || onSurface(e) || shut(e)) continue;
         const ink = inkOf(e), cs = getComputedStyle(e);
         if (cs.visibility !== "visible") continue;
         const frs = piecesOf(n, range);
@@ -361,7 +385,7 @@
       }
       for (const ic of root.querySelectorAll("svg.ico")) {
         const host = ic.parentElement, ink = host ? inks.get(host) : undefined;
-        if (ink === undefined) continue;                                // (no line of text beside it: a control's icon)
+        if (ink === undefined || shut(host)) continue;                  // (no line of text beside it: a control's icon)
         const b = ic.getBoundingClientRect(), vb = ic.viewBox && ic.viewBox.baseVal;
         if (b.width < 1 || b.height < 1 || getComputedStyle(ic).visibility !== "visible") continue;
         where.push(`icon@${Math.round(b.left + sx)},${Math.round(b.top + sy)},${Math.round(b.width)}`);
@@ -466,8 +490,8 @@
   let inkPad = null;
   function drawInk(g, it, x0, y0, S) {                 // a line's letters (or an icon), solid, in the canvas's px
     const [x, y, w, h, , gl] = it;
-    if (gl.s && (!gl.caps || gl.caps === "normal" || gl.caps === "small-caps" || "fontVariantCaps" in g) && (gl.kern === "auto" || "fontKerning" in g) &&
-        (gl.tr === "auto" || "textRendering" in g) && (gl.fs === "normal" || "fontStretch" in g)) {
+    if (gl.s && (!gl.caps || gl.caps === "normal" || gl.caps === "small-caps" || "fontVariantCaps" in g) && (gl.kern !== "none" || "fontKerning" in g) &&
+        (gl.tr !== "optimizeSpeed" || "textRendering" in g) && (gl.fs === "normal" || "fontStretch" in g)) {
       g.font = gl.font; g.direction = gl.dir === "rtl" ? "rtl" : "ltr"; g.textAlign = "left";
       if ("fontKerning" in g) g.fontKerning = gl.kern;
       if ("textRendering" in g) g.textRendering = gl.tr;
@@ -561,16 +585,20 @@
     return A;
   }
   // A dimmer's clusters are listed at each plan, and its holder keeps a fixed set of canvases (slots), as many as the
-  // clusters that can lie within VIEW * 2 screens of the screen at once. Each slot shows a cluster where it lies on the
-  // page; as the page scrolls, in idle time, a cluster that comes within VIEW screens and has no slot takes the one
-  // whose cluster lies farthest away (painted afresh and moved). A jump (an anchor, End, a drag of the scrollbar) can
-  // land past that margin: then the clusters on the screen are given their slots at once, in the scroll event, before
-  // the frame is painted (bare), and the margin is left to idle time. So the compositor moves a few canvases however
-  // long the page (an archive has a heading for every day), and none is put in or taken out while the page scrolls
-  // (the browser would lay out its layers again, and paint the sky afresh, mid-scroll). A slot is known by what it
-  // shows: a plan that only moves a cluster moves its slot and paints nothing.
-  const VIEW = 1, halos = new Map();                 // name -> { hold, rgb, cs (clusters by top), slots: [{ el, c }], live }
-  let fitT = 0;
+  // clusters that can lie within VIEW * 2 screens of the screen at once, plus those of the page's first and last
+  // screens, which keep theirs for good (pin: End, Home and a drag to either end land on painted fades). Each slot
+  // shows a cluster where it lies on the page; in idle time, a few ms at a time and nearest first, a cluster that comes
+  // within VIEW screens and has no slot takes the one whose cluster lies farthest away (painted afresh and moved). The
+  // browser scrolls on its compositor, a frame ahead of the page's own work, so the scroll event itself keeps AHEAD
+  // screens above and below the screen painted (bare, then fit(AHEAD * H): a fling or a jump outruns idle time), as a
+  // plan does (the rest, and the pins, follow in idle time); a jump that still lands past that shows its text unfaded
+  // for a frame or so. So the compositor moves a few canvases however long the page (an archive has a heading for every
+  // day), and none is put in or taken out while the page scrolls (the browser would lay out its layers again, and paint
+  // the sky afresh, mid-scroll). A slot is known by what it shows: a plan that only moves a cluster moves its slot and
+  // paints nothing. Once #main's content is replaced (a route) its clusters are out of date (gone) and are not painted
+  // until the next plan.
+  const VIEW = 2, AHEAD = 0.5, halos = new Map();    // name -> { hold, rgb, cs (clusters by top), slots: [{ el, c }], live }
+  let fitT = 0, gone = false;
   function dimmer(keep, ink, parent, name) {
     const items = [];
     for (const b of boxes) { const a = Math.round((1 - keep(b[4])) * 100) / 100; if (a > 0) items.push([b[0], b[1], b[2], b[3], b[4], b[5], a]); }
@@ -585,7 +613,7 @@
       const w = Math.ceil((c.x1 - c.x0) / u) * u, h = Math.ceil((c.y1 - c.y0) / u) * u;
       const what = `${ly}|${w}x${h}|${c.items.map((it) => `${it[6]}:${itemSig(it, c.x0, c.y0)}`).join(";")}`, k = (dup.get(what) || 0) + 1;
       dup.set(what, k);
-      return { x: c.x0, y: c.y0, w, h, ly, items: c.items, what, id: `${rgb}|${what}#${k}` };
+      return { x: c.x0, y: c.y0, w, h, ly, items: c.items, what, id: `${rgb}|${what}#${k}`, pin: c.y0 < H || c.y1 > docH - H };
     }).sort((p, q) => p.y - q.y);
     const byId = new Map(d.cs.map((c) => [c.id, c]));
     for (const sl of d.slots) {                       // a slot keeps its cluster if that is still there (moved, perhaps)
@@ -593,18 +621,21 @@
       if (c) { if (c.x !== sl.c.x) sl.el.style.left = `${c.x}px`; if (c.y !== sl.c.y) sl.el.style.top = `${c.y}px`; sl.c = c; }
       else if (sl.c) { sl.c = null; sl.el.width = sl.el.height = 1; sl.el.style.width = sl.el.style.height = "1px"; }
     }
-    // as many slots as clusters can meet a stretch of the page 1 + 4 VIEW screens tall (what fit holds at most)
-    const span = H * (1 + 4 * VIEW), cs = d.cs;
+    // as many slots as clusters can meet a stretch of the page 1 + 4 VIEW screens tall (what fit holds at most), and
+    // one for each pinned cluster
+    const span = H * (1 + 4 * VIEW), cs = d.cs, free = cs.filter((c) => !c.pin);
     let need = 1;
-    for (const c of cs) for (const s of [c.y - span + 0.5, c.y + c.h - 0.5]) {
+    for (const c of free) for (const s of [c.y - span + 0.5, c.y + c.h - 0.5]) {
       let n = 0;
-      for (const e of cs) if (e.y < s + span && e.y + e.h > s) n++;
+      for (const e of free) if (e.y < s + span && e.y + e.h > s) n++;
       if (n > need) need = n;
     }
+    if (!free.length) need = 0;
+    need += cs.length - free.length;
     if (d.slots.length < need) {
       while (d.slots.length < need) { const el = document.createElement("canvas"); el.className = "bgx-l"; el.width = el.height = 1; el.style.width = el.style.height = "1px"; d.slots.push({ el, c: null }); }
     } else if (d.slots.length > need + 4) {           // (far fewer needed: the free ones go first, then the farthest)
-      const top = window.scrollY, dist = (sl) => (!sl.c ? Infinity : sl.c.y + sl.c.h < top ? top - sl.c.y - sl.c.h : Math.max(0, sl.c.y - top - H));
+      const top = window.scrollY, dist = (sl) => (!sl.c ? Infinity : sl.c.pin ? 0 : sl.c.y + sl.c.h < top ? top - sl.c.y - sl.c.h : Math.max(0, sl.c.y - top - H));
       d.slots.sort((a, b) => dist(a) - dist(b));
       for (const sl of d.slots.splice(need)) sl.el.width = sl.el.height = 0;
     }
@@ -621,35 +652,39 @@
     g.putImageData(img, 0, 0); halo.canvases++;
     sl.c = c;
   }
-  function fit(onScreen = false) {                    // every cluster near the screen (or on it) has its slot
-    if (!onScreen && fitT) { if (window.cancelIdleCallback) cancelIdleCallback(fitT); else clearTimeout(fitT); fitT = 0; }
-    const near = VIEW * H, top = window.scrollY, lo = onScreen ? top : top - near, hi = onScreen ? top + H : top + H + near;
+  // every cluster within reach px of the screen has its slot; in idle time (idle), every pinned one too, a few ms at a
+  // time (the rest in the next idle time), nearest first
+  function fit(reach, idle = false) {
+    const near = VIEW * H, top = window.scrollY, lo = top - reach, hi = top + H + reach, until = idle ? performance.now() + 6 : Infinity;
     const memo = { a: new Map(), f: new Map() };
-    const dist = (c) => (c.y + c.h < top ? top - c.y - c.h : Math.max(0, c.y - top - H));
-    let painted = 0;
+    const away = (c) => (c.y + c.h < top ? top - c.y - c.h : Math.max(0, c.y - top - H)), dist = (c) => (c.pin ? 0 : away(c));
+    let painted = 0, more = false;
     for (const d of halos.values()) {
-      const held = new Set();
+      const held = new Set(), want = [];
       for (const sl of d.slots) if (sl.c) held.add(sl.c.id);
-      for (const c of d.cs) {
-        if (c.y >= hi) break;
-        if (c.y + c.h <= lo || held.has(c.id) || c.bad) continue;
+      for (const c of d.cs) if (!held.has(c.id) && !c.bad && ((idle && c.pin) || (c.y < hi && c.y + c.h > lo))) want.push(c);
+      want.sort((p, q) => away(p) - away(q));
+      for (const c of want) {
+        if (painted && performance.now() > until) { more = true; break; }
         let best = null, far = -1;
         for (const sl of d.slots) { const f = sl.c ? dist(sl.c) : Infinity; if (f > far) { far = f; best = sl; } }
         if (!best || (best.c && far <= near)) break;   // (every slot shows a cluster near the screen: never with enough)
         if (best.c) held.delete(best.c.id);
         try { paintInto(best, c, d.rgb, memo); painted++; held.add(c.id); } catch (err) { best.c = null; best.el.width = best.el.height = 1; c.bad = true; }
       }
+      if (more) break;
     }
     if (painted && inkPad) inkPad.width = inkPad.height = 0;
+    if (more) fitSoon();
   }
-  const fitIdle = () => { fitT = 0; fit(); };
-  const fitSoon = () => { if (!fitT && halos.size) fitT = window.requestIdleCallback ? requestIdleCallback(fitIdle, { timeout: 100 }) : setTimeout(fitIdle, 50); };
-  function bare() {                                   // a cluster on the screen that no slot shows (after a jump)
-    const top = window.scrollY, bot = top + H;
+  const fitIdle = () => { fitT = 0; if (!gone) fit(VIEW * H, true); };
+  const fitSoon = () => { if (!fitT && !gone && halos.size) fitT = window.requestIdleCallback ? requestIdleCallback(fitIdle, { timeout: 100 }) : setTimeout(fitIdle, 50); };
+  function bare(ahead) {                              // a cluster within ahead px of the screen that no slot shows
+    const top = window.scrollY, lo = top - ahead, hi = top + H + ahead;
     for (const d of halos.values())
       for (const c of d.cs) {
-        if (c.y >= bot) break;
-        if (c.y + c.h > top && !c.bad && !d.slots.some((sl) => sl.c === c)) return true;
+        if (c.y >= hi) break;
+        if (c.y + c.h > lo && !c.bad && !d.slots.some((sl) => sl.c === c)) return true;
       }
     return false;
   }
@@ -1381,7 +1416,7 @@
     endY = TL && !RANGE ? maxY : capY;
     if (paced && performance.now() - clicked < 1500) added += maxY - was;     // the reader opened or closed something
     paced = true; pace = Math.max(0, maxY - added);
-    boxes = next;
+    boxes = next; gone = false;
     for (const d of halos.values()) d.live = false;
     scene.plan();
     for (const [name, d] of halos) if (!d.live) { for (const sl of d.slots) sl.el.width = sl.el.height = 0; halos.delete(name); }
@@ -1390,7 +1425,7 @@
       if (cur.length !== list.length || list.some((e, i) => cur[i] !== e)) parent.replaceChildren(...list);
     }
     for (const [name, L] of pool) if (!L.live) { if (L.el.getContext) L.el.width = L.el.height = 0; pool.delete(name); }
-    fit();
+    fit(AHEAD * H); fitSoon();                        // (the screen now, the margin and the pins in idle time)
     for (const [el, frames, always] of drives) run(el, frames, always, old);
     for (const o of old) o.a.cancel();
     frame(); settleSoon();
@@ -1412,7 +1447,7 @@
   }
   const later = (ms) => { clearTimeout(rz); rz = setTimeout(build, ms); };
 
-  addEventListener("scroll", () => { queue(); if (crisp.length) settleSoon(); if (bare()) fit(true); fitSoon(); }, { passive: true });
+  addEventListener("scroll", () => { queue(); if (crisp.length) settleSoon(); if (!gone && bare(AHEAD * H)) fit(AHEAD * H); fitSoon(); }, { passive: true });
   addEventListener("resize", () => later(120));
   darkMQ.addEventListener("change", build);
   still.addEventListener("change", plan);
@@ -1422,7 +1457,7 @@
   new MutationObserver((recs) => (recs.some((m) => m.attributeName === "data-theme" || m.attributeName === "data-style") ? build() : later(60)))
     .observe(R, { attributes: true, attributeFilter: ["data-theme", "data-style", "data-tab", "style"] });
   const main = document.getElementById("main");
-  if (main) new MutationObserver(() => later(120)).observe(main, { childList: true });
+  if (main) new MutationObserver(() => { gone = true; later(120); }).observe(main, { childList: true });
   const fresh = new MutationObserver(printNew);       // (a microtask: it runs before the new text is first painted)
   for (const n of [main, document.querySelector(".footer")]) if (n) fresh.observe(n, { childList: true, subtree: true });
   const layout = document.querySelector(".layout");
