@@ -1,7 +1,14 @@
 {
- "updated": "2026-12-14T13:20:34+00:00",
+ "updated": "2026-12-14T13:52:38+00:00",
  "domain": "biology",
  "days": [
+  {
+   "date": "2026-12-14",
+   "edition": "weekday",
+   "news": 2,
+   "papers": 3,
+   "backfill": false
+  },
   {
    "date": "2026-12-11",
    "edition": "weekday",
@@ -230,7 +237,7 @@
  "item_months": [
   {
    "month": "2026-12",
-   "n": 53
+   "n": 58
   },
   {
    "month": "2026-11",
@@ -268,20 +275,20 @@
   ]
  },
  "tag_counts": {
+  "Development & aging": 9,
+  "Genetics & genomics": 22,
+  "Epidemiology": 10,
+  "Infectious disease": 7,
+  "Molecular & cell biology": 16,
+  "Immunology": 5,
   "Neuroscience": 16,
   "Gene & cell therapy": 5,
-  "Genetics & genomics": 21,
-  "Molecular & cell biology": 15,
   "Evolution & ecology": 16,
   "Plant biology": 3,
   "Oncology": 8,
   "Drug development": 11,
-  "Immunology": 4,
-  "Development & aging": 8,
   "Maternal & child health": 4,
-  "Epidemiology": 9,
   "Microbiology": 7,
-  "Infectious disease": 5,
   "Neurology & mental health": 9,
   "Cardiovascular": 12,
   "AI in biology & medicine": 2,
@@ -302,8 +309,8 @@
   "Global Health"
  ],
  "category_counts": {
+  "Drugs & Approvals": 24,
   "Public Health": 14,
-  "Drugs & Approvals": 22,
   "Evolution & Ecology": 9,
   "Genetics & Genomics": 5,
   "Microbes & Infectious Disease": 9,
@@ -314,6 +321,12 @@
  },
  "summaries": [],
  "weeks": [
+  {
+   "id": "2026-W51",
+   "start": "2026-12-14",
+   "end": "2026-12-19",
+   "complete": false
+  },
   {
    "id": "2026-W50",
    "start": "2026-12-07",
