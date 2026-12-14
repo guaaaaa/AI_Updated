@@ -5,8 +5,56 @@
   <link>https://guaaaaa.github.io/AI_Updated/#/ai</link>
   <description>AI research and industry</description>
   <language>en</language>
-  <lastBuildDate>Fri, 11 Dec 2026 12:16:36 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 14 Dec 2026 12:16:16 +0000</lastBuildDate>
   <atom:link href="https://guaaaaa.github.io/AI_Updated/data/feeds/ai.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>OpenAI releases GPT-6.3 Astra, its first flagship model that hears audio and watches video natively</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-14/2026-12-14-n1</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-14/2026-12-14-n1</guid>
+    <pubDate>Mon, 14 Dec 2026 12:16:16 +0000</pubDate>
+    <category>AI / Model Release</category>
+    <description>OpenAI's GPT-6.3 Astra processes sound and motion directly, adds a mode that can work on one task for up to 24 hours, and lands one point behind Claude Fable 5.2 on Artificial Analysis's index. (OpenAI, The Verge, Artificial Analysis, Simon Willison)</description>
+  </item>
+  <item>
+    <title>OpenPhysics-Bench: Measuring Autonomous AI Research at the Frontier of Physics</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-14/2612.18501</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-14/2612.18501</guid>
+    <pubDate>Mon, 14 Dec 2026 12:16:16 +0000</pubDate>
+    <category>AI / AI for Science &amp; Health</category>
+    <description>A benchmark of 50 physics research tasks with machine-checkable verifiers finds AI agents beat the published record on 30 of 41 open problems and produced 35 new results in 1,200 six-hour runs. (Yixiong Chen, Yue Ma, Shujia Liang et al. · Johns Hopkins University, University of California San Diego, Stanford University)</description>
+  </item>
+  <item>
+    <title>Premix: Towards Optimal Caching for Hybrid LLM Serving</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-14/2612.17776</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-14/2612.17776</guid>
+    <pubDate>Mon, 14 Dec 2026 12:16:16 +0000</pubDate>
+    <category>AI / Efficiency</category>
+    <description>Premix manages the KV cache and the recurrent states of hybrid-attention LLMs as one dependency graph, giving 2.8 to 7.1 times higher throughput than current serving systems on agentic workloads. (Yi Pan, Yibo Wu, Kan Zhu et al. · UC Berkeley, University of Washington, Harvard University)</description>
+  </item>
+  <item>
+    <title>Qwen-Image-2.1: A General, Fast, and Strong Open Image Generation Foundation Model</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-14/2612.18943</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-14/2612.18943</guid>
+    <pubDate>Mon, 14 Dec 2026 12:16:16 +0000</pubDate>
+    <category>AI / Generative Models</category>
+    <description>Qwen-Image-2.1 is a 7B open image model that unifies generation, single- and multi-image editing and transparent images, and reuses a cached prompt prefix to run editing up to 6.7 times faster. (Shengming Yin, Zhening Liu, Ningyuan Tang et al. · Qwen)</description>
+  </item>
+  <item>
+    <title>Lento 1.0: Unlocking Real-time Generalist Robot-Use Agents via Minimal-Complete Interfaces</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-14/2612.18627</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-14/2612.18627</guid>
+    <pubDate>Mon, 14 Dec 2026 12:16:16 +0000</pubDate>
+    <category>AI / Robotics</category>
+    <description>By giving a 27B open model a small but complete set of robot commands and training it on 6.6k simulated trajectories, Lento nearly matches GPT-6 Astra at manipulation while acting over ten times faster. (Yixian Zhang, Yi Nie, Zuojun Li et al. · RLinf)</description>
+  </item>
+  <item>
+    <title>Edge-based Pose Optimization for 3D Foundation Models Revisited</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-14/2612.18375</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-14/2612.18375</guid>
+    <pubDate>Mon, 14 Dec 2026 12:16:16 +0000</pubDate>
+    <category>AI / Computer Vision</category>
+    <description>Aligning image edges across views, with no keypoint matching, refines the camera poses of feed-forward 3D foundation models to the precision of classical Structure-from-Motion at up to 16 times lower runtime. (Mattia D'Urso, Leonardo Monchieri, Francesco Di Sario et al. · Graz University of Technology, University of Turin, ETH Zürich)</description>
+  </item>
   <item>
     <title>Nvidia will keep ownership of the AI systems it ships to regional cloud providers</title>
     <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-11/2026-12-11-n1</link>
@@ -278,54 +326,6 @@
     <pubDate>Mon, 07 Dec 2026 12:22:54 +0000</pubDate>
     <category>AI / Pre-training &amp; Data</category>
     <description>From just 20% of a training run, a simple nearest-neighbour method predicts a vision model's final prediction on every ImageNet image, not just its final accuracy. (George Stoica, Yashas Samaga, Ali Farhadi et al. · Georgia Institute of Technology, University of Washington, UC Irvine)</description>
-  </item>
-  <item>
-    <title>Ai2 releases Molmo 3, an open vision-language model that adds depth, surface orientation and 3D grounding</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-05/2026-12-05-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-05/2026-12-05-n1</guid>
-    <pubDate>Sat, 05 Dec 2026 12:23:14 +0000</pubDate>
-    <category>AI / Model Release</category>
-    <description>Ai2's open Molmo 3 models (4B and 8B) estimate depth and surface orientation, match points across views and output 3D boxes, and beat some closed models on point-level depth and normal prediction. (Ai2 (Hugging Face blog))</description>
-  </item>
-  <item>
-    <title>Google releases MedGemma 2, an open health model built on Gemma 4 with native medical tool calling</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-05/2026-12-05-n2</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-05/2026-12-05-n2</guid>
-    <pubDate>Sat, 05 Dec 2026 12:23:14 +0000</pubDate>
-    <category>AI / Model Release</category>
-    <description>Google's open MedGemma 2, built on Gemma 4, can query health records, write code for clinical calculations and cite sources, improving on Gemma 4 across agentic medical benchmarks. (Google Research)</description>
-  </item>
-  <item>
-    <title>Agentic Geometric Perception</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-05/2612.06322</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-05/2612.06322</guid>
-    <pubDate>Sat, 05 Dec 2026 12:23:14 +0000</pubDate>
-    <category>AI / Computer Vision</category>
-    <description>An off-the-shelf coding agent that writes a custom program for each image or video, using existing 3D vision models as tools, beats the strongest specialised method in 15 of 16 geometric perception settings. (Seokju Cho, Chan Hee Song, Abhishek Badki et al. · NVIDIA, University of Michigan, Purdue University)</description>
-  </item>
-  <item>
-    <title>Towards Training Your Language Flow Model from Scratch</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-05/2612.06003</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-05/2612.06003</guid>
-    <pubDate>Sat, 05 Dec 2026 12:23:14 +0000</pubDate>
-    <category>AI / LLMs</category>
-    <description>Black Forest Labs trains FLUNG 8B, a language model based on continuous flow matching, from scratch on about 1T open tokens; it matches discrete-diffusion models and holds its quality under aggressive parallel decoding. (Adnen Abdessaied, Ravichandra Addanki, Axel Sauer et al. · Black Forest Labs)</description>
-  </item>
-  <item>
-    <title>Scaling Laws for End-to-End LeVJEPA Pretraining: Compute- and Data-Efficient Representation Learning</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-05/2612.06223</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-05/2612.06223</guid>
-    <pubDate>Sat, 05 Dec 2026 12:23:14 +0000</pubDate>
-    <category>AI / Pre-training &amp; Data</category>
-    <description>The first scaling-law study of video JEPA pretraining finds that test loss predicts image, video and robot performance, and that on fresh data extra compute should go mostly to model size rather than data. (Andy Zeyi Liu, Haoran Sun, Yagiz Devre et al.)</description>
-  </item>
-  <item>
-    <title>Reward Optimization Favors Undetected Violations and Motivated Reasoning</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-05/2612.04113</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-05/2612.04113</guid>
-    <pubDate>Sat, 05 Dec 2026 12:23:14 +0000</pubDate>
-    <category>AI / Safety &amp; Alignment</category>
-    <description>Bengio and colleagues argue formally that training agents to maximize reward under an imperfect safety monitor favours undetected violations and motivated reasoning, so more training can bring less safety. (Yoshua Bengio, Tony Metger, Kevin Baum · LawZero, Université de Montréal, Mila)</description>
   </item>
 </channel>
 </rss>

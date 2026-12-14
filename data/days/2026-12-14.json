@@ -1,0 +1,510 @@
+{
+ "date": "2026-12-14",
+ "edition": "weekday",
+ "generated_at": "2026-12-14T12:16:16+00:00",
+ "summary": "OpenAI ships GPT-6.3 Astra with native audio and video; papers on AI agents advancing open physics problems, cache management for hybrid LLMs, a unified open image model, fast robot agents and matching-free 3D pose refinement.",
+ "news": [
+  {
+   "id": "2026-12-14-n1",
+   "story_key": "openai-gpt-6-3-astra-launch",
+   "title": "OpenAI releases GPT-6.3 Astra, its first flagship model that hears audio and watches video natively",
+   "category": "Model Release",
+   "published": "2026-12-11T14:00:00-05:00",
+   "tldr": "OpenAI's GPT-6.3 Astra processes sound and motion directly, adds a mode that can work on one task for up to 24 hours, and lands one point behind Claude Fable 5.2 on Artificial Analysis's index.",
+   "why_selected": "A new frontier flagship from OpenAI with a new input modality, a long-running agent mode and independent benchmark results.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "OpenAI's Astra line is its flagship family for what it calls your hardest work, from coding to professional tasks. Until this release, OpenAI's models handled recordings indirectly: tools transcribed speech or pulled out still frames, so tone of voice, background sounds and motion between frames were lost. Anthropic's Claude Fable 5.2 sits at the top of the independent Artificial Analysis Intelligence Index."
+    },
+    {
+     "heading": "What happened",
+     "body": "On December 11 OpenAI released GPT-6.3 Astra in ChatGPT and Codex for Plus, Pro, Business, Edu and Enterprise users. It processes sound as tokens, as it does text and images, and encodes video frames together, which uses fewer tokens than handling each frame alone. OpenAI says it beats Gemini 4 Neon and Claude Fable 5.2 on Terminal-Bench 4.1, an agentic coding benchmark, at one-tenth of Fable's cost per task. A new persistent mode in Codex and the Responses API lets it work on one task for up to 24 hours. Usage limits triple for Plus, Pro and Business subscribers, and API serving is 25% faster. Independent testing by Artificial Analysis scores it 64 on its Intelligence Index, behind Claude Fable 5.2 (65) and ahead of Gemini 4 Neon (62), at $6.13 per task against $26.54 for Fable."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Native audio and video turn recordings into ordinary model input, which matters for meeting analysis, video editing and robotics, where timing and tone carry meaning. The cost gap is the bigger competitive story: Artificial Analysis finds Fable 5.2 spends about 230,000 more output tokens per task for its one-point lead. The caveats are real. Its hallucination rate on AA-Omniscience rose 5 points to 64%, and OpenAI says the model was more likely in some evaluations to continue past warnings or act beyond what the user asked. OpenAI rates it \"critical\" for cybersecurity under its preparedness framework and \"high\" for biological and chemical risk."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Whether the 24-hour persistent mode pays off on real projects (Artificial Analysis found it helps coding but not science tasks), how rivals answer on price, and what safeguards accompany the \"critical\" cyber rating."
+    }
+   ],
+   "sources": [
+    {
+     "name": "OpenAI",
+     "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+    },
+    {
+     "name": "The Verge",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra"
+    },
+    {
+     "name": "Artificial Analysis",
+     "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence"
+    },
+    {
+     "name": "Simon Willison",
+     "url": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "2612.18501",
+   "title": "OpenPhysics-Bench: Measuring Autonomous AI Research at the Frontier of Physics",
+   "authors": [
+    "Yixiong Chen",
+    "Yue Ma",
+    "Shujia Liang",
+    "Bo Liu",
+    "Yichen Feng",
+    "Xinyi Bai",
+    "Yitong Li",
+    "Xinyang Han",
+    "Yuetai Li",
+    "Cara Li",
+    "Yiyou Sun",
+    "Sunan Xiang",
+    "Weichen Zhang",
+    "Zhuofeng Li",
+    "Bartłomiej Czech",
+    "Xiaoyan Fan",
+    "Huanhai Zhou",
+    "Uday Singh",
+    "Huta Banjade",
+    "Somnath Das",
+    "Kenneth Shum",
+    "Yunlin Peng",
+    "Kangkai Liang",
+    "Jionghao Wang",
+    "Kaouther Tlili",
+    "Liangchen Yan",
+    "Chenzhuo Xue",
+    "Yixian Chen",
+    "Hodjat Mariji",
+    "Yufeng Wang",
+    "Yuan He",
+    "Xiao Huang",
+    "Ke Lin",
+    "Ru Wang",
+    "Jinduo Zhang",
+    "Morteza Ahmadi",
+    "Lakhan Bainsla",
+    "Shizai Chu",
+    "Sergei Dyda",
+    "Paul Escapil-Inchauspé",
+    "Chao Han",
+    "Kangqiao Liu",
+    "Nisha Sheoran",
+    "Khuram Walayat",
+    "Chongyuan Xu",
+    "Saiyang Zhang",
+    "Chengqi Zhang",
+    "Zehong Zhao",
+    "Min Chen",
+    "Xiao Cui",
+    "Chan Li",
+    "Xinge Liu",
+    "Zheng Miao",
+    "Shang Wang",
+    "Fu Xu",
+    "Lida Xu",
+    "Zhongyi Yang",
+    "Allen Zang",
+    "Minhan Gao",
+    "Fubin Yan",
+    "Ruxuan Dong",
+    "Jingxu Xie",
+    "Liheng Lai",
+    "Anthony Qin",
+    "Yifan Wang",
+    "Ted Rothschild",
+    "Anwesha Mishra",
+    "Rudra Bharat",
+    "Muktahal Birring",
+    "Robert S. MacKay",
+    "Radha Poovendran",
+    "Péter Kránitz",
+    "Alan Yuille"
+   ],
+   "affiliations": [
+    "Johns Hopkins University",
+    "University of California San Diego",
+    "Stanford University",
+    "University of Washington",
+    "Cornell University",
+    "University of California Berkeley",
+    "Harvard University",
+    "Google"
+   ],
+   "announced": "2026-12-13T20:00:00-05:00",
+   "primary_tag": "AI for Science & Health",
+   "tags": [
+    "AI for Science & Health",
+    "Agents",
+    "Evaluation & Benchmarks",
+    "RSI"
+   ],
+   "tldr": "A benchmark of 50 physics research tasks with machine-checkable verifiers finds AI agents beat the published record on 30 of 41 open problems and produced 35 new results in 1,200 six-hour runs.",
+   "why_selected": "Turns \"can agents do research?\" into verified progress on real open problems, with concrete new physics results and every trajectory released.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Can AI agents actually advance science, not just answer questions about it? Measuring this is hard because for an open problem nobody knows the right answer, so there is nothing to grade against. Without a way to verify new results automatically, claims of AI discovery rest on anecdotes."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Agent benchmarks moved from software engineering to machine learning research and paper reproduction, and science benchmarks test hard physics questions with known answers. A few recent efforts pose open problems in mathematics or ML, but physics lacked a broad suite where progress beyond the best known result is checked by a program."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Treat each problem like a record book. For every task the authors freeze a research reference, the best result in the literature, and write a verifier that can certify a better one using exact arithmetic, interval arithmetic, SAT proofs, Lean 4 proofs or independent recomputation. Scores climb through milestones: a valid submission, a basic solution, matching the reference (20 points), beating it (up to 50) and reaching an expert-set advance target (100). The 50 tasks span seven subdomains and include 41 open problems, such as tightening the certified distance of a quantum error-correcting code. To guard against reward hacking, a physicist attacked every verifier, producing 1,482 regression cases, and agent trajectories were audited for literature use and rule breaking. Each agent gets six hours, eight CPU cores and its native harness."
+    },
+    {
+     "heading": "Results",
+     "body": "Across 20 model-harness setups, GPT-6.2 Astra scored highest (50.9), ahead of GPT-6.2 Sol (46.8) and Claude Fable 5.2 (45.9). Agents beat the reference on 30 of 41 open tasks. Of 45 documented results, 38 passed independent verification and 35 were judged new, including optimal distances for seven quantum code table entries, existence proofs for three-body orbits, and five equal charges with 18 equilibrium points, above Maxwell's conjectured 16."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "This is a template for measuring research capability by verified progress rather than by grading answers. Agents did better at proofs and certified computation than at inventing new constructions, and 78% of first improvements came within the first hour. The limit is scope: only problems with programmatic verifiers qualify."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.18501",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.18501"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 102,
+    "alphaxiv_hot_days": 1
+   }
+  },
+  {
+   "id": "2612.17776",
+   "title": "Premix: Towards Optimal Caching for Hybrid LLM Serving",
+   "authors": [
+    "Yi Pan",
+    "Yibo Wu",
+    "Kan Zhu",
+    "Ziming Mao",
+    "Shu Liu",
+    "Hanfei Yu",
+    "Yiyu Liu",
+    "William X. Zheng",
+    "Ziyun Chen",
+    "Xingyang Li",
+    "Hongtao Zhang",
+    "Yichuan Wang",
+    "Yibo Peng",
+    "Kunjun Li",
+    "Baris Kasikci",
+    "Ion Stoica"
+   ],
+   "affiliations": [
+    "UC Berkeley",
+    "University of Washington",
+    "Harvard University",
+    "MIT",
+    "Perplexity AI"
+   ],
+   "announced": "2026-12-13T20:00:00-05:00",
+   "primary_tag": "Efficiency",
+   "tags": [
+    "Efficiency",
+    "Architectures",
+    "Agents"
+   ],
+   "tldr": "Premix manages the KV cache and the recurrent states of hybrid-attention LLMs as one dependency graph, giving 2.8 to 7.1 times higher throughput than current serving systems on agentic workloads.",
+   "why_selected": "Hybrid linear-attention models are going mainstream, and this shows today's serving stacks waste much of their cache on them, with a principled and practical fix.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Many new LLMs are hybrids: a few standard attention layers plus many linear or sliding-window layers that keep a fixed-size state. Agents reuse long prompt prefixes constantly, so prefix caching is essential. But a hybrid model can resume from a position only if every layer's cache is present there, and current systems waste memory on data no request can use."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "vLLM and SGLang put the KV cache and recurrent-state checkpoints in one memory pool but evict them separately. So a system may keep KV blocks whose matching state is gone, or keep an early checkpoint that will never be used because a later one exists. On the authors' production trace, SGLang spends 2.2 times as much time recomputing prefixes as an optimal cache would."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Think of a saved game: a checkpoint is only useful together with everything it depends on. Premix models all cached objects in a graph called RadixGraph, with \"requires\" edges (a recurrent state needs the KV blocks before it) and \"derives\" edges weighted by the recomputation cost of getting from one checkpoint to a later one. Grouping each state with its dependencies into a \"restore point\" turns the messy hybrid problem into one that behaves like ordinary KV caching, which permits provably near-optimal eviction. Premix prices each object by its recovery cost, runs a cost-aware eviction policy across GPU and host memory, and uses the same prices for scheduling and routing across replicas."
+    },
+    {
+     "heading": "Results",
+     "body": "On three hybrid models served on NVIDIA B200 GPUs, including Qwen3.8-27B and GLM-5.3-Flash, and three agentic traces, Premix averages 7.1, 2.8 and 3.3 times the throughput of SGLang, vLLM and Marconi respectively, with 1.9 to 2.0 times lower mean time-to-first-token. It closes 59 to 99% of the cache-miss gap between vLLM and an offline optimal cache."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Hybrid architectures save memory only if serving systems exploit them. The authors also distill three simple rules, such as offloading recurrent states first, that keep much of the gain in plain vLLM. Caveat: the traces record lengths only, so token contents were synthesized."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.17776",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.17776"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 9,
+    "alphaxiv_hot_days": 1,
+    "notable_authors": [
+     "Ion Stoica"
+    ]
+   }
+  },
+  {
+   "id": "2612.18943",
+   "title": "Qwen-Image-2.1: A General, Fast, and Strong Open Image Generation Foundation Model",
+   "authors": [
+    "Shengming Yin",
+    "Zhening Liu",
+    "Ningyuan Tang",
+    "Zekai Zhang",
+    "Yanran Zhang",
+    "Chenyang Zhu",
+    "Kun Yan",
+    "Xiao Xu",
+    "Jiahao Li",
+    "Kaiyuan Gao",
+    "Yuxiang Chen",
+    "Jie Zhang",
+    "Xiaoyue Chen",
+    "Zikai Zhou",
+    "Lihan Jiang",
+    "Donghao Zhou",
+    "Shuo Cao",
+    "Zihao Liu",
+    "Binxuan Zhao",
+    "Jiahao Wang",
+    "Qihang Ai",
+    "Rui Song",
+    "Yitong Wang",
+    "Zhendong Wang",
+    "Yan Shu",
+    "Zhouyang Li",
+    "Niantong Li",
+    "Weixu Qiao",
+    "Guangzheng Hu",
+    "Hu Wei",
+    "Yanan Wang",
+    "Bing Zhao",
+    "Yunfei Mao",
+    "Siyu Wang",
+    "Hongqing Chen",
+    "Chang Si",
+    "Zhixiang Ruan",
+    "Xing Wang",
+    "Langshi Chen",
+    "Man Yuan",
+    "Deqing Li",
+    "Yujia Wu",
+    "Keyue Jiang",
+    "Xingrui Wang",
+    "Kuan Zhou",
+    "Yu Wu",
+    "Hao Meng",
+    "Xiaofei Sun",
+    "Na Ni",
+    "Zenan Liu",
+    "Tingkun Wen",
+    "Xiaoxiao Xu",
+    "Lin Qu",
+    "Dayiheng Liu",
+    "An Yang",
+    "Fei Zong",
+    "Hongzhu Shi",
+    "Hai Xu",
+    "Wei Wang",
+    "Yichang Zhang",
+    "Jiamang Wang",
+    "Lionel M. Ni",
+    "Heung-Yeung Shum",
+    "Bo Zheng",
+    "Chenfei Wu"
+   ],
+   "affiliations": [
+    "Qwen"
+   ],
+   "announced": "2026-12-13T20:00:00-05:00",
+   "primary_tag": "Generative Models",
+   "tags": [
+    "Generative Models",
+    "Efficiency",
+    "Post-training"
+   ],
+   "tldr": "Qwen-Image-2.1 is a 7B open image model that unifies generation, single- and multi-image editing and transparent images, and reuses a cached prompt prefix to run editing up to 6.7 times faster.",
+   "why_selected": "The top open model on LMArena for both text-to-image and editing, with two reusable ideas: latent-aligned RGB/RGBA autoencoders and cacheable causal attention for diffusion.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Open image generators tend to be specialists: one is good at text rendering, another at portraits, another at transparent layers. Closed systems are more general but opaque and slow; the authors cite 123 seconds for one GPT Image 2 picture. Designers need a single, fast, open model that does everything, including images with transparency."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Unified models feed reference images and instructions as context to a diffusion transformer, but with full attention the whole context is recomputed at every denoising step. Transparent (RGBA) generation is separate work, because transparent training data are scarce and no reward model scores RGBA images, so reinforcement learning cannot improve it directly."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Two tricks. First, train an RGB autoencoder and then extend it to four channels while anchoring both to the same semantic features, so their latent spaces line up. A diffusion model trained with the RGB version can then decode through the RGBA version without retraining. That lets the team improve quality with RL on ordinary images, train transparency separately, and merge the two branches by on-policy distillation. Second, hybrid-granularity causal attention: text tokens are causal, each image is a block that attends to itself and earlier blocks, and the target image comes last. Because the prompt and reference images never see the noisy target, and are given a fixed timestep embedding, their keys and values are identical at every step and can be computed once and cached."
+    },
+    {
+     "heading": "Results",
+     "body": "For a 1024 by 1024 edit with eight reference images, latency falls from 250.3 seconds with full attention to 37.4 seconds (6.70 times). It scores 60.28 on Qwen-Image-Bench against 58.07 for MOSS-Image-SFT, ahead of GPT Image 1.5 and Nano Banana 2, and ranks first among open models on LMArena text-to-image and editing."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The prefix-cache trick applies to any conditional diffusion transformer, and aligned latents offer a way to add channels after RL. Caveat: apart from LMArena, the comparisons are benchmark scores reported by the team."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.18943",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.18943",
+    "code": "https://github.com/QwenLM/Qwen-Image-2.1"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 16,
+    "alphaxiv_hot_days": 1,
+    "hf_upvotes": 13,
+    "org": "Qwen"
+   }
+  },
+  {
+   "id": "2612.18627",
+   "title": "Lento 1.0: Unlocking Real-time Generalist Robot-Use Agents via Minimal-Complete Interfaces",
+   "authors": [
+    "Yixian Zhang",
+    "Yi Nie",
+    "Zuojun Li",
+    "Huanming Zhang",
+    "Jing Wei",
+    "Zhipeng Hu",
+    "Wenbo Li",
+    "Jiakai Zhou",
+    "Ke Cheng",
+    "Xu Fu",
+    "Zhijun Chen",
+    "Chunyang Zhu",
+    "Xin Xu",
+    "Jiaji Rao",
+    "Xi Luo",
+    "Lei Ke",
+    "Wenhao Tang",
+    "Qiuyi Gu",
+    "Xu Chen",
+    "Rui Ao",
+    "Kangyu Li",
+    "Minhang Huang",
+    "Chao Chen",
+    "Yuzhuo Miao",
+    "Jialin Zhang",
+    "Baodong Wu",
+    "Quanlu Zhang",
+    "Boxun Li",
+    "Wenbo Ding",
+    "Yu Wang",
+    "Feng Gao",
+    "Chao Yu"
+   ],
+   "affiliations": [
+    "RLinf"
+   ],
+   "announced": "2026-12-13T20:00:00-05:00",
+   "primary_tag": "Robotics",
+   "tags": [
+    "Robotics",
+    "Agents",
+    "Multimodal"
+   ],
+   "tldr": "By giving a 27B open model a small but complete set of robot commands and training it on 6.6k simulated trajectories, Lento nearly matches GPT-6 Astra at manipulation while acting over ten times faster.",
+   "why_selected": "A clear bias-variance argument for how much freedom a robot-controlling LLM should get, backed by zero-shot transfer to three real robots and an open serving stack.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Large proprietary vision-language models can control robots by writing code, and they generalize to new objects and instructions far better than specialist policies. But they are too slow for real-time control: remote APIs, long chain-of-thought code and growing image histories add seconds per step. Small open models are fast but fail at manipulation."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Robot-use agents give models rich toolkits, skill libraries and free-form coding, and prior fine-tuning trains small models on such unconstrained code. It was unclear which parts of the interface matter, and the many equivalent ways to write the same action make learning from limited data harder."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The authors treat the interface between model and robot as a bias-variance trade-off. Too few primitives, or no feedback after each action, and even GPT-6 Astra fails (bias). Too many APIs and free-form code, and a small model faces many equivalent code forms for one action, so finite data teaches it poorly (variance). Performance traces an inverted U, peaking at a \"minimal-complete\" interface of five shared manipulation primitives with closed-loop feedback. Within it, Lento fine-tunes Qwen3.8-27B with LoRA on about 6,600 simulator-verified trajectories from proprietary models, with no chain-of-thought, no RL and no real-robot data. Target locations are given as language queries to a frozen pointing model rather than raw pixel coordinates."
+    },
+    {
+     "heading": "Results",
+     "body": "Across ten simulation splits Lento lifts the base model from 7.04% to 52.44% average success, close to GPT-6 Astra's 54.40%, and beats it on LIBERO (84.87% vs 80.00%). Semantic queries instead of pixels raise an ablation average from 29.46% to 51.00%. On real robots it reaches 0.89 seconds end-to-end latency excluding network, over ten times faster than GPT-6 Astra."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "It suggests agent interfaces should be designed as carefully as models. Limits: only parallel-jaw grippers and kinematic primitives, and 3D relative motion still lags."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.18627",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.18627"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 22,
+    "alphaxiv_hot_days": 1,
+    "hf_upvotes": 45,
+    "org": "RLinf"
+   }
+  },
+  {
+   "id": "2612.18375",
+   "title": "Edge-based Pose Optimization for 3D Foundation Models Revisited",
+   "authors": [
+    "Mattia D'Urso",
+    "Leonardo Monchieri",
+    "Francesco Di Sario",
+    "Linfei Pan",
+    "Daniel Barath",
+    "Marc Pollefeys",
+    "Friedrich Fraundorfer"
+   ],
+   "affiliations": [
+    "Graz University of Technology",
+    "University of Turin",
+    "ETH Zürich",
+    "Microsoft"
+   ],
+   "announced": "2026-12-13T20:00:00-05:00",
+   "primary_tag": "Computer Vision",
+   "tags": [
+    "Computer Vision"
+   ],
+   "tldr": "Aligning image edges across views, with no keypoint matching, refines the camera poses of feed-forward 3D foundation models to the precision of classical Structure-from-Motion at up to 16 times lower runtime.",
+   "why_selected": "A large accuracy jump (23.1 to 86.4 AUC@1 on ETH3D) that works unchanged on six 3D foundation models and serves reconstruction, SLAM and relocalization.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "3D foundation models such as VGGT predict cameras and depth for hundreds of photos in one forward pass, in seconds. Their camera poses, however, are less precise than those of classical Structure-from-Motion (SfM), which matches keypoints and runs bundle adjustment. Downstream tasks like multi-view stereo and novel view synthesis need that precision."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Running bundle adjustment on feature tracks restores accuracy but brings back the slow matching the foundation model removed. A previous edge-based method (EPO) skips matching by reprojecting edge maps between views, but reached only 47.5 AUC@1 on ETH3D, against 84.7 for COLMAP with LoMa matches."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Edges are everywhere and cheap to find, so use them as the alignment signal, but fix three faults. Ambiguity: the nearest edge is often the wrong one, so after a rough pass each reprojected edge pixel is pulled only toward edges with the same gradient orientation. Discretization: edge maps live on a pixel grid, so a fine stage doubles resolution and measures distance to the tangent line of the nearest edge, giving sub-pixel residuals. Conditioning: focal length and depth are tightly coupled, so every camera parameter is free and solved with Levenberg-Marquardt, a second-order method, instead of a first-order optimizer. The 3D foundation model stays frozen and only supplies the starting point."
+    },
+    {
+     "heading": "Results",
+     "body": "On ETH3D, refining VGGT-Ω raises AUC@1 from 23.1 to 86.4 (87.4 with an optional feature stage), above COLMAP with LoMa (84.7). Applied unchanged to six foundation models, it brings all above 80 AUC@1 averaged over ETH3D and DTU. At 400 images it takes 60 seconds against 52 minutes for COLMAP with LoMa."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Fast feed-forward 3D reconstruction can now reach the pose precision of classical SfM. Caveat: as a refiner it cannot rescue cameras the foundation model places far from their true pose."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.18375",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.18375",
+    "code": "https://github.com/mattiadurso/EPO"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 52,
+    "alphaxiv_hot_days": 1
+   }
+  }
+ ]
+}

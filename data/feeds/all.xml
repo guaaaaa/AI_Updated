@@ -5,8 +5,56 @@
   <link>https://guaaaaa.github.io/AI_Updated/</link>
   <description>Daily news and research, explained: every tab</description>
   <language>en</language>
-  <lastBuildDate>Mon, 14 Dec 2026 11:48:10 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 14 Dec 2026 12:16:16 +0000</lastBuildDate>
   <atom:link href="https://guaaaaa.github.io/AI_Updated/data/feeds/all.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>OpenAI releases GPT-6.3 Astra, its first flagship model that hears audio and watches video natively</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-14/2026-12-14-n1</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-14/2026-12-14-n1</guid>
+    <pubDate>Mon, 14 Dec 2026 12:16:16 +0000</pubDate>
+    <category>AI / Model Release</category>
+    <description>OpenAI's GPT-6.3 Astra processes sound and motion directly, adds a mode that can work on one task for up to 24 hours, and lands one point behind Claude Fable 5.2 on Artificial Analysis's index. (OpenAI, The Verge, Artificial Analysis, Simon Willison)</description>
+  </item>
+  <item>
+    <title>OpenPhysics-Bench: Measuring Autonomous AI Research at the Frontier of Physics</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-14/2612.18501</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-14/2612.18501</guid>
+    <pubDate>Mon, 14 Dec 2026 12:16:16 +0000</pubDate>
+    <category>AI / AI for Science &amp; Health</category>
+    <description>A benchmark of 50 physics research tasks with machine-checkable verifiers finds AI agents beat the published record on 30 of 41 open problems and produced 35 new results in 1,200 six-hour runs. (Yixiong Chen, Yue Ma, Shujia Liang et al. · Johns Hopkins University, University of California San Diego, Stanford University)</description>
+  </item>
+  <item>
+    <title>Premix: Towards Optimal Caching for Hybrid LLM Serving</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-14/2612.17776</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-14/2612.17776</guid>
+    <pubDate>Mon, 14 Dec 2026 12:16:16 +0000</pubDate>
+    <category>AI / Efficiency</category>
+    <description>Premix manages the KV cache and the recurrent states of hybrid-attention LLMs as one dependency graph, giving 2.8 to 7.1 times higher throughput than current serving systems on agentic workloads. (Yi Pan, Yibo Wu, Kan Zhu et al. · UC Berkeley, University of Washington, Harvard University)</description>
+  </item>
+  <item>
+    <title>Qwen-Image-2.1: A General, Fast, and Strong Open Image Generation Foundation Model</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-14/2612.18943</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-14/2612.18943</guid>
+    <pubDate>Mon, 14 Dec 2026 12:16:16 +0000</pubDate>
+    <category>AI / Generative Models</category>
+    <description>Qwen-Image-2.1 is a 7B open image model that unifies generation, single- and multi-image editing and transparent images, and reuses a cached prompt prefix to run editing up to 6.7 times faster. (Shengming Yin, Zhening Liu, Ningyuan Tang et al. · Qwen)</description>
+  </item>
+  <item>
+    <title>Lento 1.0: Unlocking Real-time Generalist Robot-Use Agents via Minimal-Complete Interfaces</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-14/2612.18627</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-14/2612.18627</guid>
+    <pubDate>Mon, 14 Dec 2026 12:16:16 +0000</pubDate>
+    <category>AI / Robotics</category>
+    <description>By giving a 27B open model a small but complete set of robot commands and training it on 6.6k simulated trajectories, Lento nearly matches GPT-6 Astra at manipulation while acting over ten times faster. (Yixian Zhang, Yi Nie, Zuojun Li et al. · RLinf)</description>
+  </item>
+  <item>
+    <title>Edge-based Pose Optimization for 3D Foundation Models Revisited</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-14/2612.18375</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-14/2612.18375</guid>
+    <pubDate>Mon, 14 Dec 2026 12:16:16 +0000</pubDate>
+    <category>AI / Computer Vision</category>
+    <description>Aligning image edges across views, with no keypoint matching, refines the camera poses of feed-forward 3D foundation models to the precision of classical Structure-from-Motion at up to 16 times lower runtime. (Mattia D'Urso, Leonardo Monchieri, Francesco Di Sario et al. · Graz University of Technology, University of Turin, ETH Zürich)</description>
+  </item>
   <item>
     <title>Britain says Russia's FSB Centre 16 attacked its energy sector in June and sanctions the unit</title>
     <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-14/2026-12-14-n1</link>
@@ -438,54 +486,6 @@
     <pubDate>Thu, 10 Dec 2026 12:23:51 +0000</pubDate>
     <category>AI / Post-training</category>
     <description>On-policy distillation lets a small model match its own reinforcement-learned version almost exactly, but it plateaus far from larger teachers whose output distributions it cannot represent. (Mohan Jing, Yue Yang, Kaili Zhang et al. · ZTE Corporation)</description>
-  </item>
-  <item>
-    <title>Exploring Visual Representations for World-Action Models</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2612.12528</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2612.12528</guid>
-    <pubDate>Thu, 10 Dec 2026 12:23:51 +0000</pubDate>
-    <category>AI / Robotics</category>
-    <description>Training more than 100 robot world-action models that differ only in their visual state shows that pretrained encoder features beat video-generator latents, mainly under distribution shift. (Jiacheng Dong, Lin-Zhuo Chen, Fangyi Xu et al.)</description>
-  </item>
-  <item>
-    <title>SAIL-RL: Supervising Diffusion Reinforcement Learning with Agents in the Loop</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2612.11205</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2612.11205</guid>
-    <pubDate>Thu, 10 Dec 2026 12:23:51 +0000</pubDate>
-    <category>AI / Generative Models</category>
-    <description>SAIL-RL puts a coding agent in the training loop of image-model reinforcement learning to rewrite prompts and grading rubrics as the generator improves, lifting FLUX.2 text-rendering accuracy from 41.7% to 59.5%. (Junyi Wu, Yuchao Gu, Junyu Chen et al. · NVIDIA)</description>
-  </item>
-  <item>
-    <title>Attacks hit unemployment systems in at least 17 US states, and the Labor Department opens a criminal investigation</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-10/2026-12-10-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-10/2026-12-10-n1</guid>
-    <pubDate>Thu, 10 Dec 2026 11:56:43 +0000</pubDate>
-    <category>Tech / Cybersecurity</category>
-    <description>Attacks that began on December 4 have hit unemployment systems in at least 17 US states; seven took portals offline, and the Labor Department has opened a criminal investigation. (BleepingComputer, TNW)</description>
-  </item>
-  <item>
-    <title>HashiCorp suspends its HCP Terraform cloud service after finding unauthorized access, days after a CI credential theft</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-10/2026-12-10-n2</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-10/2026-12-10-n2</guid>
-    <pubDate>Thu, 10 Dec 2026 11:56:43 +0000</pubDate>
-    <category>Tech / Software &amp; Platforms</category>
-    <description>HashiCorp suspended HCP Terraform after finding unauthorized access, following a December 5 attack that stole release and signing credentials from its build systems; it says its published releases are authentic. (BleepingComputer, The Register, Aikido)</description>
-  </item>
-  <item>
-    <title>The Supreme Court rules 9-0 that a 1988 video privacy law protects anyone who gets any service from a video provider</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-10/2026-12-10-n3</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-10/2026-12-10-n3</guid>
-    <pubDate>Thu, 10 Dec 2026 11:56:43 +0000</pubDate>
-    <category>Tech / Tech Policy &amp; Antitrust</category>
-    <description>In Salazar v. Paramount, the Supreme Court held that subscribing to a free newsletter from a company providing videos makes someone a protected consumer under the Video Privacy Protection Act. (Ars Technica, The Record)</description>
-  </item>
-  <item>
-    <title>NASA ends the Mars Odyssey mission after the 25-year-old orbiter runs out of fuel</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-10/2026-12-10-n4</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-10/2026-12-10-n4</guid>
-    <pubDate>Thu, 10 Dec 2026 11:56:43 +0000</pubDate>
-    <category>Tech / Space Industry</category>
-    <description>A reaction wheel failure forced Mars Odyssey onto fuel-hungry thrusters, and NASA sent the end-of-mission command after more than 25 years in orbit, leaving fewer relay orbiters for Mars rovers. (Ars Technica, The Register)</description>
   </item>
 </channel>
 </rss>

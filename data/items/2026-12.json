@@ -1,5 +1,93 @@
 [
  {
+  "id": "2026-12-14-n1",
+  "date": "2026-12-14",
+  "type": "news",
+  "title": "OpenAI releases GPT-6.3 Astra, its first flagship model that hears audio and watches video natively",
+  "tldr": "OpenAI's GPT-6.3 Astra processes sound and motion directly, adds a mode that can work on one task for up to 24 hours, and lands one point behind Claude Fable 5.2 on Artificial Analysis's index.",
+  "category": "Model Release",
+  "byline": "OpenAI, The Verge, Artificial Analysis"
+ },
+ {
+  "id": "2612.18501",
+  "date": "2026-12-14",
+  "type": "paper",
+  "title": "OpenPhysics-Bench: Measuring Autonomous AI Research at the Frontier of Physics",
+  "tldr": "A benchmark of 50 physics research tasks with machine-checkable verifiers finds AI agents beat the published record on 30 of 41 open problems and produced 35 new results in 1,200 six-hour runs.",
+  "primary_tag": "AI for Science & Health",
+  "tags": [
+   "AI for Science & Health",
+   "Agents",
+   "Evaluation & Benchmarks",
+   "RSI"
+  ],
+  "byline": "Yixiong Chen, Yue Ma, Shujia Liang et al. · Johns Hopkins University, University of California San Diego, Stanford University",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.17776",
+  "date": "2026-12-14",
+  "type": "paper",
+  "title": "Premix: Towards Optimal Caching for Hybrid LLM Serving",
+  "tldr": "Premix manages the KV cache and the recurrent states of hybrid-attention LLMs as one dependency graph, giving 2.8 to 7.1 times higher throughput than current serving systems on agentic workloads.",
+  "primary_tag": "Efficiency",
+  "tags": [
+   "Efficiency",
+   "Architectures",
+   "Agents"
+  ],
+  "byline": "Yi Pan, Yibo Wu, Kan Zhu et al. · UC Berkeley, University of Washington, Harvard University",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.18943",
+  "date": "2026-12-14",
+  "type": "paper",
+  "title": "Qwen-Image-2.1: A General, Fast, and Strong Open Image Generation Foundation Model",
+  "tldr": "Qwen-Image-2.1 is a 7B open image model that unifies generation, single- and multi-image editing and transparent images, and reuses a cached prompt prefix to run editing up to 6.7 times faster.",
+  "primary_tag": "Generative Models",
+  "tags": [
+   "Generative Models",
+   "Efficiency",
+   "Post-training"
+  ],
+  "byline": "Shengming Yin, Zhening Liu, Ningyuan Tang et al. · Qwen",
+  "hf": 13,
+  "venue": null
+ },
+ {
+  "id": "2612.18627",
+  "date": "2026-12-14",
+  "type": "paper",
+  "title": "Lento 1.0: Unlocking Real-time Generalist Robot-Use Agents via Minimal-Complete Interfaces",
+  "tldr": "By giving a 27B open model a small but complete set of robot commands and training it on 6.6k simulated trajectories, Lento nearly matches GPT-6 Astra at manipulation while acting over ten times faster.",
+  "primary_tag": "Robotics",
+  "tags": [
+   "Robotics",
+   "Agents",
+   "Multimodal"
+  ],
+  "byline": "Yixian Zhang, Yi Nie, Zuojun Li et al. · RLinf",
+  "hf": 45,
+  "venue": null
+ },
+ {
+  "id": "2612.18375",
+  "date": "2026-12-14",
+  "type": "paper",
+  "title": "Edge-based Pose Optimization for 3D Foundation Models Revisited",
+  "tldr": "Aligning image edges across views, with no keypoint matching, refines the camera poses of feed-forward 3D foundation models to the precision of classical Structure-from-Motion at up to 16 times lower runtime.",
+  "primary_tag": "Computer Vision",
+  "tags": [
+   "Computer Vision"
+  ],
+  "byline": "Mattia D'Urso, Leonardo Monchieri, Francesco Di Sario et al. · Graz University of Technology, University of Turin, ETH Zürich",
+  "hf": null,
+  "venue": null
+ },
+ {
   "id": "2026-12-11-n1",
   "date": "2026-12-11",
   "type": "news",
