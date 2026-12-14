@@ -1,0 +1,269 @@
+{
+ "date": "2026-12-14",
+ "edition": "weekday",
+ "generated_at": "2026-12-14T13:20:33+00:00",
+ "summary": "Rubin Observatory is formally inaugurated in Chile, record ocean heat off California, triphosphate in Bennu samples, and two looks at hidden order in quantum materials.",
+ "news": [
+  {
+   "id": "2026-12-14-n1",
+   "story_key": "vera-rubin-observatory-inauguration-chile",
+   "title": "The US and Chile formally inaugurate the Vera C. Rubin Observatory, six months into its 10-year sky survey",
+   "category": "Space & Astronomy",
+   "published": "2026-12-11T14:01:00-05:00",
+   "tldr": "NSF, the US Department of Energy and Chile marked the official opening of the Rubin Observatory, whose 3.2-gigapixel camera has been filming the southern sky since June.",
+   "why_selected": "The formal start of the decade's most data-heavy astronomy facility, with a primary agency release and independent Chilean coverage.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Most telescopes stare at a small patch of sky for a long time. The Vera C. Rubin Observatory, on Cerro Pachón in northern Chile, does the opposite: it sweeps the whole southern sky again and again, building what amounts to a time-lapse film of the universe. Its main programme, the Legacy Survey of Space and Time (LSST), began in June 2026 and is planned to run for ten years. The observatory is funded jointly by the US National Science Foundation (NSF) and the Department of Energy (DOE)."
+    },
+    {
+     "heading": "What happened",
+     "body": "On 11 December the NSF and DOE announced the official inauguration of the observatory, after two days of events in La Serena and at the summit. Chile's President José Antonio Kast attended, alongside the country's science minister, the US ambassador and NASA administrator Jared Isaacman, according to Radio Agricultura, which puts the construction cost at close to US$800 million. The facility pairs the 8.4-metre Simonyi Survey Telescope with the 3.2-gigapixel LSST Camera, which DOE calls the world's largest digital camera. Data products from commissioning and early operations have already gone to scientists, who are using them to study newly found solar system objects. The observatory is run by NSF NOIRLab and DOE's SLAC National Accelerator Laboratory."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "By revisiting the same regions of sky about every three days, Rubin is designed to catch anything that changes or moves: asteroids, comets and distant supernovae. NSF expects it to send out millions of alerts every night. The same images feed studies of dark matter, dark energy and the structure of the Milky Way. Chile contributes more than the site; a Chilean team built ALeRCE, a platform that uses machine learning to sort the alert stream."
+    },
+    {
+     "heading": "What to watch",
+     "body": "How quickly the alert stream and early survey data turn into results, and how Rubin is combined with NASA's Nancy Grace Roman Space Telescope, whose first images were released this month."
+    }
+   ],
+   "sources": [
+    {
+     "name": "NSF",
+     "url": "https://www.nsf.gov/news/nsf-doe-mark-inauguration-vera-c-rubin-observatory-chile"
+    },
+    {
+     "name": "Radio Agricultura",
+     "url": "https://www.radioagricultura.cl/noticias/nacional/kast-asiste-a-inauguracion-del-observatorio-vera-c-rubin-proyecto-con-inversion-cercana-a-us800-millones_20261211/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-14-n2",
+   "story_key": "california-coastal-ocean-record-heat-el-nino-2026",
+   "title": "El Niño on top of a year-long marine heat wave pushes California's coastal waters to record temperatures",
+   "category": "Climate & Earth",
+   "published": "2026-12-14T00:01:00-05:00",
+   "tldr": "Satellite and shore data show sea surface temperatures off California at record highs this autumn, with parts more than 5 C above average, as El Niño amplifies a heat wave that began in December 2025.",
+   "why_selected": "A primary NASA analysis of an unusually deep and long ocean heat event with direct effects on coasts, weather and fisheries.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "A marine heat wave is a stretch of at least five days when sea surface temperatures are warmer than 90% of past observations for that time of year. Since December 2025, scientists have been tracking one off Southern California. In spring 2026, before El Niño arrived, it was already setting records. El Niño, the periodic warming of the eastern tropical Pacific, then began in June and has strengthened since."
+    },
+    {
+     "heading": "What happened",
+     "body": "A NASA Earth Observatory analysis published on 14 December maps sea surface temperatures on 9 December, when many areas were more than 5 C (9 F) warmer than average. The map blends satellite, ship and buoy measurements. Sites off Southern California recorded record-high surface temperatures on more than 100 days as of early December, and stations farther north set dozens of daily records. During El Niño the trade winds weaken and warm water piled up in the western Pacific moves east in pulses called Kelvin waves, a thickened warm surface layer that also suppresses the upwelling of cold water. \"The Kelvin wave pulses this year have been very strong, causing record-breaking warming not only at the surface but throughout the water column,\" said Andrew Leising, an oceanographer at NOAA's Southwest Fisheries Science Center, who called the depth of the heating its most remarkable feature."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Warm water expands, so the heat is raising local sea level for now, which adds to flood and erosion risk at high tide or in storm surges. Warm seas can also feed storms, as with the downpour that soaked Southern California on 1 December. Tropical species are turning up farther north, cool-water species are moving north and deeper, and weaker upwelling deprives fisheries of the cold, nutrient-rich water they depend on."
+    },
+    {
+     "heading": "What to watch",
+     "body": "NOAA forecasts, as of early December, say the heat wave is highly likely to last into early 2027, with water at depth staying warmer than average and upwelling weak through the winter."
+    }
+   ],
+   "sources": [
+    {
+     "name": "NASA Earth Observatory",
+     "url": "https://science.nasa.gov/earth/earth-observatory/record-heat-in-californias-coastal-waters/"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "doi-10-1038-s41550-026-03037-8",
+   "title": "Polyphosphates in samples from asteroid Bennu",
+   "authors": [
+    "Hiroshi Naraoka",
+    "Toshihiro Yoshimura",
+    "Yuta Hirakawa",
+    "Stefan Ruchti",
+    "Tanya S. Peretyazhko",
+    "Toshiki Koga",
+    "Yasuhiro Oba",
+    "Yoshinori Takano",
+    "Yoshihiro Furukawa",
+    "Phillippe Schmitt-Kopplin",
+    "Daniel P. Glavin",
+    "Jason P. Dworkin",
+    "Harold C. Connolly Jr",
+    "Dante S. Lauretta"
+   ],
+   "affiliations": [
+    "JAXA"
+   ],
+   "announced": "2026-12-11T00:00:00-05:00",
+   "primary_tag": "Planetary science",
+   "tags": [
+    "Planetary science",
+    "Chemistry"
+   ],
+   "tldr": "Water extracts of asteroid Bennu samples contain chains of two to seven phosphate units, including triphosphate, the first polyphosphates found in material from beyond Earth.",
+   "why_selected": "A first detection in returned asteroid samples that bears directly on how the chemistry of life's energy carriers could start without life.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Every living cell stores energy in ATP, a molecule built from adenine, the sugar ribose and a chain of three phosphate groups. The bond linking phosphates (P-O-P) releases energy when broken. Chains of phosphates, called polyphosphates, may therefore have helped drive chemistry before life began, but nobody had found them in material from space, and how they formed naturally was unclear."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "On Earth, diphosphate and triphosphate had been found in a volcanic vent at 540 to 690 C, and lab work had made polyphosphates by heating soluble magnesium and ammonium phosphates such as struvite to 65 to 125 C. Meteorites contain phosphates and phosphides, but no polyphosphates. Samples of asteroid Bennu, returned by NASA's OSIRIS-REx in 2023, offered unweathered material."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Some Bennu grains are \"mottled\", with bright crusts and veins of magnesium and sodium phosphates thought to have crystallised as salty water evaporated inside Bennu's ancient parent body. The team soaked milligram samples of these and other particles in water, at room temperature and at 80 C, a little like brewing tea, and analysed what dissolved. Ion chromatography separated the dissolved ions, and ultrahigh-resolution mass spectrometry confirmed their identity by exact mass. The bright material glowed violet under fluorescence microscopy and largely stopped glowing after extraction, showing that the soluble coating had dissolved."
+    },
+    {
+     "heading": "Results",
+     "body": "The extracts held diphosphate, triphosphate and minor tetraphosphate, and mass spectrometry found longer chains up to heptaphosphate, seven units. NASA says the team ran extensive lab experiments to verify the triphosphate finding. Adenine and ribose had already been reported in Bennu samples, so all three parts of ATP have now been found, though ATP itself has not."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The authors argue that polyphosphates may be common wherever phosphorus-rich brines evaporate, on asteroids, early Earth and perhaps Mars, and that they could have supplied energy to prebiotic chemistry. NASA stresses that the results do not suggest life on Bennu, only that its ingredients can form without it."
+    }
+   ],
+   "links": {
+    "paper": "https://www.nature.com/articles/s41550-026-03037-8",
+    "doi": "https://doi.org/10.1038/s41550-026-03037-8"
+   },
+   "signals": {
+    "venue": "Nature Astronomy",
+    "tier": "major",
+    "press": 1
+   }
+  },
+  {
+   "id": "doi-10-1038-s41586-026-11344-3",
+   "title": "Electric and magnetic multipoles in g -wave altermagnet CrSb",
+   "authors": [
+    "Ryo Misawa",
+    "Rikuto Oiwa",
+    "Shunsuke Kitou",
+    "Tatsuya Miki",
+    "Motohiko Ezawa",
+    "Weiyi Yun",
+    "Rinsuke Yamada",
+    "Chihaya Koyama",
+    "J. Alberto Rodríguez Velamazán",
+    "Ryota Nakano",
+    "Kamil K. Kolincio",
+    "Navid Qureshi",
+    "Elina Zhakina",
+    "Yuiga Nakamura",
+    "Jan Masell",
+    "Max T. Birch",
+    "Ilya Belopolski",
+    "Taka-hisa Arima",
+    "Yusuke Nomura",
+    "Satoru Hayami",
+    "Max Hirschberger"
+   ],
+   "affiliations": [
+    "University of Tokyo; Hokkaido University; Tohoku University; JASRI; RIKEN CEMS; Institut Laue-Langevin; Gdańsk University of Technology; Karlsruhe Institute of Technology; Nanyang Technological University"
+   ],
+   "announced": "2026-12-09T00:00:00-05:00",
+   "primary_tag": "Condensed matter & materials",
+   "tags": [
+    "Condensed matter & materials",
+    "Quantum physics"
+   ],
+   "tldr": "X-ray and neutron diffraction map, in real space, the g-wave patterns of charge and spin inside chromium antimonide that theory predicted for the new class of magnets called altermagnets.",
+   "why_selected": "The first direct real-space picture of the hidden order behind altermagnetism, a magnetic class drawing wide interest for spin-based electronics.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Altermagnets are a recently recognised third kind of magnet. Like ordinary antiferromagnets, their atomic magnets point in opposite directions and cancel, so the material has no net magnetisation. Yet the crystal's symmetry splits electrons by spin depending on their direction of travel, as in a ferromagnet. Theory says this rests on hidden, higher-order arrangements of charge and spin around each atom, but these had never been seen directly."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "In chromium antimonide (CrSb), the best-studied \"g-wave\" altermagnet, earlier experiments measured the spin splitting in momentum space, that is, how electron energy depends on direction of motion, including a 2025 three-dimensional map. Those studies show the effect, not where the charge and spin sit inside the crystal."
+    },
+    {
+     "heading": "Key idea",
+     "body": "A multipole describes how a cloud of charge or magnetisation is shaped: a dipole has two lobes, a quadrupole four, and higher orders have more. Theory predicts that in a g-wave altermagnet the outer electrons around chromium form a specific high-order shape (a hexadecapole) that alternates in orientation between the two chromium sublattices. The team measured synchrotron X-ray diffraction on CrSb single crystals at Japan's SPring-8 synchrotron and reconstructed the valence electron density without assuming a model. Polarised neutron diffraction at the Institut Laue-Langevin in France, which senses magnetism, gave the spin density. Calculations and a localised-orbital model tied the two together."
+    },
+    {
+     "heading": "Results",
+     "body": "The valence electron density shows a pronounced directional anisotropy that alternates between chromium sublattices, the predicted antiferroic order of electric hexadecapoles. A second crystal reproduced it, with a fit quality (R value) of 1.15%. Combined with the opposed atomic magnets, this produces the higher-order magnetic multipole that serves as the order parameter of a g-wave altermagnet, reflected in an anisotropic spin density."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The work gives altermagnetism a real-space fingerprint and offers a general way to detect hidden multipole order in other quantum materials. The University of Tokyo suggests multipole states might one day store data, which remains speculative."
+    }
+   ],
+   "links": {
+    "paper": "https://www.nature.com/articles/s41586-026-11344-3",
+    "doi": "https://doi.org/10.1038/s41586-026-11344-3"
+   },
+   "signals": {
+    "venue": "Nature",
+    "tier": "flagship"
+   }
+  },
+  {
+   "id": "doi-10-1038-s41567-026-03457-3",
+   "title": "Dual flat-band surface states in thick rhombohedral graphene",
+   "authors": [
+    "Yi Guo",
+    "Owen I. Sheekey",
+    "Trevor Arp",
+    "Kryštof Kolář",
+    "Gabriel Bargas",
+    "Thibault Charpentier",
+    "Ludwig Holleis",
+    "Benjamin Foutty",
+    "Aidan Keough",
+    "Maya Kang-Chou",
+    "Martin E. Huber",
+    "Takashi Taniguchi",
+    "Kenji Watanabe",
+    "Cyprian Lewandowski",
+    "Andrea F. Young"
+   ],
+   "affiliations": [],
+   "announced": "2026-12-08T00:00:00-05:00",
+   "primary_tag": "Condensed matter & materials",
+   "tags": [
+    "Condensed matter & materials"
+   ],
+   "tldr": "Thick flakes of rhombohedral graphite behave like two separate thin conductors on their top and bottom surfaces, each able to turn magnetic or superconducting, confirming a long-standing prediction.",
+   "why_selected": "Direct evidence that a bulk crystal hosts the predicted flat-band surface states, extending a fast-moving graphene research area to thick samples.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Graphene layers can stack in different ways. In the rhombohedral, or ABC, stacking each layer is shifted the same way relative to the one below. Theory has long predicted that in thick stacks of this kind, electrons on the top and bottom surfaces occupy \"flat bands\", states in which electrons barely move, so their mutual repulsion dominates and exotic phases can appear. No experiment had directly seen these surface states in thick material."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Thin rhombohedral graphene, a few layers thick, has become a rich platform where researchers have found magnetism, topological effects and superconductivity driven by interactions between electrons. Whether the same physics survives in thick samples, approaching bulk graphite, remained open."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The team used layer-resolved capacitance measurements, which sense how much charge sits on each side of the sample, to look for surface states directly. If charge gathers at the two outer surfaces, the flake should act like a double quantum well, two thin conducting sheets separated by an insulating interior. They added local magnetometry to detect magnetic order and low-temperature transport measurements to look for superconductivity."
+    },
+    {
+     "heading": "Results",
+     "body": "Charge spontaneously polarised to the outer layers, so the graphite behaved as a double quantum well over a broad range of carrier densities and applied electric fields. Magnetometry indicated valley magnetism on a single surface and spin magnetism on both. Several superconducting states appeared at surface magnetic transitions, and they survived magnetic fields beyond the usual limit for conventional superconductors. Superconductivity could exist on both surfaces at once even with no applied electric field."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The authors interpret the material as two independent surface superconductors coupled by tunnelling through the insulating bulk, a natural setting for studying coupled superconducting layers. This summary rests on the paper's abstract; detailed numbers were not available to us."
+    }
+   ],
+   "links": {
+    "paper": "https://www.nature.com/articles/s41567-026-03457-3",
+    "doi": "https://doi.org/10.1038/s41567-026-03457-3"
+   },
+   "signals": {
+    "venue": "Nature Physics",
+    "tier": "major"
+   }
+  }
+ ]
+}
