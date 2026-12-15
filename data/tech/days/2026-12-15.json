@@ -1,0 +1,171 @@
+{
+ "date": "2026-12-15",
+ "edition": "weekday",
+ "generated_at": "2026-12-15T11:47:26+00:00",
+ "summary": "Police in 12 countries disrupt the Akira ransomware gang, NemesIIS attacks reach US government servers and turn self-spreading, Kodiak starts driverless highway freight, and a GPU paper borrows from network congestion control.",
+ "news": [
+  {
+   "id": "2026-12-15-n1",
+   "story_key": "akira-ransomware-operation-dystopia-takedown",
+   "title": "Police in 12 countries disrupt the Akira ransomware gang, seizing over 300 servers and domains and $3 million in crypto",
+   "category": "Cybersecurity",
+   "published": "2026-12-14T11:36:00-05:00",
+   "tldr": "An international operation announced on December 14 took down more than 300 Akira servers and domains, arrested a suspected hosting provider in Romania and seized about $3 million in paid ransoms.",
+   "why_selected": "Coordinated action against one of the most prolific ransomware groups, tied to about $400 million in US ransom payments.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Ransomware is malicious software that encrypts an organisation's files and demands payment to unlock them. Akira has been active since 2023 and, according to The Record, was formed by people who had worked under earlier brands including Conti. It has hit school districts, hospitals, financial institutions and critical infrastructure in Europe, North America and Asia."
+    },
+    {
+     "heading": "What happened",
+     "body": "On December 14 the US Justice Department, the FBI and Europol announced Operation Dystopia, whose actions took place on December 9. Authorities seized or disrupted more than 300 servers and domains, imaged more than 750 servers and sent more than 600 notices to internet providers about other servers suspected of serving Akira. One person was arrested in Romania: officials described him as a Ukrainian who provided bulletproof hosting, meaning hosting that ignores abuse complaints, to the group. US authorities seized about $3 million in cryptocurrency that victims had already paid. Since November 2025 they have warned about 1,650 potential victims, more than 1,000 of them in the US, letting dozens avoid encryption. Agencies from Finland, France, Germany, Italy, Japan, the Netherlands, Poland, Romania, Sweden, Switzerland, the UK and the US took part, helped by Bitdefender, Intel 471, Group-IB and Qintel."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The FBI estimates that American victims paid Akira about $400 million, from at least 1,830 confirmed US attacks, and Europol counts more than 12,000 victim organisations worldwide. Europol said the group was unusually structured: members were hired, vetted and given set roles, and revenue was pooled to fund infrastructure and recruitment. Analysis of its servers showed that fewer than 20% of victims reported attacks to police. The core members are believed to be in Russia, which did not take part, so the operation removes infrastructure and money rather than the leadership."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Whether Akira rebuilds or rebrands, as Conti's members did after 2022, and whether charges follow for the suspect arrested in Romania."
+    }
+   ],
+   "sources": [
+    {
+     "name": "The Register",
+     "url": "https://www.theregister.com/cyber-crime/2026/12/14/cops-seize-3m-in-ransoms-disrupt-300-servers-and-domains-in-akira-crackdown-dubbed-operation-dystopia/5316494"
+    },
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/akira-ransomware-takedown"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-15-n2",
+   "story_key": "nemesiis-us-government-intrusions-autohunt-worm",
+   "title": "NemesIIS attacks reach US government servers as a self-spreading worm starts hunting unpatched Windows web servers",
+   "category": "Cybersecurity",
+   "published": "2026-12-14T16:15:00-05:00",
+   "tldr": "Security firms traced NemesIIS intrusions to dozens of US government sites, the Patent Office and Kentucky confirmed incidents, and ESET found a worm that scans for vulnerable servers in 74 countries.",
+   "why_selected": "A materially new phase of the most severe Windows server flaw of the year: confirmed government targets and automated spreading.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "NemesIIS (CVE-2026-142748) is a critical flaw, rated 9.8 out of 10, in Microsoft's .NET Framework that lets an attacker run code without logging in on IIS web servers running ASP.NET. Microsoft patched it on December 8 and issued emergency IIS updates on December 10. Huntress counted at least 3,395 affected servers at 3,066 organisations by December 12."
+    },
+    {
+     "heading": "What happened",
+     "body": "Infrawatch said a Chinese-speaking intruder using ARTEX, a framework that automates intrusions, compromised at least 80 internet-facing US government websites in under 13 hours, including seven federal agencies, three federal courts, 10 state agencies and 45 municipal bodies. SOCRadar recorded, as of Saturday, 150 webshells (hidden remote-control pages) on 92 servers across 78 organisations. The US Patent and Trademark Office confirmed a deliberate intrusion on December 11 but said it was contained and found no evidence that sensitive data was compromised. Kentucky said it isolated a server of its energy management and control system after detecting malicious activity. Hudson Rock found records tied to the Department of Energy and two of its sites but said it could not establish how deep any access went or confirm a NASA compromise. Separately, ESET reported a worm, NemesIIS Autohunt, that picks random network blocks in up to 74 countries, finds vulnerable servers and installs a loader for further malware."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "IIS sits underneath Exchange, SharePoint, Remote Desktop Web Client and Windows Server Update Services, so organisations that do not think of themselves as running a web server can still be exposed. The flaw went from public proof of concept to webshells on government systems within hours, and a worm means unpatched machines will now be found without a human choosing them. Patching does not remove access an attacker already has."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Administrators are told to install the December 8 and December 10 updates, reboot, check exposed servers for compromise and rotate ASP.NET machine keys."
+    }
+   ],
+   "sources": [
+    {
+     "name": "The Register",
+     "url": "https://www.theregister.com/cyber-crime/2026/12/14/chinese-speaking-cyberattackers-targeted-nasa-doe-other-agencies-using-artex-kit-and-nemesiis-flaw/5316528"
+    },
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-15-n3",
+   "story_key": "kodiak-driverless-highway-freight-ikea-texas",
+   "title": "Kodiak starts daily driverless freight runs for Ikea on a Texas interstate",
+   "category": "Tech Business",
+   "published": "2026-12-14T17:00:00-05:00",
+   "tldr": "Kodiak has removed the safety driver from a semitruck hauling Ikea goods nightly on Interstate 45 between Dallas and Houston, becoming the second company with commercial driverless highway freight in Texas.",
+   "why_selected": "A rare step from supervised testing to paying driverless freight on public highways, with a second competitor now in the market.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Self-driving truck companies have tested on highways for years with a human safety operator in the cab, ready to take over. Aurora already runs a commercial driverless freight service on routes in Texas. Kodiak, founded in 2018 by Don Burnette, a veteran of Google's self-driving project, went public in September 2025."
+    },
+    {
+     "heading": "What happened",
+     "body": "Kodiak said on December 14 that one of its trucks now carries Ikea freight daily on Interstate 45 between Dallas and Houston with no human on board; the first such run was on December 5. It came after four years of supervised operation for Ikea covering more than 800,000 miles and nearly 1,400 loads. The runs are overnight, and The Verge reports the company plans round-the-clock operation in 2027. Kodiak told TechCrunch it aims to have five driverless trucks on highways by the end of 2026. It also runs roughly 30 supervised trucks for carriers such as Werner, J.B. Hunt and Roehl Transport, and has raised about $450 million, far less than its rivals."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Kodiak first ran without drivers off public roads: Atlas Energy Solutions bought 37 of its trucks for the Permian Basin oil field, where they logged about 300,000 unsupervised miles on private roads. Burnette said the industry underestimated how hard it is to prove safety, because road situations are non-deterministic, so methods the car industry has long used do not suffice. Kodiak published a voluntary safety self-assessment in early December. The public may be wary of 80,000-pound trucks at 70 mph; Waymo temporarily suspended its own freeway service over construction zones."
+    },
+    {
+     "heading": "What to watch",
+     "body": "How fast the driverless fleet grows, and the start of a deal to deliver 75 trucks to DTL Transport from 2028."
+    }
+   ],
+   "sources": [
+    {
+     "name": "The Verge",
+     "url": "https://www.theverge.com/transportation/1055949/kodiak-ai-driverless-trucks-ikea-freight-texas"
+    },
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/14/kodiak-ai-makes-the-leap-to-commercial-driverless-trucking-on-public-highways/"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "2612.16178",
+   "title": "Edro: Microsecond-Scale Memory Bandwidth Control on Shared GPUs",
+   "authors": [
+    "Xiayang Jin",
+    "Yawen Wang",
+    "Francis Y. Yan"
+   ],
+   "affiliations": [
+    "University of Illinois Urbana-Champaign ; Google"
+   ],
+   "announced": "2026-12-10T20:00:00-05:00",
+   "primary_tag": "Computer architecture & chips",
+   "tags": [
+    "Computer architecture & chips",
+    "Distributed systems & cloud"
+   ],
+   "tldr": "Edro borrows ideas from network congestion control to share a GPU's memory bandwidth microsecond by microsecond, raising background throughput by up to 4.3x while keeping latency targets for the main workload.",
+   "why_selected": "A measured systems result on H100 and A100 GPUs that targets a scarce, expensive resource: data-center GPU utilisation.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Data-center GPUs are expensive, and one workload rarely uses all of a GPU's resources at once. Operators therefore run a latency-critical job alongside a best-effort background job. Compute and memory capacity can be split between them, but memory bandwidth stays shared, so background traffic can still slow the main job past its latency target."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Current systems limit bandwidth either statically, through fixed hardware partitions, or indirectly, by changing how many processor cores each job gets or when kernels launch. These act over milliseconds. The authors measured that bandwidth demand swings within tens of microseconds, leaving 25 to 35% of bandwidth unused on average, so coarse methods must provision for the worst case."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Edro treats GPU memory like a congested network. GPUs offer no counters for live bandwidth use, so a tiny sensor running on 2 of the GPU's cores keeps issuing small memory reads that bypass the caches and times them; when reads slow down, memory queues are filling. The sensor then closes a software \"gate\", a check that the system writes automatically into the background job's compiled code, pausing its memory traffic until latency falls again. This loop runs entirely on the GPU, avoiding the tens of microseconds to milliseconds a round trip to the host processor takes. A host-side policy sets the latency threshold and the core split at each serving step, using fitted models of how each setting affects the main job's tail latency and the background job's throughput."
+    },
+    {
+     "heading": "Results",
+     "body": "On an Nvidia H100, with language-model decoding as the main job and prefill, fine-tuning or batch inference of another model in the background, Edro raised background throughput by up to 4.3x over dynamic core-partitioning baselines while meeting the main job's latency target. The sensor added 0.91% to the main job's 99th-percentile latency, and an open gate added 1.4% to matrix-multiply kernel time."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Sharing GPUs more tightly could cut the cost of serving and training models without new hardware. The main caveat is coverage: Edro rewrites only code available in an intermediate form, which covered 97 to 99% of background kernel time in the tested workloads."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.16178"
+   },
+   "signals": {
+    "venue": "arXiv",
+    "tier": "preprint",
+    "press": 1
+   }
+  }
+ ]
+}

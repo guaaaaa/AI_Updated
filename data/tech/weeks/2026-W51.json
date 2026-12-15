@@ -3,25 +3,61 @@
  "start": "2026-12-14",
  "end": "2026-12-19",
  "complete": false,
- "digests": 1,
+ "digests": 2,
  "papers": [],
  "stories": [
   {
    "title": "Russia almost certainly behind cyberattack on energy sector earlier in the year, Britain's prime minister says",
+   "outlets": 7,
+   "date": "2026-12-14",
+   "covered": null
+  },
+  {
+   "title": "Apple’s iOS 27.3 update expands Siri AI",
    "outlets": 5,
    "date": "2026-12-14",
    "covered": null
+  },
+  {
+   "title": "UK blames Russia’s FSB for cyberattack on energy sector, sanctions spy unit",
+   "outlets": 4,
+   "date": "2026-12-14",
+   "covered": "2026-12-14-n1"
+  },
+  {
+   "title": "Apple is delaying Siri Recap and Live Rewind",
+   "outlets": 4,
+   "date": "2026-12-14",
+   "covered": null
+  },
+  {
+   "title": "Ryanair data breach at payment provider impacts 500,000 passengers",
+   "outlets": 3,
+   "date": "2026-12-11",
+   "covered": "2026-12-14-n2"
   },
   {
    "title": "Data breaches hit European budget airlines including Ryanair and Jet2",
    "outlets": 3,
    "date": "2026-12-12",
    "covered": null
+  },
+  {
+   "title": "India's largest airline cancels hundreds of flights amid global Microsoft outage",
+   "outlets": 3,
+   "date": "2026-12-14",
+   "covered": null
+  },
+  {
+   "title": "OpenAI claims ChatGPT will use your computer faster than you can with Skydive",
+   "outlets": 3,
+   "date": "2026-12-14",
+   "covered": null
   }
  ],
  "featured": {
-  "news": 4,
-  "papers": 1
+  "news": 7,
+  "papers": 2
  },
  "items": [
   {
@@ -53,6 +89,30 @@
    "date": "2026-12-14",
    "type": "paper",
    "title": "CyPRESS: Efficient and Robust Anomaly Detection for Industrial Control Systems with Structurally Sparse Representations"
+  },
+  {
+   "id": "2026-12-15-n1",
+   "date": "2026-12-15",
+   "type": "news",
+   "title": "Police in 12 countries disrupt the Akira ransomware gang, seizing over 300 servers and domains and $3 million in crypto"
+  },
+  {
+   "id": "2026-12-15-n2",
+   "date": "2026-12-15",
+   "type": "news",
+   "title": "NemesIIS attacks reach US government servers as a self-spreading worm starts hunting unpatched Windows web servers"
+  },
+  {
+   "id": "2026-12-15-n3",
+   "date": "2026-12-15",
+   "type": "news",
+   "title": "Kodiak starts daily driverless freight runs for Ikea on a Texas interstate"
+  },
+  {
+   "id": "2612.16178",
+   "date": "2026-12-15",
+   "type": "paper",
+   "title": "Edro: Microsecond-Scale Memory Bandwidth Control on Shared GPUs"
   }
  ]
 }
