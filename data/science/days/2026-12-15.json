@@ -1,0 +1,332 @@
+{
+ "date": "2026-12-15",
+ "edition": "weekday",
+ "generated_at": "2026-12-15T13:21:07+00:00",
+ "summary": "A prebiotic molecule seen directly on Titan, tropical storm clouds shifting toward night, a century-old metal optics formula failing a test, plus a stable additive-free perovskite cell, plastic that CO2 takes apart, and how warming reshapes soil carbon.",
+ "news": [
+  {
+   "id": "2026-12-15-n1",
+   "story_key": "alma-titan-methanimine-detection",
+   "title": "ALMA makes the first direct detection of methanimine, a possible precursor of glycine and adenine, in Titan's atmosphere",
+   "category": "Space & Astronomy",
+   "published": "2026-12-15T04:33:58-05:00",
+   "tldr": "Radio astronomers using ALMA have identified methanimine in Titan's atmosphere for the first time, confirming a molecule that models predicted and that can feed chemical routes toward glycine and adenine.",
+   "why_selected": "A definitive identification of a prebiotic molecule on the solar system's most Earth-like chemical laboratory, published in a peer-reviewed journal.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Titan, Saturn's largest moon, has a dense atmosphere rich in organic chemistry and is studied as a natural laboratory resembling the early Earth. The Cassini mission showed that large organic molecules are present, but its instruments could not pin down their exact structures. Cassini's mass spectrometer saw a charged (protonated) form of methanimine, a small molecule containing a carbon-nitrogen double bond, so the neutral molecule was inferred but never directly identified."
+    },
+    {
+     "heading": "What happened",
+     "body": "A team led by Alexander Thelen, a staff scientist at Caltech, reports in The Astrophysical Journal Letters that the Atacama Large Millimeter/submillimeter Array (ALMA) has detected methanimine in Titan's atmosphere. ALMA measures rotational spectroscopy: molecules spinning in a gas emit radio waves at precise frequencies, a fingerprint that identifies the molecule with high confidence. The team's preprint says the results confirm predicted ways the molecule forms and is destroyed in the upper atmosphere, while formation routes in the lower atmosphere need adjusting."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Methanimine is a \"prebiotic\" molecule in the chemist's sense: a simple organic compound that can serve as a building block on the way to biological molecules. It is a possible precursor of glycine, the simplest amino acid, and of adenine, a base in DNA and RNA. The detection shows that Titan's atmosphere can sustain this class of molecules, called imines. It does not show that glycine or adenine form there, and building blocks are far from life. Thelen says the detection improves estimates of Titan's full chemical inventory and its potential for habitability."
+    },
+    {
+     "heading": "What to watch",
+     "body": "ALMA can now be used to identify other trace gases inferred on Titan but not yet confirmed. NASA's Dragonfly mission, which is to land on Titan, would study its surface directly; Thelen notes that large impact craters may once have mixed surface organics with interior water ice."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Phys.org (NRAO)",
+     "url": "https://phys.org/news/2026-12-stone-amino-acids-titan.html"
+    },
+    {
+     "name": "NRAO",
+     "url": "https://public.nrao.edu/news/"
+    },
+    {
+     "name": "arXiv",
+     "url": "https://arxiv.org/abs/2611.19063"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-15-n2",
+   "story_key": "tropical-deep-convection-diurnal-shift-nature-geoscience",
+   "title": "Thick tropical storm clouds are shifting from day to night as Earth warms, amplifying warming, satellite records show",
+   "category": "Climate & Earth",
+   "published": "2026-12-15T05:00:08-05:00",
+   "tldr": "Satellite data from 2000 to 2024 show thick, high tropical clouds becoming more common at night and rarer by day, adding about 0.11 watts per square metre per degree of warming.",
+   "why_selected": "Observational evidence for a previously undetected cloud feedback, the largest source of uncertainty in climate projections, published in Nature Geoscience.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "The tropics cover roughly half the globe, and towering storm clouds there make the upper troposphere around 12 kilometres up the cloudiest place on Earth. How clouds respond to warming remains the largest source of uncertainty in climate projections, according to the IPCC. Timing matters: by day, thick clouds reflect sunlight and cool the surface; at night there is no sunlight to reflect, but they still trap outgoing heat."
+    },
+    {
+     "heading": "What happened",
+     "body": "A team led by Jakob Deutloff and Stefan Bühler at the University of Hamburg reports in Nature Geoscience that the daily rhythm of these clouds is changing. High-resolution simulations had first suggested it: thick tropical clouds are only 5 to 15 kilometres wide, too small for conventional climate models with 100-kilometre grid cells, which therefore cannot represent their day-night cycle well. The simulations predicted that some deep convection would shift from daytime to nighttime as the surface warmed. To test this, the team used 25 years of passive satellite observations, which a group in Gothenburg had decoded with machine learning to extract tropical cloud information, and related the clouds' daily cycle to surface temperature using natural year-to-year variability."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The observations confirm the shift over both land and ocean: fewer thick clouds by day, more by night. That removes daytime shade while keeping night-time insulation, so it directly intensifies surface warming in the tropics. Averaged globally, the effect is about 0.11 watts per square metre for every degree Celsius of warming. Deutloff says the effect amplifies warming to a similar degree as the known effects of clouds."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Whether climate models that cannot resolve storm clouds are missing this feedback, and how much it changes estimates of climate sensitivity. Active radar and lidar satellites measure clouds more precisely, but their records are still short; longer series will test the result."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Phys.org (University of Hamburg)",
+     "url": "https://phys.org/news/2026-12-clouds-dark-day-tropical-shift.html"
+    },
+    {
+     "name": "Nature Geoscience",
+     "url": "https://www.nature.com/articles/s41561-026-02153-4"
+    },
+    {
+     "name": "Research Square preprint",
+     "url": "https://sciety.org/articles/activity/10.21203/rs.3.rs-9293749/v1"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-15-n3",
+   "story_key": "drude-model-evanescent-waves-casimir-puzzle-ucr",
+   "title": "An experiment finds that the 1900 Drude model fails for one kind of low-frequency field reflecting off metals, bearing on the Casimir puzzle",
+   "category": "Physics",
+   "published": "2026-12-14T13:40:00-05:00",
+   "tldr": "UC Riverside physicists measured how low-frequency, s-polarized evanescent waves reflect off a metal and found the result disagrees with the Drude model, offering an explanation for a long-running clash in Casimir-force measurements.",
+   "why_selected": "A direct test of a textbook formula in a regime where it had never been checked, with a plausible resolution of a decades-old precision-physics puzzle.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "In 1900 Paul Drude introduced a simple model of how the free electrons in a metal respond to an electric field. Its formula for a metal's dielectric permittivity has been used for more than a century to calculate how electromagnetic waves reflect from metal surfaces. One place it has caused trouble is the Casimir force, a quantum effect that pulls two closely spaced, uncharged surfaces together. Precise measurements of that force have consistently disagreed with calculations that use the Drude model, a mismatch known as the Casimir puzzle."
+    },
+    {
+     "heading": "What happened",
+     "body": "Umar Mohideen, a professor emeritus at UC Riverside, and colleagues M. Dhital, G. L. Klimchitskaya and V. M. Mostepanenko designed a classical experiment using an oscillating magnetic field. Light comes in two polarizations, s and p, and can travel either as an ordinary wave or as an evanescent wave, which hugs a surface and fades rapidly with distance. The team measured the reflection of low-frequency, s-polarized evanescent waves from a metal surface and found that the reflected magnetic field did not match the Drude prediction. The paper is accepted in Physical Review A."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The Casimir force depends heavily on evanescent waves, so showing that the Drude model does not describe this subset of them resolves a contradiction between theory and Casimir experiments, Mohideen says. He argues the finding bears on any phenomenon involving low-frequency fields reflecting off metals."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Independent groups repeating the measurement with other metals and geometries, and theorists working out what response should replace the Drude form for these waves. A full resolution of the Casimir puzzle will require that the new description also matches force measurements."
+    }
+   ],
+   "sources": [
+    {
+     "name": "EurekAlert (UC Riverside)",
+     "url": "https://www.eurekalert.org/news-releases/1155699"
+    },
+    {
+     "name": "Physical Review A",
+     "url": "https://journals.aps.org/pra/accepted/10.1103/3xtg-1bdt"
+    },
+    {
+     "name": "arXiv",
+     "url": "https://arxiv.org/pdf/2611.25856"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "doi-10-1126-science-aee1827",
+   "title": "Uniformly strained stable phase-pure FAPbI3 perovskite photovoltaics",
+   "authors": [
+    "Mostafa Othman",
+    "Austin G. Kuba",
+    "Madhubanti Mukherjee",
+    "Victor Boureau",
+    "Deniz Türkay",
+    "Chiara Ongaro",
+    "Vladislav Slama",
+    "Anaël Jaffrès",
+    "Virginia Carnevali",
+    "Julian A. Steele",
+    "Eduardo Solano",
+    "Jonathan S. Austin",
+    "Pascal Schouwink",
+    "Andrea Vezzosi",
+    "Nikolaos Lempesis",
+    "Hugo James André Quest",
+    "Kerem Artuk",
+    "Jonas Lasse Diekmann",
+    "Hilal Aybike Can",
+    "Daniel A. Jacobs",
+    "Michele De Bastiani",
+    "Adriana Paracchino",
+    "Lisa Champault",
+    "Huygen J. Jöbsis",
+    "Maartje van der Meer",
+    "Mounir D. Mensi",
+    "Amit Kumar Sachan",
+    "Muzhi Li",
+    "Stefan Zeiske",
+    "Bin Chen"
+   ],
+   "affiliations": [
+    "EPFL (Photovoltaics and Thin-Film Electronics Laboratory",
+    "Neuchâtel; Laboratory of Computational Chemistry and Biochemistry; Interdisciplinary Centre for Electron Microscopy)"
+   ],
+   "announced": "2026-12-10T00:00:00-05:00",
+   "primary_tag": "Condensed matter & materials",
+   "tags": [
+    "Condensed matter & materials",
+    "Chemistry"
+   ],
+   "tldr": "An additive steers crystal growth so that pure formamidinium lead iodide perovskite forms uniformly strained, stable films, giving solar cells above 23% efficiency that keep 97% of performance after 2,400 hours at 85°C.",
+   "why_selected": "Durability is the main barrier to perovskite solar power; this work reports long heat tests, minimodules and eight months outdoors with a simpler, phase-pure material.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Perovskite solar cells are a fast-improving alternative to silicon, and formamidinium lead triiodide (FAPbI3) is a leading light absorber for them. But its light-absorbing cubic \"alpha\" phase is not stable at room temperature and tends to turn into an inactive form. Making it last for years under heat and light is the central obstacle."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "The usual fix is to mix formamidinium with other positive ions at the same crystal site, such as cesium or methylammonium, often with chloride additives. This stabilizes the alpha phase, but the mixture is never perfectly even: at the nanoscale the ions cluster unevenly, and the authors argue this heterogeneity itself limits long-term stability."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Instead of alloying, the team keeps the material pure and controls how it crystallizes. They add octafluoronaphthalene, a flat, fully fluorinated aromatic molecule. During growth it interacts with the perovskite's iodide ions through anion-pi interactions, regulating crystallization. It then gathers at the buried bottom interface, where it stacks face to face in an ordered layer with the self-assembled molecules that carry holes (positive charges) out of the cell. The result is a phase-pure alpha-FAPbI3 film, with no other cations and no chloride additives, whose crystal lattice spacing is the same throughout the film's volume. Think of a wall built from identical bricks laid evenly rather than a mix of brick sizes that leaves stressed spots."
+    },
+    {
+     "heading": "Results",
+     "body": "Unpassivated inverted cells of 0.1 square centimetres exceeded 23% power conversion efficiency; the best passivated devices surpassed 25%. Without encapsulation, cells retained 97% of their average peak performance for more than 2,400 hours at 85°C under operation in ambient air. Encapsulated five-cell minimodules of 4 square centimetres lost under 4% relative efficiency after 1,500 hours at 75°C, and 1-square-centimetre devices ran stably for eight months on a rooftop in Berlin."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "It shows a pure, single-cation perovskite can be both efficient and durable, simplifying the chemistry. Caveat: the devices are small, and eight months outdoors is a short record for a technology expected to last many years."
+    }
+   ],
+   "links": {
+    "paper": "https://www.science.org/doi/abs/10.1126/science.aee1827",
+    "doi": "https://doi.org/10.1126/science.aee1827"
+   },
+   "signals": {
+    "venue": "Science",
+    "tier": "flagship"
+   }
+  },
+  {
+   "id": "doi-10-1126-science-aef3421",
+   "title": "CO2-driven chemical recycling of dynamic polymers",
+   "authors": [
+    "Ru Qiao",
+    "Hongxi Luo",
+    "Zhi-Qiang Wang",
+    "Yuanxin Deng",
+    "Da-Hui Qu",
+    "He Tian",
+    "Ben L. Feringa",
+    "Qi Zhang"
+   ],
+   "affiliations": [
+    "East China University of Science and Technology (Feringa Nobel Prize Scientist Joint Research Center); Princeton University (Andlinger Center for Energy and the Environment)"
+   ],
+   "announced": "2026-12-10T00:00:00-05:00",
+   "primary_tag": "Chemistry",
+   "tags": [
+    "Chemistry",
+    "Condensed matter & materials"
+   ],
+   "tldr": "A sulfur-based plastic built with a CO2-grabbing amine breaks itself down into its ring-shaped building blocks when exposed to carbon dioxide, without solvents or catalysts, and can be rebuilt.",
+   "why_selected": "A new principle for chemical recycling: using a gas as fuel to push a polymer's equilibrium toward its monomers, with a possible link to carbon capture.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Chemical recycling means breaking a plastic back into the small molecules it was made from, so they can be made into new plastic of full quality. For most plastics this is hard: once formed, the long chains are thermodynamically stable, a \"thermodynamic trap\", and pulling them apart usually takes heat, solvents and catalysts that cost energy."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Conventional routes include high-temperature pyrolysis and solvent-based separation, which are energy-intensive. Dynamic polymers, whose bonds can reversibly break and re-form, sit in an equilibrium between chains and rings, but recycling them still typically needs solvents and catalysts to shift that equilibrium toward the monomers."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The team made poly(disulfide)s, chains linked by sulfur-sulfur bonds that can swap and reopen, from a seven-membered ring-shaped monomer that also carries a secondary amine, a group that reacts with carbon dioxide. In use, the chains assemble into a supramolecular network held together by weak interactions, and the material behaves like an ordinary plastic. When exposed to CO2, the amines along the chain react with it (carbamation). This disrupts the assembled network and raises the system's overall free energy, so the chains spontaneously unzip into the cyclic monomers. CO2 acts as a chemical fuel that pushes the system away from equilibrium, like tilting a table so that marbles roll back into their cups."
+    },
+    {
+     "heading": "Results",
+     "body": "According to the abstract, depolymerization is efficient and spontaneous without added solvents or catalysts, and the system shows closed-loop recyclability. Press reports from China say the trigger works with CO2 at roughly atmospheric pressure, under mild conditions. Detailed yields and mechanical data were not in the material read for this summary."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The authors suggest using concentrated CO2 from power plants or waste incinerators as the trigger, linking recycling with carbon capture. Caveats: this is one specialized polymer family, and corresponding author Qi Zhang notes the path to production lines is still being worked out."
+    }
+   ],
+   "links": {
+    "paper": "https://www.science.org/doi/abs/10.1126/science.aef3421",
+    "doi": "https://doi.org/10.1126/science.aef3421"
+   },
+   "signals": {
+    "venue": "Science",
+    "tier": "flagship"
+   }
+  },
+  {
+   "id": "doi-10-1073-pnas-2624262123",
+   "title": "Global experimental warming reveals divergent reorganization of soil organic carbon fractions driven by magnitude and duration",
+   "authors": [
+    "Bangjing DingMingzhu LuDi XuWenzhi LiuQuanfa Zhangahttps://ror.org/034t30j35State key Laboratory of Lake and Watershed Science for Water Security",
+    "Wuhan Botanical Garden",
+    "Chinese Academy of Sciences",
+    "Wuhan 430074",
+    "Chinabhttps://ror.org/034t30j35Danjiangkou Wetland Ecosystem Field Scientific Observation and Research Station",
+    "Chinese Academy of Sciences and Hubei Province",
+    "Wuhan Botanical Garden",
+    "Chinese Academy of Sciences",
+    "Wuhan 430074",
+    "Chinachttps://ror.org/05qbk4x57University of Chinese Academy of Sciences",
+    "Beijing 100049",
+    "Chinadhttps://ror.org/05rs3pv16Chongqing Key Laboratory of Water Environment Evolution and Pollution Control in Three Gorges Reservoir",
+    "Three Gorges Reservoir Area Environment and Ecology of Chongqing Observation and Research Station",
+    "College of Environmental and Chemical Engineering",
+    "Chongqing Three Georges University",
+    "Chongqing 404100",
+    "China"
+   ],
+   "affiliations": [
+    "Wuhan Botanical Garden",
+    "Chinese Academy of Sciences (State Key Laboratory of Lake and Watershed Science for Water Security)"
+   ],
+   "announced": "2026-12-02T00:00:00-05:00",
+   "primary_tag": "Climate science",
+   "tags": [
+    "Climate science",
+    "Earth science"
+   ],
+   "tldr": "A global synthesis of field warming experiments finds warming barely changes total soil carbon but shifts it between a stable mineral-bound pool and a faster-cycling particulate pool.",
+   "why_selected": "Knowing which part of soil carbon responds to warming matters for carbon-climate feedbacks in Earth system models.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Soils store a vast amount of organic carbon, and warming could release some of it as CO2, amplifying climate change. But soil carbon is not one pool. It is unclear at the global scale how warming affects its separate fractions, and how the size of the warming and how long it lasts each play a role."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Field experiments warm plots of soil and measure what happens, but each covers a single site, and a global, fraction-by-fraction picture has been missing. The two main fractions behave very differently: mineral-associated organic carbon (MAOC) is bound to soil minerals and turns over slowly, while particulate organic carbon (POC) is partly decomposed plant material that cycles faster."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The authors pooled data from field warming experiments worldwide into one dataset, quantified how each fraction responded, and identified what controls the response. Their analysis separates two factors: the magnitude of warming and its duration. They then used the relationships to project the fractions' trajectories under 2°C and 4.8°C warming scenarios. The picture is like a bank account whose balance barely changes while money moves between a savings account and a current account."
+    },
+    {
+     "heading": "Results",
+     "body": "Experimental warming had a small net effect on total soil carbon (-2.5%) but moved the fractions in opposite directions: MAOC rose slightly (+3.2%) and POC fell (-4.1%). Warming magnitude mainly set how the pools responded at first, while duration governed how carbon was reallocated over time. In the scenarios, prolonged warming amplified POC losses, while MAOC partly recovered after initial declines."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Models that treat soil carbon as one pool may misjudge long-term feedbacks; the authors propose building this dual control into Earth system models. Caveat: field experiments are short relative to the decades-long projections, which rely on extrapolation."
+    }
+   ],
+   "links": {
+    "paper": "https://www.pnas.org/doi/abs/10.1073/pnas.2624262123",
+    "doi": "https://doi.org/10.1073/pnas.2624262123"
+   },
+   "signals": {
+    "venue": "PNAS",
+    "tier": "major",
+    "press": 1
+   }
+  }
+ ]
+}
