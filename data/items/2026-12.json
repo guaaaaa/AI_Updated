@@ -1,5 +1,101 @@
 [
  {
+  "id": "2026-12-15-n1",
+  "date": "2026-12-15",
+  "type": "news",
+  "title": "DeepSeek releases V4.1-Flash-1214, an open-weight update aimed at agents that operate a computer",
+  "tldr": "DeepSeek updated its V4.1 Flash model, trained on both Nvidia and Huawei Ascend chips, with better long-horizon computer use and coding, and opened search, file and URL tools to developers.",
+  "category": "Model Release",
+  "byline": "DeepSeek API Docs change log, Interconnects"
+ },
+ {
+  "id": "2026-12-15-n2",
+  "date": "2026-12-15",
+  "type": "news",
+  "title": "OpenAI launches Skydive, letting ChatGPT on the Mac operate the computer by voice at high speed",
+  "tldr": "Skydive lets Pro users talk to ChatGPT's Mac app while it clicks, types and annotates their screen far faster than earlier computer-use agents, checked by a real-time safety probe.",
+  "category": "Product & Features",
+  "byline": "The Verge, TechCrunch"
+ },
+ {
+  "id": "2612.21970",
+  "date": "2026-12-15",
+  "type": "paper",
+  "title": "ArtRL: Adaptively Rewriting Tasks Online for Agentic RL",
+  "tldr": "When an RL training task becomes too easy or too hard, a coding agent reads the policy's attempts and rewrites it, lifting a 9B model from 22.2% to 40.2% on Terminal-Bench 2.1.",
+  "primary_tag": "Reinforcement Learning",
+  "tags": [
+   "Reinforcement Learning",
+   "Agents",
+   "RSI"
+  ],
+  "byline": "Yichuan Wang, Zhifei Li, Fangzhou Zhao et al. · UC Berkeley, Princeton University, Meta Superintelligence Labs",
+  "hf": 6,
+  "venue": null
+ },
+ {
+  "id": "2612.21487",
+  "date": "2026-12-15",
+  "type": "paper",
+  "title": "Thanks for Failing: Better Test-Time Search from Wrong Attempts",
+  "tldr": "FLEx steers each new attempt away from how the model's own failed attempts shift its predictions, beating both independent sampling and sequential revision across eight models and six benchmarks.",
+  "primary_tag": "Reasoning",
+  "tags": [
+   "Reasoning",
+   "Post-training"
+  ],
+  "byline": "Zirui Wang, Shishir G. Patil, Han Zhang et al. · Meta Superintelligence Labs, UC Berkeley",
+  "hf": 6,
+  "venue": null
+ },
+ {
+  "id": "2612.21589",
+  "date": "2026-12-15",
+  "type": "paper",
+  "title": "White-Box Model Serving at Scale",
+  "tldr": "NNceptor lets each request run its own Python code inside the forward pass of an unmodified vLLM server, keeping 87 to 98% of native throughput for probes, steering and activation reads.",
+  "primary_tag": "Interpretability",
+  "tags": [
+   "Interpretability",
+   "Efficiency",
+   "Safety & Alignment"
+  ],
+  "byline": "Zikai Wang, Jaden Fiotto-Kaufman, Adam Belfki et al. · Northeastern University",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.20313",
+  "date": "2026-12-15",
+  "type": "paper",
+  "title": "NexTron: Next-Generation Training Engine for Frontier Models",
+  "tldr": "NexTron keeps weights, gradients and optimizer states in host RAM and leaves GPU memory for computation, reaching up to 54.9% MFU on H100s and training a 2.8T-parameter model.",
+  "primary_tag": "Efficiency",
+  "tags": [
+   "Efficiency",
+   "Pre-training & Data"
+  ],
+  "byline": "Zhengqing Yuan, Jiahao Li, Qin Zhang · Physion Labs",
+  "hf": 30,
+  "venue": null
+ },
+ {
+  "id": "2612.22951",
+  "date": "2026-12-15",
+  "type": "paper",
+  "title": "Just-in-Time Worlds: An Agentic World Model That Grows Where You Go",
+  "tldr": "JiT-World lets coding agents build and run a world as 3D boxes while a streaming video model renders it, so worlds grow ahead of the user and keep changing out of sight.",
+  "primary_tag": "World Models",
+  "tags": [
+   "World Models",
+   "Generative Models",
+   "Agents"
+  ],
+  "byline": "Canyu Zhao, Xunzhi Xiang, Zhu Yu et al. · Zhejiang University, Tencent ARC Lab, Nanjing University",
+  "hf": null,
+  "venue": null
+ },
+ {
   "id": "2026-12-14-n1",
   "date": "2026-12-14",
   "type": "news",

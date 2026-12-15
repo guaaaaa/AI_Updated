@@ -5,8 +5,64 @@
   <link>https://guaaaaa.github.io/AI_Updated/</link>
   <description>Daily news and research, explained: every tab</description>
   <language>en</language>
-  <lastBuildDate>Tue, 15 Dec 2026 11:47:26 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 15 Dec 2026 12:15:27 +0000</lastBuildDate>
   <atom:link href="https://guaaaaa.github.io/AI_Updated/data/feeds/all.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>DeepSeek releases V4.1-Flash-1214, an open-weight update aimed at agents that operate a computer</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-15/2026-12-15-n1</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-15/2026-12-15-n1</guid>
+    <pubDate>Tue, 15 Dec 2026 12:15:27 +0000</pubDate>
+    <category>AI / Model Release</category>
+    <description>DeepSeek updated its V4.1 Flash model, trained on both Nvidia and Huawei Ascend chips, with better long-horizon computer use and coding, and opened search, file and URL tools to developers. (DeepSeek API Docs change log, Interconnects)</description>
+  </item>
+  <item>
+    <title>OpenAI launches Skydive, letting ChatGPT on the Mac operate the computer by voice at high speed</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-15/2026-12-15-n2</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-15/2026-12-15-n2</guid>
+    <pubDate>Tue, 15 Dec 2026 12:15:27 +0000</pubDate>
+    <category>AI / Product &amp; Features</category>
+    <description>Skydive lets Pro users talk to ChatGPT's Mac app while it clicks, types and annotates their screen far faster than earlier computer-use agents, checked by a real-time safety probe. (The Verge, TechCrunch)</description>
+  </item>
+  <item>
+    <title>ArtRL: Adaptively Rewriting Tasks Online for Agentic RL</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-15/2612.21970</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-15/2612.21970</guid>
+    <pubDate>Tue, 15 Dec 2026 12:15:27 +0000</pubDate>
+    <category>AI / Reinforcement Learning</category>
+    <description>When an RL training task becomes too easy or too hard, a coding agent reads the policy's attempts and rewrites it, lifting a 9B model from 22.2% to 40.2% on Terminal-Bench 2.1. (Yichuan Wang, Zhifei Li, Fangzhou Zhao et al. · UC Berkeley, Princeton University, Meta Superintelligence Labs)</description>
+  </item>
+  <item>
+    <title>Thanks for Failing: Better Test-Time Search from Wrong Attempts</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-15/2612.21487</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-15/2612.21487</guid>
+    <pubDate>Tue, 15 Dec 2026 12:15:27 +0000</pubDate>
+    <category>AI / Reasoning</category>
+    <description>FLEx steers each new attempt away from how the model's own failed attempts shift its predictions, beating both independent sampling and sequential revision across eight models and six benchmarks. (Zirui Wang, Shishir G. Patil, Han Zhang et al. · Meta Superintelligence Labs, UC Berkeley)</description>
+  </item>
+  <item>
+    <title>White-Box Model Serving at Scale</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-15/2612.21589</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-15/2612.21589</guid>
+    <pubDate>Tue, 15 Dec 2026 12:15:27 +0000</pubDate>
+    <category>AI / Interpretability</category>
+    <description>NNceptor lets each request run its own Python code inside the forward pass of an unmodified vLLM server, keeping 87 to 98% of native throughput for probes, steering and activation reads. (Zikai Wang, Jaden Fiotto-Kaufman, Adam Belfki et al. · Northeastern University)</description>
+  </item>
+  <item>
+    <title>NexTron: Next-Generation Training Engine for Frontier Models</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-15/2612.20313</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-15/2612.20313</guid>
+    <pubDate>Tue, 15 Dec 2026 12:15:27 +0000</pubDate>
+    <category>AI / Efficiency</category>
+    <description>NexTron keeps weights, gradients and optimizer states in host RAM and leaves GPU memory for computation, reaching up to 54.9% MFU on H100s and training a 2.8T-parameter model. (Zhengqing Yuan, Jiahao Li, Qin Zhang · Physion Labs)</description>
+  </item>
+  <item>
+    <title>Just-in-Time Worlds: An Agentic World Model That Grows Where You Go</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-15/2612.22951</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-15/2612.22951</guid>
+    <pubDate>Tue, 15 Dec 2026 12:15:27 +0000</pubDate>
+    <category>AI / World Models</category>
+    <description>JiT-World lets coding agents build and run a world as 3D boxes while a streaming video model renders it, so worlds grow ahead of the user and keep changing out of sight. (Canyu Zhao, Xunzhi Xiang, Zhu Yu et al. · Zhejiang University, Tencent ARC Lab, Nanjing University)</description>
+  </item>
   <item>
     <title>Police in 12 countries disrupt the Akira ransomware gang, seizing over 300 servers and domains and $3 million in crypto</title>
     <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-15/2026-12-15-n1</link>
@@ -430,62 +486,6 @@
     <pubDate>Fri, 11 Dec 2026 12:16:36 +0000</pubDate>
     <category>AI / AI for Science &amp; Health</category>
     <description>Letting an LLM evolve a library of task-specific code, then handing that library to an agent, solves the decade-old Eterna100-V1 RNA folding benchmark under constraints and rediscovers an approved ALS drug. (Amit Kohli, Ishan Dave, Prabhnoor Sodhi et al. · University of California, Berkeley)</description>
-  </item>
-  <item>
-    <title>Training LLMs to Guide Research by Studying AI Research Papers</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-11/2612.15445</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-11/2612.15445</guid>
-    <pubDate>Fri, 11 Dec 2026 12:16:36 +0000</pubDate>
-    <category>AI / Post-training</category>
-    <description>Decomposing published papers into individual research decisions with rubric rewards trains a 27B model to give better research guidance, improving outcomes when its proposals are actually implemented. (Yuxiao Qu, David Acuna, Jan Kautz et al. · Carnegie Mellon University, NVIDIA)</description>
-  </item>
-  <item>
-    <title>Flaws in six countries' border systems exposed the passport data of millions of travellers, including world leaders</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-11/2026-12-11-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-11/2026-12-11-n1</guid>
-    <pubDate>Fri, 11 Dec 2026 11:47:10 +0000</pubDate>
-    <category>Tech / Cybersecurity</category>
-    <description>A researcher showed that visa and immigration systems in Ethiopia, Fiji, Ghana, Nigeria, Sri Lanka and Zambia had basic access-control flaws that exposed millions of travellers' records; all have since been secured. (WIRED, Dark Reading)</description>
-  </item>
-  <item>
-    <title>Microsoft issues an emergency fix for a second exploited IIS flaw as attacks on this week's "NemesIIS" bug hit thousands of servers</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-11/2026-12-11-n2</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-11/2026-12-11-n2</guid>
-    <pubDate>Fri, 11 Dec 2026 11:47:10 +0000</pubDate>
-    <category>Tech / Cybersecurity</category>
-    <description>Two days after patching a critical web-server flaw that dozens of groups are now exploiting, Microsoft released an out-of-schedule update for a second IIS flaw that was already under attack. (BleepingComputer, Ars Technica)</description>
-  </item>
-  <item>
-    <title>IEEE approves the 1.6-terabit Ethernet standard, doubling the speed of each lane to 200 gigabits per second</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-11/2026-12-11-n3</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-11/2026-12-11-n3</guid>
-    <pubDate>Fri, 11 Dec 2026 11:47:10 +0000</pubDate>
-    <category>Tech / Telecom &amp; Internet</category>
-    <description>The IEEE's standards board approved 802.3dj on December 9, making 1.6 terabits per second an official Ethernet speed; analysts expect large-scale adoption to take one to three years. (Converge Digest, The Register)</description>
-  </item>
-  <item>
-    <title>Dragos identifies TurnTag, malware that rewrote controller settings at US industrial sites days after an attack locked out more than 100 water utilities</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-11/2026-12-11-n4</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-11/2026-12-11-n4</guid>
-    <pubDate>Fri, 11 Dec 2026 11:47:10 +0000</pubDate>
-    <category>Tech / Cybersecurity</category>
-    <description>The security firm Dragos says a low-skill group it calls STRUVITE ran two waves of attacks in July on internet-exposed Rockwell controllers, needing neither a software flaw nor a password. (Dragos, BleepingComputer)</description>
-  </item>
-  <item>
-    <title>FuxiElastic: Elastic Resource Management for Large-Scale Multi-Tenant Serverless Computing in Alibaba Cloud</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-11/2612.16813</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-11/2612.16813</guid>
-    <pubDate>Fri, 11 Dec 2026 11:47:10 +0000</pubDate>
-    <category>Tech / Distributed systems &amp; cloud</category>
-    <description>Alibaba Cloud describes the resource manager behind its MaxCompute analytics service, which adjusts tenants' quotas automatically and adds machines in about one minute, 48 times faster than a conventional process. (Yuhao Lin, Xianyang Zhao, Jiawei Shen et al.)</description>
-  </item>
-  <item>
-    <title>A 3.7-million-cell map of human skin finds immune cells hiding in oil and sweat glands, a possible reason eczema returns in the same spots</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-12-10/2026-12-10-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-12-10/2026-12-10-n1</guid>
-    <pubDate>Thu, 10 Dec 2026 14:08:41 +0000</pubDate>
-    <category>Biology / Genetics &amp; Genomics</category>
-    <description>A Nature Medicine atlas of about 3.7 million human skin cells defines 26 skin micro-environments and finds memory T cells sheltering in oil glands, which may explain why eczema relapses where it was before. (Nature Medicine, The Guardian)</description>
   </item>
 </channel>
 </rss>

@@ -1,0 +1,398 @@
+{
+ "date": "2026-12-15",
+ "edition": "weekday",
+ "generated_at": "2026-12-15T12:15:27+00:00",
+ "summary": "DeepSeek ships a new open-weight Flash model and OpenAI launches voice-driven computer use; papers on tasks that rewrite themselves during RL, learning from failed attempts, white-box serving, RAM-centric training and agent-built video worlds.",
+ "news": [
+  {
+   "id": "2026-12-15-n1",
+   "story_key": "deepseek-v4-1-flash-1214-release",
+   "title": "DeepSeek releases V4.1-Flash-1214, an open-weight update aimed at agents that operate a computer",
+   "category": "Model Release",
+   "published": "2026-12-14T12:00:00-05:00",
+   "tldr": "DeepSeek updated its V4.1 Flash model, trained on both Nvidia and Huawei Ascend chips, with better long-horizon computer use and coding, and opened search, file and URL tools to developers.",
+   "why_selected": "A major open-weight model release from one of the leading Chinese labs, and the top AI thread on Hacker News this week.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "DeepSeek, the Chinese lab whose models are released with open weights that anyone can download, ships its V4.1 Flash line as a series of dated updates. The previous version was V4.1-Flash-1017. The release lands while US lawmakers debate bills that would add liability or know-your-customer rules for open-weight models, some aimed specifically at models from China."
+    },
+    {
+     "heading": "What happened",
+     "body": "On December 14 DeepSeek published DeepSeek-V4.1-Flash-1214 across its web app, mobile app and API, with API calls and prices unchanged. Its change log says the model was trained jointly on Nvidia GPUs and Huawei Ascend 950DT chips. It reports 61.1 on Terminal Bench 4.1 and 46.5 on Terminal Bench Science 0.1, with coding-agent scores measured in the Claude Code harness. The company says the model is much better at operating a computer in the background for long tasks, reading the screen and carrying out sequences of actions, and that it issues tool calls in parallel to cut waiting time. DeepSeek also opened its in-house search engine, file input, URL reading and a safety-check option to API developers. The Interconnects newsletter describes the release as the usual MIT-licensed mixture-of-experts (MoE) model with about 550 billion parameters."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Training on a mix of Nvidia and Huawei hardware is a concrete sign that a frontier-level Chinese lab can split its compute across domestic and American chips, which bears directly on how effective export controls are. The focus on computer use and parallel tool calls also shows where open models are competing: agent workloads rather than chat. Interconnects notes that the coding gains narrow the gap to closed models faster than gains on science tasks do. Because the weights carry a permissive license, other companies can host and fine-tune the model freely."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Independent benchmark checks, how the model fares against the next Qwen and MiniMax open releases, and whether US proposals restricting Chinese open-weight models advance in 2027."
+    }
+   ],
+   "sources": [
+    {
+     "name": "DeepSeek API Docs change log",
+     "url": "https://api-docs.deepseek.com/updates/"
+    },
+    {
+     "name": "Interconnects",
+     "url": "https://www.interconnects.ai/p/latest-open-artifacts-26-new-deepseek"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-15-n2",
+   "story_key": "openai-skydive-voice-computer-use-launch",
+   "title": "OpenAI launches Skydive, letting ChatGPT on the Mac operate the computer by voice at high speed",
+   "category": "Product & Features",
+   "published": "2026-12-14T14:00:00-05:00",
+   "tldr": "Skydive lets Pro users talk to ChatGPT's Mac app while it clicks, types and annotates their screen far faster than earlier computer-use agents, checked by a real-time safety probe.",
+   "why_selected": "A major capability launch from OpenAI that turns computer-use agents from slow screenshot loops into something close to real time.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Anthropic, Perplexity, Google and Microsoft have all released features that let an AI model control a computer, and OpenAI already had one in ChatGPT. Such agents have typically worked by reading a series of screenshots and acting step by step, which makes them slow. OpenAI said the GPT-6 model family made a faster approach possible."
+    },
+    {
+     "heading": "What happened",
+     "body": "On December 14 OpenAI rolled out Skydive in the ChatGPT desktop app for macOS. According to The Verge, the model now receives a live video feed of the screen and processes the user's voice directly instead of interpreting screenshots. On the OSWorld 2.1 desktop benchmark, a task took about two minutes with Skydive against 11 minutes with the old setup, and OpenAI says it is 17 times faster than its previous offering. TechCrunch reports that in its fastest mode Skydive can click 300 times a minute. It can draw circles and text overlays on screen to show a user where to click, and it asks permission before actions such as sending a message or permanently deleting files. Pro users get it everywhere except the European Economic Area, Switzerland and the UK, and business premium users get it too. It is compute-hungry: the $100-a-month plan covers about 5 hours a week, the $500 plan about 25."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Speed has been the main thing keeping computer-use agents from everyday use; an agent that works faster than a person changes what is worth delegating, and it opens a voice-only route to software for people who cannot use a keyboard or mouse, a use OpenAI highlighted. The safety design is also notable: because checking every prompt is too slow in real time, OpenAI uses a large probe on the model's internal activations that flags possible misbehavior for review by a second reasoning system. That is white-box monitoring deployed in a mainstream product."
+    },
+    {
+     "heading": "What to watch",
+     "body": "The Windows version Bloomberg reports is planned, an EU and UK launch, real-world error rates, and whether rivals match the speed."
+    }
+   ],
+   "sources": [
+    {
+     "name": "The Verge",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use"
+    },
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "2612.21970",
+   "title": "ArtRL: Adaptively Rewriting Tasks Online for Agentic RL",
+   "authors": [
+    "Yichuan Wang",
+    "Zhifei Li",
+    "Fangzhou Zhao",
+    "Jiacheng Zhu",
+    "Shuhua Yu",
+    "Tianyu Liu",
+    "Davide Italiano",
+    "Ravi Netravali",
+    "Tri Dao",
+    "Alex Dimakis",
+    "Ion Stoica",
+    "Matei Zaharia",
+    "Joseph E. Gonzalez"
+   ],
+   "affiliations": [
+    "UC Berkeley",
+    "Princeton University",
+    "Meta Superintelligence Labs"
+   ],
+   "announced": "2026-12-14T20:00:00-05:00",
+   "primary_tag": "Reinforcement Learning",
+   "tags": [
+    "Reinforcement Learning",
+    "Agents",
+    "RSI"
+   ],
+   "tldr": "When an RL training task becomes too easy or too hard, a coding agent reads the policy's attempts and rewrites it, lifting a 9B model from 22.2% to 40.2% on Terminal-Bench 2.1.",
+   "why_selected": "Number 3 on alphaXiv's Hot list; a general fix for the plateau in agentic RL, with large gains at three model sizes and transfer to held-out benchmarks.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Reinforcement learning (RL) on long agentic tasks, such as operating a terminal, now forms a core stage of LLM training. With group-based methods, a task only teaches when some attempts pass and others fail. As the policy improves, more tasks are always solved and others stay always failed, so the usable training set shrinks and progress stalls."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Engineers calibrate task sets before training, and methods like DAPO drop all-pass or all-fail groups during it. Filtering and reordering make better use of a fixed set, but they cannot repair broken tasks, rescue ones far too hard, or add difficulty the set never contained."
+    },
+    {
+     "heading": "Key idea",
+     "body": "ArtRL treats each task as editable while training runs. Think of a tutor who watches a student's attempts and adjusts the exercise. Whenever a task's group gives no gradient, a coding agent (Claude Opus 5.5 in Claude Code by default) reads the rollouts and rewrites the instruction, environment, reference solution and verifier. After all-fail groups it adds targeted hints or prepared files where attempts get stuck; after all-pass groups it adds a real requirement the current strategy no longer meets. A memory of each task's past revisions and of the policy's results on other tasks sets how big each edit should be. A second agent writes the verifier without seeing the reference solution, so grading checks what the instruction asks, and rewrites run alongside training without pausing it."
+    },
+    {
+     "heading": "Results",
+     "body": "With RL alone on 1,235 seed tasks, Qwen3.5-9B rises from 22.2% to 40.2% on Terminal-Bench 2.1, against 31.0% for RL on fixed tasks and 26.5% for Tmax-9B, trained on 15K tasks. The 35B-A3B model reaches 46.1% (fixed: 39.6%) and 122B-A10B reaches 56.0% (fixed: 50.8%). On SWE-bench Pro V2 the 9B model resolves 57.2% of issues versus 54.1% for fixed-task RL."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Training data becomes part of the learning loop, with AI agents writing the curriculum for other agents. The extra cost is estimated at about 5% of training spend, but the method relies on a strong external coding agent."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.21970",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.21970",
+    "code": "https://github.com/facebookresearch/ArtRL"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 3,
+    "alphaxiv_hot_days": 1,
+    "hf_upvotes": 6,
+    "notable_authors": [
+     "Tri Dao",
+     "Ion Stoica",
+     "Matei Zaharia",
+     "Joseph E. Gonzalez"
+    ]
+   }
+  },
+  {
+   "id": "2612.21487",
+   "title": "Thanks for Failing: Better Test-Time Search from Wrong Attempts",
+   "authors": [
+    "Zirui Wang",
+    "Shishir G. Patil",
+    "Han Zhang",
+    "Wen Ye",
+    "Shixing Yu",
+    "Yichuan Wang",
+    "Qiuyang Mang",
+    "Tianyi Jin",
+    "Junwei Yu",
+    "Jiaxin Ge",
+    "Qi Qi",
+    "Vishrav Chaudhary",
+    "Trevor Darrell",
+    "Joseph E. Gonzalez",
+    "Ankit Ramchandani"
+   ],
+   "affiliations": [
+    "Meta Superintelligence Labs",
+    "UC Berkeley"
+   ],
+   "announced": "2026-12-14T20:00:00-05:00",
+   "primary_tag": "Reasoning",
+   "tags": [
+    "Reasoning",
+    "Post-training"
+   ],
+   "tldr": "FLEx steers each new attempt away from how the model's own failed attempts shift its predictions, beating both independent sampling and sequential revision across eight models and six benchmarks.",
+   "why_selected": "A simple, training-free decoding trick with consistent gains from 4B to 235B models, and better rejection-sampling data for post-training.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Test-time scaling, spending more inference compute on repeated attempts, drives both evaluation and the generation of training data for post-training. Its two building blocks pull against each other: independent samples explore widely but cannot learn from earlier failures, while sequential revision sees the failures but tends to repeat their reasoning."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Recent work finds that naive sequential revision often loses to plain independent sampling, because prior attempts bias the model toward similar errors and reduce exploration. Contrastive decoding methods compare different models, layers or fixed prompts, not the model's own search history."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Failure Logit Extrapolation (FLEx) runs the same model on two contexts at every decoding step: a clean one with only the problem, and one that also holds earlier failed attempts and their verifier feedback. Seeing the failures shifts the model's next-token scores in some direction; FLEx moves the other way. Concretely, the guided logits are (1 + lambda) times the clean logits minus lambda times the failure-conditioned logits, and only tokens plausible under the clean context are kept. Think of it as asking \"what would I write if I had seen my mistakes?\" and then doing the opposite of being pulled toward them. With no failures yet, it is ordinary sampling."
+    },
+    {
+     "heading": "Results",
+     "body": "Across six math, coding and instruction-following benchmarks and eight models, FLEx raises the share of problems solved within eight attempts from 42.81% to 46.15% over independent sampling, and beats sequential revision by 11.5 points on average. On math it increases the fraction of unique answers by 5.9 points. Gains grow as more failures are kept and hold up to 256 attempts. Training Qwen3-4B on FLEx-collected trajectories improves average pass@8 on four held-out math benchmarks by 8.7 points over independently sampled data."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Failed attempts become a free search signal. The cost is a second forward pass per token, and on Qwen3 coding with execution feedback the best setting reversed the direction."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.21487",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.21487",
+    "code": "https://github.com/facebookresearch/flex"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 25,
+    "alphaxiv_hot_days": 1,
+    "hf_upvotes": 6,
+    "notable_authors": [
+     "Trevor Darrell",
+     "Joseph E. Gonzalez"
+    ],
+    "org": "Meta"
+   }
+  },
+  {
+   "id": "2612.21589",
+   "title": "White-Box Model Serving at Scale",
+   "authors": [
+    "Zikai Wang",
+    "Jaden Fiotto-Kaufman",
+    "Adam Belfki",
+    "Emma Bortz",
+    "Cheng Tan",
+    "David Bau"
+   ],
+   "affiliations": [
+    "Northeastern University"
+   ],
+   "announced": "2026-12-14T20:00:00-05:00",
+   "primary_tag": "Interpretability",
+   "tags": [
+    "Interpretability",
+    "Efficiency",
+    "Safety & Alignment"
+   ],
+   "tldr": "NNceptor lets each request run its own Python code inside the forward pass of an unmodified vLLM server, keeping 87 to 98% of native throughput for probes, steering and activation reads.",
+   "why_selected": "Infrastructure for running interpretability and safety monitors on production-scale models, from the NNsight team, arriving as companies begin deploying activation probes.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "White-box methods read and edit a model's internal activations: probes that detect harmful intent, logit lenses, activation steering. Frontier labs and auditors increasingly want them in live monitoring, but production engines such as vLLM and SGLang assume every request runs the same forward pass and no client looks inside it."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Research toolkits hook eager PyTorch models and run far slower than serving engines. Plugins for serving engines bake a fixed operation in at startup, and dynamic wrappers fall back to slow eager execution for everything."
+    },
+    {
+     "heading": "Key idea",
+     "body": "NNceptor separates the program a researcher writes for one request from how the engine actually batches, shards and compiles work. Each request's Python intervention runs as a coroutine that pauses at the layer it wants to touch. Because the forward pass reaches layers in order, all paused programs line up at each layer, so NNceptor can merge their identical calls, such as the same probe, across requests while editing only each request's own rows. Second, fused kernels never store tensors like attention probabilities; NNceptor rebuilds only the slices a program asks for from small values the kernels already write, such as attention normalizers. CUDA graphs are split only at declared hook points, so the rest of the model stays compiled."
+    },
+    {
+     "heading": "Results",
+     "body": "On unmodified vLLM with models up to 405B parameters, NNceptor keeps 87 to 98% of native throughput for live interventions at declared sites and 34 to 78% at undeclared sites in eager mode. It delivers up to 9.2 times the offline throughput and more than 9 times the sustainable online load of existing dynamic serving systems."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "It makes activation-level monitoring and research practical at frontier scale on open models. Limits: no backward gradients, chunked prefill must be off, and no sandboxing for untrusted code."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.21589",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.21589"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 67,
+    "alphaxiv_hot_days": 1,
+    "notable_authors": [
+     "David Bau"
+    ]
+   }
+  },
+  {
+   "id": "2612.20313",
+   "title": "NexTron: Next-Generation Training Engine for Frontier Models",
+   "authors": [
+    "Zhengqing Yuan",
+    "Jiahao Li",
+    "Qin Zhang"
+   ],
+   "affiliations": [
+    "Physion Labs"
+   ],
+   "announced": "2026-12-14T20:00:00-05:00",
+   "primary_tag": "Efficiency",
+   "tags": [
+    "Efficiency",
+    "Pre-training & Data"
+   ],
+   "tldr": "NexTron keeps weights, gradients and optimizer states in host RAM and leaves GPU memory for computation, reaching up to 54.9% MFU on H100s and training a 2.8T-parameter model.",
+   "why_selected": "A training engine claiming large throughput gains over Megatron and DeepSpeed across 14 models and both NVIDIA and AMD GPUs, with convergence checks.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Mixed-precision training with the Adam optimizer needs 16 bytes per parameter, tens of terabytes for trillion-parameter models before counting activations. Keeping all of it in GPU high-bandwidth memory (HBM) limits batch size and context length, and the parallelism used to make a model fit can add communication without adding speed."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Megatron-LM splits models with tensor, pipeline and expert parallelism; ZeRO and FSDP shard states across GPUs. All keep model states on the GPU during a step. ZeRO-Offload moves optimizer states to the CPU, and MegaTrain streams layers from host memory to a single GPU."
+    },
+    {
+     "heading": "Key idea",
+     "body": "NexTron treats the memory wall as a placement problem. Think of HBM as a workbench and host RAM as the warehouse: persistent states, including FP32 master weights and Adam moments, live in RAM, and the GPU holds only the layers it is computing on. Weights stream in, gradients are synchronized and the optimizer step runs on the CPU, all overlapped with GPU work. Model size is then limited mainly by host memory, and the freed HBM goes to bigger batches, less recomputation and longer sequences."
+    },
+    {
+     "heading": "Results",
+     "body": "On H100s, five dense models reach 44.8 to 54.9% model FLOPs utilization (MFU), and the 2.8T-parameter Kimi-K3.1-Pro trains on 224 GPUs at 34.6%, also at one-million-token context. MoE pre-training scales to 224 GPUs at 97.5% of linear. Per GPU it runs 1.13 to 6.6 times NVIDIA's fastest published Megatron Bridge runs and 3.35 to 21.4 times Megatron Core and DeepSpeed ZeRO-3. Loss stays within 0.35% of Megatron's on identical data, and GRPO iterations run 1.3 to 3.3 times faster than veRL and Miles."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "If confirmed, labs could train far larger models on the GPUs they already have. Caveat: this is a company report, and some baselines used different sequence lengths and tokens per step."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.20313",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.20313"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 161,
+    "alphaxiv_hot_days": 1,
+    "hf_upvotes": 30,
+    "org": "Physion Labs Corporation"
+   }
+  },
+  {
+   "id": "2612.22951",
+   "title": "Just-in-Time Worlds: An Agentic World Model That Grows Where You Go",
+   "authors": [
+    "Canyu Zhao",
+    "Xunzhi Xiang",
+    "Zhu Yu",
+    "Wenbo Hu",
+    "Kunhao Liu",
+    "Hao Chen",
+    "Mingyu Liu",
+    "Weijie Wang",
+    "Hua Geng",
+    "Duochao Shi",
+    "Liyang Li",
+    "Ying Shan",
+    "Chunhua Shen"
+   ],
+   "affiliations": [
+    "Zhejiang University",
+    "Tencent ARC Lab",
+    "Nanjing University"
+   ],
+   "announced": "2026-12-14T20:00:00-05:00",
+   "primary_tag": "World Models",
+   "tags": [
+    "World Models",
+    "Generative Models",
+    "Agents"
+   ],
+   "tldr": "JiT-World lets coding agents build and run a world as 3D boxes while a streaming video model renders it, so worlds grow ahead of the user and keep changing out of sight.",
+   "why_selected": "Number 4 on alphaXiv's Hot list; a clean division of labour between coding agents and video models for interactive, persistent generated worlds.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Video world models promise playable, generated environments, but they keep no explicit world state: an object moved while off screen leaves no frame to remember. A world that grows on demand must also build new regions before the user arrives and keep its characters acting out of view."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "LLM coding agents can build explicit 3D scenes and script behaviour, but modelling every surface and motion in real time becomes impractical. Methods that pair scenes with video generation use coarse meshes, depth or semantic maps, which are slow for agents to write and scarce as paired training data."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Agents only need to say where things are; the video model can decide what they look like. Every entity in JiT-World has an identity, a text description and a 3D bounding box. A construction agent lays out regions as boxes ahead of the user, and LLM-driven non-player characters write programs (walk, carry, hand over) that a world engine executes and stores, even off screen. The engine projects visible boxes into 2D under the user's camera, and a streaming video model, LoRA-adapted from MiniMax-H3, generates each 17-frame block from those boxes, descriptions and earlier clips retrieved by camera pose. Because 2D boxes can be tracked in ordinary videos, training needs no 3D annotations; about 100,000 clips were used."
+    },
+    {
+     "heading": "Results",
+     "body": "On 30 scenes JiT-World follows box motion best, with 0.691 IoU against 0.512 for the strongest box-conditioned baseline, and earns the top GPT Astra visual-quality rating (3.53 vs 3.33). Boxes cost 11.43 times fewer output tokens than Three.js coarse meshes, and a chunk takes 1.52 s to build versus 14.09 s."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "It points to worlds that improve with both stronger agents and stronger video models. The authors note limited training scale leaves flaws in appearance and fine motion."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.22951",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.22951",
+    "code": "https://github.com/volcverse/JiT-World"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 4,
+    "alphaxiv_hot_days": 1
+   }
+  }
+ ]
+}

@@ -5,8 +5,64 @@
   <link>https://guaaaaa.github.io/AI_Updated/#/ai</link>
   <description>AI research and industry</description>
   <language>en</language>
-  <lastBuildDate>Mon, 14 Dec 2026 12:16:16 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 15 Dec 2026 12:15:27 +0000</lastBuildDate>
   <atom:link href="https://guaaaaa.github.io/AI_Updated/data/feeds/ai.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>DeepSeek releases V4.1-Flash-1214, an open-weight update aimed at agents that operate a computer</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-15/2026-12-15-n1</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-15/2026-12-15-n1</guid>
+    <pubDate>Tue, 15 Dec 2026 12:15:27 +0000</pubDate>
+    <category>AI / Model Release</category>
+    <description>DeepSeek updated its V4.1 Flash model, trained on both Nvidia and Huawei Ascend chips, with better long-horizon computer use and coding, and opened search, file and URL tools to developers. (DeepSeek API Docs change log, Interconnects)</description>
+  </item>
+  <item>
+    <title>OpenAI launches Skydive, letting ChatGPT on the Mac operate the computer by voice at high speed</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-15/2026-12-15-n2</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-15/2026-12-15-n2</guid>
+    <pubDate>Tue, 15 Dec 2026 12:15:27 +0000</pubDate>
+    <category>AI / Product &amp; Features</category>
+    <description>Skydive lets Pro users talk to ChatGPT's Mac app while it clicks, types and annotates their screen far faster than earlier computer-use agents, checked by a real-time safety probe. (The Verge, TechCrunch)</description>
+  </item>
+  <item>
+    <title>ArtRL: Adaptively Rewriting Tasks Online for Agentic RL</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-15/2612.21970</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-15/2612.21970</guid>
+    <pubDate>Tue, 15 Dec 2026 12:15:27 +0000</pubDate>
+    <category>AI / Reinforcement Learning</category>
+    <description>When an RL training task becomes too easy or too hard, a coding agent reads the policy's attempts and rewrites it, lifting a 9B model from 22.2% to 40.2% on Terminal-Bench 2.1. (Yichuan Wang, Zhifei Li, Fangzhou Zhao et al. · UC Berkeley, Princeton University, Meta Superintelligence Labs)</description>
+  </item>
+  <item>
+    <title>Thanks for Failing: Better Test-Time Search from Wrong Attempts</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-15/2612.21487</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-15/2612.21487</guid>
+    <pubDate>Tue, 15 Dec 2026 12:15:27 +0000</pubDate>
+    <category>AI / Reasoning</category>
+    <description>FLEx steers each new attempt away from how the model's own failed attempts shift its predictions, beating both independent sampling and sequential revision across eight models and six benchmarks. (Zirui Wang, Shishir G. Patil, Han Zhang et al. · Meta Superintelligence Labs, UC Berkeley)</description>
+  </item>
+  <item>
+    <title>White-Box Model Serving at Scale</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-15/2612.21589</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-15/2612.21589</guid>
+    <pubDate>Tue, 15 Dec 2026 12:15:27 +0000</pubDate>
+    <category>AI / Interpretability</category>
+    <description>NNceptor lets each request run its own Python code inside the forward pass of an unmodified vLLM server, keeping 87 to 98% of native throughput for probes, steering and activation reads. (Zikai Wang, Jaden Fiotto-Kaufman, Adam Belfki et al. · Northeastern University)</description>
+  </item>
+  <item>
+    <title>NexTron: Next-Generation Training Engine for Frontier Models</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-15/2612.20313</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-15/2612.20313</guid>
+    <pubDate>Tue, 15 Dec 2026 12:15:27 +0000</pubDate>
+    <category>AI / Efficiency</category>
+    <description>NexTron keeps weights, gradients and optimizer states in host RAM and leaves GPU memory for computation, reaching up to 54.9% MFU on H100s and training a 2.8T-parameter model. (Zhengqing Yuan, Jiahao Li, Qin Zhang · Physion Labs)</description>
+  </item>
+  <item>
+    <title>Just-in-Time Worlds: An Agentic World Model That Grows Where You Go</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-15/2612.22951</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-15/2612.22951</guid>
+    <pubDate>Tue, 15 Dec 2026 12:15:27 +0000</pubDate>
+    <category>AI / World Models</category>
+    <description>JiT-World lets coding agents build and run a world as 3D boxes while a streaming video model renders it, so worlds grow ahead of the user and keep changing out of sight. (Canyu Zhao, Xunzhi Xiang, Zhu Yu et al. · Zhejiang University, Tencent ARC Lab, Nanjing University)</description>
+  </item>
   <item>
     <title>OpenAI releases GPT-6.3 Astra, its first flagship model that hears audio and watches video natively</title>
     <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-14/2026-12-14-n1</link>
@@ -270,62 +326,6 @@
     <pubDate>Tue, 08 Dec 2026 12:15:56 +0000</pubDate>
     <category>AI / Generative Models</category>
     <description>A controlled from-scratch study finds that generating text as well as images with continuous diffusion reduces conflict between the two objectives and improves image generation, with clear trade-offs on language tasks. (Jiho Park, Sanghyun Lee, Junwan Kim et al. · KAIST AI)</description>
-  </item>
-  <item>
-    <title>DOLA: Latent Action Representation Learning from Delta Observations</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-08/2612.06391</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-08/2612.06391</guid>
-    <pubDate>Tue, 08 Dec 2026 12:15:56 +0000</pubDate>
-    <category>AI / Robotics</category>
-    <description>DOLA learns robot action representations from video by building latent actions directly from the difference between consecutive frame embeddings, matching far larger models and executing generated video plans on a real arm. (Zichen Jeff Cui, Gaoyue Zhou, Pierrick Rugery et al. · New York University, Princeton University, AMI Labs)</description>
-  </item>
-  <item>
-    <title>OpenAI and Anthropic say their unreleased models found weaknesses in the cryptography that protects the internet</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-07/2026-12-07-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-07/2026-12-07-n1</guid>
-    <pubDate>Mon, 07 Dec 2026 12:22:54 +0000</pubDate>
-    <category>AI / Safety &amp; Security</category>
-    <description>In a joint statement, OpenAI and Anthropic said testing of unreleased models separately uncovered long-standing mathematical weaknesses in some internet cryptography, which they reported to the US government and which do not affect post-quantum standards. (Anthropic, TechCrunch, The Verge, The Guardian)</description>
-  </item>
-  <item>
-    <title>MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-07/2612.07395</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-07/2612.07395</guid>
-    <pubDate>Mon, 07 Dec 2026 12:22:54 +0000</pubDate>
-    <category>AI / Efficiency</category>
-    <description>MiniMax redesigns its sparse attention around GPU bottlenecks, cutting the KV cache 4x and reaching 4.48x (prefill) and 8x (decoding) the attention throughput of its predecessor inside the production MiniMax-M4 model. (Xunhao Lai, Vito Zhang, Yufeng Yang et al. · MiniMax, Peking University, Zhejiang University)</description>
-  </item>
-  <item>
-    <title>NatureSwarm: Nature-Inspired Coordination for Large-Scale LLM Multi-Agent Systems</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-07/2612.06455</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-07/2612.06455</guid>
-    <pubDate>Mon, 07 Dec 2026 12:22:54 +0000</pubDate>
-    <category>AI / Agents</category>
-    <description>With up to 1,024 LLM agents, a central coordinator breaks down as teams grow, and leaderless mechanisms borrowed from ants, bees and birds keep large teams working, especially when links fail. (Kunlun Zhu, Hongyi Du, Junyu Lu et al. · University of Illinois Urbana-Champaign, Stanford University, Harvard University)</description>
-  </item>
-  <item>
-    <title>Critical Batch Size for LLM Policy Optimization</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-07/2612.07110</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-07/2612.07110</guid>
-    <pubDate>Mon, 07 Dec 2026 12:22:54 +0000</pubDate>
-    <category>AI / Reinforcement Learning</category>
-    <description>For GRPO reinforcement learning on LLMs, adding more prompts per batch keeps speeding up training far longer than adding more samples per prompt, as a gradient-noise analysis predicts. (Rachit Bansal, Clara Mohri, Natalie Abreu et al. · Kempner Institute at Harvard University)</description>
-  </item>
-  <item>
-    <title>Cl\'eo: From Robot-Use To Robot-Dev Agents</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-07/2612.07934</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-07/2612.07934</guid>
-    <pubDate>Mon, 07 Dec 2026 12:22:54 +0000</pubDate>
-    <category>AI / Robotics</category>
-    <description>Instead of letting a slow frontier agent drive a robot, Cléo has a coding agent build a simulation, generate demonstrations and train a fast policy that then runs on real robots in real time. (Junyi Zhang, Wenli Xiao, Zihan Wang et al. · Not listed in the paper (acknowledges BAIR Commons sponsors))</description>
-  </item>
-  <item>
-    <title>Predicting Final Model Behavior with Function Coordinates is Feasible</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-07/2612.07984</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-07/2612.07984</guid>
-    <pubDate>Mon, 07 Dec 2026 12:22:54 +0000</pubDate>
-    <category>AI / Pre-training &amp; Data</category>
-    <description>From just 20% of a training run, a simple nearest-neighbour method predicts a vision model's final prediction on every ImageNet image, not just its final accuracy. (George Stoica, Yashas Samaga, Ali Farhadi et al. · Georgia Institute of Technology, University of Washington, UC Irvine)</description>
   </item>
 </channel>
 </rss>
