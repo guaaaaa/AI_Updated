@@ -3,14 +3,14 @@
  "start": "2026-12-14",
  "end": "2026-12-19",
  "complete": false,
- "digests": 2,
+ "digests": 3,
  "papers": [],
  "stories": [
   {
    "title": "Oracle to report; G20 summit to begin - what’s moving markets",
-   "outlets": 17,
+   "outlets": 20,
    "date": "2026-12-14",
-   "covered": null
+   "covered": "2026-12-14-n1"
   },
   {
    "title": "Canada, India clinch trade deal with farm tariff concessions, investment pledges",
@@ -23,6 +23,12 @@
    "outlets": 6,
    "date": "2026-12-14",
    "covered": "2026-12-15-n4"
+  },
+  {
+   "title": "AI brings new risks to financial stability",
+   "outlets": 4,
+   "date": "2026-12-15",
+   "covered": null
   },
   {
    "title": "AstraZeneca nears deal to buy obesity drugmaker Rhythm for $10 billion, FT reports",
@@ -47,17 +53,11 @@
    "outlets": 3,
    "date": "2026-12-15",
    "covered": null
-  },
-  {
-   "title": "National home sales fell 4.4 per cent in November after first Bank of Canada rate hike",
-   "outlets": 3,
-   "date": "2026-12-15",
-   "covered": null
   }
  ],
  "featured": {
-  "news": 8,
-  "papers": 0
+  "news": 11,
+  "papers": 1
  },
  "items": [
   {
@@ -107,6 +107,30 @@
    "date": "2026-12-15",
    "type": "news",
    "title": "The White House holds a closed-door hearing on firing Fed Governor Lisa Cook, who declines to take part"
+  },
+  {
+   "id": "2026-12-16-n1",
+   "date": "2026-12-16",
+   "type": "news",
+   "title": "UK inflation holds at 3.6% in November as cheaper fuel offsets dearer food and clothing"
+  },
+  {
+   "id": "2026-12-16-n2",
+   "date": "2026-12-16",
+   "type": "news",
+   "title": "The US signs a trade deal with Vietnam and an interim pact with India at the G20, but leaves Vietnam's tariff rate open"
+  },
+  {
+   "id": "2026-12-16-n3",
+   "date": "2026-12-16",
+   "type": "news",
+   "title": "Warren Buffett's will leaves $100 million to his wife, $20 million to each child and at least $100,000 to Berkshire's head-office staff"
+  },
+  {
+   "id": "nber-w36145",
+   "date": "2026-12-16",
+   "type": "paper",
+   "title": "Homeownership and the Cost of Living"
   }
  ]
 }
