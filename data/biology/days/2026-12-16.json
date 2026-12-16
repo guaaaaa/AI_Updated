@@ -1,0 +1,267 @@
+{
+ "date": "2026-12-16",
+ "edition": "weekday",
+ "generated_at": "2026-12-16T13:53:39+00:00",
+ "summary": "The FDA approves the first multi-cancer blood screening test, an anthrax outbreak in Kenya traced to hippo meat, final results for a CRISPR therapy in thalassemia, a near-complete dinosaur precursor, and yeast evolving under four stresses at once.",
+ "news": [
+  {
+   "id": "2026-12-16-n1",
+   "story_key": "fda-approves-grail-galleri-multi-cancer-detection-test",
+   "title": "FDA approves Galleri, the first blood test that screens for many cancers at once, for adults aged 50 and older",
+   "category": "Devices & Diagnostics",
+   "published": "2026-12-15T11:37:00-05:00",
+   "tldr": "The FDA approved GRAIL's Galleri blood test to screen adults 50 and over for many cancers; in two large studies it found about a third of cancers, with few false alarms.",
+   "why_selected": "The first regulatory approval of a multi-cancer screening blood test, covered by 15 outlets, with real debate about its evidence.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Most cancers have no recommended screening test. The American Cancer Society projected about 2.1 million new US cancer cases and nearly 630,000 cancer deaths in 2026, and the FDA says about 58% of those occur in cancers with no guideline-recommended screening, such as pancreatic, ovarian and liver cancer, which are often found late."
+    },
+    {
+     "heading": "What happened",
+     "body": "On December 15 the US Food and Drug Administration approved Galleri, made by GRAIL of Sunnyvale, California, as a prescription test for adults aged 50 and older who are not already being checked for suspected cancer. The test reads cell-free DNA, small fragments that cells shed into the blood, and looks for methylation patterns, chemical marks on DNA that differ between cancer and healthy cells. If it finds a signal, it also predicts the organ the cancer may come from. Approval rests on two studies. In PATHFINDER 2, with about 35,000 adults in the US and Canada, the test caught 35% of cancers diagnosed over 12 months; about 77% of positive results were confirmed cancers, and 0.15% of people without cancer got a false positive. In NHS-Galleri, with more than 140,000 adults in the UK, it caught 31.6% of cancers, with a 0.26% false-positive rate. It went through premarket approval, the FDA's strictest device pathway."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "It is the first approved test that screens for dozens of cancer types from one blood draw, and the FDA says it did better on cancers that lack screening programs. But detection rose with cancer stage, so it more often finds advanced disease. Physicians quoted by The Guardian noted that it misses most cancers and that a survival benefit has not been shown; a negative result does not rule out cancer, and the FDA says routine screening should continue. The test typically sells for about $700."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Whether trials show fewer cancer deaths, and coverage decisions: according to The Guardian, Medicare will not cover the test before 2029."
+    }
+   ],
+   "sources": [
+    {
+     "name": "FDA",
+     "url": "https://www.fda.gov/news-events/press-announcements/first-fda-approval-multi-cancer-detection-blood-test-adults-aged-50-and-older"
+    },
+    {
+     "name": "The Guardian",
+     "url": "https://www.theguardian.com/us-news/2026/dec/15/blood-cancer-screening-fda"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-16-n2",
+   "story_key": "kenya-kilifi-anthrax-hippo-meat-outbreak-december-2026",
+   "title": "Anthrax linked to a hippo carcass kills five people in Kenya's Kilifi County, with more than 1,000 people exposed",
+   "category": "Microbes & Infectious Disease",
+   "published": "2026-12-15T12:00:00-05:00",
+   "tldr": "Five people died and dozens were hospitalised after villagers in coastal Kenya shared meat from a hippo; tests found the anthrax bacterium in patient samples and the carcass.",
+   "why_selected": "A deadly outbreak spilling over from wildlife, a textbook case of how anthrax reaches people, with clear official figures.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Anthrax is caused by Bacillus anthracis, a soil bacterium that forms hardy spores and mainly infects plant-eating animals. People catch it by handling or eating infected animals: through the skin (the most common and treatable form), by inhaling spores, or by eating contaminated meat. The disease can be severe or fatal without treatment, but antibiotics work when started early."
+    },
+    {
+     "heading": "What happened",
+     "body": "According to Kenya's Ministry of Agriculture and Livestock, as reported by The Standard, a hippopotamus was found in shallow water of the Sabaki River on December 1, and residents killed it and shared its meat. The first patients sought care on December 7, the first death came on December 8, and the fifth on December 13. The ministry's line list counted 1,190 exposed people, 134 with symptoms, and admissions rose from 14 to 26 by December 13. Five of six tested swabs from suspected cases were positive for Bacillus anthracis, and the national veterinary laboratory found the bacterium's rods in the carcass, a result it called presumptive because the tissue was badly decomposed. The ministry said confirmation was still pending; county officials told the Associated Press that tests confirmed anthrax. Officials have opened two treatment centres and begun preventive antibiotics (doxycycline or ciprofloxacin) for exposed people."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The outbreak shows how one carcass can expose a whole community. Kenya has an estimated 6,000 common hippos, a species listed as vulnerable. A cow and three goats have also died nearby, though a link to the outbreak has not been established, and livestock still drink from the same river, so officials are planning a risk assessment of the river and considering mass anthrax vaccination of livestock."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Laboratory confirmation in humans and animals, whether new cases stop, and results from the river and livestock tests."
+    }
+   ],
+   "sources": [
+    {
+     "name": "The Standard",
+     "url": "https://www.standardmedia.co.ke/health/health-science/article/2001564374/five-dead-after-consuming-hippo-meat-in-kilifi"
+    },
+    {
+     "name": "CBS News",
+     "url": "https://www.cbsnews.com/news/hippo-meat-anthrax-kenya-human-deaths/"
+    },
+    {
+     "name": "CP24 (Associated Press)",
+     "url": "https://www.cp24.com/news/world/2026/12/16/anthrax-infected-hippo-meat-kills-5-people-and-sends-23-others-to-hospital-in-kenya/"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "doi-10-1038-s41591-026-04801-z",
+   "title": "Exagamglogene autotemcel CRISPR gene editing in transfusion-dependent β-thalassemia: final results of the phase 3 CLIMB THAL-111 trial",
+   "authors": [
+    "Franco Locatelli",
+    "Roland Meisel",
+    "Peter Lang",
+    "Josu De La Fuente",
+    "Selim Corbacioglu",
+    "Amanda M. Li",
+    "Ami J. Shah",
+    "Ben Carpenter",
+    "Markus Y. Mapara",
+    "Robert I. Liem",
+    "Janet L. Kwiatkowski",
+    "Joachim Rupprecht",
+    "Kevin H. M. Kuo",
+    "Hayley Merkeley",
+    "Stephan A. Grupp",
+    "Melanie Kirby-Allen",
+    "Mattia Algeri",
+    "Antonis Kattamis",
+    "Maria Cappellini",
+    "Bo Tong",
+    "Kathleen Lee-Sarwar",
+    "Sakellarios Zairis",
+    "William Hobbs",
+    "Sujit Sheth",
+    "Haydar Frangoul"
+   ],
+   "affiliations": [],
+   "announced": "2026-12-15T00:00:00-05:00",
+   "primary_tag": "Gene & cell therapy",
+   "tags": [
+    "Gene & cell therapy",
+    "Genetics & genomics"
+   ],
+   "tldr": "Final phase 3 results: 55 of 56 people with transfusion-dependent beta-thalassemia who received the CRISPR therapy exa-cel stopped needing transfusions, with follow-up averaging almost five years.",
+   "why_selected": "The final, long-follow-up results for the first CRISPR therapy approved in humans, in a severe inherited blood disease.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "In transfusion-dependent beta-thalassemia, mutations in the HBB gene cut or abolish production of beta-globin, one of the two protein chains of adult hemoglobin. Patients become severely anemic and need red-blood-cell transfusions for life, which load the body with iron that damages organs even with drugs that remove it."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "The only established cure is a stem-cell transplant from a matched donor, limited by donor availability and risks such as graft-versus-host disease. Exagamglogene autotemcel (exa-cel) is approved in several regions, and an interim analysis had shown 32 of 35 patients becoming transfusion independent."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Exa-cel uses the patient's own blood stem cells. They are collected, edited outside the body with CRISPR-Cas9 to disable an enhancer of the BCL11A gene that only acts in red-cell precursors, and returned after chemotherapy (busulfan) clears the bone marrow. BCL11A normally switches off fetal hemoglobin after birth; removing that brake lets red cells make fetal hemoglobin, which stands in for the missing adult form. Think of it as re-opening a factory line that was closed after infancy. This single-arm trial treated 56 patients aged 12 to 35 at 13 sites in five countries."
+    },
+    {
+     "heading": "Results",
+     "body": "After a mean follow-up of 4.9 years, 55 of 56 patients (98.2%; 95% CI 90.4 to 100) met the primary endpoint: a weighted-average hemoglobin of at least 9 g/dl without transfusions for 12 months or more. Transfusion independence lasted 4.6 years on average. Editing stayed stable, and 45 patients (80.4%) had stopped iron-removal therapy for at least six months. Fifty patients (89.3%) had serious (grade 3 or higher) side effects, most often febrile neutropenia (60.7%), consistent with the chemotherapy and transplant."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The results suggest the benefit of one gene-editing treatment lasts for years in nearly all patients. The main caveat is the cost of getting there: harsh chemotherapy conditioning and no randomized comparison group."
+    }
+   ],
+   "links": {
+    "paper": "https://www.nature.com/articles/s41591-026-04801-z",
+    "doi": "https://doi.org/10.1038/s41591-026-04801-z"
+   },
+   "signals": {
+    "venue": "Nature Medicine",
+    "tier": "major",
+    "press": 2
+   }
+  },
+  {
+   "id": "doi-10-1038-s41559-026-03242-8",
+   "title": "Early evolution of dinosaur traits elucidated by a near-complete dinosauromorph",
+   "authors": [
+    "Martín D. Ezcurra",
+    "Fernando E. Novas",
+    "Federico L. Agnolín",
+    "Lucas E. Fiorelli",
+    "M. Belén von Baczko",
+    "Jordi A. Garcia Marsà",
+    "M. Jimena Trotteyn",
+    "Nahuel A. Vega",
+    "Julia B. Desojo"
+   ],
+   "affiliations": [],
+   "announced": "2026-12-16T00:00:00-05:00",
+   "primary_tag": "Evolution & ecology",
+   "tags": [
+    "Evolution & ecology"
+   ],
+   "tldr": "New fossils of the 236-million-year-old Lewisuchus from Argentina give the first near-complete skeleton of a dinosaur precursor and show that several 'dinosaur' features evolved before dinosaurs.",
+   "why_selected": "A rare near-complete fossil of the closest known relative of dinosaurs, settling a debate about the base of their family tree.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Dinosaurs became one of the most successful groups of land vertebrates, but how their body plan was assembled is unclear, because their closest relatives, the dinosaur precursors, were known mostly from fragments. Key regions such as the skull, hand and foot were missing even in Lewisuchus admixtus, a small reptile from the Chañares Formation of northwestern Argentina."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Lewisuchus has been seen as close to dinosaurs since the 1970s and 1980s. It was often placed in the silesaurids, mostly plant-eating or omnivorous dinosaur relatives, while some researchers argued silesaurids were really early ornithischians, one of the main branches of dinosaurs."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The team describes new specimens, collected from rocks about 236 million years old, including a bone bed holding at least two large individuals and one smaller one. The skull bones were found apart but fit together exactly, so the researchers assembled them digitally into the first three-dimensional skull of a dinosaur precursor. They also recovered the first near-complete hand. They then placed the animal on the most comprehensive family tree yet built for this part of reptile evolution."
+    },
+    {
+     "heading": "Results",
+     "body": "The analysis places Lewisuchus as the closest relative of dinosaurs and treats silesaurids as a separate group of more distant precursors. Several features long seen as dinosaur innovations appear earlier. The skull, 14.8 cm long, is 1.33 times the length of the thigh bone. It held recurved, finely serrated, blade-like teeth suggesting a predator. Skull shape, eye-ring size and leg proportions point to a theropod-like, nocturnal, fast-running animal."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "A near-complete precursor gives a reference point for the ancestral dinosaur condition. As a single species, it cannot alone settle every question about early dinosaur relationships."
+    }
+   ],
+   "links": {
+    "paper": "https://www.nature.com/articles/s41559-026-03242-8",
+    "doi": "https://doi.org/10.1038/s41559-026-03242-8"
+   },
+   "signals": {
+    "venue": "Nature Ecology & Evolution",
+    "tier": "major",
+    "press": 1
+   }
+  },
+  {
+   "id": "doi-10-1038-s41559-026-03250-8",
+   "title": "Adaptation to complex environments reveals pervasive trade-offs and genetic targets with pleiotropic effects",
+   "authors": [
+    "Alexandre Rêgo",
+    "Dragan Stajic",
+    "Carla Bautista",
+    "Sofia Rouot",
+    "Carolin Gierer",
+    "Maria de la Paz Celorio-Mancera",
+    "Rike Stelkens"
+   ],
+   "affiliations": [],
+   "announced": "2026-12-16T00:00:00-05:00",
+   "primary_tag": "Evolution & ecology",
+   "tags": [
+    "Evolution & ecology",
+    "Genetics & genomics",
+    "Microbiology"
+   ],
+   "tldr": "Yeast evolved under combinations of up to four stresses adapted fast but with trade-offs, and the mutations they gained differed from those seen under any single stress.",
+   "why_selected": "A controlled test of how evolution works when stresses stack up, with lessons for drug resistance and conservation.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Real populations face many pressures at once: heat, salt, scarce food, drugs. Most laboratory evolution experiments apply one pressure at a time, so it is unclear whether what they show predicts adaptation when stresses combine, a question that matters for antimicrobial resistance and for species facing pollution and climate change."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Theory predicts trade-offs: no single trait value is best for every pressure. Some experiments had found such trade-offs, but others showed populations improving in several directions at once, and few studies tracked both fitness and genomes over time."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The researchers started 60 populations of the yeast Saccharomyces cerevisiae from one colony and grew four replicates in each of 15 environments: every single stress and every combination of high salt, the antifungal drug fluconazole, starvation and heat (37 °C). Every 48 hours, 2% of each culture went into fresh medium, for 15 transfers, about 85 generations. They measured fitness against the ancestor and sequenced whole populations midway and at the end. It is like training athletes for one sport or for a triathlon and checking how each does in single events."
+    },
+    {
+     "heading": "Results",
+     "body": "Fitness rose quickly, mostly by the midpoint. Populations evolved under combined stresses usually fell short of single-stress specialists when tested on one stress: in salt, 6 of 7 complex-environment populations did. The order in which resistance arose depended mainly on how easily mutations could provide it, not on how strong the stress was. With more stresses, mutated genes had broader effects, and generalists became more common once harshness was accounted for."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Single-stress experiments cannot reliably predict adaptation when stresses coincide. The caveat: this is one microbe over 85 generations in the laboratory."
+    }
+   ],
+   "links": {
+    "paper": "https://www.nature.com/articles/s41559-026-03250-8",
+    "doi": "https://doi.org/10.1038/s41559-026-03250-8"
+   },
+   "signals": {
+    "venue": "Nature Ecology & Evolution",
+    "tier": "major",
+    "press": 1
+   }
+  }
+ ]
+}

@@ -1,7 +1,14 @@
 {
- "updated": "2026-12-16T13:20:34+00:00",
+ "updated": "2026-12-16T13:53:40+00:00",
  "domain": "biology",
  "days": [
+  {
+   "date": "2026-12-16",
+   "edition": "weekday",
+   "news": 2,
+   "papers": 3,
+   "backfill": false
+  },
   {
    "date": "2026-12-15",
    "edition": "weekday",
@@ -244,7 +251,7 @@
  "item_months": [
   {
    "month": "2026-12",
-   "n": 64
+   "n": 69
   },
   {
    "month": "2026-11",
@@ -282,8 +289,10 @@
   ]
  },
  "tag_counts": {
-  "Gene & cell therapy": 6,
-  "Genetics & genomics": 23,
+  "Gene & cell therapy": 7,
+  "Genetics & genomics": 25,
+  "Evolution & ecology": 18,
+  "Microbiology": 8,
   "Neuroscience": 17,
   "Molecular & cell biology": 17,
   "Immunology": 7,
@@ -291,12 +300,10 @@
   "Development & aging": 10,
   "Epidemiology": 10,
   "Infectious disease": 7,
-  "Evolution & ecology": 16,
   "Plant biology": 3,
   "Oncology": 8,
   "Drug development": 11,
   "Maternal & child health": 4,
-  "Microbiology": 7,
   "Neurology & mental health": 9,
   "Cardiovascular": 12,
   "AI in biology & medicine": 2,
@@ -317,13 +324,13 @@
   "Global Health"
  ],
  "category_counts": {
+  "Devices & Diagnostics": 3,
+  "Microbes & Infectious Disease": 10,
   "Public Health": 15,
   "Drugs & Approvals": 25,
   "Clinical Research": 13,
   "Evolution & Ecology": 9,
   "Genetics & Genomics": 5,
-  "Microbes & Infectious Disease": 9,
-  "Devices & Diagnostics": 2,
   "Neuroscience & Mental Health": 3,
   "Global Health": 1
  },
