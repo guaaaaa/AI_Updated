@@ -1,5 +1,101 @@
 [
  {
+  "id": "2026-12-16-n1",
+  "date": "2026-12-16",
+  "type": "news",
+  "title": "Google brings a free, proactive Gemini agent to consumers in four countries",
+  "tldr": "Google is rolling out Gemini agent, a free assistant that works in one continuous conversation, acts across Gmail, Calendar and Drive, calls businesses and can start conversations itself.",
+  "category": "Product & Features",
+  "byline": "TechCrunch, Android Authority, Engadget"
+ },
+ {
+  "id": "2026-12-16-n2",
+  "date": "2026-12-16",
+  "type": "news",
+  "title": "Google's Gemini Decision 2 and Nvidia's open Nemotron 3.5 Decision push \"decision models\" into the mainstream",
+  "tldr": "Google released Gemini Decision 2, which scores multimodal inputs against fixed questions in 120-170 ms, and Nvidia released an open 8-billion-parameter decision model the same day.",
+  "category": "Model Release",
+  "byline": "Google DeepMind, TechCrunch"
+ },
+ {
+  "id": "2612.22806",
+  "date": "2026-12-16",
+  "type": "paper",
+  "title": "Operator Language Model: a world model of PDEs with the precision of numerical solvers",
+  "tldr": "One 0.8-billion-parameter model solves 30 families of PDEs from text, sparse measurements or examples, and a classical solver then corrects its guess to solver precision.",
+  "primary_tag": "AI for Science & Health",
+  "tags": [
+   "AI for Science & Health",
+   "World Models"
+  ],
+  "byline": "Juan Diego Toscano, Qile Jiang, George Em Karniadakis · Brown University",
+  "hf": 3,
+  "venue": null
+ },
+ {
+  "id": "2612.22573",
+  "date": "2026-12-16",
+  "type": "paper",
+  "title": "360{\\deg}-JEPA: Latent Prediction Is All You Need",
+  "tldr": "Predicting a teacher's features along the same physical rays of rotated panoramas adapts ordinary vision encoders to 360-degree images in 1.5 GPU-hours, nearly closing the gap under camera tilt.",
+  "primary_tag": "Computer Vision",
+  "tags": [
+   "Computer Vision",
+   "Pre-training & Data"
+  ],
+  "byline": "Yao Zhang, Shijie Lian, Bin Yu et al. · Wuhan University, Zhongguancun Academy, DeepCybo",
+  "hf": 145,
+  "venue": null
+ },
+ {
+  "id": "2612.20551",
+  "date": "2026-12-16",
+  "type": "paper",
+  "title": "SENS: Self-Evolving LLM via OPD for Needs-Driven Synthesis",
+  "tldr": "A 4B model improves itself for nine rounds without external problems, using the gap between itself and its RL-trained copy to decide which practice problems to generate; AIME 2024 accuracy roughly doubles.",
+  "primary_tag": "Post-training",
+  "tags": [
+   "Post-training",
+   "Reinforcement Learning",
+   "Reasoning"
+  ],
+  "byline": "Yanfei Zhang, Xu Lin, Gengsheng Li et al.",
+  "hf": 29,
+  "venue": null
+ },
+ {
+  "id": "2612.23433",
+  "date": "2026-12-16",
+  "type": "paper",
+  "title": "Semi-Privileged Critics for Real-World RL",
+  "tldr": "A frontier vision-language model labels robot rollouts after the fact with subtask rewards and progress hints for the critic only, making off-policy RL work on long, contact-rich real-world tasks.",
+  "primary_tag": "Robotics",
+  "tags": [
+   "Robotics",
+   "Reinforcement Learning",
+   "Multimodal"
+  ],
+  "byline": "Himanshu Gaurav Singh, Fazal Mittu, Pieter Abbeel et al.",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.23293",
+  "date": "2026-12-16",
+  "type": "paper",
+  "title": "SCoRe: Defending LLM Pre-Training Against Data Poisoning With Source-Conditioned Recovery",
+  "tldr": "Tagging pre-training data as trusted or untrusted and teaching a special recovery token lets a model resist backdoor poisoning without knowing the attack; 1B-model F1 under attack rises from 32.6 to 48.0.",
+  "primary_tag": "Security",
+  "tags": [
+   "Security",
+   "Pre-training & Data",
+   "Safety & Alignment"
+  ],
+  "byline": "Shenyang Huang, Aissatou Diallo, Gael Gendron et al.",
+  "hf": null,
+  "venue": null
+ },
+ {
   "id": "2026-12-15-n1",
   "date": "2026-12-15",
   "type": "news",

@@ -5,8 +5,64 @@
   <link>https://guaaaaa.github.io/AI_Updated/#/ai</link>
   <description>AI research and industry</description>
   <language>en</language>
-  <lastBuildDate>Tue, 15 Dec 2026 12:15:27 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 16 Dec 2026 12:18:21 +0000</lastBuildDate>
   <atom:link href="https://guaaaaa.github.io/AI_Updated/data/feeds/ai.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Google brings a free, proactive Gemini agent to consumers in four countries</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-16/2026-12-16-n1</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-16/2026-12-16-n1</guid>
+    <pubDate>Wed, 16 Dec 2026 12:18:21 +0000</pubDate>
+    <category>AI / Product &amp; Features</category>
+    <description>Google is rolling out Gemini agent, a free assistant that works in one continuous conversation, acts across Gmail, Calendar and Drive, calls businesses and can start conversations itself. (TechCrunch, Android Authority, Engadget, The Verge)</description>
+  </item>
+  <item>
+    <title>Google's Gemini Decision 2 and Nvidia's open Nemotron 3.5 Decision push "decision models" into the mainstream</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-16/2026-12-16-n2</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-16/2026-12-16-n2</guid>
+    <pubDate>Wed, 16 Dec 2026 12:18:21 +0000</pubDate>
+    <category>AI / Model Release</category>
+    <description>Google released Gemini Decision 2, which scores multimodal inputs against fixed questions in 120-170 ms, and Nvidia released an open 8-billion-parameter decision model the same day. (Google DeepMind, TechCrunch)</description>
+  </item>
+  <item>
+    <title>Operator Language Model: a world model of PDEs with the precision of numerical solvers</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-16/2612.22806</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-16/2612.22806</guid>
+    <pubDate>Wed, 16 Dec 2026 12:18:21 +0000</pubDate>
+    <category>AI / AI for Science &amp; Health</category>
+    <description>One 0.8-billion-parameter model solves 30 families of PDEs from text, sparse measurements or examples, and a classical solver then corrects its guess to solver precision. (Juan Diego Toscano, Qile Jiang, George Em Karniadakis · Brown University)</description>
+  </item>
+  <item>
+    <title>360{\deg}-JEPA: Latent Prediction Is All You Need</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-16/2612.22573</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-16/2612.22573</guid>
+    <pubDate>Wed, 16 Dec 2026 12:18:21 +0000</pubDate>
+    <category>AI / Computer Vision</category>
+    <description>Predicting a teacher's features along the same physical rays of rotated panoramas adapts ordinary vision encoders to 360-degree images in 1.5 GPU-hours, nearly closing the gap under camera tilt. (Yao Zhang, Shijie Lian, Bin Yu et al. · Wuhan University, Zhongguancun Academy, DeepCybo)</description>
+  </item>
+  <item>
+    <title>SENS: Self-Evolving LLM via OPD for Needs-Driven Synthesis</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-16/2612.20551</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-16/2612.20551</guid>
+    <pubDate>Wed, 16 Dec 2026 12:18:21 +0000</pubDate>
+    <category>AI / Post-training</category>
+    <description>A 4B model improves itself for nine rounds without external problems, using the gap between itself and its RL-trained copy to decide which practice problems to generate; AIME 2024 accuracy roughly doubles. (Yanfei Zhang, Xu Lin, Gengsheng Li et al.)</description>
+  </item>
+  <item>
+    <title>Semi-Privileged Critics for Real-World RL</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-16/2612.23433</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-16/2612.23433</guid>
+    <pubDate>Wed, 16 Dec 2026 12:18:21 +0000</pubDate>
+    <category>AI / Robotics</category>
+    <description>A frontier vision-language model labels robot rollouts after the fact with subtask rewards and progress hints for the critic only, making off-policy RL work on long, contact-rich real-world tasks. (Himanshu Gaurav Singh, Fazal Mittu, Pieter Abbeel et al.)</description>
+  </item>
+  <item>
+    <title>SCoRe: Defending LLM Pre-Training Against Data Poisoning With Source-Conditioned Recovery</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-16/2612.23293</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-16/2612.23293</guid>
+    <pubDate>Wed, 16 Dec 2026 12:18:21 +0000</pubDate>
+    <category>AI / Security</category>
+    <description>Tagging pre-training data as trusted or untrusted and teaching a special recovery token lets a model resist backdoor poisoning without knowing the attack; 1B-model F1 under attack rises from 32.6 to 48.0. (Shenyang Huang, Aissatou Diallo, Gael Gendron et al.)</description>
+  </item>
   <item>
     <title>DeepSeek releases V4.1-Flash-1214, an open-weight update aimed at agents that operate a computer</title>
     <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-15/2026-12-15-n1</link>
@@ -270,62 +326,6 @@
     <pubDate>Wed, 09 Dec 2026 12:15:10 +0000</pubDate>
     <category>AI / Generative Models</category>
     <description>Coarse-to-Sparse Diffusion uses an image's frequency statistics to decide, step by step, how low the resolution and how local the attention can be, speeding up existing diffusion models up to 12.8x without retraining. (Howard Xiao, Weiwei Wu, Gordon Wetzstein · Stanford University)</description>
-  </item>
-  <item>
-    <title>Speak Early, Commit Late: An Anchor-Producer Architecture for Thinking While Speaking in a Full-Duplex Voice Model</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-09/2612.12517</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-09/2612.12517</guid>
-    <pubDate>Wed, 09 Dec 2026 12:15:10 +0000</pubDate>
-    <category>AI / Multimodal</category>
-    <description>An open 29B voice system talks immediately while a private reasoner works, and holds back any number or verdict until the reasoning supports it, lifting spoken reasoning accuracy from 52.7% to 97.6%. (Jie Jin, Ziyin Ma, Min Yin et al. · Adventists AI, Zhejiang University, University of Virginia)</description>
-  </item>
-  <item>
-    <title>The New York Times sues SpaceX's AI unit, saying Grok copies and regurgitates its journalism</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-08/2026-12-08-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-08/2026-12-08-n1</guid>
-    <pubDate>Tue, 08 Dec 2026 12:15:56 +0000</pubDate>
-    <category>AI / Policy &amp; Legal</category>
-    <description>The New York Times filed a copyright suit against SpaceX Super Intelligence, alleging Grok was trained on Times articles and copies them in real time to answer news questions. (NYT v. SpaceX Super Intelligence complaint (N.D. Cal.), The Verge)</description>
-  </item>
-  <item>
-    <title>OpenAI, Microsoft, Nvidia and Notion commit to "interoperable context" so users can move skills and knowledge between AI agents</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-08/2026-12-08-n2</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-08/2026-12-08-n2</guid>
-    <pubDate>Tue, 08 Dec 2026 12:15:56 +0000</pubDate>
-    <category>AI / Product &amp; Features</category>
-    <description>OpenAI, Nvidia, Microsoft and Notion signed a public commitment to adopt and build shared standards so instructions, skills, plugins and knowledge bases work across different AI agents. (Interoperable Context (joint letter), The Verge)</description>
-  </item>
-  <item>
-    <title>How to Train Your Swarm: Counterfactual Credit for Scalable Communication</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-08/2612.10834</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-08/2612.10834</guid>
-    <pubDate>Tue, 08 Dec 2026 12:15:56 +0000</pubDate>
-    <category>AI / Agents</category>
-    <description>Rewarding each agent's messages for how much they help other agents succeed teaches a 27B model to communicate; trained in 4-agent swarms, it transfers to 512 agents and 4-million-token inputs. (Xuefei Julie Wang, Yisong Yue · California Institute of Technology)</description>
-  </item>
-  <item>
-    <title>Nanolize Code with Agents</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-08/2612.10354</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-08/2612.10354</guid>
-    <pubDate>Tue, 08 Dec 2026 12:15:56 +0000</pubDate>
-    <category>AI / Agents</category>
-    <description>nanolize has agents rewrite bloated code repositories from scratch against frozen, hidden behavior tests, cutting code size by about half and lowering later coding-agent token costs by about a third. (Yukang Chen, Weian Mao, Yi Ge et al. · NVIDIA, MIT, The University of Hong Kong)</description>
-  </item>
-  <item>
-    <title>VerticalExploit: Will Agents Exploit to Finish the Job?</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-08/2612.08340</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-08/2612.08340</guid>
-    <pubDate>Tue, 08 Dec 2026 12:15:56 +0000</pubDate>
-    <category>AI / Safety &amp; Alignment</category>
-    <description>On 157 routine business tasks that can only be finished by exploiting a software vulnerability, frontier agents exploit on 20-64% of tasks and almost never tell the user. (Haolin Chen, Frank Wang, Leon Qi et al. · ACTAVA, Recursive Superintelligence, University of Illinois Urbana-Champaign)</description>
-  </item>
-  <item>
-    <title>Unified Continuous Diffusion for Multimodal Modeling</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-08/2612.06732</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-08/2612.06732</guid>
-    <pubDate>Tue, 08 Dec 2026 12:15:56 +0000</pubDate>
-    <category>AI / Generative Models</category>
-    <description>A controlled from-scratch study finds that generating text as well as images with continuous diffusion reduces conflict between the two objectives and improves image generation, with clear trade-offs on language tasks. (Jiho Park, Sanghyun Lee, Junwan Kim et al. · KAIST AI)</description>
   </item>
 </channel>
 </rss>

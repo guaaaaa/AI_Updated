@@ -1,0 +1,377 @@
+{
+ "date": "2026-12-16",
+ "edition": "weekday",
+ "generated_at": "2026-12-16T12:18:21+00:00",
+ "summary": "Google puts a free, proactive Gemini agent in front of consumers and decision models go mainstream; papers on a PDE world model, rotation-proof panoramic vision, data-free LLM self-evolution, VLM-assisted real-world robot RL and poisoning-resistant pre-training.",
+ "news": [
+  {
+   "id": "2026-12-16-n1",
+   "story_key": "google-gemini-agent-consumer-launch",
+   "title": "Google brings a free, proactive Gemini agent to consumers in four countries",
+   "category": "Product & Features",
+   "published": "2026-12-14T12:00:00-05:00",
+   "tldr": "Google is rolling out Gemini agent, a free assistant that works in one continuous conversation, acts across Gmail, Calendar and Drive, calls businesses and can start conversations itself.",
+   "why_selected": "The widest-covered AI story of the window (14 outlets): a free consumer agent from Google raises the stakes against Meta's Muse, OpenAI and Anthropic.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Consumer AI agents are crowded: Meta's Muse already handles shopping, travel bookings and email, the agent Instinct works inside WhatsApp, and OpenAI and Anthropic offer agents called Dots and Duet. Google introduced a Gemini agent for enterprises earlier this year; until now it was limited to business customers, which this digest covered on December 10."
+    },
+    {
+     "heading": "What happened",
+     "body": "On December 14 Google began rolling out Gemini agent to all users in the US, Canada, Australia and South Korea on Android, iOS, the web, macOS and Windows, at no extra cost, with more countries planned for early 2027. It lives in a new Agent tab and keeps one continuous conversation that carries context across tasks. Connected to Gmail, Calendar, Drive and Photos, it can research and monitor products, place orders through the Universal Commerce Protocol, sign in to websites with the user's confirmation via Google Password Manager, and phone businesses to check stock or book appointments. It also reaches out first, for example with a morning briefing or a warning about an unpaid invoice. A day later Google made Gemini's computer use on the Mac free for adult personal accounts in the US, India, Japan and Korea."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Like Meta's Muse, Google is offering its agent free. Its edge is data and integration: the agent draws on the mail, calendars, passwords and payment details that users already keep with Google. That makes the consumer agent market look more like search than like a premium subscription, and it puts pressure on paid agents to justify their price. It also moves agents from answering to initiating: an assistant that decides when to interrupt you raises new questions about notification fatigue, privacy and the reliability of unattended purchases. TechCrunch notes that Google's own lineup of overlapping agents is already confusing."
+    },
+    {
+     "heading": "What to watch",
+     "body": "How often unattended purchases and phone calls go wrong, whether businesses accept AI callers, how Meta and OpenAI respond on price, and the 2027 expansion to more countries."
+    }
+   ],
+   "sources": [
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/"
+    },
+    {
+     "name": "Android Authority",
+     "url": "https://www.androidauthority.com/google-gemini-agent-launch-3746276/"
+    },
+    {
+     "name": "Engadget",
+     "url": "https://engadget.com/2345654/google-gemini-agent-takes-a-page-from-the-muse-playbook"
+    },
+    {
+     "name": "The Verge",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-16-n2",
+   "story_key": "gemini-decision-2-nemotron-3-5-decision-models",
+   "title": "Google's Gemini Decision 2 and Nvidia's open Nemotron 3.5 Decision push \"decision models\" into the mainstream",
+   "category": "Model Release",
+   "published": "2026-12-15T04:55:26-05:00",
+   "tldr": "Google released Gemini Decision 2, which scores multimodal inputs against fixed questions in 120-170 ms, and Nvidia released an open 8-billion-parameter decision model the same day.",
+   "why_selected": "Two major labs shipped models in the same day in a fast-growing new category that agents now lean on for cheap routing and checking.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "A decision model does not write text token by token. It takes an input plus fixed questions (yes/no, multiple choice, rubric scores) and returns a probability for each option in one step. The category took off after startup TypeSafe AI released its Jev model in September; by November, decision models, mostly Jev, accounted for a quarter of all model requests on Vercel's AI gateway, according to TechCrunch."
+    },
+    {
+     "heading": "What happened",
+     "body": "On December 15 Google DeepMind released Gemini Decision 2. It accepts text, images, audio, video and PDFs, ties for first place on the Artificial Analysis Decision Index with a score of 79 (up 13 points), cuts end-to-end API latency to 120-170 ms and handles up to 256,000 tokens per request. Pricing is unchanged at $0.10 per million input tokens and nothing for output. Google says the Decisions API has scored more than 30 billion decisions since launching last month, and that YouTube and Google Shopping use it in production. The same day Nvidia released Nemotron 3.5 Decision, an open-weight 8-billion-parameter model on Hugging Face that users can post-train on their own data; Nvidia lists CrowdStrike, SAP and ServiceNow among early users."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Agents make many small judgments: is this screen in the right state, should this query go to a bigger model, does this contract lack a signature. Running a full generative model for each one is slow and expensive. Decision models turn those checks into a single cheap forward pass with calibrated probabilities, which makes it practical to verify every step of an agent. Amazon, Microsoft, Cloudflare and Perplexity also offer such models, so this is becoming a standard layer of the stack, and an open model gives companies a version they can host and tune themselves."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Independent comparisons of calibration, whether open models erode Jev's lead, and how many agent frameworks adopt decision models for routing."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Google DeepMind",
+     "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/"
+    },
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/15/nvidia-is-latest-to-challenge-jev-with-its-first-open-weight-decision-model/"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "2612.22806",
+   "title": "Operator Language Model: a world model of PDEs with the precision of numerical solvers",
+   "authors": [
+    "Juan Diego Toscano",
+    "Qile Jiang",
+    "George Em Karniadakis"
+   ],
+   "affiliations": [
+    "Brown University"
+   ],
+   "announced": "2026-12-14T20:00:00-05:00",
+   "primary_tag": "AI for Science & Health",
+   "tags": [
+    "AI for Science & Health",
+    "World Models"
+   ],
+   "tldr": "One 0.8-billion-parameter model solves 30 families of PDEs from text, sparse measurements or examples, and a classical solver then corrects its guess to solver precision.",
+   "why_selected": "A new, general recipe for scientific AI from Karniadakis's group: a learned latent space that identifies the equation, so numerical solvers can guarantee accuracy; high on alphaXiv for two days.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Partial differential equations (PDEs) describe heat flow, fluids and much of physics. In practice, a problem arrives as a written description, sparse sensor readings or example solutions, and an expert or an LLM agent must write dedicated code for each case. That is slow, error-prone and has to be redone for every new equation."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Neural operators and PDE foundation models give fast predictions, but only approximate ones that can break physical laws, and each accepts one kind of input. LLM agents can solve PDEs from text, but only through a long loop of writing and debugging code, which costs many tokens and risks hallucination."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The operator language model (OLM) learns a single \"map of equations\". Trained as a joint-embedding predictive architecture (JEPA) on example solutions alone, it encodes any description of a problem into an operator latent, which then drives the prediction of how the system evolves. No equation labels are used, yet the latent organizes itself: periodic and walled problems separate, each family gets its own region, and operators line up by coefficients such as viscosity. Because the latent identifies the governing equation, OLM works as a predictor-corrector: the network gives a fast guess, and a classical spectral solver, told which equation it is, refines it. Think of a doctor's quick diagnosis followed by a lab test that confirms it. A text encoder built on the first 16 layers of Qwen3.5-0.8B maps written statements into the same space."
+    },
+    {
+     "heading": "Results",
+     "body": "On over 1,000 new trajectories, OLM's median error is 1.9% in distribution and 3.4% out of distribution; with refinement it falls to about 1e-8, below every published value the authors compare against. It reaches the precision of frontier LLM agents with a small fraction of their tokens and time, and it reconstructs measured flows, from a cylinder wake to cerebrospinal fluid in a living mouse brain."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "It shows a practical way to combine learned models with the guarantees of numerical methods. The limits: OLM covers only its 30 trained families and inherits spectral methods' trouble with shocks and turbulence."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.22806",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.22806"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 4,
+    "alphaxiv_hot_days": 2,
+    "hf_upvotes": 3,
+    "org": "Brown University"
+   }
+  },
+  {
+   "id": "2612.22573",
+   "title": "360{\\deg}-JEPA: Latent Prediction Is All You Need",
+   "authors": [
+    "Yao Zhang",
+    "Shijie Lian",
+    "Bin Yu",
+    "Haishan Liu",
+    "Changti Wu",
+    "Hang Phung",
+    "Zheng Hu",
+    "Ruoqi Yang",
+    "Tao Luo",
+    "Kai Hu",
+    "Yichao Du",
+    "Zhirui Zhang",
+    "Zhaoyang Zeng",
+    "Yu Wu",
+    "Kai Chen"
+   ],
+   "affiliations": [
+    "Wuhan University",
+    "Zhongguancun Academy",
+    "DeepCybo"
+   ],
+   "announced": "2026-12-14T20:00:00-05:00",
+   "primary_tag": "Computer Vision",
+   "tags": [
+    "Computer Vision",
+    "Pre-training & Data"
+   ],
+   "tldr": "Predicting a teacher's features along the same physical rays of rotated panoramas adapts ordinary vision encoders to 360-degree images in 1.5 GPU-hours, nearly closing the gap under camera tilt.",
+   "why_selected": "A cheap, general recipe (15 of 16 backbones improve, scaling to 6.7B parameters) with careful ablations; 144 Hugging Face upvotes and two days on alphaXiv Hot.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "A 360-degree panorama is usually stored as a flat equirectangular image, the world-map projection, where tilting the camera stretches content near the poles. Vision encoders trained on ordinary photos lose a lot of accuracy when the camera is not upright."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "One approach builds spherical symmetry into the network, which means giving up modern pretrained Vision Transformers. The other keeps a standard Vision Transformer and distills pseudo-labels from depth, segmentation and normal specialists, which is expensive and inherits those teachers' bias toward upright views."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Rotating a camera on a sphere never hides or reveals anything: every viewing direction keeps its identity, and the mapping between a rotated panorama and the original is known exactly. 360-JEPA uses that as free supervision. A student encoder sees a masked, randomly rotated panorama; a momentum (slowly updated) copy of the encoder, acting as teacher, sees the full upright one; the student must predict the teacher's features at the matching physical rays. Think of learning to recognize a room from a crumpled map by checking each point against a flat one. The surprising finding is that most of the gain comes from predicting rays the student can already see, because that directly penalizes features that drift when the projection warps, rather than from filling in masked regions."
+    },
+    {
+     "heading": "Results",
+     "body": "On DINOv3-L, rotated segmentation drops only 3.02% from upright versus 9.64% unadapted, and depth accuracy rises from 67.25% to 78.19%. One pass over 85,000 panoramas takes 1.5 GPU-hours with no added inference cost. The recipe improves 15 of 16 backbones and scales up to 6.7B parameters, reaching 54.98 upright and 54.49 rotated mIoU."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "It is a cheap upgrade for anyone using panoramic cameras. Caveats: it handles pure rotation only, not moving cameras or dynamic scenes."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.22573",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.22573"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 19,
+    "alphaxiv_hot_days": 2,
+    "hf_upvotes": 145
+   }
+  },
+  {
+   "id": "2612.20551",
+   "title": "SENS: Self-Evolving LLM via OPD for Needs-Driven Synthesis",
+   "authors": [
+    "Yanfei Zhang",
+    "Xu Lin",
+    "Gengsheng Li",
+    "Guanting Dong",
+    "Size Wu",
+    "Chengpeng Li",
+    "Xiaohui Wu",
+    "Shuwei Sun",
+    "Jiayi Zhang"
+   ],
+   "affiliations": [],
+   "announced": "2026-12-14T20:00:00-05:00",
+   "primary_tag": "Post-training",
+   "tags": [
+    "Post-training",
+    "Reinforcement Learning",
+    "Reasoning"
+   ],
+   "tldr": "A 4B model improves itself for nine rounds without external problems, using the gap between itself and its RL-trained copy to decide which practice problems to generate; AIME 2024 accuracy roughly doubles.",
+   "why_selected": "A working recipe for multi-round self-improvement without new human data, with large gains and a mechanistic analysis; ranked fifth on alphaXiv Hot.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Models that improve themselves need fresh training data matched to what they currently lack. Retraining on old data saturates, and letting a model generate its own problems without a check risks collapse into noise."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Curricula filter fixed problem banks by pass rate; self-play methods rely on majority-vote pseudo-labels; on-policy distillation (OPD), where a student learns from a teacher's token probabilities on the student's own outputs, has been used for one round with a fixed teacher."
+    },
+    {
+     "heading": "Key idea",
+     "body": "SENS turns reinforcement learning (RL) and distillation into a loop. Start with two copies of a model; one gets an RL update and becomes the teacher. Where the teacher's next-token distribution differs most from the student's (measured by KL divergence), the student has something left to learn. A synthesizer, itself trained by RL, generates problems that maximize this gap. Problems live in a closed grammar of integer constraints and counting queries, so a fixed interpreter can compute exact answers. The student absorbs the teacher's preferences via OPD, then problems where the teacher still beats the student are chosen for a new RL round on a copy of the student, producing the next teacher. Think of a tutor who writes the next worksheet exactly where you and your slightly better self disagree."
+    },
+    {
+     "heading": "Results",
+     "body": "On Qwen3-4B, nine rounds raise a six-benchmark math average from 43.77% to 68.05% (+24.28 points); AIME 2024 goes from 28.96% to 60.42% and MATH500 from 87.20% to 94.00%. Gains transfer to geometry and continuous math that the grammar never contains, and zero-shot to coding (+2.32 points)."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "It suggests verifiable synthetic tasks can keep driving improvement over many rounds. Caveats: one base model, no multiple seeds, and it relies on an exact verifier."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.20551",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.20551"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 5,
+    "alphaxiv_hot_days": 2,
+    "hf_upvotes": 29
+   }
+  },
+  {
+   "id": "2612.23433",
+   "title": "Semi-Privileged Critics for Real-World RL",
+   "authors": [
+    "Himanshu Gaurav Singh",
+    "Fazal Mittu",
+    "Pieter Abbeel",
+    "Jitendra Malik",
+    "Angjoo Kanazawa",
+    "Abhishek Gupta"
+   ],
+   "affiliations": [],
+   "announced": "2026-12-15T20:00:00-05:00",
+   "primary_tag": "Robotics",
+   "tags": [
+    "Robotics",
+    "Reinforcement Learning",
+    "Multimodal"
+   ],
+   "tldr": "A frontier vision-language model labels robot rollouts after the fact with subtask rewards and progress hints for the critic only, making off-policy RL work on long, contact-rich real-world tasks.",
+   "why_selected": "A simple, general idea that brings simulation's \"privileged critic\" trick to real robots, from Abbeel, Malik, Kanazawa and Gupta; 2.64x average throughput gain on seven real tasks.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Reinforcement learning (RL) on real robots promises to push policies beyond what imitation gives, but off-policy RL is brittle. With rewards only at the end of a long task, credit assignment is hard, and the critic, which estimates future reward, must learn task progress from raw pixels with little data."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "In simulation, both problems are eased with privileged information: intermediate rewards and critics that see the true simulator state. Neither exists in the real world. Many real-world RL systems also train only a residual correction on top of a frozen policy, which limits what can be learned."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Semi-Privileged Critics (SPC) uses a frontier vision-language model (VLM) as a stand-in for the simulator's privileged view. After each rollout, the VLM splits it into predefined subtasks and gives a binary reward when one is verifiably done. It also tags each frame with a high-level state, such as \"approaching\", \"resting on the case's edge\" or \"seated in the case\", and that tag is fed only to the critic. The actor never sees it, so the VLM stays out of the real-time control loop. Think of a coach who watches the replay and annotates it, rather than shouting during the game. SPC pairs this with flow-native RL fine-tuning of a pretrained generative policy using low-rank adapters."
+    },
+    {
+     "heading": "Results",
+     "body": "Across seven real bimanual tasks, including loading dishes, extracting credit cards from holders and fitting phones into cases, SPC raises success rates on all but one task and increases throughput 2.64x on average. With terminal-only rewards, RL fails to improve on the base policy, and adding state tags to the critic improves both tasks tested."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "It is a practical way to use frontier VLMs to make real-world RL learn. Caveat: subtasks and state labels are still written by hand for each task."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.23433",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.23433"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 9,
+    "alphaxiv_hot_days": 1,
+    "notable_authors": [
+     "Pieter Abbeel",
+     "Jitendra Malik"
+    ]
+   }
+  },
+  {
+   "id": "2612.23293",
+   "title": "SCoRe: Defending LLM Pre-Training Against Data Poisoning With Source-Conditioned Recovery",
+   "authors": [
+    "Shenyang Huang",
+    "Aissatou Diallo",
+    "Gael Gendron",
+    "Alessandro Palmas",
+    "Pierre-Luc St-Charles",
+    "Yoshua Bengio",
+    "Joumana Ghosn"
+   ],
+   "affiliations": [],
+   "announced": "2026-12-15T20:00:00-05:00",
+   "primary_tag": "Security",
+   "tags": [
+    "Security",
+    "Pre-training & Data",
+    "Safety & Alignment"
+   ],
+   "tldr": "Tagging pre-training data as trusted or untrusted and teaching a special recovery token lets a model resist backdoor poisoning without knowing the attack; 1B-model F1 under attack rises from 32.6 to 48.0.",
+   "why_selected": "A first defense against poisoning built into pre-training itself, tested on models trained from scratch up to 7B parameters; Yoshua Bengio is a co-author.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Language models learn from web text no one can fully check. Earlier work found that a near-constant number of poisoned documents, around 250, can plant a backdoor in models from 600M to 13B parameters, and that such behaviors survive alignment training."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Defenders try to find and remove poisoned data before training, or repair a compromised model afterwards with an extra training stage. Both require knowing or detecting the poison, which is hard and costly at web scale."
+    },
+    {
+     "heading": "Key idea",
+     "body": "SCoRe (Source-Conditioned Recovery) builds resilience into pre-training. Every document is prefixed with a special tag: high quality for a small curated partition (scientific PDFs and SQuAD question-answer pairs, 10% of tokens) and low quality for the web data where poison could hide. The curated question-answer examples also put a reserved recovery token right before each correct answer. At inference the defender prefills the high-quality tag at the start and the recovery token just before the answer. Think of a chat template the attacker cannot type: ordinary text cannot produce these tokens, and the recovery token sits closer to the answer than any trigger, so it wins the tug of war. The method needs no knowledge of the attack."
+    },
+    {
+     "heading": "Results",
+     "body": "On a 1B OLMo-2 model with 0.01% of the corpus poisoned with a denial-of-service backdoor, answer F1 rises from 32.6 to 48.0, near the clean model's 52.0. Against a trigger that switches answers to Chinese at 0.1% dose, F1 rises from 42.4 to 53.0. Gains hold at 190M and 7B parameters and on held-out NQ and NewsQA."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "It offers model builders a cheap, attack-agnostic layer of defense. Caveats: tested only on question answering, two attack types, and a single 7B run."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.23293",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.23293"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 11,
+    "alphaxiv_hot_days": 1,
+    "notable_authors": [
+     "Yoshua Bengio"
+    ]
+   }
+  }
+ ]
+}

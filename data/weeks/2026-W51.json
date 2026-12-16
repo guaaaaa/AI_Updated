@@ -3,13 +3,34 @@
  "start": "2026-12-14",
  "end": "2026-12-19",
  "complete": false,
- "digests": 2,
+ "digests": 3,
  "papers": [
+  {
+   "id": "2612.22573",
+   "title": "360{\\deg}-JEPA: Latent Prediction Is All You Need",
+   "hf": 145,
+   "org": null,
+   "featured": "2026-12-16"
+  },
   {
    "id": "2612.19038",
    "title": "ArcheOne-3D: Grounding Any 3D Object in the Wild",
-   "hf": 59,
+   "hf": 72,
    "org": "ArcheOne-AI",
+   "featured": null
+  },
+  {
+   "id": "2612.22396",
+   "title": "HiDream Video: Advancing Physical and Causal Intelligence from Native Generation to Agentic, Programmable, and Interactive Worlds",
+   "hf": 60,
+   "org": "HiDream.ai",
+   "featured": null
+  },
+  {
+   "id": "2612.21728",
+   "title": "AuxGeoWAM: Auxiliary Geometry Denoising for World Action Models",
+   "hf": 46,
+   "org": "Tsinghua University",
    "featured": null
   },
   {
@@ -27,10 +48,10 @@
    "featured": null
   },
   {
-   "id": "2612.21728",
-   "title": "AuxGeoWAM: Auxiliary Geometry Denoising for World Action Models",
+   "id": "2612.19433",
+   "title": "OpenOCRv2 Technical Report: Towards the 2.0 Era of Open-Source General OCR Systems",
    "hf": 41,
-   "org": "Tsinghua University",
+   "org": "Fudan University",
    "featured": null
   },
   {
@@ -39,35 +60,20 @@
    "hf": 39,
    "org": "The University of Hong Kong",
    "featured": null
-  },
-  {
-   "id": "2612.19433",
-   "title": "OpenOCRv2 Technical Report: Towards the 2.0 Era of Open-Source General OCR Systems",
-   "hf": 31,
-   "org": "Fudan University",
-   "featured": null
-  },
-  {
-   "id": "2612.20313",
-   "title": "NexTron: Next-Generation Training Engine for Frontier Models",
-   "hf": 30,
-   "org": "Physion Labs Corporation",
-   "featured": "2026-12-15"
-  },
-  {
-   "id": "2612.18082",
-   "title": "CAMEL Framework: A Comprehensive Framework for Scaling Agent Systems and Applications",
-   "hf": 24,
-   "org": "CAMEL-AI.org",
-   "featured": null
   }
  ],
  "stories": [
   {
    "title": "Google’s new Gemini agent takes on Muse and Instinct",
-   "outlets": 13,
+   "outlets": 17,
    "date": "2026-12-14",
    "covered": "2026-12-15-n2"
+  },
+  {
+   "title": "EXCLUSIVE: Nvidia halts China shipments of several AI chips that meet US export rules, sources say",
+   "outlets": 6,
+   "date": "2026-12-15",
+   "covered": null
   },
   {
    "title": "OpenAI says GPT-6.3 Astra now natively understands video and audio",
@@ -82,7 +88,7 @@
    "covered": null
   },
   {
-   "title": "EXCLUSIVE: Nvidia halts China shipments of several AI chips that meet US export rules, sources say",
+   "title": "UK Orders Meta To Open WhatsApp To Third-Party AI Agents",
    "outlets": 4,
    "date": "2026-12-15",
    "covered": null
@@ -98,10 +104,16 @@
    "outlets": 3,
    "date": "2026-12-15",
    "covered": null
+  },
+  {
+   "title": "Jensen Huang, Nvidia CEO, Admitted Sex With More Foreign Women, Prompting Concerns",
+   "outlets": 3,
+   "date": "2026-12-16",
+   "covered": null
   }
  ],
  "featured": {
-  "news": 3,
-  "papers": 10
+  "news": 5,
+  "papers": 15
  }
 }
