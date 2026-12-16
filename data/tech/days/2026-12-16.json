@@ -1,0 +1,182 @@
+{
+ "date": "2026-12-16",
+ "edition": "weekday",
+ "generated_at": "2026-12-16T11:47:25+00:00",
+ "summary": "TSMC picks Texas for a $22.6 billion chip campus, MetLife and Allstate disclose November cyberattacks, Apple starts building Mac mini in Houston, and IonQ designs a modular quantum computer that loses no speed.",
+ "news": [
+  {
+   "id": "2026-12-16-n1",
+   "story_key": "tsmc-brazos-county-texas-22-6-billion-campus",
+   "title": "TSMC selects Brazos County, Texas, for a $22.6 billion chip campus backed by $261 million in state grants",
+   "category": "Chips & Hardware",
+   "published": "2026-12-15T18:54:00-05:00",
+   "tldr": "Texas says TSMC, the world's largest contract chipmaker, has chosen Brazos County for a $22.6 billion manufacturing campus, with 2,099 jobs in the first phase and more than $261 million in state grants.",
+   "why_selected": "A new site for the world's largest foundry is significant chip-manufacturing news with long-term supply-chain effects.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "TSMC is the world's largest \"pure-play\" foundry: a company that manufactures chips designed by others, including Apple, AMD, Broadcom, Nvidia and Qualcomm. It has been building factories (fabs) in the United States, and Texas has been competing for new semiconductor projects through its own grant programs, created by the Texas CHIPS Act of 2023."
+    },
+    {
+     "heading": "What happened",
+     "body": "On December 15, Texas Governor Greg Abbott announced that TSMC has selected Brazos County, near College Station, for a new semiconductor manufacturing campus worth $22.6 billion, which the state says will create 2,099 jobs in its first phase. Texas extended a $31.485 million Texas Enterprise Fund grant, with a $30,000 bonus for jobs created for veterans, and a $230 million Texas Semiconductor Innovation Fund grant. The project also qualifies for the state's JETI program, which limits school-district property taxes on large investments. TSMC chairman and CEO C.C. Wei said the company is committed to expanding in Brazos County \"responsibly and sustainably.\" The same day, county commissioners unanimously approved an agreement letting the county manager negotiate directly with TSMC."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The governor said the campus will strengthen a critical domestic supply chain and ensure that the most advanced chips are made in Texas. The grants are performance-based, tied to jobs and investment. Several steps remain open, though: KBTX notes the governor's office did not say the JETI agreement had been formally signed, county commissioners have not voted on a tax abatement, and an economic development agreement is due for consideration in January. College Station's school board had already designated about 3,232 acres as a reinvestment zone for the project on December 10, by a 6-0 vote."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Brazos County's January vote on an economic development agreement, the state's final JETI decision, and whether roadwork near the site starts in early 2027, as TSMC said it could if everything is approved."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Office of the Texas Governor",
+     "url": "https://gov.texas.gov/news/post/governor-abbott-announces-tsmc-expansion-in-brazos-county"
+    },
+    {
+     "name": "KBTX",
+     "url": "https://www.kbtx.com/2026/12/15/gov-abbott-announces-tsmc-has-selected-brazos-county-commissioners-approve-agreement-negotiate/"
+    },
+    {
+     "name": "Community Impact",
+     "url": "https://communityimpact.com/bryan-college-station/development/abbott-announces-tsmc-s-brazos-county-investment/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-16-n2",
+   "story_key": "metlife-allstate-november-cyberattacks-sec-filings",
+   "title": "MetLife and Allstate disclose November cyberattacks in SEC filings as attacks on US insurers mount",
+   "category": "Cybersecurity",
+   "published": "2026-12-15T09:28:00-05:00",
+   "tldr": "MetLife says data in its US group benefits portals was exposed in a November 18 attack, and Allstate says its weeks-long outage stemmed from what it believes were AI-driven cyberattacks.",
+   "why_selected": "Two of the largest US insurers confirmed attacks on the same day, part of a wave hitting the industry.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "US public companies must tell the Securities and Exchange Commission (SEC) about a cybersecurity incident within four business days of deciding it is material, meaning significant to investors. In recent weeks several US insurers have reported attacks, including Principal Financial Group, which took all its systems offline, and Liberty Mutual, which is investigating a breach at a third-party provider."
+    },
+    {
+     "heading": "What happened",
+     "body": "On Tuesday, December 15, MetLife told the SEC it identified a security event affecting its US Group Benefits portals on November 18, 2026. It took certain systems offline for less than a day and has now determined that some data in those portals was exposed. It has not said how many people are affected or how attackers got in, and no group has claimed the attack. MetLife, which reports more than 100 million customers, says it will notify those affected. The same day, Allstate filed that, beginning November 18, it saw suspicious activity it now believes came from AI-driven cyberattacks. It took applications offline, disrupting customer service, agent support and new sales; some systems remain down. Allstate has not said whether customer data was taken."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Insurers hold detailed personal and financial records, so breaches of their portals carry real risk for policyholders and employees whose benefits run through them. Both companies say they expect no material financial impact, yet TechCrunch reports Allstate is offering its agents between $500 and $15,000 to cover outage expenses, while the company still describes the impact as immaterial. MetLife described an \"unprecedented cyber threat environment,\" and The Record reports that hundreds of companies have disclosed attacks in the past month."
+    },
+    {
+     "heading": "What to watch",
+     "body": "How many people MetLife notifies and what data was exposed, whether Allstate confirms data theft, and whether regulators question the timing of Allstate's filing."
+    }
+   ],
+   "sources": [
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/metlife-confirms-cyberattack-that-exposed-data-on-employee-benefits-portals"
+    },
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/insurance-giant-metlife-discloses-breach-of-groups-benefits-portals/"
+    },
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/"
+    },
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/allstate-blames-service-disruptions-on-ai-driven-cyberattacks/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-16-n3",
+   "story_key": "apple-mac-mini-final-assembly-houston",
+   "title": "Apple starts final assembly of the Mac mini in Houston, its first Macs shipped from the site",
+   "category": "Consumer Tech & Devices",
+   "published": "2026-12-15T07:00:00-05:00",
+   "tldr": "Apple has begun shipping Mac mini desktops assembled at its Houston facility, with the first units reaching US customers next week, doubling the footprint of a site that already builds AI servers.",
+   "why_selected": "A mainstream Apple computer moving final assembly to the United States is a concrete step in the reshoring of consumer electronics.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Apple has pledged $600 billion of US investment, including an American Manufacturing Program, and opened a Houston facility that began by building advanced AI servers for Apple's own data centers. In February Apple announced a Mac mini factory at the same site. The Mac mini is Apple's smallest desktop computer, now offered with M6 and M5 Pro chips."
+    },
+    {
+     "heading": "What happened",
+     "body": "On December 15, Apple announced it has begun shipping Mac mini from its Houston facility for the first time, with units reaching US customers next week. The computers are assembled in Houston from components sourced from around the world, so this is final assembly rather than full domestic production. The Mac mini factory, now operational, doubles the site's footprint, and Apple says its Houston operations will create thousands of jobs in total. CEO John Ternus called the Mac mini one of the most capable and versatile computers Apple makes. The same site hosts Apple's Advanced Manufacturing Center, opened in August, which runs free sessions for small and medium-sized businesses on topics from automation to machine-learning-driven quality control."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "This is the first time a mass-market Apple computer is assembled at the Houston site, moving Apple's US manufacturing beyond servers for its own use into products sold to customers. It fits Apple's plan to invest more than $60 billion in Texas between 2025 and 2028. The main caveat is in Apple's own description: parts still come from a global supply chain, so the move changes where the machine is put together, not where its chips and components are made."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Whether other Mac models follow, how many units Houston can produce, and whether customers see Houston-assembled machines when orders arrive next week."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Apple Newsroom",
+     "url": "https://www.apple.com/newsroom/2026/12/apple-begins-mac-mini-final-assembly-in-houston/"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "2612.17131",
+   "title": "A Distributed Fault-Tolerant Quantum Computing Architecture Matching Monolithic Running Times",
+   "authors": [
+    "Aharon Brodutch",
+    "Andrii Maksymov",
+    "Dhruv Devulapalli",
+    "Jeremy Sage",
+    "John Chiaverini",
+    "Nicolas Delfosse"
+   ],
+   "affiliations": [
+    "IonQ Inc."
+   ],
+   "announced": "2026-12-10T20:00:00-05:00",
+   "primary_tag": "Quantum computing",
+   "tags": [
+    "Quantum computing",
+    "Distributed systems & cloud"
+   ],
+   "tldr": "IonQ researchers show that a fault-tolerant trapped-ion quantum computer split into 19 linked modules could run a 418-logical-qubit simulation as fast as a single large machine, given realistic entanglement links.",
+   "why_selected": "A concrete design showing modular quantum computers need not pay a speed penalty, with link requirements close to what experiments have shown.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Building one enormous quantum processor is hard. A distributed quantum computer instead links smaller modules that can be fabricated, tested and replaced independently. But modules must share entanglement, the quantum correlation that lets operations span chips, and producing it between modules is slow and imperfect. That can stall algorithms and erase the advantage of modularity."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "The authors build on the walking cat architecture (WCA), a design for fault-tolerant quantum computing with trapped ions as a single, monolithic processor. Fault tolerance means many physical qubits jointly encode each logical qubit so errors can be corrected. The open question was whether splitting such a design across modules must cost running time."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The design adds a \"non-local Bell factory\" to the WCA processors. A Bell state is the simplest entangled pair of qubits, and the factory produces such pairs between modules through an entanglement network and dedicated Bell ports, with entanglement distribution units and a cache that stores pairs until they are needed. The cache lets pairs be held until they are needed. The paper also checks how imperfect Bell pairs affect the entangled \"cat\" states stitched together across modules and the measurements made on them, and finds that at Bell-pair error rates of 0.1% or less the results are similar to the error-free case."
+    },
+    {
+     "heading": "Results",
+     "body": "Quantum Hamiltonian simulation circuits with 418 logical qubits run across 19 modules with the same expected running time as the monolithic WCA. This requires Bell states with 97.6% fidelity and entanglement distribution rates of 2.1 kHz per module, which the authors say are close to experimentally demonstrated values. The cost is hardware: the single-processor configuration uses 14,979 physical qubits, while the 19-module version uses 24,624."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "If modules can be linked without slowing algorithms, quantum computers could scale by adding standard units rather than building ever-larger single chips. The main caveat: this is an architecture study with modelled hardware, and the modular version needs about 64% more physical qubits."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.17131"
+   },
+   "signals": {
+    "venue": "arXiv",
+    "tier": "preprint",
+    "press": 2
+   }
+  }
+ ]
+}

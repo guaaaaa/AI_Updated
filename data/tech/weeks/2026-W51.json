@@ -3,9 +3,15 @@
  "start": "2026-12-14",
  "end": "2026-12-19",
  "complete": false,
- "digests": 2,
+ "digests": 3,
  "papers": [],
  "stories": [
+  {
+   "title": "Apple’s iOS 27.3 update expands Siri AI",
+   "outlets": 8,
+   "date": "2026-12-14",
+   "covered": null
+  },
   {
    "title": "Russia almost certainly behind cyberattack on energy sector earlier in the year, Britain's prime minister says",
    "outlets": 7,
@@ -13,7 +19,13 @@
    "covered": null
   },
   {
-   "title": "Apple’s iOS 27.3 update expands Siri AI",
+   "title": "MetLife confirms data breach after November cyberattack",
+   "outlets": 6,
+   "date": "2026-12-15",
+   "covered": null
+  },
+  {
+   "title": "Apple is delaying Siri Recap and Live Rewind",
    "outlets": 5,
    "date": "2026-12-14",
    "covered": null
@@ -25,39 +37,27 @@
    "covered": "2026-12-14-n1"
   },
   {
-   "title": "Apple is delaying Siri Recap and Live Rewind",
+   "title": "iOS 27.3 is out with these new iPhone features",
    "outlets": 4,
    "date": "2026-12-14",
    "covered": null
+  },
+  {
+   "title": "Abbott Says TSMC to Build $22.6 Billion Chipmaking Site in Texas",
+   "outlets": 4,
+   "date": "2026-12-16",
+   "covered": "2026-12-16-n1"
   },
   {
    "title": "Ryanair data breach at payment provider impacts 500,000 passengers",
    "outlets": 3,
    "date": "2026-12-11",
    "covered": "2026-12-14-n2"
-  },
-  {
-   "title": "Data breaches hit European budget airlines including Ryanair and Jet2",
-   "outlets": 3,
-   "date": "2026-12-12",
-   "covered": null
-  },
-  {
-   "title": "India's largest airline cancels hundreds of flights amid global Microsoft outage",
-   "outlets": 3,
-   "date": "2026-12-14",
-   "covered": null
-  },
-  {
-   "title": "OpenAI claims ChatGPT will use your computer faster than you can with Skydive",
-   "outlets": 3,
-   "date": "2026-12-14",
-   "covered": null
   }
  ],
  "featured": {
-  "news": 7,
-  "papers": 2
+  "news": 10,
+  "papers": 3
  },
  "items": [
   {
@@ -113,6 +113,30 @@
    "date": "2026-12-15",
    "type": "paper",
    "title": "Edro: Microsecond-Scale Memory Bandwidth Control on Shared GPUs"
+  },
+  {
+   "id": "2026-12-16-n1",
+   "date": "2026-12-16",
+   "type": "news",
+   "title": "TSMC selects Brazos County, Texas, for a $22.6 billion chip campus backed by $261 million in state grants"
+  },
+  {
+   "id": "2026-12-16-n2",
+   "date": "2026-12-16",
+   "type": "news",
+   "title": "MetLife and Allstate disclose November cyberattacks in SEC filings as attacks on US insurers mount"
+  },
+  {
+   "id": "2026-12-16-n3",
+   "date": "2026-12-16",
+   "type": "news",
+   "title": "Apple starts final assembly of the Mac mini in Houston, its first Macs shipped from the site"
+  },
+  {
+   "id": "2612.17131",
+   "date": "2026-12-16",
+   "type": "paper",
+   "title": "A Distributed Fault-Tolerant Quantum Computing Architecture Matching Monolithic Running Times"
   }
  ]
 }
