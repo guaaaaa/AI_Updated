@@ -3,12 +3,12 @@
  "start": "2026-12-14",
  "end": "2026-12-19",
  "complete": false,
- "digests": 3,
+ "digests": 4,
  "papers": [],
  "stories": [
   {
    "title": "Apple’s iOS 27.3 update expands Siri AI",
-   "outlets": 8,
+   "outlets": 9,
    "date": "2026-12-14",
    "covered": null
   },
@@ -20,9 +20,15 @@
   },
   {
    "title": "MetLife confirms data breach after November cyberattack",
-   "outlets": 6,
+   "outlets": 7,
    "date": "2026-12-15",
    "covered": null
+  },
+  {
+   "title": "Abbott Says TSMC to Build $22.6 Billion Chipmaking Site in Texas",
+   "outlets": 7,
+   "date": "2026-12-16",
+   "covered": "2026-12-16-n1"
   },
   {
    "title": "Apple is delaying Siri Recap and Live Rewind",
@@ -31,33 +37,27 @@
    "covered": null
   },
   {
+   "title": "Justice Department Hit In Massive AI-Powered Cyberattack Wave",
+   "outlets": 5,
+   "date": "2026-12-16",
+   "covered": null
+  },
+  {
+   "title": "Woolworths Shelves Thin Out as Stores Feel Cyberattack Effects",
+   "outlets": 4,
+   "date": "2026-12-12",
+   "covered": null
+  },
+  {
    "title": "UK blames Russia’s FSB for cyberattack on energy sector, sanctions spy unit",
    "outlets": 4,
    "date": "2026-12-14",
    "covered": "2026-12-14-n1"
-  },
-  {
-   "title": "iOS 27.3 is out with these new iPhone features",
-   "outlets": 4,
-   "date": "2026-12-14",
-   "covered": null
-  },
-  {
-   "title": "Abbott Says TSMC to Build $22.6 Billion Chipmaking Site in Texas",
-   "outlets": 4,
-   "date": "2026-12-16",
-   "covered": "2026-12-16-n1"
-  },
-  {
-   "title": "Ryanair data breach at payment provider impacts 500,000 passengers",
-   "outlets": 3,
-   "date": "2026-12-11",
-   "covered": "2026-12-14-n2"
   }
  ],
  "featured": {
-  "news": 10,
-  "papers": 3
+  "news": 13,
+  "papers": 4
  },
  "items": [
   {
@@ -137,6 +137,30 @@
    "date": "2026-12-16",
    "type": "paper",
    "title": "A Distributed Fault-Tolerant Quantum Computing Architecture Matching Monolithic Running Times"
+  },
+  {
+   "id": "2026-12-17-n1",
+   "date": "2026-12-17",
+   "type": "news",
+   "title": "Cisco discloses an actively exploited maximum-severity flaw in its ASA and FTD firewalls' VPN web server"
+  },
+  {
+   "id": "2026-12-17-n2",
+   "date": "2026-12-17",
+   "type": "news",
+   "title": "Samsung raises its planned US chip investment to as much as $133 billion, with three more fabs in Taylor, Texas"
+  },
+  {
+   "id": "2026-12-17-n3",
+   "date": "2026-12-17",
+   "type": "news",
+   "title": "Google pays $1 billion to settle FTC claims over Gemini and children's data, and will let schools turn off AI in Search"
+  },
+  {
+   "id": "2612.23015",
+   "date": "2026-12-17",
+   "type": "paper",
+   "title": "Public warnings elicit little precaution against Bitcoin's quantum vulnerability"
   }
  ]
 }
