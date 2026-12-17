@@ -1,0 +1,274 @@
+{
+ "date": "2026-12-17",
+ "edition": "weekday",
+ "generated_at": "2026-12-17T13:55:03+00:00",
+ "summary": "A personalized mRNA cancer vaccine clears an interim bar in bladder cancer, a degrader drug spares healthy TREX1 while removing its lethal mutants, penis-worm genomes reveal how insects and nematodes scrambled theirs, and TDP-43 links ALS and Alzheimer's through mis-spliced APP.",
+ "news": [
+  {
+   "id": "2026-12-17-n1",
+   "story_key": "intismeran-interpath-005-bladder-cancer-interim-efficacy",
+   "title": "Merck and Moderna's personalized mRNA cancer vaccine clears a planned interim efficacy bar in high-risk bladder cancer",
+   "category": "Clinical Research",
+   "published": "2026-12-17T06:45:00-05:00",
+   "tldr": "In a 210-patient randomized phase 2 trial, adding the individualized mRNA therapy intismeran to pembrolizumab after bladder-cancer surgery met a preset interim threshold for disease-free survival; no effect size was released.",
+   "why_selected": "The first sign that a personalized mRNA cancer vaccine may work beyond melanoma, reported by four outlets, with important caveats about how thin the data still are.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Intismeran autogene (formerly mRNA-4157 or V940), developed by Merck and Moderna, is an individualized neoantigen therapy. Each patient's tumor and normal tissue are sequenced, software picks mutations likely to produce neoantigens (mutant protein fragments the immune system can recognize), and a custom mRNA encoding up to 34 of them is made. It is given with pembrolizumab (Keytruda), an antibody that releases a brake (PD-1) on T cells. In melanoma, a phase 3 trial of 1,137 patients reported this year that the combination cut the hazard of recurrence or death by 42% versus pembrolizumab alone."
+    },
+    {
+     "heading": "What happened",
+     "body": "On December 17 the companies announced that the phase 2 INTerpath-005 trial, in patients with high-risk muscle-invasive urothelial (bladder) cancer whose tumors had been surgically removed, met prespecified criteria to expand the program. In its randomized adjuvant cohort, 210 patients were assigned 1:1 to intismeran (1 mg every three weeks, up to nine doses) plus pembrolizumab, or placebo plus pembrolizumab, for about a year. At a planned interim analysis, the combination reached a predefined efficacy threshold for disease-free survival, the primary endpoint. The analysis was done to guide development decisions and involved no formal statistical hypothesis testing. Hazard ratios and disease-free survival rates were not disclosed. The companies said safety was consistent with earlier studies. Moderna's shares rose by up to 40% before the market opened, according to Quartz."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "After surgery for muscle-invasive bladder cancer, the aim of adjuvant treatment is to clear residual cancer cells before they cause a recurrence, and the melanoma result left open whether a tailor-made vaccine would help in a biologically distinct tumor. This is the first randomized signal in a second cancer type. But it is a company announcement of an interim look, not peer-reviewed data: without numbers, readers cannot judge how large or durable the benefit is, and the trial will formally test disease-free survival only at its final analysis."
+    },
+    {
+     "heading": "What to watch",
+     "body": "The final INTerpath-005 analysis (no date was given), presentation of the actual numbers at a medical meeting, and whether the companies start a phase 3 bladder-cancer trial."
+    }
+   ],
+   "sources": [
+    {
+     "name": "OncoDaily",
+     "url": "https://oncodaily.com/not-to-miss/merck-moderna-interpath-005-655094"
+    },
+    {
+     "name": "Quartz",
+     "url": "https://qz.com/moderna-merck-mrna-cancer-vaccine-bladder-cancer-121726"
+    },
+    {
+     "name": "STAT",
+     "url": "https://www.statnews.com/2026/12/17/mrna-cancer-vaccine-shows-efficacy-in-bladder-cancer-merck-moderna/"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "doi-10-1038-s41586-026-11373-y",
+   "title": "TREX1 mislocalization enables PROTAC therapy for a genetic disease",
+   "authors": [
+    "Samuel D. Chauvin",
+    "Essam Eldin A. Osman",
+    "Joyeeta Roy",
+    "Canyu Liu",
+    "Hanli Guo",
+    "Jiayuan Fu",
+    "Subhajit Poddar",
+    "Kathleen Candor",
+    "Debby J. Park",
+    "Neha Mani",
+    "Trini A. Ochoa",
+    "Joe A. Holley",
+    "Cathrine A. Miner",
+    "Yue Ning",
+    "W. Miguel Disbennett",
+    "Jessica B. Anderson",
+    "Carter J. Kroenke",
+    "Oleksiy Polishchuk",
+    "Colin W. Hall",
+    "Jake A. Robinson",
+    "Hossein Fazelinia",
+    "Jennifer Roof",
+    "Sarah Cohen",
+    "Aylin Ergin",
+    "Katharine J. Bar",
+    "Lynn A. Spruce",
+    "Osamu Onodera",
+    "Taisuke Kato",
+    "Amanda V. Finck",
+    "Nouri Neamati"
+   ],
+   "affiliations": [
+    "University of Pennsylvania"
+   ],
+   "announced": "2026-12-16T00:00:00-05:00",
+   "primary_tag": "Drug development",
+   "tags": [
+    "Drug development",
+    "Molecular & cell biology",
+    "Immunology"
+   ],
+   "tldr": "A small-molecule degrader removes all common disease-causing TREX1 mutants, which drift away from their membrane anchor, while sparing the normal anchored protein, and prevents death in a mouse model of the fatal disease RVCL.",
+   "why_selected": "Shows a general idea, using where a mutant protein sits in the cell as a drug handle, that could treat many mutations in a genetic disease with one pill.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Retinal vasculopathy with cerebral leukoencephalopathy (RVCL) is a universally fatal inherited disease that damages small blood vessels in the liver, kidney, brain, eye and other organs. Patients usually present between 35 and 55 and die about 10 years after diagnosis. Each affected family carries a different mutation in the gene TREX1, which makes bespoke gene therapies impractical."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "There is no treatment. The authors first built prime-editing gene therapies, but each mutation needs its own, and the mutant protein itself interfered with the editing. Simply removing TREX1 is not an option: patients have one normal copy, and complete loss of TREX1 causes lethal inflammation through the cGAS-STING DNA-sensing pathway, which normal TREX1 keeps in check."
+    },
+    {
+     "heading": "Key idea",
+     "body": "TREX1 is an enzyme that chews up stray DNA, normally tethered to a membrane inside the cell by its tail. The RVCL mutations all cut off that tail, so the mutant protein spreads into the nucleus and cytosol, where it causes DNA damage. The team used a PROTAC, a two-headed molecule: one end grabs TREX1, the other recruits the cell's protein-disposal machinery. The bet was that the free-floating mutant would be easy to reach while the anchored normal protein would not, like a magnet that picks up loose nails but not ones hammered into a board. Their optimized compound, JR10-19, is not based on thalidomide and can be taken by mouth."
+    },
+    {
+     "heading": "Results",
+     "body": "In human cells, JR10-19 degraded all the common RVCL-causing TREX1 variants, whether in the nucleus or the cytosol, but did not efficiently degrade membrane-anchored TREX1, and it did not trigger interferon responses. It was orally available and well tolerated in mice and non-human primates, without degrading normal TREX1 even at very high doses. In mice engineered to make a human RVCL mutant, which die of liver injury, treatment begun four days into disease induction prevented death and liver injury."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "One small molecule could, in principle, cover every family's mutation. The main caveat is the model: these mice die of liver disease, and their kidneys, brain and eyes are spared, unlike patients, so these results cannot show effects on the brain disease."
+    }
+   ],
+   "links": {
+    "paper": "https://www.nature.com/articles/s41586-026-11373-y",
+    "doi": "https://doi.org/10.1038/s41586-026-11373-y"
+   },
+   "signals": {
+    "venue": "Nature",
+    "tier": "flagship",
+    "press": 1
+   }
+  },
+  {
+   "id": "doi-10-1038-s41586-026-11425-3",
+   "title": "Priapulids polarize the recurring genomic evolution of Ecdysozoa",
+   "authors": [
+    "Ferdinand Marlétaz",
+    "Bruno C. Vellutini",
+    "Carmen Andrikou",
+    "Naveen Wijesena",
+    "Madeleine E. Aase-Remedios",
+    "Luke A. Sarre",
+    "Shumpei Yamakawa",
+    "Elise Parey",
+    "Laura Piovani",
+    "Daria Gavriouchkina",
+    "Omar Matar",
+    "Philipp H. Schiffer",
+    "Richard R. Copley",
+    "David E. K. Ferrier",
+    "Graham E. Budd",
+    "Ralf Janssen",
+    "Alex de Mendoza",
+    "José M. Martín-Durán",
+    "Daniel S. Rokhsar",
+    "Andreas Hejnol",
+    "Maximilian J. Telford"
+   ],
+   "affiliations": [
+    "Queen Mary University of London"
+   ],
+   "announced": "2026-12-16T00:00:00-05:00",
+   "primary_tag": "Evolution & ecology",
+   "tags": [
+    "Evolution & ecology",
+    "Genetics & genomics"
+   ],
+   "tldr": "The first chromosome-scale genomes of two priapulid \"penis worms\" show they kept an ancient genome layout, implying insects, nematodes and other molters scrambled their genomes repeatedly and independently, and reveal a long-hidden genome duplication.",
+   "why_selected": "Living-fossil genomes settle how one of the largest branches of animal life, which includes fruit flies and C. elegans, reshaped its DNA.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Ecdysozoa, the animals that grow by shedding their outer covering, include arthropods, nematodes and water bears, among them the lab models Drosophila and C. elegans. Their genomes have lost many genes and rearranged their chromosomes. Did that happen once, at the group's origin, or many times along separate branches?"
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Early studies noticed that flies and nematodes lack many genes found in vertebrates; genomes from sponges, cnidarians and other animals showed those genes were ancestral and later lost. Some myriapod genomes looked more conservative, but no genome from the deepest-branching, slowly changing ecdysozoans was available to tell when the upheaval happened."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Priapulids are marine burrowing worms whose fossils go back roughly 540 million years and whose body plan has barely changed, so they serve as a living reference. The team assembled chromosome-scale genomes of Priapulus caudatus and Halicryptus spinulosus, species from the two main orders that split about 450 million years ago, using long DNA reads and contact maps. They then traced the 24 bilaterian linkage groups, blocks of genes that have stayed together on chromosomes across animals since their common ancestor, like old street maps checked against a modern city."
+    },
+    {
+     "heading": "Results",
+     "body": "The species have 14 and 13 chromosomes despite genomes of 602 and 334 megabases; eight chromosomes match one to one. Both preserve the ancestral linkage groups clearly, without the accelerated evolution seen in other ecdysozoans. So chromosome scrambling and gene loss occurred repeatedly across branches, often hitting functions such as ciliary motility and cell division. The genomes also reveal an ancient whole-genome duplication in priapulids, with few extra copies retained."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Gene loss in model animals is not a one-off quirk, and parallels convergent body changes such as miniaturization. The duplication did not trigger diversification: only 22 priapulid species are known alive today."
+    }
+   ],
+   "links": {
+    "paper": "https://www.nature.com/articles/s41586-026-11425-3",
+    "doi": "https://doi.org/10.1038/s41586-026-11425-3"
+   },
+   "signals": {
+    "venue": "Nature",
+    "tier": "flagship"
+   }
+  },
+  {
+   "id": "doi-10-1038-s41586-026-11394-7",
+   "title": "TDP-43 toxic gain of function links ALS, FTD and Alzheimer’s disease via mis-splicing",
+   "authors": [
+    "Welmoed van Zuiden",
+    "Thea Meimoun",
+    "Chen Bar",
+    "Aviad Siany",
+    "Bar Abarbanel",
+    "Lihi Moshe",
+    "Nancy S. Yacovzada",
+    "Emmanuel Amzallag",
+    "Aleksandar Rajkovic",
+    "Liat Alyagor",
+    "Eviatar Weizman",
+    "Manuela Neumann",
+    "Colin Smith",
+    "Karina McDade",
+    "Andrew Strange",
+    "Rodrigo Siqueira Kazu",
+    "Marcel Weinreich",
+    "Aron S. Buchman",
+    "Yanling Wang",
+    "David A. Bennett",
+    "Bingqing Zhao",
+    "Lixia Jiang",
+    "Joanna Bi",
+    "Michael P. Snyder",
+    "Dmytro Morderer",
+    "Jorge Garcia Morato",
+    "Wilfried Rossoll",
+    "Madison M. Reeves",
+    "Dennis W. Dickson",
+    "Mercedes Prudencio"
+   ],
+   "affiliations": [],
+   "announced": "2026-12-16T00:00:00-05:00",
+   "primary_tag": "Neuroscience",
+   "tags": [
+    "Neuroscience",
+    "Neurology & mental health",
+    "Molecular & cell biology"
+   ],
+   "tldr": "TDP-43 clumps in the cytoplasm trap splicing factors and shift the APP gene toward isoforms tied to amyloid, linking ALS, frontotemporal dementia and Alzheimer's disease through one mechanism.",
+   "why_selected": "Connects three major neurodegenerative diseases through a shared, testable splicing defect and challenges the view that TDP-43 harms neurons only by going missing.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "TDP-43 is an RNA-binding protein that, in nearly all cases of ALS and many cases of frontotemporal dementia (FTD), leaves the nucleus and forms clumps in the cytoplasm. Such clumps are also common in Alzheimer's disease and in LATE, an age-related dementia, but what they do there has been unclear."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "The leading explanation was loss of function: without nuclear TDP-43, cells mis-splice RNAs, wrongly including \"cryptic exons\" in genes such as STMN2 and UNC13A. Splicing is the step that cuts and joins pieces of a gene's RNA into a final message. Separately, researchers had reported decades ago that the balance of forms of APP, the protein that gives rise to amyloid-beta, is altered in Alzheimer's."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The authors analysed RNA from post-mortem brains, comparing Alzheimer's cases with and without TDP-43 pathology, and found a consistent TDP-43-linked splicing signature that includes APP itself. They argue the cause is not only TDP-43's absence from the nucleus: cytoplasmic TDP-43 co-sequesters other splicing-regulatory RNA-binding proteins, like a crowd that pulls away the editors a newsroom needs. Knocking down those partner proteins reproduced disease-like splicing changes, and some of them sat with phosphorylated TDP-43 in patient tissue."
+    },
+    {
+     "heading": "Results",
+     "body": "TDP-43 drove longer APP isoforms across ALS/FTD with TDP-43 pathology and in Alzheimer's. This isoform imbalance correlated with, and partly mediated, the link between TDP-43 pathology and amyloid-beta burden. In LATE hippocampus it sat close to phosphorylated TDP-43 and to mis-spliced STMN2."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "A shared splicing defect gives one target for several dementias. Caveat: much of the evidence is correlational, from post-mortem tissue and cell models, and the mediation is only partial."
+    }
+   ],
+   "links": {
+    "paper": "https://www.nature.com/articles/s41586-026-11394-7",
+    "doi": "https://doi.org/10.1038/s41586-026-11394-7"
+   },
+   "signals": {
+    "venue": "Nature",
+    "tier": "flagship"
+   }
+  }
+ ]
+}
