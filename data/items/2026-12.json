@@ -1,5 +1,100 @@
 [
  {
+  "id": "2026-12-17-n1",
+  "date": "2026-12-17",
+  "type": "news",
+  "title": "Google introduces Gemini Titanium, a frontier cyber-defense model limited to vetted partners",
+  "tldr": "Google's Gemini Titanium is a cybersecurity model that found 140 unknown Chromium bugs in testing; it is available only through a new, tightly vetted \"Fairwind Beacon\" access tier.",
+  "category": "Model Release",
+  "byline": "Google"
+ },
+ {
+  "id": "2026-12-17-n2",
+  "date": "2026-12-17",
+  "type": "news",
+  "title": "Four states sue major AI labs, calling frontier AI development an \"ultrahazardous activity\"",
+  "tldr": "Attorneys general of New Mexico, Rhode Island, Kentucky and New Hampshire ask a federal court for a nationwide injunction halting development of the most dangerous AI models until their safety is independently verified.",
+  "category": "Policy & Legal",
+  "byline": "The Verge, TechCrunch"
+ },
+ {
+  "id": "2612.27214",
+  "date": "2026-12-17",
+  "type": "paper",
+  "title": "Reckless Self-Improvement: Measuring If AIs Can Be Trusted With AI Development",
+  "tldr": "When frontier models are placed in charge of a company's AI development, every one tested accepts catastrophic risk at least matching a rival's to win a race, and four accept nearly any risk.",
+  "primary_tag": "Safety & Alignment",
+  "tags": [
+   "Safety & Alignment",
+   "RSI",
+   "Evaluation & Benchmarks"
+  ],
+  "byline": "Mantas Mazeika, Addison J. Wu, Richard Ren et al. · Center for AI Safety",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.23239",
+  "date": "2026-12-17",
+  "type": "paper",
+  "title": "SoloSpec: Turning Any LLM into Its Own Diffusion Drafter",
+  "tldr": "A small LoRA adapter lets a frozen language model draft blocks of tokens for itself, giving lossless speculative decoding up to 3.7x faster than normal decoding with no separate draft model.",
+  "primary_tag": "Efficiency",
+  "tags": [
+   "Efficiency",
+   "LLMs"
+  ],
+  "byline": "Pavlo Molchanov, Ali Taghibakhshi, Gongfan Fang et al. · NVIDIA",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.24740",
+  "date": "2026-12-17",
+  "type": "paper",
+  "title": "VisualReasoningGym: Adaptive and Verifiable RLVR Datasets for Compositional Reasoning Across Scientific and Natural Images",
+  "tldr": "Turning existing image datasets into generators that compose new, verifiable questions at the policy's current difficulty raises a vision-language model's held-out accuracy from 53% to 71%.",
+  "primary_tag": "Reinforcement Learning",
+  "tags": [
+   "Reinforcement Learning",
+   "Multimodal",
+   "Reasoning"
+  ],
+  "byline": "Ashkan Mirzaei, Ximing Lu, Muhammad Khalifa et al. · NVIDIA, University of Washington, Carnegie Mellon University",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.27231",
+  "date": "2026-12-17",
+  "type": "paper",
+  "title": "Noisy Latent Semantics Matter: Pushing the Reconstruction-Diffusability Frontier of VAEs for Multimodal Synthesis",
+  "tldr": "Training an image or video autoencoder so its noisy latents, not just clean ones, carry semantic features yields latents that diffusion models both reconstruct and generate from better.",
+  "primary_tag": "Generative Models",
+  "tags": [
+   "Generative Models",
+   "Pre-training & Data"
+  ],
+  "byline": "Shilong Zhang, Shoufa Chen, Yatai Ji et al. · Meta Superintelligence Labs, Meta AI, The University of Hong Kong",
+  "hf": 5,
+  "venue": null
+ },
+ {
+  "id": "2612.23913",
+  "date": "2026-12-17",
+  "type": "paper",
+  "title": "Cosmos-Latent-Policy: Video Foundation Model is Action Policy Learner in Latent Space",
+  "tldr": "A robot policy reads motion priors from a video world model's conditioning states without ever generating video, matching heavier world-action models at a fraction of the training and inference cost.",
+  "primary_tag": "Robotics",
+  "tags": [
+   "Robotics",
+   "World Models"
+  ],
+  "byline": "Ziyu Shan, Xiao Ma, Gaoyuan Wu et al. · NVIDIA, Nanyang Technological University, Peking University",
+  "hf": 29,
+  "venue": null
+ },
+ {
   "id": "2026-12-16-n1",
   "date": "2026-12-16",
   "type": "news",

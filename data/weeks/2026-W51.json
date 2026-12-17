@@ -3,14 +3,28 @@
  "start": "2026-12-14",
  "end": "2026-12-19",
  "complete": false,
- "digests": 3,
+ "digests": 4,
  "papers": [
+  {
+   "id": "2612.22396",
+   "title": "HiDream Video: Advancing Physical and Causal Intelligence from Native Generation to Agentic, Programmable, and Interactive Worlds",
+   "hf": 147,
+   "org": "HiDream.ai",
+   "featured": null
+  },
   {
    "id": "2612.22573",
    "title": "360{\\deg}-JEPA: Latent Prediction Is All You Need",
    "hf": 145,
    "org": null,
    "featured": "2026-12-16"
+  },
+  {
+   "id": "2612.21936",
+   "title": "Embodied-SafeWorld: A Comprehensive Benchmark for Human-Centric Safety in Embodied AI",
+   "hf": 107,
+   "org": "Beijing Academy of Artificial Intelligence",
+   "featured": null
   },
   {
    "id": "2612.19038",
@@ -20,16 +34,16 @@
    "featured": null
   },
   {
-   "id": "2612.22396",
-   "title": "HiDream Video: Advancing Physical and Causal Intelligence from Native Generation to Agentic, Programmable, and Interactive Worlds",
-   "hf": 60,
-   "org": "HiDream.ai",
+   "id": "2612.25958",
+   "title": "Beyond Trial and Error: A Paradigm Shift toward Reliable Omni-Modal Video Generation",
+   "hf": 52,
+   "org": "DAGroup-PKU",
    "featured": null
   },
   {
    "id": "2612.21728",
    "title": "AuxGeoWAM: Auxiliary Geometry Denoising for World Action Models",
-   "hf": 46,
+   "hf": 49,
    "org": "Tsinghua University",
    "featured": null
   },
@@ -46,28 +60,14 @@
    "hf": 45,
    "org": "maum-ai",
    "featured": null
-  },
-  {
-   "id": "2612.19433",
-   "title": "OpenOCRv2 Technical Report: Towards the 2.0 Era of Open-Source General OCR Systems",
-   "hf": 41,
-   "org": "Fudan University",
-   "featured": null
-  },
-  {
-   "id": "2612.18985",
-   "title": "Action-Conditioned Video World Model as a Generalist Robotic Data Platform",
-   "hf": 39,
-   "org": "The University of Hong Kong",
-   "featured": null
   }
  ],
  "stories": [
   {
    "title": "Google’s new Gemini agent takes on Muse and Instinct",
-   "outlets": 17,
+   "outlets": 26,
    "date": "2026-12-14",
-   "covered": "2026-12-15-n2"
+   "covered": "2026-12-14-n1"
   },
   {
    "title": "EXCLUSIVE: Nvidia halts China shipments of several AI chips that meet US export rules, sources say",
@@ -113,7 +113,7 @@
   }
  ],
  "featured": {
-  "news": 5,
-  "papers": 15
+  "news": 7,
+  "papers": 20
  }
 }

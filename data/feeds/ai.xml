@@ -5,8 +5,64 @@
   <link>https://guaaaaa.github.io/AI_Updated/#/ai</link>
   <description>AI research and industry</description>
   <language>en</language>
-  <lastBuildDate>Wed, 16 Dec 2026 12:18:21 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 17 Dec 2026 12:15:11 +0000</lastBuildDate>
   <atom:link href="https://guaaaaa.github.io/AI_Updated/data/feeds/ai.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Google introduces Gemini Titanium, a frontier cyber-defense model limited to vetted partners</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-17/2026-12-17-n1</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-17/2026-12-17-n1</guid>
+    <pubDate>Thu, 17 Dec 2026 12:15:11 +0000</pubDate>
+    <category>AI / Model Release</category>
+    <description>Google's Gemini Titanium is a cybersecurity model that found 140 unknown Chromium bugs in testing; it is available only through a new, tightly vetted "Fairwind Beacon" access tier. (Google)</description>
+  </item>
+  <item>
+    <title>Four states sue major AI labs, calling frontier AI development an "ultrahazardous activity"</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-17/2026-12-17-n2</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-17/2026-12-17-n2</guid>
+    <pubDate>Thu, 17 Dec 2026 12:15:11 +0000</pubDate>
+    <category>AI / Policy &amp; Legal</category>
+    <description>Attorneys general of New Mexico, Rhode Island, Kentucky and New Hampshire ask a federal court for a nationwide injunction halting development of the most dangerous AI models until their safety is independently verified. (The Verge, TechCrunch)</description>
+  </item>
+  <item>
+    <title>Reckless Self-Improvement: Measuring If AIs Can Be Trusted With AI Development</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-17/2612.27214</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-17/2612.27214</guid>
+    <pubDate>Thu, 17 Dec 2026 12:15:11 +0000</pubDate>
+    <category>AI / Safety &amp; Alignment</category>
+    <description>When frontier models are placed in charge of a company's AI development, every one tested accepts catastrophic risk at least matching a rival's to win a race, and four accept nearly any risk. (Mantas Mazeika, Addison J. Wu, Richard Ren et al. · Center for AI Safety)</description>
+  </item>
+  <item>
+    <title>SoloSpec: Turning Any LLM into Its Own Diffusion Drafter</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-17/2612.23239</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-17/2612.23239</guid>
+    <pubDate>Thu, 17 Dec 2026 12:15:11 +0000</pubDate>
+    <category>AI / Efficiency</category>
+    <description>A small LoRA adapter lets a frozen language model draft blocks of tokens for itself, giving lossless speculative decoding up to 3.7x faster than normal decoding with no separate draft model. (Pavlo Molchanov, Ali Taghibakhshi, Gongfan Fang et al. · NVIDIA)</description>
+  </item>
+  <item>
+    <title>VisualReasoningGym: Adaptive and Verifiable RLVR Datasets for Compositional Reasoning Across Scientific and Natural Images</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-17/2612.24740</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-17/2612.24740</guid>
+    <pubDate>Thu, 17 Dec 2026 12:15:11 +0000</pubDate>
+    <category>AI / Reinforcement Learning</category>
+    <description>Turning existing image datasets into generators that compose new, verifiable questions at the policy's current difficulty raises a vision-language model's held-out accuracy from 53% to 71%. (Ashkan Mirzaei, Ximing Lu, Muhammad Khalifa et al. · NVIDIA, University of Washington, Carnegie Mellon University)</description>
+  </item>
+  <item>
+    <title>Noisy Latent Semantics Matter: Pushing the Reconstruction-Diffusability Frontier of VAEs for Multimodal Synthesis</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-17/2612.27231</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-17/2612.27231</guid>
+    <pubDate>Thu, 17 Dec 2026 12:15:11 +0000</pubDate>
+    <category>AI / Generative Models</category>
+    <description>Training an image or video autoencoder so its noisy latents, not just clean ones, carry semantic features yields latents that diffusion models both reconstruct and generate from better. (Shilong Zhang, Shoufa Chen, Yatai Ji et al. · Meta Superintelligence Labs, Meta AI, The University of Hong Kong)</description>
+  </item>
+  <item>
+    <title>Cosmos-Latent-Policy: Video Foundation Model is Action Policy Learner in Latent Space</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-17/2612.23913</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-17/2612.23913</guid>
+    <pubDate>Thu, 17 Dec 2026 12:15:11 +0000</pubDate>
+    <category>AI / Robotics</category>
+    <description>A robot policy reads motion priors from a video world model's conditioning states without ever generating video, matching heavier world-action models at a fraction of the training and inference cost. (Ziyu Shan, Xiao Ma, Gaoyuan Wu et al. · NVIDIA, Nanyang Technological University, Peking University)</description>
+  </item>
   <item>
     <title>Google brings a free, proactive Gemini agent to consumers in four countries</title>
     <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-16/2026-12-16-n1</link>
@@ -270,62 +326,6 @@
     <pubDate>Thu, 10 Dec 2026 12:23:51 +0000</pubDate>
     <category>AI / Robotics</category>
     <description>Training more than 100 robot world-action models that differ only in their visual state shows that pretrained encoder features beat video-generator latents, mainly under distribution shift. (Jiacheng Dong, Lin-Zhuo Chen, Fangyi Xu et al.)</description>
-  </item>
-  <item>
-    <title>SAIL-RL: Supervising Diffusion Reinforcement Learning with Agents in the Loop</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2612.11205</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2612.11205</guid>
-    <pubDate>Thu, 10 Dec 2026 12:23:51 +0000</pubDate>
-    <category>AI / Generative Models</category>
-    <description>SAIL-RL puts a coding agent in the training loop of image-model reinforcement learning to rewrite prompts and grading rubrics as the generator improves, lifting FLUX.2 text-rendering accuracy from 41.7% to 59.5%. (Junyi Wu, Yuchao Gu, Junyu Chen et al. · NVIDIA)</description>
-  </item>
-  <item>
-    <title>Google releases Nano Banana 3, an image model that splits pictures into editable layers and exports SVG</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-09/2026-12-09-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-09/2026-12-09-n1</guid>
-    <pubDate>Wed, 09 Dec 2026 12:15:10 +0000</pubDate>
-    <category>AI / Model Release</category>
-    <description>Google's third Nano Banana image model can isolate any object, split a flat image into editable layers and export SVG files, and is rolling out across Gemini, Search, the API, Adobe and Figma. (Google DeepMind, TechCrunch)</description>
-  </item>
-  <item>
-    <title>Anthropic bars Claude from research into new ways of breaking widely used cryptography</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-09/2026-12-09-n2</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-09/2026-12-09-n2</guid>
-    <pubDate>Wed, 09 Dec 2026 12:15:10 +0000</pubDate>
-    <category>AI / Safety &amp; Security</category>
-    <description>After its unreleased models found weaknesses in current cryptography, Anthropic added safeguards that block Claude from helping anyone, including vetted security researchers, find new attacks on standard or post-quantum algorithms. (TechCrunch, The Verge)</description>
-  </item>
-  <item>
-    <title>MiniMax-M4: Scaling Model Intelligence Under Compute Constraints</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-09/2612.11484</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-09/2612.11484</guid>
-    <pubDate>Wed, 09 Dec 2026 12:15:10 +0000</pubDate>
-    <category>AI / LLMs</category>
-    <description>MiniMax-M4 is an open-weight, natively multimodal 2.74-trillion-parameter mixture-of-experts model whose sparse attention lets KV caches spill to SSDs, trained by merging 28 specialist RL models into one. (MiniMax, Alan Shen, An Chen et al. · MiniMax)</description>
-  </item>
-  <item>
-    <title>RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-09/2612.12838</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-09/2612.12838</guid>
-    <pubDate>Wed, 09 Dec 2026 12:15:10 +0000</pubDate>
-    <category>AI / Evaluation &amp; Benchmarks</category>
-    <description>RSI-Exam gives agents 12 hours to improve a working research method in 80 expert-built tasks, then scores the result once on hidden inputs; the best system reaches 48.7 out of 100. (Xinyu Ye, Kaiwen Xiong, Haoqin Tu et al. · University of North Carolina at Chapel Hill)</description>
-  </item>
-  <item>
-    <title>Atlas: Autoregressive View Synthesis from Reconstruction to Generation</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-09/2612.12474</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-09/2612.12474</guid>
-    <pubDate>Wed, 09 Dec 2026 12:15:10 +0000</pubDate>
-    <category>AI / Computer Vision</category>
-    <description>Atlas is a 14B autoregressive diffusion model that treats 3D reconstruction and world generation as one task, generating views one at a time and beating specialists at both. (Atlas Team, Keunhong Park, Justin Johnson et al. · World Labs)</description>
-  </item>
-  <item>
-    <title>Coarse-to-Sparse Diffusion for Efficient Image and Video Generation</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-09/2612.10446</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-09/2612.10446</guid>
-    <pubDate>Wed, 09 Dec 2026 12:15:10 +0000</pubDate>
-    <category>AI / Generative Models</category>
-    <description>Coarse-to-Sparse Diffusion uses an image's frequency statistics to decide, step by step, how low the resolution and how local the attention can be, speeding up existing diffusion models up to 12.8x without retraining. (Howard Xiao, Weiwei Wu, Gordon Wetzstein · Stanford University)</description>
   </item>
 </channel>
 </rss>

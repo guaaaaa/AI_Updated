@@ -5,8 +5,64 @@
   <link>https://guaaaaa.github.io/AI_Updated/</link>
   <description>Daily news and research, explained: every tab</description>
   <language>en</language>
-  <lastBuildDate>Thu, 17 Dec 2026 11:48:11 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 17 Dec 2026 12:15:11 +0000</lastBuildDate>
   <atom:link href="https://guaaaaa.github.io/AI_Updated/data/feeds/all.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Google introduces Gemini Titanium, a frontier cyber-defense model limited to vetted partners</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-17/2026-12-17-n1</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-17/2026-12-17-n1</guid>
+    <pubDate>Thu, 17 Dec 2026 12:15:11 +0000</pubDate>
+    <category>AI / Model Release</category>
+    <description>Google's Gemini Titanium is a cybersecurity model that found 140 unknown Chromium bugs in testing; it is available only through a new, tightly vetted "Fairwind Beacon" access tier. (Google)</description>
+  </item>
+  <item>
+    <title>Four states sue major AI labs, calling frontier AI development an "ultrahazardous activity"</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-17/2026-12-17-n2</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-17/2026-12-17-n2</guid>
+    <pubDate>Thu, 17 Dec 2026 12:15:11 +0000</pubDate>
+    <category>AI / Policy &amp; Legal</category>
+    <description>Attorneys general of New Mexico, Rhode Island, Kentucky and New Hampshire ask a federal court for a nationwide injunction halting development of the most dangerous AI models until their safety is independently verified. (The Verge, TechCrunch)</description>
+  </item>
+  <item>
+    <title>Reckless Self-Improvement: Measuring If AIs Can Be Trusted With AI Development</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-17/2612.27214</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-17/2612.27214</guid>
+    <pubDate>Thu, 17 Dec 2026 12:15:11 +0000</pubDate>
+    <category>AI / Safety &amp; Alignment</category>
+    <description>When frontier models are placed in charge of a company's AI development, every one tested accepts catastrophic risk at least matching a rival's to win a race, and four accept nearly any risk. (Mantas Mazeika, Addison J. Wu, Richard Ren et al. · Center for AI Safety)</description>
+  </item>
+  <item>
+    <title>SoloSpec: Turning Any LLM into Its Own Diffusion Drafter</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-17/2612.23239</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-17/2612.23239</guid>
+    <pubDate>Thu, 17 Dec 2026 12:15:11 +0000</pubDate>
+    <category>AI / Efficiency</category>
+    <description>A small LoRA adapter lets a frozen language model draft blocks of tokens for itself, giving lossless speculative decoding up to 3.7x faster than normal decoding with no separate draft model. (Pavlo Molchanov, Ali Taghibakhshi, Gongfan Fang et al. · NVIDIA)</description>
+  </item>
+  <item>
+    <title>VisualReasoningGym: Adaptive and Verifiable RLVR Datasets for Compositional Reasoning Across Scientific and Natural Images</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-17/2612.24740</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-17/2612.24740</guid>
+    <pubDate>Thu, 17 Dec 2026 12:15:11 +0000</pubDate>
+    <category>AI / Reinforcement Learning</category>
+    <description>Turning existing image datasets into generators that compose new, verifiable questions at the policy's current difficulty raises a vision-language model's held-out accuracy from 53% to 71%. (Ashkan Mirzaei, Ximing Lu, Muhammad Khalifa et al. · NVIDIA, University of Washington, Carnegie Mellon University)</description>
+  </item>
+  <item>
+    <title>Noisy Latent Semantics Matter: Pushing the Reconstruction-Diffusability Frontier of VAEs for Multimodal Synthesis</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-17/2612.27231</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-17/2612.27231</guid>
+    <pubDate>Thu, 17 Dec 2026 12:15:11 +0000</pubDate>
+    <category>AI / Generative Models</category>
+    <description>Training an image or video autoencoder so its noisy latents, not just clean ones, carry semantic features yields latents that diffusion models both reconstruct and generate from better. (Shilong Zhang, Shoufa Chen, Yatai Ji et al. · Meta Superintelligence Labs, Meta AI, The University of Hong Kong)</description>
+  </item>
+  <item>
+    <title>Cosmos-Latent-Policy: Video Foundation Model is Action Policy Learner in Latent Space</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-17/2612.23913</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-17/2612.23913</guid>
+    <pubDate>Thu, 17 Dec 2026 12:15:11 +0000</pubDate>
+    <category>AI / Robotics</category>
+    <description>A robot policy reads motion priors from a video world model's conditioning states without ever generating video, matching heavier world-action models at a fraction of the training and inference cost. (Ziyu Shan, Xiao Ma, Gaoyuan Wu et al. · NVIDIA, Nanyang Technological University, Peking University)</description>
+  </item>
   <item>
     <title>Cisco discloses an actively exploited maximum-severity flaw in its ASA and FTD firewalls' VPN web server</title>
     <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-17/2026-12-17-n1</link>
@@ -430,62 +486,6 @@
     <pubDate>Tue, 15 Dec 2026 11:47:26 +0000</pubDate>
     <category>Tech / Cybersecurity</category>
     <description>Security firms traced NemesIIS intrusions to dozens of US government sites, the Patent Office and Kentucky confirmed incidents, and ESET found a worm that scans for vulnerable servers in 74 countries. (The Register, BleepingComputer)</description>
-  </item>
-  <item>
-    <title>Kodiak starts daily driverless freight runs for Ikea on a Texas interstate</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-15/2026-12-15-n3</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-15/2026-12-15-n3</guid>
-    <pubDate>Tue, 15 Dec 2026 11:47:26 +0000</pubDate>
-    <category>Tech / Tech Business</category>
-    <description>Kodiak has removed the safety driver from a semitruck hauling Ikea goods nightly on Interstate 45 between Dallas and Houston, becoming the second company with commercial driverless highway freight in Texas. (The Verge, TechCrunch)</description>
-  </item>
-  <item>
-    <title>Edro: Microsecond-Scale Memory Bandwidth Control on Shared GPUs</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-15/2612.16178</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-15/2612.16178</guid>
-    <pubDate>Tue, 15 Dec 2026 11:47:26 +0000</pubDate>
-    <category>Tech / Computer architecture &amp; chips</category>
-    <description>Edro borrows ideas from network congestion control to share a GPU's memory bandwidth microsecond by microsecond, raising background throughput by up to 4.3x while keeping latency targets for the main workload. (Xiayang Jin, Yawen Wang, Francis Y. Yan · University of Illinois Urbana-Champaign ; Google)</description>
-  </item>
-  <item>
-    <title>FDA approves Lilly's once-daily GLP-1 pill orforglipron (Foundayo) for type 2 diabetes</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-12-14/2026-12-14-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-12-14/2026-12-14-n1</guid>
-    <pubDate>Mon, 14 Dec 2026 13:52:38 +0000</pubDate>
-    <category>Biology / Drugs &amp; Approvals</category>
-    <description>The FDA approved orforglipron (Foundayo), a small-molecule GLP-1 pill already cleared for obesity in April, to lower blood sugar in adults with type 2 diabetes, based on five ACHIEVE trials in over 6,000 adults. (Healio, HCPLive)</description>
-  </item>
-  <item>
-    <title>FDA approves Kindosys, the first treatment for the inherited energy disorder pyruvate dehydrogenase complex deficiency</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-12-14/2026-12-14-n2</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-12-14/2026-12-14-n2</guid>
-    <pubDate>Mon, 14 Dec 2026 13:52:38 +0000</pubDate>
-    <category>Biology / Drugs &amp; Approvals</category>
-    <description>The FDA approved sodium dichloroacetate (Kindosys) for primary PDCD, a rare inherited disorder of cellular energy in young children; treated patients had about 83% lower risk of death over 3.5 years than matched untreated ones. (FDA)</description>
-  </item>
-  <item>
-    <title>Genome reprogramming drives life cycle reversal and organismal rejuvenation</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-12-14/doi-10-1016-j-cell-2026-10-048</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-12-14/doi-10-1016-j-cell-2026-10-048</guid>
-    <pubDate>Mon, 14 Dec 2026 13:52:38 +0000</pubDate>
-    <category>Biology / Development &amp; aging</category>
-    <description>A Cell study maps how the "immortal jellyfish" turns an adult back into a juvenile polyp, finding new transitional cell types, expanded RAS and Wnt gene families, and drugs that can trigger the reversal. (Anastasia P. Grigorenko, Fedor E. Gusev, Taisia V. Erofeeva et al. · Sirius University of Science and Technology)</description>
-  </item>
-  <item>
-    <title>Rapid global growth and intensification of dengue since 1990</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-12-14/doi-10-1038-s41586-026-11419-1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-12-14/doi-10-1038-s41586-026-11419-1</guid>
-    <pubDate>Mon, 14 Dec 2026 13:52:38 +0000</pubDate>
-    <category>Biology / Epidemiology</category>
-    <description>A rebuilt monthly record of reported dengue in 143 countries finds cases rose about 34-fold from 1990 to 2024, growing 9% a year and fastest in Africa, the Middle East and South Asia. (Ahyoung Lim, Kishen Joshi, Preethi Lakshminarayanan et al.)</description>
-  </item>
-  <item>
-    <title>Polo-like kinase 3 restricts HIV-1 translation in resting CD4 + T cells</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-12-14/doi-10-1038-s41586-026-11412-8</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-12-14/doi-10-1038-s41586-026-11412-8</guid>
-    <pubDate>Mon, 14 Dec 2026 13:52:38 +0000</pubDate>
-    <category>Biology / Infectious disease</category>
-    <description>The enzyme PLK3 keeps HIV hidden in resting immune cells by blocking translation of viral proteins through two rare transfer RNAs; inhibiting it exposed infected cells to CAR-T killing in lab and animal tests. (Li Zhao, Xiaowan Yin, Jiasen Yang et al.)</description>
   </item>
 </channel>
 </rss>
