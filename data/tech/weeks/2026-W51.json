@@ -3,14 +3,26 @@
  "start": "2026-12-14",
  "end": "2026-12-19",
  "complete": false,
- "digests": 4,
+ "digests": 5,
  "papers": [],
  "stories": [
   {
    "title": "Apple’s iOS 27.3 update expands Siri AI",
-   "outlets": 9,
+   "outlets": 12,
    "date": "2026-12-14",
    "covered": null
+  },
+  {
+   "title": "MetLife confirms data breach after November cyberattack",
+   "outlets": 9,
+   "date": "2026-12-15",
+   "covered": null
+  },
+  {
+   "title": "Abbott Says TSMC to Build $22.6 Billion Chipmaking Site in Texas",
+   "outlets": 8,
+   "date": "2026-12-16",
+   "covered": "2026-12-16-n1"
   },
   {
    "title": "Russia almost certainly behind cyberattack on energy sector earlier in the year, Britain's prime minister says",
@@ -19,16 +31,16 @@
    "covered": null
   },
   {
-   "title": "MetLife confirms data breach after November cyberattack",
-   "outlets": 7,
-   "date": "2026-12-15",
+   "title": "iOS 27.3 is out with these new iPhone features",
+   "outlets": 6,
+   "date": "2026-12-14",
    "covered": null
   },
   {
-   "title": "Abbott Says TSMC to Build $22.6 Billion Chipmaking Site in Texas",
-   "outlets": 7,
+   "title": "Justice Department Hit In Massive AI-Powered Cyberattack Wave",
+   "outlets": 6,
    "date": "2026-12-16",
-   "covered": "2026-12-16-n1"
+   "covered": null
   },
   {
    "title": "Apple is delaying Siri Recap and Live Rewind",
@@ -37,27 +49,15 @@
    "covered": null
   },
   {
-   "title": "Justice Department Hit In Massive AI-Powered Cyberattack Wave",
-   "outlets": 5,
-   "date": "2026-12-16",
-   "covered": null
-  },
-  {
    "title": "Woolworths Shelves Thin Out as Stores Feel Cyberattack Effects",
    "outlets": 4,
    "date": "2026-12-12",
    "covered": null
-  },
-  {
-   "title": "UK blames Russia’s FSB for cyberattack on energy sector, sanctions spy unit",
-   "outlets": 4,
-   "date": "2026-12-14",
-   "covered": "2026-12-14-n1"
   }
  ],
  "featured": {
-  "news": 13,
-  "papers": 4
+  "news": 16,
+  "papers": 5
  },
  "items": [
   {
@@ -161,6 +161,30 @@
    "date": "2026-12-17",
    "type": "paper",
    "title": "Public warnings elicit little precaution against Bitcoin's quantum vulnerability"
+  },
+  {
+   "id": "2026-12-18-n1",
+   "date": "2026-12-18",
+   "type": "news",
+   "title": "Commerce Secretary Lutnick says a rule within a month will make export-restricted chips shut down if they reach China"
+  },
+  {
+   "id": "2026-12-18-n2",
+   "date": "2026-12-18",
+   "type": "news",
+   "title": "Apple and Micron agree on about $8.5 billion in commitments for the first US-made LPDDR5X memory, for Apple's modems"
+  },
+  {
+   "id": "2026-12-18-n3",
+   "date": "2026-12-18",
+   "type": "news",
+   "title": "Redis says attackers used two engineers' GitHub accounts to reach its build systems; no software was altered, but signing keys were replaced"
+  },
+  {
+   "id": "2612.17500",
+   "date": "2026-12-18",
+   "type": "paper",
+   "title": "Beyond Cryptographic Vulnerability: The Economic Limits of Quantum Attacks on Bitcoin"
   }
  ]
 }

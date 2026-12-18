@@ -1,0 +1,178 @@
+{
+ "date": "2026-12-18",
+ "edition": "weekday",
+ "generated_at": "2026-12-18T11:48:07+00:00",
+ "summary": "Washington plans a rule to make smuggled chips shut down in China, Apple and Micron bring advanced low-power memory production to Virginia, Redis cleans up after attackers reached its build systems, and a paper asks whether quantum attacks on Bitcoin would pay.",
+ "news": [
+  {
+   "id": "2026-12-18-n1",
+   "story_key": "lutnick-rule-brick-smuggled-chips-china",
+   "title": "Commerce Secretary Lutnick says a rule within a month will make export-restricted chips shut down if they reach China",
+   "category": "Chips & Hardware",
+   "published": "2026-12-17T14:55:41-05:00",
+   "tldr": "Testifying on Nvidia chip smuggling, Commerce Secretary Howard Lutnick said a coming rule would require chipmakers to build location checks into their software that disable restricted chips once they reach China.",
+   "why_selected": "A proposed export-control rule that would put remote shut-off into high-end chips, affecting Nvidia, AMD and Intel and their overseas customers.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "The US limits which advanced chips may be sold to China, and the Commerce Department enforces those export controls. Smuggling of restricted Nvidia graphics processors (GPUs) has drawn scrutiny in Congress, centred on a company called Megaspeed, which Commerce added to its Entity List, a public list of firms that need a licence to receive US technology, in a rule published on November 25."
+    },
+    {
+     "heading": "What happened",
+     "body": "On Thursday Commerce Secretary Howard Lutnick spent more than three hours before the Senate Banking Committee. He said his department is working on a rule requiring chipmakers to put \"the equivalent of a GPS\" in their software so that a restricted chip \"bricks and shuts down\" if it reaches China, and that the rule could appear \"over the next month\". He later named Nvidia as one company that should deliver it. Lutnick said the export enforcement division had grown by about 50 percent but that Commerce could not find all smuggling alone. Senators questioned the gap of about 17 months between Nvidia putting Megaspeed on its private no-sell list and the public listing."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The idea goes further than anything chipmakers ship today. Last month Nvidia said non-US neocloud providers must run its Fleet Intelligence software, which can report where hardware is for audits, but reporting a location is far from disabling a chip automatically. TechCrunch notes that false positives would be costly given GPU prices, and that the rule would cover other makers of restricted chips, such as AMD and Intel, which have not described similar tracking. Foreign buyers may also hesitate to rely on hardware that the US government could switch off. Treasury Secretary Scott Bessent separately said the H200 is currently the hard line for sales to China, but that the line will move as newer chips arrive."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Whether Commerce publishes a draft rule in January, how it defines location checks and shut-off, and how Nvidia, AMD and Intel respond."
+    }
+   ],
+   "sources": [
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china/"
+    },
+    {
+     "name": "Engadget",
+     "url": "https://www.engadget.com/2349877/what-we-learned-from-howard-lutnicks-senate-testimony-on-nvidia/"
+    },
+    {
+     "name": "The Register",
+     "url": "https://www.theregister.com/public-sector/2026/12/17/china-can-have-our-ai-chip-hand-me-downs-when-weve-outgrown-them-says-uncle-sams-bean-counter/5317454"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-18-n2",
+   "story_key": "apple-micron-8-5-billion-lpddr5x-manassas",
+   "title": "Apple and Micron agree on about $8.5 billion in commitments for the first US-made LPDDR5X memory, for Apple's modems",
+   "category": "Chips & Hardware",
+   "published": "2026-12-16T09:15:00-05:00",
+   "tldr": "Apple will buy memory for its in-house 5G modems from Micron's Manassas, Virginia, fab under about $8.5 billion in commitments, with US production of LPDDR5X expected from 2028.",
+   "why_selected": "A large purchase commitment that brings advanced low-power DRAM manufacturing to the US for the first time, amid a global memory shortage.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "DRAM is the working memory in phones and computers; LPDDR5X is a low-power version used in mobile devices. Almost all of it is made in Asia. Apple designs its own 5G cellular modems, starting with the C1 in the iPhone 16e in 2025, which carries its own DRAM inside the modem package. Memory is in short supply worldwide, with demand exceeding supply."
+    },
+    {
+     "heading": "What happened",
+     "body": "On December 16 Micron and Apple announced agreements covering approximately $8.5 billion in direct financial commitments for memory purchases from Micron's Manassas, Virginia, facility. The two will jointly develop memory for Apple's modems, made on Micron's 1-alpha process. The companies say it will be the first production of LPDDR5X in the United States and the most advanced low-power DRAM made there. Production is expected to begin in 2028 and last beyond 2030. Micron will invest more than $1 billion to expand Manassas, bringing its Virginia total to more than $3.5 billion and supporting more than 3,100 direct manufacturing and community jobs."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Apple says it wants an end-to-end silicon supply chain in America under its $600 billion US commitment, and Micron joins partners covering steps from bare wafers to advanced packaging. A guaranteed buyer lowers the risk of expanding a fab. Ars Technica points out the limits: neither company has broken down the $8.5 billion or given volume targets, the 3,100 jobs figure was already announced in May, and the new output serves only Apple's modems. Apple CEO John Ternus said memory for consumer products remains constrained, and Ars notes general shortages are expected to last through at least 2028."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Construction progress at Manassas, whether other device makers sign similar US memory deals, and how long memory prices stay high."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Apple Newsroom",
+     "url": "https://www.apple.com/newsroom/2026/12/micron-and-apple-expand-partnership-with-american-made-memory/"
+    },
+    {
+     "name": "Ars Technica",
+     "url": "https://arstechnica.com/gadgets/2026/12/apple-and-micron-announce-8-5-billion-deal-for-american-made-memory/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-18-n3",
+   "story_key": "redis-github-ci-compromise-signing-keys-backups",
+   "title": "Redis says attackers used two engineers' GitHub accounts to reach its build systems; no software was altered, but signing keys were replaced",
+   "category": "Cybersecurity",
+   "published": "2026-12-16T11:14:00-05:00",
+   "tldr": "Attackers with stolen GitHub tokens added malicious workflows to Redis repositories and took 8.4 MB of backups from 26 small customer databases; Redis found no tampered software but replaced its Linux package signing keys.",
+   "why_selected": "A supply chain incident at one of the most widely used data stores, with a concrete action for anyone installing Redis from its Linux repositories.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Redis is an in-memory data store widely used as a cache, database and message broker. Like many projects it builds and publishes software with GitHub Actions, automated workflows that run inside its repositories. Packages for Debian, Ubuntu and other Linux systems are signed with a private key, so that a computer can check that a package really comes from Redis."
+    },
+    {
+     "heading": "What happened",
+     "body": "Redis disclosed on December 16 that, after an initial compromise on December 13, an attacker used compromised GitHub tokens on December 14 to add malicious workflows to public and internal repositories. The internal workflows exposed a limited number of credentials, and the attacker retrieved 8.4 MB of backup data from 26 entry-level customer databases in Redis-managed storage. Security firm StepSecurity, cited by BleepingComputer, said two engineering accounts were used and that two workflows targeted a build environment with access to the APT signing key. In an update late on December 17, Redis said its review was complete: no Redis software, container image or client library was modified."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The databases exposed were few, but access to build and release systems is how attackers can slip malicious code into software that millions install. Redis says the workflows added to the public Redis Search, RedisJSON and Redis Time Series repositories never ran, because GitHub held them for approval. As a precaution it replaced its signing keys, created separate keys for APT and RPM, and will generate signatures in AWS's key service so private keys stay out of GitHub Actions. Users of packages.redis.io need to remove the old key and add the new one; others need do nothing."
+    },
+    {
+     "heading": "What to watch",
+     "body": "When Redis resumes its paused releases, and whether the same attacker is tied to a similar incident at Beancount.io that StepSecurity flagged."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Redis",
+     "url": "https://redis.io/blog/security-incident-redis-development-systems-122026/"
+    },
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups/"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "2612.17500",
+   "title": "Beyond Cryptographic Vulnerability: The Economic Limits of Quantum Attacks on Bitcoin",
+   "authors": [
+    "Yan Tao",
+    "Xiaoran Cai",
+    "Yunyu He",
+    "Claudio J. Tessone"
+   ],
+   "affiliations": [
+    "University of Zurich",
+    "Columbia University"
+   ],
+   "announced": "2026-12-13T20:00:00-05:00",
+   "primary_tag": "Quantum computing",
+   "tags": [
+    "Quantum computing",
+    "Cryptography",
+    "Security & privacy"
+   ],
+   "tldr": "An economic model finds that a quantum computer able to break Bitcoin's signatures could profit from racing payments only if it derives a key within about three to five and a half hours.",
+   "why_selected": "As estimates of the qubits needed to break Bitcoin keys fall, this paper asks the separate question of when such an attack would actually pay.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Bitcoin payments are authorised with elliptic-curve signatures, and a large enough quantum computer running Shor's algorithm could derive a private key from its public key. But being able to break a key is not the same as having a reason to: a quantum machine is expensive to run, and Bitcoin's confirmation process limits what it can take."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Earlier work reports qubit counts and the probability of winning a race against a payment, for example about 41% for a fast machine needing about nine minutes in an idealised race. Those figures do not say whether an attack is profitable, and so cannot say which payments a rational attacker would target."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The authors model an \"on-spend\" attack. When an owner spends coins, the public key becomes visible and the payment waits in the mempool, the pool of unconfirmed transactions, until a miner includes it, about ten minutes on average. The attacker must derive the key and broadcast a competing payment before then. The machine is reduced to two numbers, minutes per key and cost per minute, and confirmation time is treated as random. Expected profit is the prize times the chance of winning, minus the cost of the run, which gives the smallest payment worth attacking and the slowest machine that can profit at all. Later sections add sanctions, transaction withholding and payment splitting."
+    },
+    {
+     "heading": "Results",
+     "body": "Even with the whole Bitcoin supply, about $1.6 trillion, as the prize, a machine must derive a key within 176 minutes at $3,806 per minute, 258 minutes at $1, or 327 minutes at a tenth of a cent. A tenfold cost cut adds under 23.1 minutes. A slow machine needing ten days cannot profit at any cost. Withholding transactions extends the window; splitting payments shrinks profitable targets."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The work separates what a quantum computer could break from what is worth attacking, and shows that the limits depend on how reliably the network delivers transactions to miners. The main caveat is that the proofs use no measured data; the numbers rest on published estimates and assumed costs, and coins whose public keys are already visible remain exposed."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.17500"
+   },
+   "signals": {
+    "venue": "arXiv",
+    "tier": "preprint",
+    "press": 2
+   }
+  }
+ ]
+}
