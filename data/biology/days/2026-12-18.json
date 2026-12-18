@@ -1,0 +1,258 @@
+{
+ "date": "2026-12-18",
+ "edition": "weekday",
+ "generated_at": "2026-12-18T13:52:31+00:00",
+ "summary": "The FDA approves the first obesity drug pairing a GLP-1 drug with an amylin analog; a soil antibiotic hits mycobacteria at a new ribosome site; autoantibodies that build inflammatory filaments; and a fossil rethink of the pituitary.",
+ "news": [
+  {
+   "id": "2026-12-18-n1",
+   "story_key": "fda-approves-glemway-cagrisema-semaglutide-cagrilintide-obesity",
+   "title": "FDA approves Glemway, Novo Nordisk's weekly shot combining semaglutide with the amylin analog cagrilintide, for obesity",
+   "category": "Drugs & Approvals",
+   "published": "2026-12-17T16:58:00-05:00",
+   "tldr": "The FDA approved Glemway, a weekly injection pairing semaglutide with cagrilintide, a new amylin analog; in a 68-week trial of 3,417 adults, weight fell about 20% versus 3% on placebo.",
+   "why_selected": "The first approved obesity drug to add a second hormone mimic, amylin, to a GLP-1 drug, with a new molecule and large randomized trials behind it.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "GLP-1 receptor agonists such as semaglutide act on appetite and food intake and are now a mainstay of obesity treatment; Novo Nordisk launched the first one for weight loss over a decade ago. Amylin analogs are a second kind of drug that act on appetite through receptors in the brain. Glemway puts the two in one once-weekly, fixed-dose injection."
+    },
+    {
+     "heading": "What happened",
+     "body": "On December 17 the US Food and Drug Administration approved Glemway, Novo Nordisk's once-weekly injection of semaglutide plus cagrilintide, a long-acting amylin analog never approved before. It is for adults with obesity, or with overweight and at least one weight-related condition, alongside a reduced-calorie diet and more exercise. The approval rests on two 68-week randomized, double-blind, placebo-controlled trials. In REDEFINE 1 (3,417 adults without type 2 diabetes), weight fell about 20% on Glemway versus 3% on placebo, and the combination beat either drug alone. In REDEFINE 2 (1,206 adults with type 2 diabetes) the figures were 14% versus 3%."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "This is the first approved medicine to combine a GLP-1 drug with an amylin mimic. Novo reports that in REDEFINE 1, 92.2% of people on Glemway lost at least 5% of their weight, against 29.3% on placebo. The FDA says this is the first time trials of a weight-reduction drug studied physical functioning well enough for it to appear on the label; patient-reported scores improved more than on placebo. Side effects resembled other GLP-1 drugs: nausea, diarrhea, vomiting, headache and fatigue were common. The label carries a boxed warning for thyroid C-cell tumors and a new warning for an optic-nerve condition, NAION. Heart outcomes have not been tested for Glemway itself."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Novo expects the drug through some telehealth services in late December 2026 and in pharmacies in early January 2027. Longer-term safety data and any heart-outcome trial will shape how it is used next to rival drugs."
+    }
+   ],
+   "sources": [
+    {
+     "name": "FDA",
+     "url": "https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-new-fixed-dose-combination-therapy-weight-reduction-and-long-term-maintenance"
+    },
+    {
+     "name": "Novo Nordisk",
+     "url": "https://www.novonordisk-us.com/media/press-releases/fda-approves-glemway-obesity.html"
+    },
+    {
+     "name": "HCPLive",
+     "url": "https://www.hcplive.com/view/fda-approves-glemway-first-glp-1-ra-amylin-analog-combination-obesity"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "doi-10-1038-s41586-026-11422-6",
+   "title": "A selective antimycobacterial agent targeting a unique site on the ribosome",
+   "authors": [
+    "Michael A. Cook",
+    "Min Xu",
+    "Martino Morici",
+    "Dmitrii Y. Travin",
+    "Wenliang Wang",
+    "Dorota Klepacki",
+    "Nandini Chhabra",
+    "Vishwas N. Rao",
+    "Lijun Wang",
+    "Evan M. F. Shepherdson",
+    "Henok Sahile",
+    "Dirk Hackenberger",
+    "Haaris A. Safdari",
+    "Max J. Berger",
+    "Martina Corazza",
+    "Austin N. Bond",
+    "Allison K. Guitor",
+    "Dominique Tertigas",
+    "James E. Gomez",
+    "Adam J. Schaenzer",
+    "Akosiererem S. Sokaribo",
+    "Linda Ejim",
+    "Venkateswarlu Yarlagadda",
+    "Michael G. Surette",
+    "Yossef Av-Gay",
+    "Neeraj Dhar",
+    "Deborah T. Hung",
+    "Nora Vázquez-Laslop",
+    "Alexander S. Mankin",
+    "Daniel N. Wilson"
+   ],
+   "affiliations": [],
+   "announced": "2026-12-16T00:00:00-05:00",
+   "primary_tag": "Microbiology",
+   "tags": [
+    "Microbiology",
+    "Infectious disease",
+    "Drug development"
+   ],
+   "tldr": "A soil bacterium from a Saskatchewan farm field makes saskemycin, an antibiotic that kills mycobacteria at very low doses by binding a ribosome site no clinical antibiotic uses, and spares most other bacteria.",
+   "why_selected": "A new antibiotic class with a new target and a built-in explanation for its narrow spectrum, relevant to tuberculosis and hard-to-treat mycobacterial infections.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Tuberculosis kills about 1.3 million people a year, and related non-tuberculous mycobacteria cause growing numbers of stubborn infections. Treatment takes months of several antibiotics. Ideal new drugs would hit only mycobacteria, sparing the healthy microbiome, but natural antibiotics this selective are rare."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Streptomycin, the first antibiotic used against tuberculosis, came from a soil Streptomyces bacterium and works by jamming the ribosome, the cell's protein factory. Many later antibiotics also target the ribosome, but they often bind overlapping sites, so one resistance mechanism can defeat several drug classes at once."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The team screened about 4,000 microbial extracts against the tuberculosis bacterium. One, from a Streptomyces strain isolated from a farmer's field north of Regina, Saskatchewan, was more than 1,000-fold more potent than other hits with no activity against E. coli or Staphylococcus aureus and no notable toxicity to a human cell line. Its active compound, named saskemycin, is a glycolipid: a four-sugar head joined to a long, positively charged tail. Structural studies show it binds the small ribosomal subunit at a site no clinically relevant antibiotic targets, and corrupts the decoding centre, where incoming transfer RNAs are checked, so they cannot bind stably. The selectivity has a neat explanation: most bacterial genera carry housekeeping enzymes that chemically modify (methylate) their ribosomes in a way that gives high-level resistance to the drug. Mycobacteria lack those enzymes, so they stay exposed."
+    },
+    {
+     "heading": "Results",
+     "body": "Saskemycin stopped the fast-growing Mycobacterium smegmatis at 2 nanograms per millilitre. It halted all tested mycobacteria and related corynebacteria at or below 1 microgram per millilitre, except Mycobacterium avium. The producer protects itself with two methyltransferase enzymes that modify the same site."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "A new target means no built-in cross-resistance with existing ribosome drugs. Altering the biosynthesis pathway produced analogues that switch between narrow and broad activity. The main caveat is that this is laboratory work; animal efficacy and human safety still have to be shown."
+    }
+   ],
+   "links": {
+    "paper": "https://www.nature.com/articles/s41586-026-11422-6",
+    "doi": "https://doi.org/10.1038/s41586-026-11422-6"
+   },
+   "signals": {
+    "venue": "Nature",
+    "tier": "flagship"
+   }
+  },
+  {
+   "id": "doi-10-1038-s41586-026-11405-7",
+   "title": "Autoantibody-bound extracellular MDA5 filaments on LINE RNA drive autoimmunity",
+   "authors": [
+    "Tiffany Y.-T. Hsu",
+    "Xi Wang",
+    "Jiayan Zhang",
+    "Yukari Isayama",
+    "Viktoria E. M. Schindler",
+    "Eveline Van Gompel",
+    "Hadil Maadadi",
+    "Celia Torres-Arancivia",
+    "Akiko Shimazaki-Takahashi",
+    "Nina Kurihara",
+    "Mariko Kondo",
+    "Marina Galesic",
+    "Antonella Notarnicola",
+    "Sharmin Sultana",
+    "Anthony Maeda",
+    "Ruth Ann Vleugels",
+    "Paul F. Dellaripa",
+    "Takashi Yamashita",
+    "Yukiko Ito",
+    "Kentaro Awaji",
+    "Hirohito Kotani",
+    "Kazuki M. Matsuda",
+    "Begum Horuluoglu",
+    "Caroline Grönwall",
+    "Vijay Joshua",
+    "Yoshinori Ukai",
+    "Naoki Hosomi",
+    "Denisa D. Wagner",
+    "Ingrid E. Lundberg",
+    "Kazuki Kato"
+   ],
+   "affiliations": [],
+   "announced": "2026-12-16T00:00:00-05:00",
+   "primary_tag": "Immunology",
+   "tags": [
+    "Immunology",
+    "Molecular & cell biology"
+   ],
+   "tldr": "In a severe form of dermatomyositis, patients' autoantibodies grab filaments of the virus sensor MDA5 built on RNA from genomic \"jumping genes\", forming complexes that fuel a self-amplifying cycle of inflammation.",
+   "why_selected": "Shows how autoantibodies against a protein normally hidden inside cells can actively drive disease, a question that applies across autoimmunity.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Many autoimmune diseases are marked by autoantibodies, including ones against proteins that normally sit inside cells. Whether such antibodies cause harm or are merely bystanders has been unclear. Anti-MDA5-positive dermatomyositis, an inflammatory disease of skin and muscle, is defined by antibodies against MDA5, an internal virus sensor."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "MDA5 detects viral double-stranded RNA by coating it in long filaments, which triggers antiviral alarms. The antibodies define this form of the disease, but how these antibodies might drive the illness had not been worked out at the molecular level."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The researchers took four monoclonal autoantibodies cloned from patients and rebuilt the immune complexes in the laboratory. Cryo-electron microscopy, which images frozen molecules at near-atomic detail, showed the antibodies bind MDA5 only when it is assembled into filaments on double-stranded RNA, in two distinct binding modes using residues encoded in the inherited antibody genes. Because each antibody has two arms, it can cross-link filaments into larger clumps. Those complexes, outside cells, switched on several innate immune pathways, and the larger clumps were more potent. A useful picture is a smoke detector torn off the wall and bundled together, so that the bundle itself sets off alarms."
+    },
+    {
+     "heading": "Results",
+     "body": "Single MDA5 molecules bound by antibody did not trigger the response; filaments did, with the strength set by binding mode and how many antibodies were attached. Patient plasma held raised levels of MDA5 filaments outside cells, apparently built on RNA from LINE retroelements, sequences in our genome that can copy themselves. The complexes in turn raised LINE expression."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The work proposes a loop: inflammation releases more filaments, which feed more inflammation. It also argues that how antibodies are arranged on a target, not only how tightly they bind, governs immune activation. The evidence comes from cells, structures and patient plasma; whether breaking the loop helps patients is untested."
+    }
+   ],
+   "links": {
+    "paper": "https://www.nature.com/articles/s41586-026-11405-7",
+    "doi": "https://doi.org/10.1038/s41586-026-11405-7"
+   },
+   "signals": {
+    "venue": "Nature",
+    "tier": "flagship"
+   }
+  },
+  {
+   "id": "doi-10-1038-s41586-026-11390-x",
+   "title": "A paired superficial adenohypophysis is ancestral for jawed vertebrates",
+   "authors": [
+    "Valéria Vaškaninová",
+    "Alan Pradel",
+    "Jake Leyhr",
+    "John G. Maisey",
+    "Albert F. Damaška",
+    "Grace I. Ridder",
+    "You-an Zhu",
+    "Jing Lu",
+    "Gavin C. Young",
+    "Min Zhu",
+    "Per E. Ahlberg"
+   ],
+   "affiliations": [],
+   "announced": "2026-12-16T00:00:00-05:00",
+   "primary_tag": "Evolution & ecology",
+   "tags": [
+    "Evolution & ecology",
+    "Development & aging"
+   ],
+   "tldr": "Scans of early fossil fishes and a living holocephalan suggest the front lobe of the pituitary began as a pair of glands on the palate, not as a single internal organ.",
+   "why_selected": "A fossil study that revises the evolutionary origin of the body's master hormone gland and links it to how embryos build the head.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "The pituitary, the body's master hormone gland, has a front part, the adenohypophysis, which grows from a patch of embryonic tissue called a placode. Every other cranial placode is paired. This one has been treated as a single midline structure, sitting inside a cavity in the braincase in all jawed vertebrates."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Soft tissues like the pituitary are almost never preserved in fossils, but the bony cavities that housed them often are, with separate chambers, ducts and canals for blood vessels. Earlier work had noted that many fossil fishes had a duct linking the pituitary to the mouth, without settling what the ancestral gland looked like."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The team used microtomography, detailed X-ray scans, of fossil jawed vertebrates spanning the main branches of the family tree, including armoured placoderms, early cartilaginous fishes and bony fishes. They digitally filled the cavities to reconstruct what sat inside, and compared these casts with a synchrotron scan of a late embryo of Callorhinchus milii, a holocephalan; holocephalans are the only living jawed vertebrates known to have a pituitary lobe on the palate. It is like inferring the shape of a lost object from the mould it left."
+    },
+    {
+     "heading": "Results",
+     "body": "Five placoderms and the early shark relative Gydoselache had paired cavities on the palate that opened directly into the mouth, most with small arteries supplying them. The authors identify six distinct conditions and conclude that the shift from a paired external gland to a fused internal one happened independently several times. The holocephalan lobe, fused in the midline but structurally paired, is the last survivor of the ancestral state."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "If correct, the pituitary placode was paired in origin like all the others, which gives developmental biologists a new target. The authors suggest it may help explain the embryonic origins of some human pituitary disorders, a link that remains to be tested."
+    }
+   ],
+   "links": {
+    "paper": "https://www.nature.com/articles/s41586-026-11390-x",
+    "doi": "https://doi.org/10.1038/s41586-026-11390-x"
+   },
+   "signals": {
+    "venue": "Nature",
+    "tier": "flagship"
+   }
+  }
+ ]
+}
