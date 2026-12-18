@@ -1,0 +1,384 @@
+{
+ "date": "2026-12-18",
+ "edition": "weekday",
+ "generated_at": "2026-12-18T12:15:02+00:00",
+ "summary": "Mistral ships compact open-weight Mistral 5 models, Anthropic opens a catalog of AI-generated biology conjectures with $100M in grants, and papers on exact faster sampling, stable asynchronous RL, real-to-sim robot twins, open web agents and what looped language models really compute.",
+ "news": [
+  {
+   "id": "2026-12-18-n1",
+   "story_key": "mistral-5-nano-flash-open-weight-preview",
+   "title": "Mistral previews Mistral 5 Nano and Flash, open-weight models that match much larger rivals",
+   "category": "Model Release",
+   "published": "2026-12-17T13:29:37-05:00",
+   "tldr": "Mistral released preview weights of Mistral 5 Nano (95B parameters, 7B active) and Flash (422B, 24B active), pre-trained with NVIDIA, claiming open-weight results close to far larger Chinese models.",
+   "why_selected": "The day's biggest open-weight model release, with strong developer attention and a clear claim about efficiency at the open frontier.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Chinese labs such as DeepSeek, Moonshot (Kimi) and Qwen lead the open-weight field, as TechCrunch frames it, and the leading general models are, in Mistral's words, \"behemoths\" above a trillion parameters. Mistral, the French lab, has positioned itself around open weights and on-premises deployment for European companies that want to keep data in-house."
+    },
+    {
+     "heading": "What happened",
+     "body": "On Thursday Mistral released previews of two mixture-of-experts models it nicknames the \"NemoChonks\". Mistral 5 Nano has 95B parameters with 7B active per token and runs on a single NVIDIA Hopper (H100) GPU. Mistral 5 Flash has 422B parameters with 24B active and scores 40.4 on the Artificial Analysis Intelligence Index. Both were pre-trained from scratch jointly by Mistral's and NVIDIA's Nemotron teams, then post-trained by Mistral. TechCrunch reports Mistral's VP of Science Pierre Stock saying Flash is on par with DeepSeek V4.1 Flash but not yet as capable as Kimi K3.1, while being seven times smaller than Kimi. On an internal test built from 200 held-out pull requests, Mistral says its models rose from 6% (Devstral 2) to 77% (Flash). Weights are on Hugging Face under a modified MIT license that is free unless the user makes a lot of money from it; API prices start at $0.105 per million input tokens for Nano."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The release is a bet that efficiency, not raw size, decides which open models enterprises adopt: a model that fits on one GPU, or on eight H100s for Flash, is far cheaper to host privately than a trillion-parameter one. Stock also pitched traceability, saying the models were trained on Mistral's or NVIDIA's data and post-trained in Europe, as a reason for European firms to stop using Chinese open models. The NVIDIA partnership shows the chipmaker co-developing base models with partners, not only supplying hardware."
+    },
+    {
+     "heading": "What to watch",
+     "body": "These are previews; Mistral says improvements are coming. Watch independent benchmarks, how the revenue-limited license is applied to hosting providers, and how the €229 million in debt financing Mistral announced this week feeds what Stock calls a \"super aggressive\" plan to add compute in 2027."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Mistral AI",
+     "url": "https://mistral.ai/news/mistral-5/"
+    },
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-18-n2",
+   "story_key": "anthropic-claude-conjectures-biology-grants",
+   "title": "Anthropic publishes Claude Conjectures, a catalog of AI-found biology leads, with up to $100 million in grants",
+   "category": "Research",
+   "published": "2026-12-17T12:00:00-05:00",
+   "tldr": "Anthropic released an open catalog of several hundred biology conjectures found by teams of Claude agents in public genomic data, and will fund up to $100 million of outside experiments to test them.",
+   "why_selected": "A large, concrete test of AI agents as hypothesis generators in science, paired with real money for experimental validation; widely covered.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "AI labs have recently produced a stream of AI-generated mathematics results, which, as WIRED notes, drew both awe and backlash from mathematicians. Biology differs because a claim must be checked by experiment. Anthropic has built its own molecular biology team and a wet lab, and has been running Claude agents over public genome and protein-structure databases."
+    },
+    {
+     "heading": "What happened",
+     "body": "On Thursday Anthropic said that over the past two months its team and \"teams of thousands of Claude agents\" produced tens of thousands of candidate discoveries, and it published several hundred curated ones as Claude Conjectures. Each entry states a claim, the evidence, why it could matter and suggested experiments. Examples include genetic codes read eight letters at a time, an overlooked gene active in the human brain, natural gene editors and a family of shark olfactory receptors. One method, \"genome gazing\", gives Claude up to 64,000 letters of raw DNA and asks for noteworthy patterns without specialist software. Anthropic reports preliminary lab evidence for four conjectures, including a new family of RNA-guided DNA-cutting enzymes, in a technical paper, and offers up to $100 million in grants for outside scientists to test the rest. It is also releasing a public version of its protein and DNA database, mgdb, as a Claude connector."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The project treats the model as a generator of testable leads and leaves confirmation to experimentalists, an approach WIRED calls more collaborative than labs' approach to math. If even a few conjectures hold up, it would be evidence that agents scanning public data can find biology that humans missed. Johns Hopkins chemist Stephen Fried, already testing three conjectures, told WIRED he rejected some because Claude took papers' conclusions too much at face value, a reminder that human screening remains essential."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Watch how many conjectures survive experiments, whether peer review accepts the technical paper, and how scientists who worry about AI labs setting research priorities respond to the grant program."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Anthropic",
+     "url": "https://www.anthropic.com/conjectures"
+    },
+    {
+     "name": "WIRED",
+     "url": "https://www.wired.com/story/anthropic-wants-to-solve-biology-it-needs-scientists-help/"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "2612.25280",
+   "title": "Zero Entropy Speculative Decoding",
+   "authors": [
+    "Morris Yau",
+    "Chris Re",
+    "Percy Liang"
+   ],
+   "affiliations": [
+    "Stanford University"
+   ],
+   "announced": "2026-12-16T20:00:00-05:00",
+   "primary_tag": "Efficiency",
+   "tags": [
+    "Efficiency",
+    "LLMs"
+   ],
+   "tldr": "Fixing the random numbers used for sampling turns a stochastic language model into a deterministic one, which lets a draft model guess its output better and speeds exact decoding 1.15x over a strong baseline.",
+   "why_selected": "A simple, general idea from Stanford (Liang, Ré) that changes how speculative decoding handles high-entropy sampling; on alphaXiv Hot for two days.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Speculative decoding speeds up text generation by letting a small draft model propose several tokens that the large target model checks in one pass. When the target samples at temperature 1, its next token is unpredictable, so drafts are often rejected and the speedup shrinks."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "The standard acceptance rule couples draft and target distributions so that agreement is as likely as possible on average, and tree methods propose several continuations at once. But for a given set of random bits, this average-case coupling is not the best possible, and high entropy still limits how many tokens get accepted."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Think of sampling as rolling dice before the model speaks. If the dice are rolled in advance and written down, the target's output is fully determined: at each position the chosen token is the winner of an \"exponential race\" over the vocabulary using those fixed uniforms. The draft model can run the same race with the same dice on its own probabilities, so when the two models roughly agree, the draft can predict the exact token the target will choose. Zero Entropy Speculation (ZE) builds a draft tree best-first, scoring tokens with a softened version of this race (a parameter beta balances the fixed dice against the plain draft probabilities), and the target follows matching tokens. The output is identical to normal sampling with that tape, so the method is exact. A relaxed variant, Monotone ZE (MZE), also accepts any token at least as probable under the target as the one the dice would pick."
+    },
+    {
+     "heading": "Results",
+     "body": "On Muse Glimmer 30B with the released DFlash-2 drafter on one H100, ZE reaches 179.6 tokens/s versus 165.6 for a 16-token verification tree, a 1.15x geometric-mean gain over DFlash-2 across ten benchmarks. On 2,111 prompts end to end, MZE is 1.32x faster than DFlash-2 and 4.86x faster than plain autoregression, with accuracy 56.51% versus 57.37%."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The trick needs no retraining and slots into existing speculative decoders. The caveat is that MZE is not exact: it answered 18 fewer of 2,111 problems, and only one response per problem was evaluated."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.25280",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.25280"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 12,
+    "alphaxiv_hot_days": 2,
+    "notable_authors": [
+     "Percy Liang"
+    ]
+   }
+  },
+  {
+   "id": "2612.27713",
+   "title": "REINFORCE-K: Stable Asynchronous RL with KL-Regularized Importance Sampling",
+   "authors": [
+    "Jian Hu",
+    "Yifan Zhang",
+    "Binfeng Xu",
+    "Hao Zhang",
+    "Linglin Jing",
+    "Shaokun Zhang",
+    "Yunheng Zou",
+    "Huiying Li",
+    "Jan Kautz",
+    "Yi Dong"
+   ],
+   "affiliations": [
+    "NVIDIA"
+   ],
+   "announced": "2026-12-17T20:00:00-05:00",
+   "primary_tag": "Reinforcement Learning",
+   "tags": [
+    "Reinforcement Learning",
+    "Post-training",
+    "Agents"
+   ],
+   "tldr": "A one-term reverse-KL penalty keeps unclipped importance sampling stable in asynchronous RL for language models, matching hard-to-build kernel-matching fixes and giving the best result on a 35B tool-calling agent.",
+   "why_selected": "A ten-line change that addresses a widespread practical failure in large-scale RL post-training, with a variance bound and agent-scale experiments from NVIDIA.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Asynchronous reinforcement learning (RL) keeps GPUs busy by training while rollouts are still being generated. But the rollout engine and the learner then give different probabilities to the same token, because the engine's weights are older (weight lag) and its GPU kernels compute slightly different numbers (kernel mismatch). Uncorrected, training collapses."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "PPO and GRPO clip probability ratios; other methods mask tokens or drop whole responses that drift too far. These stabilize training but bias the gradient. Importance sampling (IS) is exact but has high variance. Trainer-inference invariance (TII) makes engine and trainer kernels identical, which is hard engineering and does nothing about weight lag."
+    },
+    {
+     "heading": "Key idea",
+     "body": "IS reweights each token by the ratio of its probability under the learner to that under the engine. It blows up when that ratio strays far from one, so instead of clipping the ratio after the fact, REINFORCE-K adds a penalty that pulls the learner back toward the probabilities the engine recorded. The penalty is a reverse KL divergence estimated cheaply on sampled tokens as half the squared log-ratio, using log-probabilities the trainer already has. Think of it as a leash rather than a guillotine: every token's reward update stays unbiased, while the leash limits how far the learner runs ahead of its data. The authors prove that, for ratios within a band around one, the variance of the IS weights is within a constant factor of this penalty, and the gradient grows only logarithmically in the ratio."
+    },
+    {
+     "heading": "Results",
+     "body": "On a math reasoning task, REINFORCE-K reached 56.8% held-out accuracy and 29.2% on AIME, versus 56.6% and 27.1% for IS with TII, while token caps and masks collapsed. On tool-calling agents, a 35B mixture-of-experts model solved 62.2% of held-out TBLite tasks, 14.7 points above its base, against 13.0 points for a sample mask."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Teams running large asynchronous RL can get exact-gradient stability without porting kernels. The penalty's strength is a hyperparameter, and training runs were short."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.27713",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.27713"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 122,
+    "alphaxiv_hot_days": 1,
+    "hf_upvotes": 6,
+    "notable_authors": [
+     "Jan Kautz"
+    ],
+    "org": "NVIDIA"
+   }
+  },
+  {
+   "id": "2612.26114",
+   "title": "Narcissus: Any-Video, Any-Robot Real-to-Sim for Sim-to-Real Agent Evolution",
+   "authors": [
+    "Jin Cao",
+    "Wenkun He",
+    "Shixun Huang",
+    "Haonan Ge",
+    "Yunze Liu",
+    "Jing Wang",
+    "Yunong Liu",
+    "Peter Yichen Chen",
+    "Zhen Dong",
+    "Yuke Zhu",
+    "Linxi \"Jim\" Fan",
+    "Song Han",
+    "Han Cai"
+   ],
+   "affiliations": [
+    "NVIDIA"
+   ],
+   "announced": "2026-12-16T20:00:00-05:00",
+   "primary_tag": "Robotics",
+   "tags": [
+    "Robotics",
+    "World Models",
+    "Agents"
+   ],
+   "tldr": "Narcissus builds physics-ready digital twins of robot workstations from ordinary video, refines them from real hardware logs, and lets a frozen controller calibrated on one layout assemble five unseen layouts on a real robot.",
+   "why_selected": "Number one on alphaXiv Hot; an open-source, end-to-end real-to-sim-to-real loop validated on physical hardware against failing baselines.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Simulators let robot agents practice quickly, but a twin that merely looks right on video often fails on hardware: actuator lag, arms sagging under gravity, uneven grippers and camera flicker halt controllers that worked in simulation. Building accurate twins by hand needs specialist engineering for each workstation."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Real-to-sim pipelines, digital-cousin generators and Gaussian-splat or video world models now rebuild scenes from video, but most stop at a one-shot visual replica. They are rarely refined from real executions, often handle only rigid objects, and are tied to one robot."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Narcissus treats a twin as testable software that improves from real feedback. From robot video and known robot geometry, a coding agent follows a five-stage harness (registration, asset clean-up, physics, camera optics, stress testing), each with automatic checks that catch shortcuts such as \"welding\" objects to grippers. Fast MuJoCo physics runs for policy search and stress tests, while path-traced, camera-matched rendering is done offline only for audits. A stress suite injects nine recurring hardware quirks, such as joint delay and gravity droop, so controllers rehearse them before touching the robot. Logs from real runs then refit the twin."
+    },
+    {
+     "heading": "Results",
+     "body": "Across eight scenes, a blind vision-language judge labelled real versus rendered frames correctly 53% of the time (chance 50%). Twins were built for 24 robot platforms. On a bimanual tile-mosaic task, Narcissus completed the 35-tile Cat layout on hardware, while three calibration-free baselines placed no tiles in 0/3 trials each; after freezing, it completed all 134 target cells across the Cat layout and five unseen layouts with zero safety halts."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "It shows a practical path for agents to develop robot skills in simulation and transfer them reliably. Physical validation rests on one workstation and single runs per layout."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.26114",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.26114"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 1,
+    "alphaxiv_hot_days": 2,
+    "notable_authors": [
+     "Yuke Zhu",
+     "Linxi \"Jim\" Fan",
+     "Song Han"
+    ]
+   }
+  },
+  {
+   "id": "2612.27067",
+   "title": "MolmoWeb2: Advancing Open Visual Web Agents with Reinforcement Learning",
+   "authors": [
+    "Peter Sushko",
+    "Guang Yang",
+    "Mingqian Zheng",
+    "Shakti Senthil",
+    "Zixian Ma",
+    "Harsh Trivedi",
+    "Taylor Blanton",
+    "Taira Anderson",
+    "Ranjay Krishna",
+    "Noah A. Smith",
+    "Ashish Sabharwal",
+    "Pradeep Dasigi"
+   ],
+   "affiliations": [
+    "Allen Institute for AI (Ai2)"
+   ],
+   "announced": "2026-12-16T20:00:00-05:00",
+   "primary_tag": "Agents",
+   "tags": [
+    "Agents",
+    "Reinforcement Learning",
+    "Multimodal"
+   ],
+   "tldr": "MolmoWeb2 is a fully open family of screenshot-based web agents (2B to 27B) whose largest model rivals top proprietary agents, with an analysis showing reinforcement learning on live websites gives the biggest gains.",
+   "why_selected": "The strongest fully open web agent to date, released with data, checkpoints and code, plus practical lessons on reward judges and safety.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Agents that operate a web browser can automate shopping, booking and research, but the best ones are proprietary. Open-weight alternatives rarely publish training data or code, so nobody outside the labs knows which training stages actually drive performance."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Earlier fully open efforts each covered one stage: MolmoWeb used only supervised fine-tuning (SFT) on teacher demonstrations, and OpenWebRL applied reinforcement learning (RL) without a substantial SFT stage. Open models consequently trailed the frontier."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The recipe is imitation first, then practice. Qwen3.5 models are fine-tuned on screenshots plus the last 30 actions, using trajectories from a stronger teacher (GLM-5.3-Flash) that re-attempted tasks a weaker teacher failed, including long-tail and multi-website tasks. Then the agent practises on live websites with asynchronous RL. Live sites give no success signal, so a judge model grades each episode. The team found cheap open judges were easily \"hacked\" (training reward rose while true success fell) and designed a judge that reads the whole trajectory in one GPT-6 Luna call: 76% agreement with humans at $1.2 per 1,000 verdicts, versus about $400 for a more accurate multi-call verifier."
+    },
+    {
+     "heading": "Results",
+     "body": "MolmoWeb2-27B reaches 75.3% on Online-Mind2Web, versus 75.0% for GPT-6.2 Astra and 74.0% for Fable 5.2, and perfectly solves 46.0% of long-horizon Odysseys tasks. RL raised the share of DeepShop episodes ending with an answer from 64.7% to 84.2% and cut repetition loops by up to 3.7x. The 2B model refuses 96.7% of harmful tasks and runs in 8GB of GPU memory."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Anyone can now inspect, reproduce and adapt a near-frontier web agent. Web evaluations are volatile and judge-dependent, so headline comparisons carry noise."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.27067",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.27067"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 24,
+    "alphaxiv_hot_days": 1,
+    "notable_authors": [
+     "Noah A. Smith"
+    ]
+   }
+  },
+  {
+   "id": "2612.25599",
+   "title": "Do Loops Count as Reasoning Steps? On the Nature of Recurrence in Pretrained Looped Language Models",
+   "authors": [
+    "Siqi Zhu",
+    "Zhanyang Jin",
+    "Suozhi Huang",
+    "Jiaxuan You"
+   ],
+   "affiliations": [
+    "University of Illinois Urbana-Champaign",
+    "Princeton University"
+   ],
+   "announced": "2026-12-16T20:00:00-05:00",
+   "primary_tag": "Interpretability",
+   "tags": [
+    "Interpretability",
+    "Architectures",
+    "Reasoning"
+   ],
+   "tldr": "In eight pretrained looped language models, extra loops mostly sharpen predictions the model already holds rather than acting as hidden reasoning steps, and a longer chain of thought beats more loops at equal compute.",
+   "why_selected": "A careful mechanistic test of a popular hope for latent reasoning, covering eight open models, with practical inference implications; on alphaXiv Hot for two days.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Looped language models reuse a shared block of Transformer layers several times per token, spending more compute without writing more text. It is tempting to read each loop as a silent reasoning step, a chain of thought (CoT) the model never writes, but nobody had checked what loops actually do in pretrained models."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Theory and small synthetic experiments show looped Transformers can compose one reasoning hop per loop. Mechanistic studies of pretrained looped models found hidden states settling to fixed points, but convergence alone cannot say whether loops compose new results or merely polish old ones."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The authors separate two stories. In \"stepwise composition\", each loop computes an intermediate result the next loop builds on, like writing out a CoT. In \"predictive refinement\", a loop keeps the token an earlier loop already favored and raises its confidence, like a writer rereading a sentence and keeping it. They read out each loop's next-token prediction, train probes for intermediate facts, patch hidden states between questions, and compare adding loops with lengthening CoT at matched compute, across Ouro, Huginn, Parcae, Dory and Inkling models."
+    },
+    {
+     "heading": "Results",
+     "body": "A later loop refines 42% to 68% of token predictions and changes the top token for only 3% to 22%. Of math answers that loops fix, at most 16% pass through an intermediate result. Predictions stabilize even when hidden states drift or cycle. On Inkling-V, nine of ten multi-loop settings were matched or beaten by a cheaper one-loop setting with longer CoT. Drafting from early loops cut single-request time per token by 8% to 37%."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Recurrence is not a drop-in replacement for explicit reasoning. The tasks were multi-hop facts and math only, on open models."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.25599",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.25599"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 13,
+    "alphaxiv_hot_days": 2,
+    "hf_upvotes": 5,
+    "org": "University of Illinois at Urbana-Champaign"
+   }
+  }
+ ]
+}

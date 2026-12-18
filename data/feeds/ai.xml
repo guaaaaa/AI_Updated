@@ -5,8 +5,64 @@
   <link>https://guaaaaa.github.io/AI_Updated/#/ai</link>
   <description>AI research and industry</description>
   <language>en</language>
-  <lastBuildDate>Thu, 17 Dec 2026 12:15:11 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 18 Dec 2026 12:15:02 +0000</lastBuildDate>
   <atom:link href="https://guaaaaa.github.io/AI_Updated/data/feeds/ai.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Mistral previews Mistral 5 Nano and Flash, open-weight models that match much larger rivals</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-18/2026-12-18-n1</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-18/2026-12-18-n1</guid>
+    <pubDate>Fri, 18 Dec 2026 12:15:02 +0000</pubDate>
+    <category>AI / Model Release</category>
+    <description>Mistral released preview weights of Mistral 5 Nano (95B parameters, 7B active) and Flash (422B, 24B active), pre-trained with NVIDIA, claiming open-weight results close to far larger Chinese models. (Mistral AI, TechCrunch)</description>
+  </item>
+  <item>
+    <title>Anthropic publishes Claude Conjectures, a catalog of AI-found biology leads, with up to $100 million in grants</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-18/2026-12-18-n2</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-18/2026-12-18-n2</guid>
+    <pubDate>Fri, 18 Dec 2026 12:15:02 +0000</pubDate>
+    <category>AI / Research</category>
+    <description>Anthropic released an open catalog of several hundred biology conjectures found by teams of Claude agents in public genomic data, and will fund up to $100 million of outside experiments to test them. (Anthropic, WIRED)</description>
+  </item>
+  <item>
+    <title>Zero Entropy Speculative Decoding</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-18/2612.25280</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-18/2612.25280</guid>
+    <pubDate>Fri, 18 Dec 2026 12:15:02 +0000</pubDate>
+    <category>AI / Efficiency</category>
+    <description>Fixing the random numbers used for sampling turns a stochastic language model into a deterministic one, which lets a draft model guess its output better and speeds exact decoding 1.15x over a strong baseline. (Morris Yau, Chris Re, Percy Liang · Stanford University)</description>
+  </item>
+  <item>
+    <title>REINFORCE-K: Stable Asynchronous RL with KL-Regularized Importance Sampling</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-18/2612.27713</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-18/2612.27713</guid>
+    <pubDate>Fri, 18 Dec 2026 12:15:02 +0000</pubDate>
+    <category>AI / Reinforcement Learning</category>
+    <description>A one-term reverse-KL penalty keeps unclipped importance sampling stable in asynchronous RL for language models, matching hard-to-build kernel-matching fixes and giving the best result on a 35B tool-calling agent. (Jian Hu, Yifan Zhang, Binfeng Xu et al. · NVIDIA)</description>
+  </item>
+  <item>
+    <title>Narcissus: Any-Video, Any-Robot Real-to-Sim for Sim-to-Real Agent Evolution</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-18/2612.26114</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-18/2612.26114</guid>
+    <pubDate>Fri, 18 Dec 2026 12:15:02 +0000</pubDate>
+    <category>AI / Robotics</category>
+    <description>Narcissus builds physics-ready digital twins of robot workstations from ordinary video, refines them from real hardware logs, and lets a frozen controller calibrated on one layout assemble five unseen layouts on a real robot. (Jin Cao, Wenkun He, Shixun Huang et al. · NVIDIA)</description>
+  </item>
+  <item>
+    <title>MolmoWeb2: Advancing Open Visual Web Agents with Reinforcement Learning</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-18/2612.27067</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-18/2612.27067</guid>
+    <pubDate>Fri, 18 Dec 2026 12:15:02 +0000</pubDate>
+    <category>AI / Agents</category>
+    <description>MolmoWeb2 is a fully open family of screenshot-based web agents (2B to 27B) whose largest model rivals top proprietary agents, with an analysis showing reinforcement learning on live websites gives the biggest gains. (Peter Sushko, Guang Yang, Mingqian Zheng et al. · Allen Institute for AI (Ai2))</description>
+  </item>
+  <item>
+    <title>Do Loops Count as Reasoning Steps? On the Nature of Recurrence in Pretrained Looped Language Models</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-18/2612.25599</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-18/2612.25599</guid>
+    <pubDate>Fri, 18 Dec 2026 12:15:02 +0000</pubDate>
+    <category>AI / Interpretability</category>
+    <description>In eight pretrained looped language models, extra loops mostly sharpen predictions the model already holds rather than acting as hidden reasoning steps, and a longer chain of thought beats more loops at equal compute. (Siqi Zhu, Zhanyang Jin, Suozhi Huang et al. · University of Illinois Urbana-Champaign, Princeton University)</description>
+  </item>
   <item>
     <title>Google introduces Gemini Titanium, a frontier cyber-defense model limited to vetted partners</title>
     <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-17/2026-12-17-n1</link>
@@ -270,62 +326,6 @@
     <pubDate>Fri, 11 Dec 2026 12:16:36 +0000</pubDate>
     <category>AI / AI for Science &amp; Health</category>
     <description>Letting an LLM evolve a library of task-specific code, then handing that library to an agent, solves the decade-old Eterna100-V1 RNA folding benchmark under constraints and rediscovers an approved ALS drug. (Amit Kohli, Ishan Dave, Prabhnoor Sodhi et al. · University of California, Berkeley)</description>
-  </item>
-  <item>
-    <title>Training LLMs to Guide Research by Studying AI Research Papers</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-11/2612.15445</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-11/2612.15445</guid>
-    <pubDate>Fri, 11 Dec 2026 12:16:36 +0000</pubDate>
-    <category>AI / Post-training</category>
-    <description>Decomposing published papers into individual research decisions with rubric rewards trains a 27B model to give better research guidance, improving outcomes when its proposals are actually implemented. (Yuxiao Qu, David Acuna, Jan Kautz et al. · Carnegie Mellon University, NVIDIA)</description>
-  </item>
-  <item>
-    <title>Google rolls out its Gemini agent for work worldwide, adds "Minis" sub-agents and runs Anthropic models inside it</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2026-12-10-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2026-12-10-n1</guid>
-    <pubDate>Thu, 10 Dec 2026 12:23:51 +0000</pubDate>
-    <category>AI / Product &amp; Features</category>
-    <description>Google began a phased global rollout of its Gemini agent for businesses, added "Minis" sub-agents with their own accounts, and lets the agent run Claude models now and OpenAI models soon. (The Verge, TechCrunch)</description>
-  </item>
-  <item>
-    <title>Nvidia's delayed quarterly filing discloses federal investigations, possible export-control fines and a $1 salary for Jensen Huang</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2026-12-10-n2</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2026-12-10-n2</guid>
-    <pubDate>Thu, 10 Dec 2026 12:23:51 +0000</pubDate>
-    <category>AI / Earnings &amp; Markets</category>
-    <description>Nvidia's late 10-Q says the SEC, Justice and Commerce Departments are investigating it, warns that export-control fines could be material, and expands its risk factors to over 13,000 words. (WIRED, TechCrunch, TechCrunch)</description>
-  </item>
-  <item>
-    <title>Training Language Models to Orchestrate Their Own Exploration</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2612.13552</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2612.13552</guid>
-    <pubDate>Thu, 10 Dec 2026 12:23:51 +0000</pubDate>
-    <category>AI / Reasoning</category>
-    <description>Long chains of thought stop exploring new ideas; LOrE trains a 9B or 27B orchestrator to propose diverse directions for parallel executor agents and roughly triples a 9B model's score on research-level proof problems. (Ian Wu, Yuxiao Qu, Amrith Setlur et al. · Carnegie Mellon University, UC Berkeley, Amazon AGI SF Lab)</description>
-  </item>
-  <item>
-    <title>Scaling Looped Language Models: Regularization and Efficiency in Depth</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2612.13385</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2612.13385</guid>
-    <pubDate>Thu, 10 Dec 2026 12:23:51 +0000</pubDate>
-    <category>AI / Architectures</category>
-    <description>Adding a second pass over 22 layers of a 700B mixture-of-experts model, sharing only the experts, adds 0.74% parameters yet matches a 38%-larger deeper copy and solves more agentic tasks with fewer tokens. (Boyi Zeng, Jianyu Wei, Bo Yang et al.)</description>
-  </item>
-  <item>
-    <title>Not All Teachers Are Reachable: A Statistical Manifold View of On-Policy Distillation</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2612.11322</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2612.11322</guid>
-    <pubDate>Thu, 10 Dec 2026 12:23:51 +0000</pubDate>
-    <category>AI / Post-training</category>
-    <description>On-policy distillation lets a small model match its own reinforcement-learned version almost exactly, but it plateaus far from larger teachers whose output distributions it cannot represent. (Mohan Jing, Yue Yang, Kaili Zhang et al. · ZTE Corporation)</description>
-  </item>
-  <item>
-    <title>Exploring Visual Representations for World-Action Models</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2612.12528</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-10/2612.12528</guid>
-    <pubDate>Thu, 10 Dec 2026 12:23:51 +0000</pubDate>
-    <category>AI / Robotics</category>
-    <description>Training more than 100 robot world-action models that differ only in their visual state shows that pretrained encoder features beat video-generator latents, mainly under distribution shift. (Jiacheng Dong, Lin-Zhuo Chen, Fangyi Xu et al.)</description>
   </item>
 </channel>
 </rss>

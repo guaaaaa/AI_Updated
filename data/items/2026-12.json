@@ -1,5 +1,102 @@
 [
  {
+  "id": "2026-12-18-n1",
+  "date": "2026-12-18",
+  "type": "news",
+  "title": "Mistral previews Mistral 5 Nano and Flash, open-weight models that match much larger rivals",
+  "tldr": "Mistral released preview weights of Mistral 5 Nano (95B parameters, 7B active) and Flash (422B, 24B active), pre-trained with NVIDIA, claiming open-weight results close to far larger Chinese models.",
+  "category": "Model Release",
+  "byline": "Mistral AI, TechCrunch"
+ },
+ {
+  "id": "2026-12-18-n2",
+  "date": "2026-12-18",
+  "type": "news",
+  "title": "Anthropic publishes Claude Conjectures, a catalog of AI-found biology leads, with up to $100 million in grants",
+  "tldr": "Anthropic released an open catalog of several hundred biology conjectures found by teams of Claude agents in public genomic data, and will fund up to $100 million of outside experiments to test them.",
+  "category": "Research",
+  "byline": "Anthropic, WIRED"
+ },
+ {
+  "id": "2612.25280",
+  "date": "2026-12-18",
+  "type": "paper",
+  "title": "Zero Entropy Speculative Decoding",
+  "tldr": "Fixing the random numbers used for sampling turns a stochastic language model into a deterministic one, which lets a draft model guess its output better and speeds exact decoding 1.15x over a strong baseline.",
+  "primary_tag": "Efficiency",
+  "tags": [
+   "Efficiency",
+   "LLMs"
+  ],
+  "byline": "Morris Yau, Chris Re, Percy Liang · Stanford University",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.27713",
+  "date": "2026-12-18",
+  "type": "paper",
+  "title": "REINFORCE-K: Stable Asynchronous RL with KL-Regularized Importance Sampling",
+  "tldr": "A one-term reverse-KL penalty keeps unclipped importance sampling stable in asynchronous RL for language models, matching hard-to-build kernel-matching fixes and giving the best result on a 35B tool-calling agent.",
+  "primary_tag": "Reinforcement Learning",
+  "tags": [
+   "Reinforcement Learning",
+   "Post-training",
+   "Agents"
+  ],
+  "byline": "Jian Hu, Yifan Zhang, Binfeng Xu et al. · NVIDIA",
+  "hf": 6,
+  "venue": null
+ },
+ {
+  "id": "2612.26114",
+  "date": "2026-12-18",
+  "type": "paper",
+  "title": "Narcissus: Any-Video, Any-Robot Real-to-Sim for Sim-to-Real Agent Evolution",
+  "tldr": "Narcissus builds physics-ready digital twins of robot workstations from ordinary video, refines them from real hardware logs, and lets a frozen controller calibrated on one layout assemble five unseen layouts on a real robot.",
+  "primary_tag": "Robotics",
+  "tags": [
+   "Robotics",
+   "World Models",
+   "Agents"
+  ],
+  "byline": "Jin Cao, Wenkun He, Shixun Huang et al. · NVIDIA",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.27067",
+  "date": "2026-12-18",
+  "type": "paper",
+  "title": "MolmoWeb2: Advancing Open Visual Web Agents with Reinforcement Learning",
+  "tldr": "MolmoWeb2 is a fully open family of screenshot-based web agents (2B to 27B) whose largest model rivals top proprietary agents, with an analysis showing reinforcement learning on live websites gives the biggest gains.",
+  "primary_tag": "Agents",
+  "tags": [
+   "Agents",
+   "Reinforcement Learning",
+   "Multimodal"
+  ],
+  "byline": "Peter Sushko, Guang Yang, Mingqian Zheng et al. · Allen Institute for AI (Ai2)",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.25599",
+  "date": "2026-12-18",
+  "type": "paper",
+  "title": "Do Loops Count as Reasoning Steps? On the Nature of Recurrence in Pretrained Looped Language Models",
+  "tldr": "In eight pretrained looped language models, extra loops mostly sharpen predictions the model already holds rather than acting as hidden reasoning steps, and a longer chain of thought beats more loops at equal compute.",
+  "primary_tag": "Interpretability",
+  "tags": [
+   "Interpretability",
+   "Architectures",
+   "Reasoning"
+  ],
+  "byline": "Siqi Zhu, Zhanyang Jin, Suozhi Huang et al. · University of Illinois Urbana-Champaign, Princeton University",
+  "hf": 5,
+  "venue": null
+ },
+ {
   "id": "2026-12-17-n1",
   "date": "2026-12-17",
   "type": "news",

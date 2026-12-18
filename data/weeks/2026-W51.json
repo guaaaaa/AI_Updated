@@ -3,8 +3,15 @@
  "start": "2026-12-14",
  "end": "2026-12-19",
  "complete": false,
- "digests": 4,
+ "digests": 5,
  "papers": [
+  {
+   "id": "2612.23279",
+   "title": "AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks",
+   "hf": 195,
+   "org": "BitmanagerAI Speech Lab",
+   "featured": null
+  },
   {
    "id": "2612.22396",
    "title": "HiDream Video: Advancing Physical and Causal Intelligence from Native Generation to Agentic, Programmable, and Interactive Worlds",
@@ -36,8 +43,15 @@
   {
    "id": "2612.25958",
    "title": "Beyond Trial and Error: A Paradigm Shift toward Reliable Omni-Modal Video Generation",
-   "hf": 52,
+   "hf": 57,
    "org": "DAGroup-PKU",
+   "featured": null
+  },
+  {
+   "id": "2612.29238",
+   "title": "WorldAtlas: A Unified Large-Scale Benchmark for World Generation toward World Intelligence",
+   "hf": 50,
+   "org": "OpenEnvision",
    "featured": null
   },
   {
@@ -46,26 +60,12 @@
    "hf": 49,
    "org": "Tsinghua University",
    "featured": null
-  },
-  {
-   "id": "2612.18627",
-   "title": "Lento 1.0: Unlocking Real-time Generalist Robot-Use Agents via Minimal-Complete Interfaces",
-   "hf": 45,
-   "org": "RLinf",
-   "featured": "2026-12-14"
-  },
-  {
-   "id": "2612.17541",
-   "title": "Benchmarking and Improving Robot Policies under Timing Shifts of Uncontrolled Partners",
-   "hf": 45,
-   "org": "maum-ai",
-   "featured": null
   }
  ],
  "stories": [
   {
    "title": "Google’s new Gemini agent takes on Muse and Instinct",
-   "outlets": 26,
+   "outlets": 28,
    "date": "2026-12-14",
    "covered": "2026-12-14-n1"
   },
@@ -113,7 +113,7 @@
   }
  ],
  "featured": {
-  "news": 7,
-  "papers": 20
+  "news": 9,
+  "papers": 25
  }
 }
