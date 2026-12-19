@@ -1,7 +1,14 @@
 {
- "updated": "2026-12-18T13:52:32+00:00",
+ "updated": "2026-12-19T11:49:36+00:00",
  "domain": "tech",
  "days": [
+  {
+   "date": "2026-12-19",
+   "edition": "weekend",
+   "news": 4,
+   "papers": 1,
+   "backfill": false
+  },
   {
    "date": "2026-12-18",
    "edition": "weekday",
@@ -272,7 +279,7 @@
  "item_months": [
   {
    "month": "2026-12",
-   "n": 66
+   "n": 71
   },
   {
    "month": "2026-11",
@@ -299,12 +306,12 @@
   ]
  },
  "tag_counts": {
+  "Cryptography": 8,
+  "Networking": 3,
+  "Security & privacy": 14,
   "Quantum computing": 9,
-  "Cryptography": 7,
-  "Security & privacy": 13,
   "Distributed systems & cloud": 3,
   "Computer architecture & chips": 4,
-  "Networking": 2,
   "Operating systems & storage": 2,
   "Software engineering": 2
  },
@@ -320,12 +327,12 @@
   "Tech Business"
  ],
  "category_counts": {
+  "Cybersecurity": 77,
+  "Software & Platforms": 9,
   "Chips & Hardware": 16,
-  "Cybersecurity": 74,
   "Tech Policy & Antitrust": 16,
   "Consumer Tech & Devices": 2,
   "Tech Business": 3,
-  "Software & Platforms": 8,
   "Telecom & Internet": 7,
   "Space Industry": 9,
   "Quantum Computing": 2
@@ -336,7 +343,7 @@
    "id": "2026-W51",
    "start": "2026-12-14",
    "end": "2026-12-19",
-   "complete": false
+   "complete": true
   },
   {
    "id": "2026-W50",

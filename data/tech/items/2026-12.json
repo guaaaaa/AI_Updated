@@ -1,5 +1,57 @@
 [
  {
+  "id": "2026-12-19-n1",
+  "date": "2026-12-19",
+  "type": "news",
+  "title": "Cyberattacks hit Polish energy giants Orlen and Tauron, halting fuel card payments and exposing customer data",
+  "tldr": "Ransomware disrupted card payments and fuel orders at Orlen's stations in four countries, while Tauron says attackers may have taken data on a significant number of its customers.",
+  "category": "Cybersecurity",
+  "byline": "The Record, BleepingComputer"
+ },
+ {
+  "id": "2026-12-19-n2",
+  "date": "2026-12-19",
+  "type": "news",
+  "title": "Barracuda patches an email-gateway flaw that attackers used to gain root access before a fix existed",
+  "tldr": "CVE-2026-151754, a critical flaw in Barracuda's Email Security Gateway, was exploited as a zero-day; the patch blocks new attacks but does not remove what intruders left behind.",
+  "category": "Cybersecurity",
+  "byline": "BleepingComputer, Help Net Security, SecurityWeek"
+ },
+ {
+  "id": "2026-12-19-n3",
+  "date": "2026-12-19",
+  "type": "news",
+  "title": "1Password says its November breach began when a developer ran a fake recruiter's coding test",
+  "tldr": "A malicious coding challenge on a personal computer led to a stolen GitHub token and 24 minutes of attacker code in production; customer data was taken but vaults were not.",
+  "category": "Cybersecurity",
+  "byline": "BleepingComputer, The Register"
+ },
+ {
+  "id": "2026-12-19-n4",
+  "date": "2026-12-19",
+  "type": "news",
+  "title": "Microsoft moves its post-quantum cryptography target for critical products forward to the end of 2027",
+  "tldr": "Citing an NSA warning that AI advances threaten today's encryption, Microsoft will move critical products and services to hybrid cryptography by end-2027 instead of 2029.",
+  "category": "Software & Platforms",
+  "byline": "Reuters (via The Spokesman-Review), Microsoft Security Blog"
+ },
+ {
+  "id": "2612.25886",
+  "date": "2026-12-19",
+  "type": "paper",
+  "title": "Pre-Q-Day Watch: A Daily Web Tracker for the Post-Quantum Transition After Early AI-Driven Cryptographic Warnings",
+  "tldr": "A daily scan of 15,103 websites finds a quarter still chain to certificate-authority keys that major browsers plan to distrust on 15 March 2027, including www.google.com.",
+  "primary_tag": "Cryptography",
+  "tags": [
+   "Cryptography",
+   "Networking",
+   "Security & privacy"
+  ],
+  "byline": "Mengxiao Wang, Nitesh Saxena · Texas A&M University",
+  "hf": null,
+  "venue": "arXiv"
+ },
+ {
   "id": "2026-12-18-n1",
   "date": "2026-12-18",
   "type": "news",

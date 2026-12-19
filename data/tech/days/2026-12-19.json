@@ -1,0 +1,212 @@
+{
+ "date": "2026-12-19",
+ "edition": "weekend",
+ "generated_at": "2026-12-19T11:49:35+00:00",
+ "summary": "Cyberattacks hit Poland's two largest energy firms, Barracuda patches an exploited email-gateway flaw, 1Password traces its breach to a fake job interview, and Microsoft pulls its post-quantum deadline forward to 2027.",
+ "news": [
+  {
+   "id": "2026-12-19-n1",
+   "story_key": "orlen-tauron-cyberattacks-poland-december",
+   "title": "Cyberattacks hit Polish energy giants Orlen and Tauron, halting fuel card payments and exposing customer data",
+   "category": "Cybersecurity",
+   "published": "2026-12-17T12:00:00-05:00",
+   "tldr": "Ransomware disrupted card payments and fuel orders at Orlen's stations in four countries, while Tauron says attackers may have taken data on a significant number of its customers.",
+   "why_selected": "A disruptive attack on critical energy infrastructure that reached fuel retail in four European countries.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Orlen is Central and Eastern Europe's largest integrated energy group, with seven refineries and about 3,500 fuel stations across seven countries. Tauron is one of Poland's largest electricity utilities and serves about six million customers. Three days before these incidents, Poland's Foreign Ministry attributed earlier destructive attacks on at least 30 Polish wind and solar farms and a large heat and power plant to Russia's FSB Center 16."
+    },
+    {
+     "heading": "What happened",
+     "body": "On Thursday, Orlen said its infrastructure had been hit by a serious cyberattack. Its refineries and power plants kept running, but card payments at its fuel stations were disrupted, it suspended gas trading on the Polish Power Exchange, and operations in Poland, Lithuania, Slovakia and the Czech Republic were affected. The Lithuanian subsidiary suspended all 30 of its stations, the Slovak unit temporarily closed its whole network, and Czech refiner Orlen Unipetrol could not process wholesale fuel orders for a time. Polish media reported refueling delays at Warsaw Chopin Airport. Digital Affairs Minister Krzysztof Gawkowski confirmed on Friday that ransomware, malware that encrypts files to extort a payment, was used against Orlen. Tauron separately reported unauthorized access to IT systems of two retail subsidiaries and said attackers may have obtained personal data of a \"significant number of customers.\""
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The attacks show how an intrusion into business systems, not power plants or refineries, can still stop fuel sales across borders, because payments, ordering and delivery all depend on the same networks. Poland's deputy defense minister called it \"the largest cyberattack on Orlen in years.\" The Polish energy minister said Orlen suspects Russia, but no official attribution has been made, and the government says it has no information that the two incidents are connected. Tauron advised customers to lock their PESEL national ID numbers and watch for phishing."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Whether Tauron says how many customers were affected, whether a ransomware group claims the Orlen attack, and whether Poland formally attributes either incident."
+    }
+   ],
+   "sources": [
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/poland-orlen-tauron-cyber-incidents-disruptions"
+    },
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-19-n2",
+   "story_key": "barracuda-esg-cve-2026-151754-exploited",
+   "title": "Barracuda patches an email-gateway flaw that attackers used to gain root access before a fix existed",
+   "category": "Cybersecurity",
+   "published": "2026-12-16T12:00:00-05:00",
+   "tldr": "CVE-2026-151754, a critical flaw in Barracuda's Email Security Gateway, was exploited as a zero-day; the patch blocks new attacks but does not remove what intruders left behind.",
+   "why_selected": "An actively exploited, unauthenticated flaw in a widely deployed email security appliance, with a three-day federal patch deadline.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Barracuda's Email Security Gateway (ESG) is an appliance that filters an organization's incoming and outgoing email. Because it sits at the network edge, it is a frequent target: in 2023 a Chinese group exploited two ESG zero-days, flaws attacked before a fix exists, in espionage campaigns, and two other ESG flaws came under attack in November. Barracuda has more than 200,000 customers."
+    },
+    {
+     "heading": "What happened",
+     "body": "On Wednesday Barracuda disclosed CVE-2026-151754, rated 9.2 out of 10 on the CVSS severity scale. It is a command-injection flaw: a part of the ESG web interface that handles the appliance's own mail logs does not require a login and does not safely handle what is in those logs, so someone who can reach the interface can make the device run commands. Mandiant reported it; Barracuda confirmed it on December 11 and released patch BNSF-40690 five days later for firmware 9.2.x to 9.4.x, pushing it automatically where auto-patching is on. Versions 9.1.x and older get no patch and must upgrade to 9.4.0.033. Barracuda found attackers had gained root access on a limited number of appliances, planted files to keep access and deleted log entries. On Thursday CISA added the flaw to its catalog of exploited vulnerabilities and gave federal civilian agencies until December 20 to fix it."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Patching is not enough here. Barracuda warns that the fix does not undo files or settings an attacker already changed, so administrators also need to check appliances for unexpected files, scheduled tasks or gaps in logs. The November patches do not cover this flaw. Censys counted roughly 3,400 ESG appliances with internet-reachable mail services, with the largest share in the United States, though how many are vulnerable is unknown."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Whether Barracuda or Mandiant names the attackers, says when exploitation began or reports any data theft."
+    }
+   ],
+   "sources": [
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/"
+    },
+    {
+     "name": "Help Net Security",
+     "url": "https://www.helpnetsecurity.com/2026/12/18/barracuda-esg-flaw-exploited-cve-2026-151754/"
+    },
+    {
+     "name": "SecurityWeek",
+     "url": "https://www.securityweek.com/barracuda-warns-of-third-exploited-esg-vulnerability-since-november/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-19-n3",
+   "story_key": "1password-breach-root-cause-fake-job-interview",
+   "title": "1Password says its November breach began when a developer ran a fake recruiter's coding test",
+   "category": "Cybersecurity",
+   "published": "2026-12-17T12:00:00-05:00",
+   "tldr": "A malicious coding challenge on a personal computer led to a stolen GitHub token and 24 minutes of attacker code in production; customer data was taken but vaults were not.",
+   "why_selected": "A detailed post-mortem from a major password manager that shows how a social-engineering lure became a software supply-chain breach.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "1Password, the Canadian password manager, disclosed in late November that attackers had stolen customer records using a compromised employee GitHub account. On Thursday it published its root cause analysis. Fake job interviews that hand developers a \"coding test\" laced with malware are a well-known tactic of North Korean groups, though 1Password has not attributed the attack."
+    },
+    {
+     "heading": "What happened",
+     "body": "A \"recruiter\" contacted a 1Password developer on LinkedIn about a backend job at a European fintech company. On November 14 the developer downloaded and completed a coding challenge on a personal computer; the download contained malicious code. Over an existing SSH connection, a remote login link, the attacker moved to the developer's corporate Linux laptop, which had only partial security tooling, and stole a GitHub command-line token. From November 17 the attacker cloned private repositories and took CI/CD secrets, the credentials of the automated build and release system. Code had to be reviewed before merging, but a release tag could bypass that check, and two days later the attacker's code ran in production. It was live for 24 minutes and exported customer names, email addresses, account IDs, metadata and some invitation and recovery tokens, all from the US environment."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "1Password says no encrypted vaults were accessed and that its zero-knowledge design means it does not hold the keys to decrypt them. The case shows that one personal device and one loose release rule can bridge to production. 1Password is retiring corporate Linux machines, now technically blocks inbound remote connections, tightened release controls and lengthened recovery codes from six digits to ten alphanumeric characters. Stolen details could fuel phishing emails impersonating the company."
+    },
+    {
+     "heading": "What to watch",
+     "body": "CrowdStrike's independent review of the findings, and whether 1Password says how many customers were affected."
+    }
+   ],
+   "sources": [
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/1password-links-november-security-breach-to-fake-job-interview/"
+    },
+    {
+     "name": "The Register",
+     "url": "https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-19-n4",
+   "story_key": "microsoft-post-quantum-hybrid-cryptography-2027",
+   "title": "Microsoft moves its post-quantum cryptography target for critical products forward to the end of 2027",
+   "category": "Software & Platforms",
+   "published": "2026-12-18T12:00:00-05:00",
+   "tldr": "Citing an NSA warning that AI advances threaten today's encryption, Microsoft will move critical products and services to hybrid cryptography by end-2027 instead of 2029.",
+   "why_selected": "A major platform vendor pulls its post-quantum deadline forward by two years, citing AI-driven risk to encryption.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Most internet encryption rests on public-key methods that a large quantum computer could break. Post-quantum cryptography uses algorithms designed to resist such machines. Earlier this month the US National Security Agency warned that AI breakthroughs posed a significant threat to cryptography, and Google and Mozilla said their browsers would move away from the widely used P-256 cryptographic standard."
+    },
+    {
+     "heading": "What happened",
+     "body": "On Friday Microsoft said it is bringing forward its target for moving critical products and services to hybrid cryptography to the end of 2027, from 2029. Hybrid cryptography combines a traditional algorithm with a post-quantum one, so a connection stays protected unless both are broken. The same day Microsoft joined the Linux Foundation's Post-Quantum Cryptography Alliance, which works on standards that let companies replace encryption algorithms without rewriting applications. Microsoft said it will introduce tools in early 2027 to help businesses find outdated encryption, assess weaknesses and prioritize upgrades, including features in Microsoft Security Exposure Management and Microsoft Perception and automated tools that flag cryptographic risks in source code. It plans to publish further details of its transition roadmap in late January 2027."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Microsoft's products are widely used by businesses, and its new tools are aimed at helping those customers find and replace outdated encryption on a similar schedule. The change reflects a new argument for urgency: the worry is no longer only a future quantum computer, but that AI could undermine widely used encryption methods sooner. Hybrid designs hedge against a flaw in the newer algorithms, but organizations still have to find where old cryptography is used before they can replace it."
+    },
+    {
+     "heading": "What to watch",
+     "body": "The roadmap due in late January, and whether other large vendors set similar dates."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Reuters (via The Spokesman-Review)",
+     "url": "https://www.spokesman.com/stories/2026/dec/18/microsoft-speeds-up-post-quantum-encryption-overha/"
+    },
+    {
+     "name": "Microsoft Security Blog",
+     "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "2612.25886",
+   "title": "Pre-Q-Day Watch: A Daily Web Tracker for the Post-Quantum Transition After Early AI-Driven Cryptographic Warnings",
+   "authors": [
+    "Mengxiao Wang",
+    "Nitesh Saxena"
+   ],
+   "affiliations": [
+    "Texas A&M University"
+   ],
+   "announced": "2026-12-16T20:00:00-05:00",
+   "primary_tag": "Cryptography",
+   "tags": [
+    "Cryptography",
+    "Networking",
+    "Security & privacy"
+   ],
+   "tldr": "A daily scan of 15,103 websites finds a quarter still chain to certificate-authority keys that major browsers plan to distrust on 15 March 2027, including www.google.com.",
+   "why_selected": "The first public measurement of how many websites face the browsers' coming P-256 certificate cutoff, tracked daily.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "A secure website connection uses public-key cryptography twice: a key exchange that protects the traffic, and a chain of certificate authority (CA) signatures that proves the site's identity. After the NSA urged an immediate post-quantum move on 2 December 2026, Chrome, Edge and Safari decided to distrust every chain with a CA key on the P-256 curve from 15 March 2027. Nobody was counting affected sites."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Public trackers follow only the key exchange: Cloudflare Radar counts requests through one network, API Tracker tests API hosts of 1,000 sites daily, and PostQuantumSecurity.org tests the 100 largest banks monthly. Analyses of certificate logs count certificates issued, not what live sites serve, and on-demand checkers test one site at a time without keeping records."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Pre-Q-Day Watch builds each site's certificate chain as a browser would and inspects every CA key on it, while also recording which key exchange a Chrome user would negotiate. It tests the same 15,103 websites every day, so changes are comparable over time. A Python scanner of about 2,400 lines drives OpenSSL 3.5, which supports ML-KEM, the post-quantum key exchange standardized by NIST, and a second machine on a different network repeats the scan as a check. Sites get a grade from A to D, results are published daily with a lookup for any site, and the authors validated the scanner against headless Chrome. The point is that the two exposures differ: a site can be \"migrated\" for traffic yet still face the certificate cutoff."
+    },
+    {
+     "heading": "Results",
+     "body": "On 14 December, 13,116 sites answered. 32.3% still used a classical key exchange, so their traffic could be recorded now and decrypted later. 3,307 sites (25.2%) chained to a P-256 CA key, a number that fell by only 4 in the first week. Among 770 popular sites that answered, 173 are affected, including www.google.com and www.youtube.com. The two scanning networks agreed on 99.8% of sites."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The remedy is a certificate from an RSA or P-384 chain, needing no new server software, and 3,267 affected sites hold certificates that expire before the deadline anyway. The caveat: this is a one-week preliminary analysis, and each site counts once regardless of traffic."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.25886"
+   },
+   "signals": {
+    "venue": "arXiv",
+    "tier": "preprint",
+    "press": 1
+   }
+  }
+ ]
+}
