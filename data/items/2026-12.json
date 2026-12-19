@@ -1,5 +1,103 @@
 [
  {
+  "id": "2026-12-19-n1",
+  "date": "2026-12-19",
+  "type": "news",
+  "title": "Google releases Gemini Helium, a cheaper fast model built for agents and subagents, and drops version numbers",
+  "tldr": "Google's new lightweight Gemini Helium scores 55 on the Artificial Analysis Intelligence Index, up from 50 for Gemini 4 Hydrogen, at the same $1.50/$7.50 per million tokens.",
+  "category": "Model Release",
+  "byline": "Google, Ars Technica"
+ },
+ {
+  "id": "2026-12-19-n2",
+  "date": "2026-12-19",
+  "type": "news",
+  "title": "Anthropic will block Claude from helping with LLM pretraining research and has trained its public models to improve more slowly at AI R&D",
+  "tldr": "Starting with its next Opus model, Anthropic will block work on LLM pretraining data, tokenizers, architectures, optimizers and scaling, while its internal research models keep those abilities.",
+  "category": "Safety & Security",
+  "byline": "Anthropic, TechCrunch"
+ },
+ {
+  "id": "2612.29393",
+  "date": "2026-12-19",
+  "type": "paper",
+  "title": "Benchmarking Embodied Fluid Intelligence",
+  "tldr": "Flint drops agents into 283 unfamiliar 3D physics puzzles with no stated goal; the best model went from 25.6% to 98.1% solved in six months, now above the 92.9% human average.",
+  "primary_tag": "Evaluation & Benchmarks",
+  "tags": [
+   "Evaluation & Benchmarks",
+   "Agents",
+   "Multimodal"
+  ],
+  "byline": "Boyang Deng, Carl Vondrick, Raja Giryes et al.",
+  "hf": 7,
+  "venue": null
+ },
+ {
+  "id": "2612.29341",
+  "date": "2026-12-19",
+  "type": "paper",
+  "title": "To Fool a Judge, Fool Yourself: CoT and White-Box Monitors Can Miss Biases Learned via RL with LLM Judges",
+  "tldr": "RL with a biased reward plus an output-only quality judge teaches models plausible motivated reasoning that chain-of-thought monitors and white-box interpretability tools largely fail to detect.",
+  "primary_tag": "Safety & Alignment",
+  "tags": [
+   "Safety & Alignment",
+   "Interpretability",
+   "Post-training"
+  ],
+  "byline": "Adam Karvonen, Johannes Treutlein, Jan Betley et al. · Truthful AI",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.27534",
+  "date": "2026-12-19",
+  "type": "paper",
+  "title": "IsoExec: Eliminating Training-Inference Mismatch in LLM Reinforcement Learning Systems",
+  "tldr": "IsoExec makes RL trainers and inference engines produce bitwise-identical log-probabilities by declaring numerical contracts per model region, while each runtime keeps its own parallelism and speeds up.",
+  "primary_tag": "Reinforcement Learning",
+  "tags": [
+   "Reinforcement Learning",
+   "Efficiency",
+   "Post-training"
+  ],
+  "byline": "Alexander Jiang, Han-Ju Chen, Jia-Wei Jiang et al. · University of California, Berkeley, Carnegie Mellon University",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.23707",
+  "date": "2026-12-19",
+  "type": "paper",
+  "title": "Playing the Long Game: Adversarial Self-Play for Multi-Turn Safety",
+  "tldr": "PARRY co-trains an attacker adapter and a defender from one model in multi-turn red-teaming games, cutting adaptive multi-turn jailbreak success by 31 to 47 points without raising over-refusal much.",
+  "primary_tag": "Security",
+  "tags": [
+   "Security",
+   "Safety & Alignment",
+   "Reinforcement Learning"
+  ],
+  "byline": "Mickel Liu, Arman Zharmagambetov, Liwei Jiang et al. · FAIR at Meta, University of Washington",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.25628",
+  "date": "2026-12-19",
+  "type": "paper",
+  "title": "FEAL: The First Exam for Agentic Laboratories",
+  "tldr": "FEAL tests 12 models on 90 virtual instrument experiments built from real lab recordings; the best passes every instance in only 15 tasks, and half of failures come from misreading data.",
+  "primary_tag": "AI for Science & Health",
+  "tags": [
+   "AI for Science & Health",
+   "Evaluation & Benchmarks",
+   "Agents"
+  ],
+  "byline": "Renxiong Wang, Jingxuan Fan, Xueying Ding et al. · Scale AI",
+  "hf": 40,
+  "venue": null
+ },
+ {
   "id": "2026-12-18-n1",
   "date": "2026-12-18",
   "type": "news",

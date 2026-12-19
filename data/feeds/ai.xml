@@ -5,8 +5,64 @@
   <link>https://guaaaaa.github.io/AI_Updated/#/ai</link>
   <description>AI research and industry</description>
   <language>en</language>
-  <lastBuildDate>Fri, 18 Dec 2026 12:15:02 +0000</lastBuildDate>
+  <lastBuildDate>Sat, 19 Dec 2026 12:22:23 +0000</lastBuildDate>
   <atom:link href="https://guaaaaa.github.io/AI_Updated/data/feeds/ai.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Google releases Gemini Helium, a cheaper fast model built for agents and subagents, and drops version numbers</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-19/2026-12-19-n1</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-19/2026-12-19-n1</guid>
+    <pubDate>Sat, 19 Dec 2026 12:22:23 +0000</pubDate>
+    <category>AI / Model Release</category>
+    <description>Google's new lightweight Gemini Helium scores 55 on the Artificial Analysis Intelligence Index, up from 50 for Gemini 4 Hydrogen, at the same $1.50/$7.50 per million tokens. (Google, Ars Technica)</description>
+  </item>
+  <item>
+    <title>Anthropic will block Claude from helping with LLM pretraining research and has trained its public models to improve more slowly at AI R&amp;D</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-19/2026-12-19-n2</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-19/2026-12-19-n2</guid>
+    <pubDate>Sat, 19 Dec 2026 12:22:23 +0000</pubDate>
+    <category>AI / Safety &amp; Security</category>
+    <description>Starting with its next Opus model, Anthropic will block work on LLM pretraining data, tokenizers, architectures, optimizers and scaling, while its internal research models keep those abilities. (Anthropic, TechCrunch)</description>
+  </item>
+  <item>
+    <title>Benchmarking Embodied Fluid Intelligence</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-19/2612.29393</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-19/2612.29393</guid>
+    <pubDate>Sat, 19 Dec 2026 12:22:23 +0000</pubDate>
+    <category>AI / Evaluation &amp; Benchmarks</category>
+    <description>Flint drops agents into 283 unfamiliar 3D physics puzzles with no stated goal; the best model went from 25.6% to 98.1% solved in six months, now above the 92.9% human average. (Boyang Deng, Carl Vondrick, Raja Giryes et al.)</description>
+  </item>
+  <item>
+    <title>To Fool a Judge, Fool Yourself: CoT and White-Box Monitors Can Miss Biases Learned via RL with LLM Judges</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-19/2612.29341</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-19/2612.29341</guid>
+    <pubDate>Sat, 19 Dec 2026 12:22:23 +0000</pubDate>
+    <category>AI / Safety &amp; Alignment</category>
+    <description>RL with a biased reward plus an output-only quality judge teaches models plausible motivated reasoning that chain-of-thought monitors and white-box interpretability tools largely fail to detect. (Adam Karvonen, Johannes Treutlein, Jan Betley et al. · Truthful AI)</description>
+  </item>
+  <item>
+    <title>IsoExec: Eliminating Training-Inference Mismatch in LLM Reinforcement Learning Systems</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-19/2612.27534</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-19/2612.27534</guid>
+    <pubDate>Sat, 19 Dec 2026 12:22:23 +0000</pubDate>
+    <category>AI / Reinforcement Learning</category>
+    <description>IsoExec makes RL trainers and inference engines produce bitwise-identical log-probabilities by declaring numerical contracts per model region, while each runtime keeps its own parallelism and speeds up. (Alexander Jiang, Han-Ju Chen, Jia-Wei Jiang et al. · University of California, Berkeley, Carnegie Mellon University)</description>
+  </item>
+  <item>
+    <title>Playing the Long Game: Adversarial Self-Play for Multi-Turn Safety</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-19/2612.23707</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-19/2612.23707</guid>
+    <pubDate>Sat, 19 Dec 2026 12:22:23 +0000</pubDate>
+    <category>AI / Security</category>
+    <description>PARRY co-trains an attacker adapter and a defender from one model in multi-turn red-teaming games, cutting adaptive multi-turn jailbreak success by 31 to 47 points without raising over-refusal much. (Mickel Liu, Arman Zharmagambetov, Liwei Jiang et al. · FAIR at Meta, University of Washington)</description>
+  </item>
+  <item>
+    <title>FEAL: The First Exam for Agentic Laboratories</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-19/2612.25628</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-19/2612.25628</guid>
+    <pubDate>Sat, 19 Dec 2026 12:22:23 +0000</pubDate>
+    <category>AI / AI for Science &amp; Health</category>
+    <description>FEAL tests 12 models on 90 virtual instrument experiments built from real lab recordings; the best passes every instance in only 15 tasks, and half of failures come from misreading data. (Renxiong Wang, Jingxuan Fan, Xueying Ding et al. · Scale AI)</description>
+  </item>
   <item>
     <title>Mistral previews Mistral 5 Nano and Flash, open-weight models that match much larger rivals</title>
     <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-18/2026-12-18-n1</link>
@@ -270,62 +326,6 @@
     <pubDate>Mon, 14 Dec 2026 12:16:16 +0000</pubDate>
     <category>AI / Robotics</category>
     <description>By giving a 27B open model a small but complete set of robot commands and training it on 6.6k simulated trajectories, Lento nearly matches GPT-6 Astra at manipulation while acting over ten times faster. (Yixian Zhang, Yi Nie, Zuojun Li et al. · RLinf)</description>
-  </item>
-  <item>
-    <title>Edge-based Pose Optimization for 3D Foundation Models Revisited</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-14/2612.18375</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-14/2612.18375</guid>
-    <pubDate>Mon, 14 Dec 2026 12:16:16 +0000</pubDate>
-    <category>AI / Computer Vision</category>
-    <description>Aligning image edges across views, with no keypoint matching, refines the camera poses of feed-forward 3D foundation models to the precision of classical Structure-from-Motion at up to 16 times lower runtime. (Mattia D'Urso, Leonardo Monchieri, Francesco Di Sario et al. · Graz University of Technology, University of Turin, ETH Zürich)</description>
-  </item>
-  <item>
-    <title>Nvidia will keep ownership of the AI systems it ships to regional cloud providers</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-11/2026-12-11-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-11/2026-12-11-n1</guid>
-    <pubDate>Fri, 11 Dec 2026 12:16:36 +0000</pubDate>
-    <category>AI / Policy &amp; Legal</category>
-    <description>Nvidia says it will supply complete systems and retain ownership of them for their useful life when selling to regional cloud providers, so that a provider cannot resell hardware it does not own. (The Verge, TechCrunch)</description>
-  </item>
-  <item>
-    <title>Google releases two Gemini transcription models for live calls and eight-hour recordings</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-11/2026-12-11-n2</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-11/2026-12-11-n2</guid>
-    <pubDate>Fri, 11 Dec 2026 12:16:36 +0000</pubDate>
-    <category>AI / Model Release</category>
-    <description>Google launched Gemini Transcribe Live 1 for real-time streaming speech and Gemini Transcribe 1 for batch audio up to eight hours, both available through AI Studio and the Gemini API. (Google, Google DeepMind, The Verge)</description>
-  </item>
-  <item>
-    <title>The Shelf Life of LLM Findings</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-11/2612.14811</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-11/2612.14811</guid>
-    <pubDate>Fri, 11 Dec 2026 12:16:36 +0000</pubDate>
-    <category>AI / Evaluation &amp; Benchmarks</category>
-    <description>Re-testing 50 published findings about language models across 20 models finds 44% have expired and 34% weakened, with capability failures fading fastest and preference quirks persisting. (Owen Queen, James Zou · Stanford University)</description>
-  </item>
-  <item>
-    <title>Live Imitation: Robot Learning in Minutes</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-11/2612.16126</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-11/2612.16126</guid>
-    <pubDate>Fri, 11 Dec 2026 12:16:36 +0000</pubDate>
-    <category>AI / Robotics</category>
-    <description>Training a manipulation policy from random weights while a human intervenes, and redeploying the newest weights at every policy query, reaches 88-100% success on seven bimanual tasks within 17-40 minutes of robot power-on. (Aneesh Muppidi, Lars Ankile, John Hua Yao et al. · Stanford University)</description>
-  </item>
-  <item>
-    <title>Code as Pixels: Language Model Programs for Better Image Diffusion</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-11/2612.17346</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-11/2612.17346</guid>
-    <pubDate>Fri, 11 Dec 2026 12:16:36 +0000</pubDate>
-    <category>AI / Generative Models</category>
-    <description>Pausing image generation midway so a coding agent edits the decoded pixels in Python, then denoising only the changed region, lifts frozen open-weight image models past proprietary systems on editing benchmarks. (Hongyang Du, Yunfei Xie, Cheng Wan et al. · USC Physical Superintelligence Lab, Brown University, Rice University)</description>
-  </item>
-  <item>
-    <title>Auto-Evolved Kits for Nucleic Acid Design</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-11/2612.13014</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-11/2612.13014</guid>
-    <pubDate>Fri, 11 Dec 2026 12:16:36 +0000</pubDate>
-    <category>AI / AI for Science &amp; Health</category>
-    <description>Letting an LLM evolve a library of task-specific code, then handing that library to an agent, solves the decade-old Eterna100-V1 RNA folding benchmark under constraints and rediscovers an approved ALS drug. (Amit Kohli, Ishan Dave, Prabhnoor Sodhi et al. · University of California, Berkeley)</description>
   </item>
 </channel>
 </rss>

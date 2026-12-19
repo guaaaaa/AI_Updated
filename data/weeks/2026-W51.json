@@ -2,13 +2,13 @@
  "week": "2026-W51",
  "start": "2026-12-14",
  "end": "2026-12-19",
- "complete": false,
- "digests": 5,
+ "complete": true,
+ "digests": 6,
  "papers": [
   {
    "id": "2612.23279",
    "title": "AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks",
-   "hf": 195,
+   "hf": 346,
    "org": "BitmanagerAI Speech Lab",
    "featured": null
   },
@@ -34,38 +34,38 @@
    "featured": null
   },
   {
+   "id": "2612.28817",
+   "title": "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments",
+   "hf": 77,
+   "org": "InfRec, Cardinal AI Lab",
+   "featured": null
+  },
+  {
    "id": "2612.19038",
    "title": "ArcheOne-3D: Grounding Any 3D Object in the Wild",
-   "hf": 72,
+   "hf": 73,
    "org": "ArcheOne-AI",
+   "featured": null
+  },
+  {
+   "id": "2612.29160",
+   "title": "ESPA: An Efficient and Secure Personal Assistant Powered by Trillion-Parameter Models on Consumer Devices",
+   "hf": 63,
+   "org": "DAGroup-PKU",
    "featured": null
   },
   {
    "id": "2612.25958",
    "title": "Beyond Trial and Error: A Paradigm Shift toward Reliable Omni-Modal Video Generation",
-   "hf": 57,
+   "hf": 58,
    "org": "DAGroup-PKU",
-   "featured": null
-  },
-  {
-   "id": "2612.29238",
-   "title": "WorldAtlas: A Unified Large-Scale Benchmark for World Generation toward World Intelligence",
-   "hf": 50,
-   "org": "OpenEnvision",
-   "featured": null
-  },
-  {
-   "id": "2612.21728",
-   "title": "AuxGeoWAM: Auxiliary Geometry Denoising for World Action Models",
-   "hf": 49,
-   "org": "Tsinghua University",
    "featured": null
   }
  ],
  "stories": [
   {
    "title": "Google’s new Gemini agent takes on Muse and Instinct",
-   "outlets": 28,
+   "outlets": 30,
    "date": "2026-12-14",
    "covered": "2026-12-14-n1"
   },
@@ -94,6 +94,12 @@
    "covered": null
   },
   {
+   "title": "Jensen Huang, Nvidia CEO, Admitted Sex With More Foreign Women, Prompting Concerns",
+   "outlets": 4,
+   "date": "2026-12-16",
+   "covered": null
+  },
+  {
    "title": "Meta services restored after outage hits WhatsApp, Facebook users in Hong Kong",
    "outlets": 3,
    "date": "2026-12-14",
@@ -104,16 +110,10 @@
    "outlets": 3,
    "date": "2026-12-15",
    "covered": null
-  },
-  {
-   "title": "Jensen Huang, Nvidia CEO, Admitted Sex With More Foreign Women, Prompting Concerns",
-   "outlets": 3,
-   "date": "2026-12-16",
-   "covered": null
   }
  ],
  "featured": {
-  "news": 9,
-  "papers": 25
+  "news": 11,
+  "papers": 30
  }
 }
