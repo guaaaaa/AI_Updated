@@ -1,0 +1,204 @@
+{
+ "date": "2026-12-21",
+ "edition": "weekday",
+ "generated_at": "2026-12-21T13:20:55+00:00",
+ "summary": "A machine-learning catalogue doubles the known earthquakes off Puerto Rico, senior UK scientists protest longer residency waits, a lead-free ceramic turns waste heat into power, and a microscope sees altermagnetism atom by atom.",
+ "news": [
+  {
+   "id": "2026-12-21-n1",
+   "story_key": "puerto-rico-trench-ml-earthquake-catalog-smu",
+   "title": "Machine learning more than doubles the earthquakes catalogued off Puerto Rico and hints at a tear in a sinking plate",
+   "category": "Climate & Earth",
+   "published": "2026-12-20T17:00:02-05:00",
+   "tldr": "Combining several existing machine-learning detectors, an SMU-led team found 8,025 earthquakes in a year off Puerto Rico, against 3,719 in a USGS catalogue, and a gap suggesting a plate tear.",
+   "why_selected": "A clear, quantified gain in seismic monitoring with direct bearing on earthquake and tsunami hazard for Puerto Rico.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "North of Puerto Rico and the Virgin Islands, the North American plate sinks beneath the Caribbean plate along the Puerto Rico Trench, a seismically active zone. Earthquake catalogues there rely on land stations on the island, which sit far from many offshore quakes and see them mostly from the south, plus ocean-bottom seismometers that are noisier and deployed only for short periods."
+    },
+    {
+     "heading": "What happened",
+     "body": "A team led by Heather DeShon of Southern Methodist University (SMU) and her former postdoctoral researcher Asiye Aziz Zanjani, now at the New Mexico Bureau of Geology and Mineral Resources, reanalysed one year of recordings from six U.S. Geological Survey ocean-bottom seismometers and the Puerto Rico Seismic Network. The study appears in Seismological Research Letters.\n\nMachine-learning detectors find \"picks\", the arrival times of the two main seismic waves, but they struggle with data unlike what they were trained on, and no carefully labelled local dataset existed for retraining. Instead the team wrote Pick Aggregator, a program that runs several existing models side by side and keeps only arrivals that at least two of them find independently. They first detected nearly 11,000 events; after removing those that could not be located reliably, the catalogue holds 8,025 earthquakes, 4,306 more than a 2024 USGS catalogue built from the same stations and the same velocity model, an increase of 115.8%. Many of the added quakes are small."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "More small earthquakes sharpen the picture of structure underground. The new catalogue shows an intense deep swarm off the island's northeast coast and a gap in deeper seismicity that the authors read as a possible tear in the sinking plate, which could concentrate stress and affect where earthquakes occur. DeShon said the results help improve seismic and tsunami hazard estimates for Puerto Rico."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Whether the possible tear holds up with longer ocean-bottom deployments, and whether the ensemble approach is adopted for other regions with mixed land and seafloor networks."
+    }
+   ],
+   "sources": [
+    {
+     "name": "SMU",
+     "url": "https://www.smu.edu/news/research/machine-learning-and-small-undetected-earthquakes"
+    },
+    {
+     "name": "Phys.org",
+     "url": "https://phys.org/news/2026-12-machine-thousands-previously-undetected-earthquakes.html"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-21-n2",
+   "story_key": "uk-earned-settlement-royal-society-fellows-letter",
+   "title": "More than 60 Royal Society fellows protest UK rules that double the wait for researchers to settle, to ten years",
+   "category": "Science Policy & Funding",
+   "published": "2026-12-21T00:00:26-05:00",
+   "tldr": "Senior UK scientists, including Paul Nurse and Martin Rees, are writing to the home secretary against \"earned settlement\" rules that make most skilled workers wait ten years, not five, for permanent residency.",
+   "why_selected": "A policy change that directly affects whether international researchers can build careers in one of the largest science systems.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Researchers who come to the UK from abroad usually move from student and graduate visas onto skilled-worker visas. Until now most could apply for permanent residency (settlement) after five years. Home secretary Shabana Mahmood has announced an \"earned settlement\" model, and on 10 December the government laid the first set of rules for it, covering skilled workers. According to the immigration-law site Free Movement, these settlement changes take effect on 27 January 2027 and set a standard ten-year qualifying period, with a five-year route kept only for applicants meeting specific salary and other conditions."
+    },
+    {
+     "heading": "What happened",
+     "body": "The Guardian reports that more than 60 fellows of the Royal Society, including its president, the Nobel laureate Sir Paul Nurse, and former astronomer royal Lord Rees, were to send an open letter to Mahmood on Monday calling the rules a threat to UK science that breaks the trust of \"thousands of scientists\". A central complaint is that years spent on student and graduate visas will no longer count, so people who expected to settle as early as next spring face up to a decade of uncertainty. Exceptions include some public sector workers and those earning more than £50,271. The University and College Union called the retrospective change \"disgraceful\". Researchers quoted described new visa costs approaching £20,000 for one family."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Lord Rees called the change \"an own goal\" at a time when many top scientists find the US less appealing. Universities are also shedding staff, and redundancy could force visa holders to leave."
+    },
+    {
+     "heading": "What to watch",
+     "body": "The government's reply, whether a transition period protects years already accrued, and later phases of the rules, which Free Movement says will arrive across 2027."
+    }
+   ],
+   "sources": [
+    {
+     "name": "The Guardian",
+     "url": "https://www.theguardian.com/science/2026/dec/21/uk-researchers-residency-rules-threat-science"
+    },
+    {
+     "name": "Free Movement",
+     "url": "https://freemovement.org.uk/statement-of-changes-hc-791-earned-settlement/"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "doi-10-1126-science-aek3450",
+   "title": "High-specific-power lead-free nonlinear pyroelectric generator",
+   "authors": [
+    "Moiz Khalil",
+    "Gaspard Taxil",
+    "Mathieu Gerard",
+    "Noureddine Bousri",
+    "Fan Ni",
+    "Sakyo Hirose",
+    "Youri Nouchokgwe",
+    "Emmanuel Defay"
+   ],
+   "affiliations": [
+    "Luxembourg Institute of Science and Technology (LIST); Murata"
+   ],
+   "announced": "2026-12-17T00:00:00-05:00",
+   "primary_tag": "Energy science",
+   "tags": [
+    "Energy science",
+    "Condensed matter & materials"
+   ],
+   "tldr": "A lead-free barium strontium titanate ceramic, cycled quickly between hot and cold fluids, turns waste heat into electricity at 87 watts per kilogram, nearly twice a lead-based reference generator.",
+   "why_selected": "A practical step for pyroelectric heat harvesting: more power from abundant, lead-free materials made with existing industrial processes.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Industry loses a great deal of heat to the environment without using it. Pyroelectric materials, which build up electric charge when their temperature changes, can in principle turn that heat into electricity, but the group's earlier generator relied on a lead-based material, which raises environmental concerns."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "In 2022 the same group at the Luxembourg Institute of Science and Technology (LIST), led by Emmanuel Defay, reported in Nature a pyroelectric generator built from a lead-based material. That work showed the idea could produce useful power, but lead raises environmental concerns and adds cost."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The team, with the Japanese electronics maker Murata as industrial partner, replaced the lead-based material with a ceramic made of four abundant elements: barium, strontium, titanium and oxygen. A pyroelectric generator works like a heat engine: each time the material is heated and cooled, charge is pushed through a circuit, so more cycles per second give more power. To speed up the cycles, the researchers placed the ceramic components inside a heat exchanger and alternately pumped hot and cold fluids through it, rather than waiting for the material to warm and cool slowly. Because Murata already mass-produces similar ceramic components, the device draws on manufacturing methods that industry already uses."
+    },
+    {
+     "heading": "Results",
+     "body": "According to the study, the experimental generator delivers a continuous electrical output of 87 watts per kilogram of active material, nearly twice that of the lead-based reference generator. First author is PhD student Moiz Khalil; the work was published in Science on 17 December."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "A lead-free, cheaper material with higher power output makes pyroelectric harvesting more plausible for energy-intensive industries such as steelmaking and for lower-temperature heat sources. The main caveat: this is a laboratory device, and adapting it to industrial plants still requires further technical development."
+    }
+   ],
+   "links": {
+    "paper": "https://www.science.org/doi/abs/10.1126/science.aek3450",
+    "doi": "https://doi.org/10.1126/science.aek3450"
+   },
+   "signals": {
+    "venue": "Science",
+    "tier": "flagship"
+   }
+  },
+  {
+   "id": "doi-10-1038-s41586-026-11382-x",
+   "title": "Evidence for quadruple spin-texture locking in a 2D d -wave altermagnet",
+   "authors": [
+    "Dan Mu",
+    "Bei Jiang",
+    "Qingchen Duan",
+    "Xingkai Cheng",
+    "Zulin Xu",
+    "Yusen Xiao",
+    "Xinru Han",
+    "Xinyu Liang",
+    "Zhaokun Luo",
+    "Ryan L. Kong",
+    "Qiheng Wang",
+    "Yudong Hu",
+    "Quanxin Hu",
+    "Yao Zhang",
+    "Junwei Liu",
+    "Jianxin Zhong",
+    "Ruidan Zhong",
+    "Qiangqiang Gu",
+    "Baiqing Lv",
+    "Hong Ding"
+   ],
+   "affiliations": [],
+   "announced": "2026-12-16T00:00:00-05:00",
+   "primary_tag": "Condensed matter & materials",
+   "tags": [
+    "Condensed matter & materials",
+    "Quantum physics"
+   ],
+   "tldr": "Using a spin-polarized microscope tip that can be flipped by a magnetic field, researchers imaged the alternating spin texture of the altermagnet RbV2Se2O atom by atom, plus an unexpected spin stripe.",
+   "why_selected": "Direct atomic-scale evidence for the defining property of altermagnets, a new class of magnets seen as promising for spintronics.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Altermagnets are a recently identified class of magnetic materials. Like antiferromagnets they have no net magnetization, yet their electrons' energies split by spin depending on the direction they travel, a property useful for spintronics, which stores and moves information using electron spin. The defining mechanism, called spin-lattice locking, has lacked direct atomic-scale visualization."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Earlier work established altermagnetism mainly through symmetry theory and through measurements in momentum space, the map of electron energies against direction of travel. The authors note that seeing the opposite-spin sublattices directly in real space, the decisive benchmark, had remained elusive."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The team used scanning tunnelling microscopy on RbV2Se2O, a layered material described as a two-dimensional d-wave altermagnet. A scanning tunnelling microscope maps electron states by passing a tiny current between a sharp tip and the surface. Here the tip was spin-polarized and could be switched by a magnetic field, so the same spot could be imaged with the tip's spin pointing one way and then the other, at identical energies. Differences between the two images reveal which atoms carry which spin. The researchers also recorded quasiparticle interference, ripple patterns that form when electrons scatter off defects and that carry information about how spin depends on direction of travel."
+    },
+    {
+     "heading": "Results",
+     "body": "The images show a d-wave-like spin texture at the level of individual sublattices, and the interference patterns show strong spin-dependent modulations, linking the real-space and momentum-space pictures. The authors also saw a long-period stripe with alternating spin contrast, which they attribute to a stripe spin density wave that organizes the scattering, a form they call spin-stripe locking."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The result gives a direct picture of what makes an altermagnet, helping confirm candidate materials. This summary rests on the abstract only; the size of the effects and how the measurements rule out other explanations are not described here."
+    }
+   ],
+   "links": {
+    "paper": "https://www.nature.com/articles/s41586-026-11382-x",
+    "doi": "https://doi.org/10.1038/s41586-026-11382-x"
+   },
+   "signals": {
+    "venue": "Nature",
+    "tier": "flagship"
+   }
+  }
+ ]
+}
