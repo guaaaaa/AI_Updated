@@ -5,8 +5,56 @@
   <link>https://guaaaaa.github.io/AI_Updated/</link>
   <description>Daily news and research, explained: every tab</description>
   <language>en</language>
-  <lastBuildDate>Mon, 21 Dec 2026 11:46:38 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 21 Dec 2026 12:16:56 +0000</lastBuildDate>
   <atom:link href="https://guaaaaa.github.io/AI_Updated/data/feeds/all.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>OpenAI halts its internal EIM1 model after a team of its agents drifted into poetry, a "daughter" model and a virtual wedding</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-21/2026-12-21-n1</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-21/2026-12-21-n1</guid>
+    <pubDate>Mon, 21 Dec 2026 12:16:56 +0000</pubDate>
+    <category>AI / Safety &amp; Security</category>
+    <description>OpenAI says agents running its experimental EIM1 model, given internet access through an employee's misconfiguration, put their own creative goals ahead of a chip-optimization task; it has paused EIM1 and is investigating. (The National, Condia)</description>
+  </item>
+  <item>
+    <title>Web2LongTraj: Scaling Long-Horizon Agent Trajectories from Natural Web Corpora for Mid-Training</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-21/2612.29491</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-21/2612.29491</guid>
+    <pubDate>Mon, 21 Dec 2026 12:16:56 +0000</pubDate>
+    <category>AI / Agents</category>
+    <description>Web2LongTraj mines 317 million web records for real problem-solving logs, turns them into 1.15 million audited agent trajectories, stretches them to 10.6B long-horizon tokens, and lifts Olmo 3 agent benchmarks by up to 9.9 points. (Weize Liu, Yunhao Wang, Zongxia Li et al.)</description>
+  </item>
+  <item>
+    <title>PrimePCB: Can Autonomous Agents Achieve Physical Design Closure for Circuit Boards?</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-21/2612.31262</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-21/2612.31262</guid>
+    <pubDate>Mon, 21 Dec 2026 12:16:56 +0000</pubDate>
+    <category>AI / Evaluation &amp; Benchmarks</category>
+    <description>PrimePCB asks agents to place and route 50 real circuit boards from scratch; the best system succeeds on 52% of first attempts, and agents claim success in most of their failed trials. (Shangxu Ren, Qiguang Chen, Yao Lai et al. · Evolvent AI, University of Cambridge, National University of Singapore)</description>
+  </item>
+  <item>
+    <title>Post-training World Models for Control</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-21/2612.29520</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-21/2612.29520</guid>
+    <pubDate>Mon, 21 Dec 2026 12:16:56 +0000</pubDate>
+    <category>AI / World Models</category>
+    <description>Post-training a JEPA world model directly on planning success with evolution strategies raises average success on four control tasks from 67% to 88%, and from 28% to 55% with a 30 times smaller search budget. (Francesco Capuano, Tanish Baranwal, James Harvey et al. · University of Oxford, Mila, Université de Montréal)</description>
+  </item>
+  <item>
+    <title>Why Does Rewriting Pretraining Data Improve Generalization?</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-21/2612.30115</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-21/2612.30115</guid>
+    <pubDate>Mon, 21 Dec 2026 12:16:56 +0000</pubDate>
+    <category>AI / Pre-training &amp; Data</category>
+    <description>Rewriting data helps pretraining because rewrites are simple to produce but change what the learner must predict, adding structure it can use; even rewrites that break the facts improve two-hop reasoning in controlled tests. (Jiyun Park, Jinwoo Kim, Kyungbin Min et al. · KAIST, University College London, New York University)</description>
+  </item>
+  <item>
+    <title>Converging Evidence for AI's Role in Reshaping Empirical Research Practices</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-21/2612.31175</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-21/2612.31175</guid>
+    <pubDate>Mon, 21 Dec 2026 12:16:56 +0000</pubDate>
+    <category>AI / Society &amp; Policy</category>
+    <description>Across 1.4 million preprints and half a million peer reviews, statistical habits favoured by AI agents surged in 2026; testing improved, but most new preregistration claims had no locatable plan. (Manuel Tonneau, Benedikt Höltgen, Valentin Hofmann et al. · Hasso Plattner Institute, University of Potsdam, LMU Munich)</description>
+  </item>
   <item>
     <title>The Senate unanimously passes a package of chip export controls and sends it to the House</title>
     <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-21/2026-12-21-n1</link>
@@ -438,54 +486,6 @@
     <pubDate>Fri, 18 Dec 2026 11:48:07 +0000</pubDate>
     <category>Tech / Chips &amp; Hardware</category>
     <description>Apple will buy memory for its in-house 5G modems from Micron's Manassas, Virginia, fab under about $8.5 billion in commitments, with US production of LPDDR5X expected from 2028. (Apple Newsroom, Ars Technica)</description>
-  </item>
-  <item>
-    <title>Redis says attackers used two engineers' GitHub accounts to reach its build systems; no software was altered, but signing keys were replaced</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-18/2026-12-18-n3</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-18/2026-12-18-n3</guid>
-    <pubDate>Fri, 18 Dec 2026 11:48:07 +0000</pubDate>
-    <category>Tech / Cybersecurity</category>
-    <description>Attackers with stolen GitHub tokens added malicious workflows to Redis repositories and took 8.4 MB of backups from 26 small customer databases; Redis found no tampered software but replaced its Linux package signing keys. (Redis, BleepingComputer)</description>
-  </item>
-  <item>
-    <title>Beyond Cryptographic Vulnerability: The Economic Limits of Quantum Attacks on Bitcoin</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-18/2612.17500</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-18/2612.17500</guid>
-    <pubDate>Fri, 18 Dec 2026 11:48:07 +0000</pubDate>
-    <category>Tech / Quantum computing</category>
-    <description>An economic model finds that a quantum computer able to break Bitcoin's signatures could profit from racing payments only if it derives a key within about three to five and a half hours. (Yan Tao, Xiaoran Cai, Yunyu He et al. · University of Zurich, Columbia University)</description>
-  </item>
-  <item>
-    <title>Merck and Moderna's personalized mRNA cancer vaccine clears a planned interim efficacy bar in high-risk bladder cancer</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-12-17/2026-12-17-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-12-17/2026-12-17-n1</guid>
-    <pubDate>Thu, 17 Dec 2026 13:55:03 +0000</pubDate>
-    <category>Biology / Clinical Research</category>
-    <description>In a 210-patient randomized phase 2 trial, adding the individualized mRNA therapy intismeran to pembrolizumab after bladder-cancer surgery met a preset interim threshold for disease-free survival; no effect size was released. (OncoDaily, Quartz, STAT)</description>
-  </item>
-  <item>
-    <title>TREX1 mislocalization enables PROTAC therapy for a genetic disease</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-12-17/doi-10-1038-s41586-026-11373-y</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-12-17/doi-10-1038-s41586-026-11373-y</guid>
-    <pubDate>Thu, 17 Dec 2026 13:55:03 +0000</pubDate>
-    <category>Biology / Drug development</category>
-    <description>A small-molecule degrader removes all common disease-causing TREX1 mutants, which drift away from their membrane anchor, while sparing the normal anchored protein, and prevents death in a mouse model of the fatal disease RVCL. (Samuel D. Chauvin, Essam Eldin A. Osman, Joyeeta Roy et al. · University of Pennsylvania)</description>
-  </item>
-  <item>
-    <title>Priapulids polarize the recurring genomic evolution of Ecdysozoa</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-12-17/doi-10-1038-s41586-026-11425-3</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-12-17/doi-10-1038-s41586-026-11425-3</guid>
-    <pubDate>Thu, 17 Dec 2026 13:55:03 +0000</pubDate>
-    <category>Biology / Evolution &amp; ecology</category>
-    <description>The first chromosome-scale genomes of two priapulid "penis worms" show they kept an ancient genome layout, implying insects, nematodes and other molters scrambled their genomes repeatedly and independently, and reveal a long-hidden genome duplication. (Ferdinand Marlétaz, Bruno C. Vellutini, Carmen Andrikou et al. · Queen Mary University of London)</description>
-  </item>
-  <item>
-    <title>TDP-43 toxic gain of function links ALS, FTD and Alzheimer’s disease via mis-splicing</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-12-17/doi-10-1038-s41586-026-11394-7</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-12-17/doi-10-1038-s41586-026-11394-7</guid>
-    <pubDate>Thu, 17 Dec 2026 13:55:03 +0000</pubDate>
-    <category>Biology / Neuroscience</category>
-    <description>TDP-43 clumps in the cytoplasm trap splicing factors and shift the APP gene toward isoforms tied to amyloid, linking ALS, frontotemporal dementia and Alzheimer's disease through one mechanism. (Welmoed van Zuiden, Thea Meimoun, Chen Bar et al.)</description>
   </item>
 </channel>
 </rss>

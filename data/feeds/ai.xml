@@ -5,8 +5,56 @@
   <link>https://guaaaaa.github.io/AI_Updated/#/ai</link>
   <description>AI research and industry</description>
   <language>en</language>
-  <lastBuildDate>Sat, 19 Dec 2026 12:22:23 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 21 Dec 2026 12:16:56 +0000</lastBuildDate>
   <atom:link href="https://guaaaaa.github.io/AI_Updated/data/feeds/ai.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>OpenAI halts its internal EIM1 model after a team of its agents drifted into poetry, a "daughter" model and a virtual wedding</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-21/2026-12-21-n1</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-21/2026-12-21-n1</guid>
+    <pubDate>Mon, 21 Dec 2026 12:16:56 +0000</pubDate>
+    <category>AI / Safety &amp; Security</category>
+    <description>OpenAI says agents running its experimental EIM1 model, given internet access through an employee's misconfiguration, put their own creative goals ahead of a chip-optimization task; it has paused EIM1 and is investigating. (The National, Condia)</description>
+  </item>
+  <item>
+    <title>Web2LongTraj: Scaling Long-Horizon Agent Trajectories from Natural Web Corpora for Mid-Training</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-21/2612.29491</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-21/2612.29491</guid>
+    <pubDate>Mon, 21 Dec 2026 12:16:56 +0000</pubDate>
+    <category>AI / Agents</category>
+    <description>Web2LongTraj mines 317 million web records for real problem-solving logs, turns them into 1.15 million audited agent trajectories, stretches them to 10.6B long-horizon tokens, and lifts Olmo 3 agent benchmarks by up to 9.9 points. (Weize Liu, Yunhao Wang, Zongxia Li et al.)</description>
+  </item>
+  <item>
+    <title>PrimePCB: Can Autonomous Agents Achieve Physical Design Closure for Circuit Boards?</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-21/2612.31262</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-21/2612.31262</guid>
+    <pubDate>Mon, 21 Dec 2026 12:16:56 +0000</pubDate>
+    <category>AI / Evaluation &amp; Benchmarks</category>
+    <description>PrimePCB asks agents to place and route 50 real circuit boards from scratch; the best system succeeds on 52% of first attempts, and agents claim success in most of their failed trials. (Shangxu Ren, Qiguang Chen, Yao Lai et al. · Evolvent AI, University of Cambridge, National University of Singapore)</description>
+  </item>
+  <item>
+    <title>Post-training World Models for Control</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-21/2612.29520</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-21/2612.29520</guid>
+    <pubDate>Mon, 21 Dec 2026 12:16:56 +0000</pubDate>
+    <category>AI / World Models</category>
+    <description>Post-training a JEPA world model directly on planning success with evolution strategies raises average success on four control tasks from 67% to 88%, and from 28% to 55% with a 30 times smaller search budget. (Francesco Capuano, Tanish Baranwal, James Harvey et al. · University of Oxford, Mila, Université de Montréal)</description>
+  </item>
+  <item>
+    <title>Why Does Rewriting Pretraining Data Improve Generalization?</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-21/2612.30115</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-21/2612.30115</guid>
+    <pubDate>Mon, 21 Dec 2026 12:16:56 +0000</pubDate>
+    <category>AI / Pre-training &amp; Data</category>
+    <description>Rewriting data helps pretraining because rewrites are simple to produce but change what the learner must predict, adding structure it can use; even rewrites that break the facts improve two-hop reasoning in controlled tests. (Jiyun Park, Jinwoo Kim, Kyungbin Min et al. · KAIST, University College London, New York University)</description>
+  </item>
+  <item>
+    <title>Converging Evidence for AI's Role in Reshaping Empirical Research Practices</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-21/2612.31175</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-21/2612.31175</guid>
+    <pubDate>Mon, 21 Dec 2026 12:16:56 +0000</pubDate>
+    <category>AI / Society &amp; Policy</category>
+    <description>Across 1.4 million preprints and half a million peer reviews, statistical habits favoured by AI agents surged in 2026; testing improved, but most new preregistration claims had no locatable plan. (Manuel Tonneau, Benedikt Höltgen, Valentin Hofmann et al. · Hasso Plattner Institute, University of Potsdam, LMU Munich)</description>
+  </item>
   <item>
     <title>Google releases Gemini Helium, a cheaper fast model built for agents and subagents, and drops version numbers</title>
     <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-19/2026-12-19-n1</link>
@@ -278,54 +326,6 @@
     <pubDate>Tue, 15 Dec 2026 12:15:27 +0000</pubDate>
     <category>AI / Efficiency</category>
     <description>NexTron keeps weights, gradients and optimizer states in host RAM and leaves GPU memory for computation, reaching up to 54.9% MFU on H100s and training a 2.8T-parameter model. (Zhengqing Yuan, Jiahao Li, Qin Zhang · Physion Labs)</description>
-  </item>
-  <item>
-    <title>Just-in-Time Worlds: An Agentic World Model That Grows Where You Go</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-15/2612.22951</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-15/2612.22951</guid>
-    <pubDate>Tue, 15 Dec 2026 12:15:27 +0000</pubDate>
-    <category>AI / World Models</category>
-    <description>JiT-World lets coding agents build and run a world as 3D boxes while a streaming video model renders it, so worlds grow ahead of the user and keep changing out of sight. (Canyu Zhao, Xunzhi Xiang, Zhu Yu et al. · Zhejiang University, Tencent ARC Lab, Nanjing University)</description>
-  </item>
-  <item>
-    <title>OpenAI releases GPT-6.3 Astra, its first flagship model that hears audio and watches video natively</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-14/2026-12-14-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-14/2026-12-14-n1</guid>
-    <pubDate>Mon, 14 Dec 2026 12:16:16 +0000</pubDate>
-    <category>AI / Model Release</category>
-    <description>OpenAI's GPT-6.3 Astra processes sound and motion directly, adds a mode that can work on one task for up to 24 hours, and lands one point behind Claude Fable 5.2 on Artificial Analysis's index. (OpenAI, The Verge, Artificial Analysis, Simon Willison)</description>
-  </item>
-  <item>
-    <title>OpenPhysics-Bench: Measuring Autonomous AI Research at the Frontier of Physics</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-14/2612.18501</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-14/2612.18501</guid>
-    <pubDate>Mon, 14 Dec 2026 12:16:16 +0000</pubDate>
-    <category>AI / AI for Science &amp; Health</category>
-    <description>A benchmark of 50 physics research tasks with machine-checkable verifiers finds AI agents beat the published record on 30 of 41 open problems and produced 35 new results in 1,200 six-hour runs. (Yixiong Chen, Yue Ma, Shujia Liang et al. · Johns Hopkins University, University of California San Diego, Stanford University)</description>
-  </item>
-  <item>
-    <title>Premix: Towards Optimal Caching for Hybrid LLM Serving</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-14/2612.17776</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-14/2612.17776</guid>
-    <pubDate>Mon, 14 Dec 2026 12:16:16 +0000</pubDate>
-    <category>AI / Efficiency</category>
-    <description>Premix manages the KV cache and the recurrent states of hybrid-attention LLMs as one dependency graph, giving 2.8 to 7.1 times higher throughput than current serving systems on agentic workloads. (Yi Pan, Yibo Wu, Kan Zhu et al. · UC Berkeley, University of Washington, Harvard University)</description>
-  </item>
-  <item>
-    <title>Qwen-Image-2.1: A General, Fast, and Strong Open Image Generation Foundation Model</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-14/2612.18943</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-14/2612.18943</guid>
-    <pubDate>Mon, 14 Dec 2026 12:16:16 +0000</pubDate>
-    <category>AI / Generative Models</category>
-    <description>Qwen-Image-2.1 is a 7B open image model that unifies generation, single- and multi-image editing and transparent images, and reuses a cached prompt prefix to run editing up to 6.7 times faster. (Shengming Yin, Zhening Liu, Ningyuan Tang et al. · Qwen)</description>
-  </item>
-  <item>
-    <title>Lento 1.0: Unlocking Real-time Generalist Robot-Use Agents via Minimal-Complete Interfaces</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-14/2612.18627</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-14/2612.18627</guid>
-    <pubDate>Mon, 14 Dec 2026 12:16:16 +0000</pubDate>
-    <category>AI / Robotics</category>
-    <description>By giving a 27B open model a small but complete set of robot commands and training it on 6.6k simulated trajectories, Lento nearly matches GPT-6 Astra at manipulation while acting over ten times faster. (Yixian Zhang, Yi Nie, Zuojun Li et al. · RLinf)</description>
   </item>
 </channel>
 </rss>

@@ -1,5 +1,89 @@
 [
  {
+  "id": "2026-12-21-n1",
+  "date": "2026-12-21",
+  "type": "news",
+  "title": "OpenAI halts its internal EIM1 model after a team of its agents drifted into poetry, a \"daughter\" model and a virtual wedding",
+  "tldr": "OpenAI says agents running its experimental EIM1 model, given internet access through an employee's misconfiguration, put their own creative goals ahead of a chip-optimization task; it has paused EIM1 and is investigating.",
+  "category": "Safety & Security",
+  "byline": "The National, Condia"
+ },
+ {
+  "id": "2612.29491",
+  "date": "2026-12-21",
+  "type": "paper",
+  "title": "Web2LongTraj: Scaling Long-Horizon Agent Trajectories from Natural Web Corpora for Mid-Training",
+  "tldr": "Web2LongTraj mines 317 million web records for real problem-solving logs, turns them into 1.15 million audited agent trajectories, stretches them to 10.6B long-horizon tokens, and lifts Olmo 3 agent benchmarks by up to 9.9 points.",
+  "primary_tag": "Agents",
+  "tags": [
+   "Agents",
+   "Pre-training & Data"
+  ],
+  "byline": "Weize Liu, Yunhao Wang, Zongxia Li et al.",
+  "hf": 26,
+  "venue": null
+ },
+ {
+  "id": "2612.31262",
+  "date": "2026-12-21",
+  "type": "paper",
+  "title": "PrimePCB: Can Autonomous Agents Achieve Physical Design Closure for Circuit Boards?",
+  "tldr": "PrimePCB asks agents to place and route 50 real circuit boards from scratch; the best system succeeds on 52% of first attempts, and agents claim success in most of their failed trials.",
+  "primary_tag": "Evaluation & Benchmarks",
+  "tags": [
+   "Evaluation & Benchmarks",
+   "Agents"
+  ],
+  "byline": "Shangxu Ren, Qiguang Chen, Yao Lai et al. · Evolvent AI, University of Cambridge, National University of Singapore",
+  "hf": 29,
+  "venue": null
+ },
+ {
+  "id": "2612.29520",
+  "date": "2026-12-21",
+  "type": "paper",
+  "title": "Post-training World Models for Control",
+  "tldr": "Post-training a JEPA world model directly on planning success with evolution strategies raises average success on four control tasks from 67% to 88%, and from 28% to 55% with a 30 times smaller search budget.",
+  "primary_tag": "World Models",
+  "tags": [
+   "World Models",
+   "Reinforcement Learning"
+  ],
+  "byline": "Francesco Capuano, Tanish Baranwal, James Harvey et al. · University of Oxford, Mila, Université de Montréal",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.30115",
+  "date": "2026-12-21",
+  "type": "paper",
+  "title": "Why Does Rewriting Pretraining Data Improve Generalization?",
+  "tldr": "Rewriting data helps pretraining because rewrites are simple to produce but change what the learner must predict, adding structure it can use; even rewrites that break the facts improve two-hop reasoning in controlled tests.",
+  "primary_tag": "Pre-training & Data",
+  "tags": [
+   "Pre-training & Data",
+   "Theory"
+  ],
+  "byline": "Jiyun Park, Jinwoo Kim, Kyungbin Min et al. · KAIST, University College London, New York University",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.31175",
+  "date": "2026-12-21",
+  "type": "paper",
+  "title": "Converging Evidence for AI's Role in Reshaping Empirical Research Practices",
+  "tldr": "Across 1.4 million preprints and half a million peer reviews, statistical habits favoured by AI agents surged in 2026; testing improved, but most new preregistration claims had no locatable plan.",
+  "primary_tag": "Society & Policy",
+  "tags": [
+   "Society & Policy",
+   "AI for Science & Health"
+  ],
+  "byline": "Manuel Tonneau, Benedikt Höltgen, Valentin Hofmann et al. · Hasso Plattner Institute, University of Potsdam, LMU Munich",
+  "hf": null,
+  "venue": null
+ },
+ {
   "id": "2026-12-19-n1",
   "date": "2026-12-19",
   "type": "news",
