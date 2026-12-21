@@ -1,0 +1,242 @@
+{
+ "date": "2026-12-21",
+ "edition": "weekday",
+ "generated_at": "2026-12-21T13:52:58+00:00",
+ "summary": "The FDA authorizes the first tests for the animal sedative xylazine in human urine; giant fungal transposons caught moving genes between species; a spatial map of bone marrow in a blood cancer; and a whole-brain summary of mouse neuron wiring.",
+ "news": [
+  {
+   "id": "2026-12-21-n1",
+   "story_key": "fda-first-xylazine-urine-tests-ark-instanosis-de-novo",
+   "title": "FDA authorizes the first tests that detect the veterinary sedative xylazine, or \"tranq\", in human urine",
+   "category": "Devices & Diagnostics",
+   "published": "2026-12-18T17:34:00-05:00",
+   "tldr": "The FDA granted its first marketing authorizations for two xylazine screening tests, a laboratory assay and a five-minute urine strip for point-of-care and over-the-counter use, and created a new device category for such tests.",
+   "why_selected": "A first regulatory step on a drug-supply threat that naloxone cannot reverse, with a framework that eases future tests.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Xylazine is a veterinary sedative that is not approved for use in people. According to the US Food and Drug Administration, it has increasingly been found mixed into the illicit drug supply, often with fentanyl or heroin, where it is known as \"tranq\" or \"tranq-dope\". Unlike opioids, xylazine does not respond to naloxone (Narcan), the overdose-reversal drug, which makes these overdoses harder to manage and raises the risk of death. Until now no test had FDA marketing authorization to detect it in people."
+    },
+    {
+     "heading": "What happened",
+     "body": "On 18 December the FDA granted the first marketing authorizations for drugs-of-abuse tests meant for the preliminary detection of xylazine. Two tests were authorized. The ARK Xylazine Assay, from Ark Diagnostics, runs on automated clinical chemistry analyzers in laboratories, detects xylazine and its breakdown products in urine and gives an estimate of how much is present. The Instanosis Xylazine Rapid Test (Urine), from Instanosis, is a lateral flow test strip for point-of-care and over-the-counter use; it gives a result read by eye in five minutes. Both use a cutoff of 10 nanograms per milliliter and were validated against liquid chromatography with tandem mass spectrometry, a more specific laboratory method. Both distinguished samples above the cutoff from samples below it or without xylazine."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Clinicians and first responders treating an overdose that does not respond to naloxone have had no FDA-authorized test to check whether xylazine is involved. A laboratory option and a rapid strip mean testing could happen in emergency departments, in the field or at home. The FDA used its De Novo pathway, meant for new low-to-moderate-risk devices, and in doing so created a new classification for drugs-of-abuse test systems. That lets future tests of this kind reach the market through the simpler 510(k) route. Both tests give only a preliminary result: a positive must be confirmed by a more specific chemical method."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Whether similar rapid tests for other adulterants follow through the new 510(k) route, and how widely emergency departments and first responders adopt the two authorized tests."
+    }
+   ],
+   "sources": [
+    {
+     "name": "FDA",
+     "url": "https://www.fda.gov/news-events/press-announcements/fda-grants-first-authorizations-xylazine-detection-tests-human-use"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "doi-10-1038-s41559-026-03253-5",
+   "title": "Starship transposons are natural vectors of fungal horizontal gene transfer",
+   "authors": [
+    "Andrew S. Urquhart",
+    "Samuel O’Donnell",
+    "Emile Gluck-Thaler",
+    "Aaron A. Vogan"
+   ],
+   "affiliations": [],
+   "announced": "2026-12-15T00:00:00-05:00",
+   "primary_tag": "Evolution & ecology",
+   "tags": [
+    "Evolution & ecology",
+    "Microbiology",
+    "Genetics & genomics"
+   ],
+   "tldr": "Giant fungal transposons called Starships carried themselves and dozens of cargo genes from one fungal species to another in the lab, the first known vector for gene transfer between eukaryotic species.",
+   "why_selected": "Answers a long-standing question in evolution: how genes jump between species of complex cells.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "In bacteria, the ways DNA moves between cells are well established. Genomes of eukaryotes, the organisms with complex cells such as fungi, plants and animals, also show genes that seem to have arrived from other species, a process called horizontal gene transfer. But how that DNA actually moves between eukaryotic species has been unknown."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Comparative genomics had found many cases: an antifreeze gene apparently shared between two fish, a plant gene in whiteflies, and whole stretches of DNA hundreds of thousands of letters long shared among fungi. Near-identical copies of very large transposons, mobile DNA elements named Starships, in different fungal species hinted that they might be the carriers, but this had never been tested."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Starships are transposons found in filamentous fungi. Each carries a gene for an enzyme called a tyrosine recombinase, its \"captain\", which is needed for the element to move, plus an unusual load of cargo genes that give the fungus useful traits, like a ship carrying freight. The authors tagged one Starship, Hephaestus, which carries resistance to several metal ions, with an antibiotic-resistance marker in a donor strain of the fungus Paecilomyces variotii that could not make the amino acid leucine. They grew it alongside acceptor strains that could make leucine but lacked the marker. Colonies with both traits would show that the Starship had moved. Genome sequencing of recipients ruled out alternatives such as random DNA uptake."
+    },
+    {
+     "heading": "Results",
+     "body": "Transfers appeared in 10 of 16 pairings with the same strain, 108 of 111 with another Paecilomyces species, and 4 of 24 with Aspergillus fumigatus, a separate genus upwards of 100 million years apart in evolution. Deleting the captain gene stopped transfer completely: 0 of 13 pairings, against 97.3% before. In wild genomes, between 18 and 33% of the genus's 33 Starships showed signs of horizontal transfer."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "This is the first identified vector that moves DNA between eukaryotic species, which could help explain how fungi, including pathogens of plants and animals, pick up new traits in one step. The main caveat: transfer was shown in lab co-culture, and natural rates are estimated from genomes."
+    }
+   ],
+   "links": {
+    "paper": "https://www.nature.com/articles/s41559-026-03253-5",
+    "doi": "https://doi.org/10.1038/s41559-026-03253-5"
+   },
+   "signals": {
+    "venue": "Nature Ecology & Evolution",
+    "tier": "major"
+   }
+  },
+  {
+   "id": "doi-10-1038-s41586-026-11430-6",
+   "title": "Ecological determinants of disease and immunity in myelodysplastic syndromes",
+   "authors": [
+    "Robert F. Stanley",
+    "Beatrice D. Zhang",
+    "Kimon V. Argyropoulos",
+    "Pu Zhang",
+    "Maxim I. Maron",
+    "Brianna Gipson",
+    "Chloe Park",
+    "Kenyon Weis",
+    "Alexander M. Lewis",
+    "Zoe Katsamakis",
+    "Charlotte Wishnack",
+    "M. Adriana Cuibus",
+    "Ning Fan",
+    "Karen Zhao",
+    "Kenton Wu",
+    "Catherine Snopkowski",
+    "Joshua Weinreb",
+    "Jeetayu Biswas",
+    "Matthew Zatzman",
+    "Nathan Aleynick",
+    "Leonardo Boiocchi",
+    "Megan So-Young Lim",
+    "Roni Tamari",
+    "Jonathan U. Peled",
+    "Gunjan Shah",
+    "Andrew Moorman",
+    "Yuval Elhanati",
+    "Eric Rosiek",
+    "Mikhail Roshal",
+    "Ahmet Dogan"
+   ],
+   "affiliations": [],
+   "announced": "2026-12-16T00:00:00-05:00",
+   "primary_tag": "Oncology",
+   "tags": [
+    "Oncology",
+    "Immunology"
+   ],
+   "tldr": "A single-cell spatial map of bone marrow from 41 patients with myelodysplastic syndromes shows mutant megakaryocytes producing TGFβ near T cells that have lost cytotoxic markers, a possible route of immune escape.",
+   "why_selected": "Maps a blood cancer inside the intact marrow for the first time at this scale and points to a specific immune-escape mechanism.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Myelodysplastic syndromes (MDS) are blood cancers in which faulty stem cells in the bone marrow make too few healthy blood cells and can progress to acute myeloid leukaemia. The mutations inside the malignant cells are well catalogued, but how those cells sit among their neighbours in the marrow, including the immune cells that should attack them, has been hard to see."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Most molecular studies of MDS break marrow into a suspension of single cells, which loses where each cell was and misses fragile or large cells such as megakaryocytes, the giant platelet-making cells. Earlier spatial studies of marrow measured proteins rather than gene activity, partly because removing calcium from bone samples degrades RNA."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The team used a gentler decalcification that preserves RNA and then read the activity of more than 400 genes cell by cell in place, in core biopsies from 41 patients with MDS and 15 control individuals. Custom probes picked up mutations in two RNA-splicing genes, SF3B1 and U2AF1, so mutant cells could be told apart from normal ones in the tissue, like colour-coding suspects on a city map. New computational methods grouped each cell with its four nearest neighbours to compare these small \"niches\" across patients. In parallel, marrow aspirates from 35 patients and 6 healthy donors were profiled for gene activity, surface proteins and T-cell receptors."
+    },
+    {
+     "heading": "Results",
+     "body": "Spatial analyses covered more than 7.47 million cells. One niche, mixing a T cell, a stromal cell, a megakaryocyte and mature myeloid cells, was more common in MDS than in controls and rose with disease stage; most of its T cells were CD8 memory cells with reduced cytotoxic markers. SF3B1-mutant megakaryocytes expressed more TGFB1, the gene for TGFβ, an immune-suppressing signal, and levels were highest in the most advanced group studied."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The results suggest malignant cells both protect their own growth, because aberrant splicing disrupts TGFβ signalling inside them, and quiet nearby T cells. The study is observational, in human tissue, so causation and treatment implications need testing."
+    }
+   ],
+   "links": {
+    "paper": "https://www.nature.com/articles/s41586-026-11430-6",
+    "doi": "https://doi.org/10.1038/s41586-026-11430-6"
+   },
+   "signals": {
+    "venue": "Nature",
+    "tier": "flagship"
+   }
+  },
+  {
+   "id": "doi-10-1038-s41586-026-11381-y",
+   "title": "The neuronal circuit architecture of mouse brains",
+   "authors": [
+    "Partha P. Mitra",
+    "Carolina Tecuatl",
+    "Linus Manubens-Gil",
+    "Chris Mezias",
+    "Houri Hintiryan",
+    "Masood A. Akram",
+    "Ken Arima",
+    "Thomas L. Athey",
+    "Somesh Balani",
+    "Samik Banerjee",
+    "Xiaoyin Chen",
+    "Xin Chen",
+    "Ricardo Coronado-Leija",
+    "Patrick Edson",
+    "David Feng",
+    "Tiago A. Ferreira",
+    "Patrick J. Flannery",
+    "Stacey Greene",
+    "Shengdian Jiang",
+    "Mariah Kenney",
+    "Jaikishan Jayakumar",
+    "Yingxin Li",
+    "Josephine K. Liwang",
+    "Ketan Mehta",
+    "Keivan Moradi",
+    "Rodrigo Muñoz-Castañeda",
+    "Sumit Nanda",
+    "Arun Narasimhan",
+    "Chang Sin Park",
+    "Lei Qu"
+   ],
+   "affiliations": [],
+   "announced": "2026-12-16T00:00:00-05:00",
+   "primary_tag": "Neuroscience",
+   "tags": [
+    "Neuroscience"
+   ],
+   "tldr": "The BRAIN Initiative Cell Census Network summarizes its whole-brain mapping of mouse neurons, with tens of thousands of single-neuron reconstructions and thousands of tracer injections released openly in a common atlas.",
+   "why_selected": "A reference map of how neuron types connect across an entire mammalian brain, freely available to all researchers.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "How tens of billions of brain cells are wired together underlies cognition, emotion and behaviour, and mapping it is a central goal of neuroscience. The laboratory mouse is the usual model: close enough to humans in evolution and with a brain small enough to image whole. The challenge is to go from region-to-region maps to which cell types connect where."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Earlier projects injected tracers, dyes carried along nerve fibres, to build mesoscale connectivity matrices: which brain regions project to which. These maps blend many cell types together. A pilot by the same consortium mapped cell types and circuits in one area, the motor cortex. Single-synapse maps, by contrast, cannot be aligned across animals, because no two mouse brains are wired identically at that scale."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The anatomy working group of the Brain Initiative Cell Census Network (BICCN) extended its work to the entire mouse brain. Instead of only labelling whole regions, the groups sparsely labelled individual neurons and traced each one's full shape, its dendrites, the input branches, and its axon, the output cable that can cross the brain. Think of moving from a map of traffic flows between cities to the routes of individual vehicles. All data were registered to shared reference atlases so they can be combined, and the work drew on tools including machine-learning cell annotation, virtual-reality tracing and cloud-based platforms for petabyte-scale data."
+    },
+    {
+     "heading": "Results",
+     "body": "The paper reports an order-of-magnitude increase in brain-wide single-neuron reconstructions, from thousands to tens of thousands, alongside thousands of tracer injections in a common space. One analysis sorted 372 neocortical pyramidal neurons into three clusters by shape. It also maps the brain-wide distribution of dozens of genetically defined neuron types in adult and developing mice."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The datasets are free, so other researchers can reconstruct hundreds of thousands more neurons from the released images. This is a summary of many papers, mapping anatomy rather than function; linking wiring to behaviour remains the next step."
+    }
+   ],
+   "links": {
+    "paper": "https://www.nature.com/articles/s41586-026-11381-y",
+    "doi": "https://doi.org/10.1038/s41586-026-11381-y"
+   },
+   "signals": {
+    "venue": "Nature",
+    "tier": "flagship"
+   }
+  }
+ ]
+}
