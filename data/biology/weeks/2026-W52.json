@@ -3,9 +3,15 @@
  "start": "2026-12-21",
  "end": "2026-12-26",
  "complete": false,
- "digests": 1,
+ "digests": 2,
  "papers": [],
  "stories": [
+  {
+   "title": "FDA Approves New Class of Obesity Drug",
+   "outlets": 3,
+   "date": "2026-12-18",
+   "covered": "2026-12-22-n1"
+  },
   {
    "title": "Roughly 250 Laid-Off CDC Employees Are Reinstated",
    "outlets": 3,
@@ -23,11 +29,17 @@
    "outlets": 3,
    "date": "2026-12-18",
    "covered": null
+  },
+  {
+   "title": "AbbVie in Exclusive Licensing Pact With Raynovent for Potential Obesity Drug",
+   "outlets": 3,
+   "date": "2026-12-21",
+   "covered": null
   }
  ],
  "featured": {
-  "news": 1,
-  "papers": 3
+  "news": 4,
+  "papers": 6
  },
  "items": [
   {
@@ -53,6 +65,42 @@
    "date": "2026-12-21",
    "type": "paper",
    "title": "The neuronal circuit architecture of mouse brains"
+  },
+  {
+   "id": "2026-12-22-n1",
+   "date": "2026-12-22",
+   "type": "news",
+   "title": "FDA approves Lohypto, the second drug that lowers blood pressure by blocking production of the hormone aldosterone"
+  },
+  {
+   "id": "2026-12-22-n2",
+   "date": "2026-12-22",
+   "type": "news",
+   "title": "FDA grants accelerated approval to Zenddmya, Gilead's one-time cell therapy for heavily treated multiple myeloma"
+  },
+  {
+   "id": "2026-12-22-n3",
+   "date": "2026-12-22",
+   "type": "news",
+   "title": "AstraZeneca's lupus drug Saphnelo beats placebo in a phase 3 trial for skin lupus, which has no approved targeted therapy"
+  },
+  {
+   "id": "doi-10-1016-j-cell-2026-11-002",
+   "date": "2026-12-22",
+   "type": "paper",
+   "title": "A shared interbacterial membrane underlies mycobacterial cording"
+  },
+  {
+   "id": "doi-10-1056-nejmoa2612972",
+   "date": "2026-12-22",
+   "type": "paper",
+   "title": "Left Bundle-Branch Pacing versus Right Ventricular Pacing for Atrioventricular Block"
+  },
+  {
+   "id": "doi-10-1038-s41593-026-02528-1",
+   "date": "2026-12-22",
+   "type": "paper",
+   "title": "A cortical functional network mediating naturalistic navigation in humans"
   }
  ]
 }
