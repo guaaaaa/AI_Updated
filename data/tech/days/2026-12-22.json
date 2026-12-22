@@ -1,0 +1,173 @@
+{
+ "date": "2026-12-22",
+ "edition": "weekday",
+ "generated_at": "2026-12-22T11:46:21+00:00",
+ "summary": "Ivanti takes its whole ITSM cloud offline after an automated attack, Congress sends chip export controls to the president, Apple patches an exploited iPhone flaw, and SpaceX catches a Version 3 Starship booster.",
+ "news": [
+  {
+   "id": "2026-12-22-n1",
+   "story_key": "ivanti-itsm-cloud-suspended-storm-3429",
+   "title": "Ivanti takes its entire IT service management cloud offline after an automated attack exposed customers' stored credentials",
+   "category": "Cybersecurity",
+   "published": "2026-12-21T21:34:56-05:00",
+   "tldr": "Ivanti suspended all cloud-hosted IT service management environments on December 21 after attackers reached a database of customer credentials, some of which were then used to enter customers' Microsoft environments.",
+   "why_selected": "A supplier breach that both shut down corporate help desks and gave attackers working credentials for customers' own systems.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "IT service management (ITSM) software runs a company's help desk: it logs support tickets and connects to other systems, such as email and staff directories. To make those connections, customers hand the platform credentials. Ivanti, an enterprise software company, sells ITSM both as a cloud service it hosts and as software that customers run themselves. Earlier this month it patched a maximum-severity flaw in the product."
+    },
+    {
+     "heading": "What happened",
+     "body": "Ivanti first saw suspicious activity on December 17 in one cloud environment. On December 20 it began seeing suspicious logins in others, initially from Hong Kong, mainland China and Singapore, and on December 21 it suspended every ITSM cloud environment. The company says attackers accessed a database holding credentials that customers had entrusted to the platform, and that some were later used in a limited number of customers' environments. It knows of a \"handful\" of customers whose data may have been affected. Microsoft, which tracks the attackers as Storm-3429, says it has seen a campaign since December 19 using application credentials to search mailboxes and establish persistent access."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The stolen credentials belong to applications rather than people, so they can work without any employee signing in, and resetting staff passwords alone would not contain the problem. Depending on the permissions a customer granted, they could open mailboxes as well as directory and device data. Ivanti says the attack was automated with AI tools, including one called ARTEX, and that it abused legitimate functions; it does not currently believe a previously unknown flaw was used. Customers are also left without their help desk: Ivanti says it could not switch them to its disaster recovery systems, and backups or exports of open tickets are not available. Suspending everything was a containment step and does not mean every customer was compromised."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Ivanti has given no restoration date. It urges customers to replace exposed credentials now, without waiting for the service to return, while Microsoft advises checking for rogue credentials added to applications. How the attackers first got in remains undisclosed."
+    }
+   ],
+   "sources": [
+    {
+     "name": "The Register",
+     "url": "https://www.theregister.com/security/2026/12/22/ivanti-down-and-out-pulls-it-service-management-cloud-offline-after-ai-powered-attack/5318108"
+    },
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/ivanti-suspends-itsm-cloud-environments-after-ai-powered-cyberattack/"
+    },
+    {
+     "name": "Cyber Security News",
+     "url": "https://cybersecuritynews.com/ivanti-cloud-itsm-security-incident/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-22-n2",
+   "story_key": "congress-clears-chip-export-controls-house-vote",
+   "title": "Congress sends chip export controls to Trump after a 331-0 House vote, with location checks for advanced chips sold abroad",
+   "category": "Tech Policy & Antitrust",
+   "published": "2026-12-21T16:45:00-05:00",
+   "tldr": "The House voted 331-0 to pass the Senate's chip export package, which would require location verification for certain AI chips sold overseas and tighten limits on chipmaking equipment.",
+   "why_selected": "The bill has now cleared both chambers, and its details would tighten oversight of advanced chips and chipmaking tools sold abroad.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "US limits on selling advanced chips abroad have historically been overseen by the Commerce Department and the White House, which can tighten or relax them. Lawmakers from both parties have accused the administration of enforcing them too weakly, after revelations about Nvidia and Megaspeed, a Singapore-based company suspected of diverting Nvidia chips to China. The Senate passed the package without objection on Sunday."
+    },
+    {
+     "heading": "What happened",
+     "body": "On Monday, December 21, the House approved the legislation 331-0, sending it to President Donald Trump. It combines provisions from several earlier bills, including the AI OVERWATCH Act, the Chip Security Act and the MATCH Act. Within a year, the Commerce Department would have to require that certain AI chips sold overseas carry \"ping-based location verification\" or other technology that can show whether they were illegally diverted. The bill stops short of requiring kill switches. Commerce would also have to give Congress details of proposed sales of certain advanced AI chips to China at least 15 days before approving them."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The bill would write existing controls on Nvidia's top chips, including its Blackwell processors, into law, reducing the administration's power to decide what can be sold to China. It also raises the cost of violations: the baseline maximum civil penalty would rise from $300,000 to $1.2 million per violation, and the statute of limitations would double to 10 years. The part that may worry China most covers equipment. Agencies would work with allies on restricting the sale and servicing of crucial chipmaking tools, which could make it harder for existing Chinese plants to keep operating. Kyle Chan, a Brookings Institution fellow, says that reaches deeper into the supply chain, where China has a longer road to self-sufficiency."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Trump has not said whether he will sign, though The Verge says Congress appears to have the votes to override a veto. China's foreign ministry said it would take measures to protect its interests."
+    }
+   ],
+   "sources": [
+    {
+     "name": "WIRED",
+     "url": "https://www.wired.com/story/congress-just-took-the-ai-chip-war-against-china-into-its-own-hands/"
+    },
+    {
+     "name": "The Verge",
+     "url": "https://www.theverge.com/policy/1060680/congress-chip-export-controls-nvidia"
+    },
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-22-n3",
+   "story_key": "apple-ios-27-3-1-mobilebackup-zero-day",
+   "title": "Apple patches an iPhone and iPad backup flaw that may have been used in attacks on specific individuals",
+   "category": "Cybersecurity",
+   "published": "2026-12-21T13:38:00-05:00",
+   "tldr": "iOS 27.3.1 and iPadOS 27.3.1 fix a backup-system flaw that Apple says may have been exploited in an extremely sophisticated attack on targeted people.",
+   "why_selected": "The fix covers iPhones back to the iPhone 11, and the flaw may already have been used against real targets.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "A zero-day is a flaw that attackers use before a fix is available. According to BleepingComputer, this is the third such flaw exploited in attacks that Apple has fixed this year. The first, patched in February, was in the Dynamic Link Editor, a component of Apple's operating systems; the second, patched in September, was in a graphics framework. Both were also used in targeted attacks."
+    },
+    {
+     "heading": "What happened",
+     "body": "On Monday, December 21, Apple released iOS 27.3.1 and iPadOS 27.3.1. The main fix is for CVE-2026-145459, a flaw in MobileBackup, the internal system that creates, manages and restores device backups. Apple says processing a maliciously crafted database file could let an attacker run their own code on the device. It is aware of a report that the flaw \"may have been exploited in an extremely sophisticated attack against specific targeted individuals\" on versions before iOS 27.3. Apple credits Maddie Stone of OpenAI and Bill Marczak of The Citizen Lab at the University of Toronto's Munk School with finding it."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The update applies to the iPhone 11 and later and to many iPads, including the ninth-generation iPad and sixth-generation iPad mini and their successors. Apple's wording points to attacks on chosen people, not mass exploitation, but BleepingComputer still strongly advises everyone to install the update soon. The release also closes two other holes. One could let an attacker in a privileged position on a network intercept traffic. The other could let a website learn a user's IP address, the number that identifies an internet connection, even with Apple's Private Relay privacy feature turned on. Engadget reports that those two smaller issues were also patched on other Apple devices, through new versions of macOS, tvOS, watchOS and visionOS."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Apple has not said who carried out the attack, who was targeted or how many people were affected. Its advisory gives only a short description of the fix: restricting the folders in which such database files are processed during a backup."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Apple security advisory",
+     "url": "https://support.apple.com/en-us/150281"
+    },
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/"
+    },
+    {
+     "name": "Engadget",
+     "url": "https://www.engadget.com/2353512/apples-latest-os-updates-fix-security-flaws-that-may-have-been-exploited/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-22-n4",
+   "story_key": "starship-flight-16-v3-booster-catch",
+   "title": "SpaceX catches a Version 3 Starship booster for the first time and puts 24 Starlink satellites in orbit",
+   "category": "Space Industry",
+   "published": "2026-12-21T17:04:38-05:00",
+   "tldr": "On its 16th flight, Starship deployed 24 Starlink V3 satellites while its Super Heavy booster returned to the launch tower; an attempt to catch the upper stage is planned for Tuesday.",
+   "why_selected": "Recovering both stages is the key to a fully reusable Starship, and this flight completed the half that failed last time.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Starship is a two-stage rocket: a Super Heavy booster lifts it off the ground, and an upper stage, also called Starship, continues to orbit. SpaceX wants to reuse both by catching each with mechanical arms on the launch tower. On Flight 15 in November it caught the upper stage for the first time, but the booster had to divert to a splashdown in the Gulf after a low fuel reading."
+    },
+    {
+     "heading": "What happened",
+     "body": "Starship lifted off from Starbase, Texas, on the afternoon of Monday, December 21, on 33 methane-fueled engines. The booster shut down most of its engines one second earlier than on the last flight, to keep more propellant for the trip home. It then flew back and settled into the tower's arms, the first catch of a Version 3 Super Heavy, even though one of its three center engines did not ignite for the landing burn. The upper stage deployed 24 Starlink V3 satellites on its first orbit and began coasting for nearly a day before its planned return."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Propulsion problems had prevented booster recovery on all four earlier Starship flights this year, so the catch is a step toward the full reuse SpaceX is aiming for. Starship is also starting to do paid work: Ars Technica notes that the three most recent flights delivered revenue-generating Starlink satellites, and Engadget says this batch adds 1 terabit of capacity to the network. Limits remain. Engineers are still trying to reach SpaceX's goal of more than 100 metric tons to low Earth orbit and to shorten the time between flights. Going beyond orbits near Earth depends on refueling in space, which has not yet been demonstrated and is needed for NASA's Artemis Moon missions."
+    },
+    {
+     "heading": "What to watch",
+     "body": "SpaceX aims to catch the upper stage around 2:45 pm ET on Tuesday, December 22, which would complete its first double catch. If conditions are not right, it can steer the ship to a Pacific splashdown instead. Starship's first Florida launch is planned for early 2027."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Ars Technica",
+     "url": "https://arstechnica.com/space/2026/12/is-spacexs-starship-finally-operational-yes-with-a-few-caveats/"
+    },
+    {
+     "name": "Engadget",
+     "url": "https://www.engadget.com/2353604/spacex-recovers-super-heavy-booster-flight-16/"
+    },
+    {
+     "name": "SpaceNews",
+     "url": "https://spacenews.com/starship-launches-on-flight-16-catches-booster/"
+    }
+   ]
+  }
+ ],
+ "papers": []
+}

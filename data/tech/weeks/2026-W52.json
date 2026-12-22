@@ -3,9 +3,27 @@
  "start": "2026-12-21",
  "end": "2026-12-26",
  "complete": false,
- "digests": 1,
+ "digests": 2,
  "papers": [],
  "stories": [
+  {
+   "title": "SpaceX Starship Flight 16: When To Watch Monday’s Historic Double Catch",
+   "outlets": 9,
+   "date": "2026-12-20",
+   "covered": "2026-12-22-n4"
+  },
+  {
+   "title": "Apple Releases iOS 27.3.1 With Security Fixes",
+   "outlets": 4,
+   "date": "2026-12-21",
+   "covered": "2026-12-22-n3"
+  },
+  {
+   "title": "Senate passes chip curbs targeting Nvidia at 11th hour",
+   "outlets": 3,
+   "date": "2026-12-20",
+   "covered": "2026-12-21-n1"
+  },
   {
    "title": "SpaceX aborts Starship test flight due to fuel leak",
    "outlets": 3,
@@ -14,7 +32,7 @@
   }
  ],
  "featured": {
-  "news": 3,
+  "news": 7,
   "papers": 0
  },
  "items": [
@@ -35,6 +53,30 @@
    "date": "2026-12-21",
    "type": "news",
    "title": "Australia's Home Affairs department takes some online services offline after a cyber incident"
+  },
+  {
+   "id": "2026-12-22-n1",
+   "date": "2026-12-22",
+   "type": "news",
+   "title": "Ivanti takes its entire IT service management cloud offline after an automated attack exposed customers' stored credentials"
+  },
+  {
+   "id": "2026-12-22-n2",
+   "date": "2026-12-22",
+   "type": "news",
+   "title": "Congress sends chip export controls to Trump after a 331-0 House vote, with location checks for advanced chips sold abroad"
+  },
+  {
+   "id": "2026-12-22-n3",
+   "date": "2026-12-22",
+   "type": "news",
+   "title": "Apple patches an iPhone and iPad backup flaw that may have been used in attacks on specific individuals"
+  },
+  {
+   "id": "2026-12-22-n4",
+   "date": "2026-12-22",
+   "type": "news",
+   "title": "SpaceX catches a Version 3 Starship booster for the first time and puts 24 Starlink satellites in orbit"
   }
  ]
 }
