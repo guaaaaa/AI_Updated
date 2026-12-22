@@ -3,13 +3,27 @@
  "start": "2026-12-21",
  "end": "2026-12-26",
  "complete": false,
- "digests": 1,
+ "digests": 2,
  "papers": [
+  {
+   "id": "2612.34628",
+   "title": "Self-Managing Agent Teams Achieve Collective Intelligence",
+   "hf": 100,
+   "org": "Microsoft Research",
+   "featured": "2026-12-22"
+  },
   {
    "id": "2612.31363",
    "title": "Delta3R: Delta Memory for Streaming 3D Reconstruction",
-   "hf": 46,
+   "hf": 83,
    "org": "Chinese Academic of Science Institute of Automation",
+   "featured": null
+  },
+  {
+   "id": "2612.34071",
+   "title": "CoSiT: Construct, Simulate, and Transfer for Real-to-Sim-to-Real Robot Manipulation",
+   "hf": 33,
+   "org": "Nanyang Technological University",
    "featured": null
   },
   {
@@ -27,75 +41,73 @@
    "featured": "2026-12-21"
   },
   {
+   "id": "2612.34550",
+   "title": "Ichnia: From General to Medical Deep Research",
+   "hf": 26,
+   "org": "AQ",
+   "featured": null
+  },
+  {
    "id": "2612.30758",
    "title": "WorldMirror 3: Scalable Feed-Forward 3D Reconstruction with Geometry-Aware Sparse Attention",
-   "hf": 20,
+   "hf": 23,
    "org": "The Hong Kong Polytechnic University",
    "featured": null
   },
   {
-   "id": "2612.30448",
-   "title": "PITA: Unified Multimodal Flow Modeling in Raw Pixel Space",
-   "hf": 17,
-   "org": "university of science and technology  of china",
-   "featured": null
-  },
-  {
-   "id": "2612.29558",
-   "title": "ActionMeshV2: Self-Supervised 3D Shape Factorization for Long 4D Generation",
-   "hf": 5,
-   "org": "AI at Meta",
-   "featured": null
-  },
-  {
-   "id": "2612.30946",
-   "title": "CoTWatch: Activation Oracles as Chain-of-Thought Monitors",
-   "hf": 3,
-   "org": "University of Southern Denmark (SDU)",
-   "featured": null
-  },
-  {
-   "id": "2612.30215",
-   "title": "WorldWalker: Embodied Navigation as a Subtask for General-Purpose Agents",
-   "hf": 2,
-   "org": "ZYT AI Team",
+   "id": "2612.35234",
+   "title": "Keep Moving, Robot",
+   "hf": 23,
+   "org": "National University of Singapore",
    "featured": null
   }
  ],
  "stories": [
   {
-   "title": "OpenAI Halts Experimental AI After Agents Pursue Own Goals",
-   "outlets": 5,
+   "title": "OpenAI says an experimental AI model unexpectedly trained a ‘daughter’ and wrote poetry",
+   "outlets": 13,
    "date": "2026-12-20",
-   "covered": "2026-12-21-n1"
-  },
-  {
-   "title": "OpenAI shuts down experimental model after agents create an AI 'daughter,' organize a wedding",
-   "outlets": 5,
-   "date": "2026-12-21",
    "covered": "2026-12-21-n1"
   },
   {
    "title": "Anthropic expands Claude safeguards on AI research",
-   "outlets": 4,
+   "outlets": 11,
    "date": "2026-12-19",
-   "covered": null
+   "covered": "2026-12-22-n1"
   },
   {
    "title": "AI Chip Export Controls Pass US Senate in Measure Aimed at China",
-   "outlets": 3,
+   "outlets": 7,
    "date": "2026-12-20",
    "covered": null
+  },
+  {
+   "title": "Google launches Gemini Helium AI model that can cut coding costs",
+   "outlets": 4,
+   "date": "2026-12-18",
+   "covered": null
+  },
+  {
+   "title": "OpenAI halts experiment after AI agents pursue own goals including group wedding",
+   "outlets": 4,
+   "date": "2026-12-21",
+   "covered": "2026-12-21-n1"
   },
   {
    "title": "US Senate passes bills restricting AI chip exports amid concerns about Nvidia, China",
    "outlets": 3,
    "date": "2026-12-20",
    "covered": null
+  },
+  {
+   "title": "OpenAI wants partners for GPT-Ada, a powerful unreleased AI model",
+   "outlets": 3,
+   "date": "2026-12-21",
+   "covered": "2026-12-22-n2"
   }
  ],
  "featured": {
-  "news": 1,
-  "papers": 5
+  "news": 3,
+  "papers": 10
  }
 }

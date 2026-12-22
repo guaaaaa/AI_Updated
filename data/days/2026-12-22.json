@@ -1,0 +1,398 @@
+{
+ "date": "2026-12-22",
+ "edition": "weekday",
+ "generated_at": "2026-12-22T12:14:43+00:00",
+ "summary": "Anthropic ships Claude Opus 5.6 and Sonnet 5.6 with tighter safeguards, and OpenAI opens its unreleased GPT-Ada to selected partners. In papers: self-organizing agent teams, robot policies that transfer to unseen arms, and a prover that predicts Lean's feedback.",
+ "news": [
+  {
+   "id": "2026-12-22-n1",
+   "story_key": "anthropic-claude-opus-sonnet-5-6-launch",
+   "title": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6 at unchanged prices, with new limits on high-risk requests",
+   "category": "Model Release",
+   "published": "2026-12-21T14:30:00-05:00",
+   "tldr": "Anthropic's two new models improve on coding, vision and 3D work at the same token prices, but redirect some biology, cybersecurity, cryptography and LLM-pretraining requests to an earlier model.",
+   "why_selected": "A frontier model release that also changes the free tier and puts contested limits on AI research into a shipping product.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Anthropic sells its Claude models in tiers, with Opus above the cheaper Sonnet. The previous versions, both numbered 5.5, arrived in September. Days before this launch, the company said it would block Claude from helping with research on large language model (LLM) pretraining, which drew strong objections from developers. Developer and blogger Simon Willison names GPT-6.3 Astra and Gemini 4 Neon as the main rivals."
+    },
+    {
+     "heading": "What happened",
+     "body": "On Monday, December 21, Anthropic released Opus 5.6 and Sonnet 5.6 at their predecessors' per-token prices. Sonnet 5.6 becomes the default on the free plan. Anthropic highlights vision and spatial skills, and a new artifact type called 3D Builds creates editable 3D models.\n\nThe company says Opus 5.6 scores 65 at maximum effort on one Artificial Analysis comparison, and at high effort matches GPT-6.3 Astra's best score of 61 for about one-third of the cost. Those costs are Anthropic's own estimates.\n\nSafeguards cover biology, cybersecurity, cryptography and LLM pretraining. In most cases they redirect certain requests to an earlier model. Anthropic says it held back Opus 5.6's general release to strengthen some of them."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "For most users the change is more capability per dollar, though not uniformly: Anthropic says Sonnet 5.6 costs around 10% more at default settings in Claude Code because it pulls in more context.\n\nFor researchers, the restrictions matter more. Anthropic argues that models are becoming good at finding algorithms that yield stronger systems from the same compute, and that spreading these is dangerous. It says its own research models do not have these limits. Willison writes that it is hard not to see this as pulling up the ladder behind it. Anthropic says the limits cover a narrow slice of AI research, not everyday coding or machine learning, and concedes that they are conservative and may block valuable work."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Watch whether independent tests support the company's benchmark claims, how often legitimate work gets redirected, and how quickly Anthropic narrows the safeguards, as it says it will when false positives fall."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Anthropic",
+     "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+    },
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/"
+    },
+    {
+     "name": "Simon Willison",
+     "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-22-n2",
+   "story_key": "openai-voyager-gpt-ada-partner-program",
+   "title": "OpenAI opens its unreleased GPT-Ada model to selected partners through a new program called Voyager",
+   "category": "Product & Features",
+   "published": "2026-12-21T08:45:00-05:00",
+   "tldr": "OpenAI's Voyager gives chosen companies and research groups early access to GPT-Ada, an unreleased frontier model it says can design processor cores and speed up AI serving software.",
+   "why_selected": "It shows a frontier model going to chosen partners before the public, with notable claims in chip design and systems optimization.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Existing benchmarks are becoming saturated or trivial for the newest language models, so frontier labs are searching for harder problems to give them. They are also weighing how to balance access against safety and their own competitive position. Anthropic, for example, has just limited what its public models will do for some AI research."
+    },
+    {
+     "heading": "What happened",
+     "body": "On Monday, December 21, OpenAI announced Voyager, a program that lets companies and research organizations work with models it has not released. The first is GPT-Ada, named after Ada Lovelace. Early partners include AMD, Epic Games, Shopify and Diode Computers. Enterprise users will pay for tokens, but OpenAI gave no prices.\n\nOpenAI says the model designed a 64-bit RISC-V processor core from a written specification, and that the core booted Linux in simulation. It also says GPT-Ada agents raised GPT-6.3 Astra's throughput in its Codex coding product by over 30% at comparable latency. Separate benchmarks validated by SemiAnalysis suggest its code could cut a $100 million hardware bill to as little as $28 million for the same traffic, depending on generation speed."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "If the systems results hold up, a model that makes other models cheaper to run is commercially valuable and feeds directly into AI progress. GPT-Ada also has the highest score recorded on the Vals RSI index, one attempt to measure how well a model can do AI research. OpenAI researcher Noam Brown compared its research ability to where language models stood in math early this year.\n\nSelective access has costs. Most outsiders cannot check the claims, and TechCrunch reports that OpenAI does not appear to have let independent evaluators test the model's alignment. The intellectual property terms for partners are also unclear, which matters to companies that worry about later competing with the lab."
+    },
+    {
+     "heading": "What to watch",
+     "body": "OpenAI says it plans to bring many of these capabilities to its broadly available models. Open questions are when that happens, what partners pay, and whether any publish independently checkable results."
+    }
+   ],
+   "sources": [
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/"
+    },
+    {
+     "name": "Tom's Hardware",
+     "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/openai-voyager-debuts-for-ai-assisted-chip-design-and-the-next-generation-of-game-development-amd-and-epic-games-among-first-customers-using-new-gpt-ada-model"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "2612.34628",
+   "title": "Self-Managing Agent Teams Achieve Collective Intelligence",
+   "authors": [
+    "Xinglang Zhang",
+    "Hang Li",
+    "Donglin Bai",
+    "Yiqiu Guo",
+    "Xueting Han",
+    "Jing Bai"
+   ],
+   "affiliations": [
+    "Huazhong University of Science and Technology",
+    "Microsoft Research Asia",
+    "Fudan University"
+   ],
+   "announced": "2026-12-21T20:00:00-05:00",
+   "primary_tag": "Agents",
+   "tags": [
+    "Agents",
+    "LLMs"
+   ],
+   "tldr": "Letting every agent in a team recruit, pause, wake and retire teammates beats fixed-size and orchestrator-led teams on large coding tasks, and beats pooled independent attempts overall.",
+   "why_selected": "A simple, general change to multi-agent design, tested against the demanding baseline of pooled independent runs, and today's most upvoted shortlisted paper on Hugging Face.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Putting more language-model agents on a problem often fails to help. They duplicate work, overwrite each other or drown in messages. At equal cost, many multi-agent systems do no better than running separate agents and combining their answers. What makes a crowd of agents into a useful team is still unclear."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Most systems leave the organizing to one mind. Either a designer fixes roles and team size in advance, or a lead agent assigns all the work. The first cannot react to discoveries. The second becomes a bottleneck, because the agents who see a problem first have no authority to reorganize around it."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Self-Managing Agent Teams (SMAT) gives every member the same organizational power. Think of a startup where any employee who finds an urgent gap can hire someone on the spot, rather than filing a request with an overloaded manager.\n\nTwo parts matter. The first is team structure: any agent can recruit a peer with a handoff note, wait when blocked, wake a teammate, or retire when finished. Recruits can recruit too, so the capacity to organize grows with the team. The second is shared context: members post claims and findings to a searchable board, and can revise or withdraw them so that nobody acts on stale information. The software only enforces resource limits and carries out the operations."
+    },
+    {
+     "heading": "Results",
+     "body": "On the five hardest ProgramBench tasks, which require rebuilding software from its executable, SMAT beat 32-agent fixed teams by 8.9 points at 43% lower cost. On FFmpeg it reached 51.07% of hidden tests, against 24.96% for the fixed team. On Terminal-Bench 4.1 it solved 68.45% of tasks, versus 65.48% when any of several independent attempts counted. On SWE-sweep it fixed 11.60% of bugs, versus 9.60% for the best baseline, though its full run cost more ($232 versus $171)."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "It suggests that agent frameworks should hand organizational decisions to the models instead of hard-coding them. The caveats are the small ProgramBench sample and the reliance on capable models: how well members use this authority depends on what the underlying model has already learned."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.34628",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.34628"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 62,
+    "alphaxiv_hot_days": 1,
+    "hf_upvotes": 100,
+    "org": "Microsoft Research"
+   }
+  },
+  {
+   "id": "2612.31577",
+   "title": "Scaling Embodiments for Robot Manipulation",
+   "authors": [
+    "Bo Ai",
+    "Shresth Grover",
+    "Darin Djapri",
+    "Etienne Casanova",
+    "Marcel Torne",
+    "Yixuan Huang",
+    "Jiankai Sun",
+    "Tom Silver",
+    "Anirudha Majumdar",
+    "Dhruv Shah",
+    "Chelsea Finn"
+   ],
+   "affiliations": [
+    "Stanford University",
+    "Princeton University"
+   ],
+   "announced": "2026-12-21T20:00:00-05:00",
+   "primary_tag": "Robotics",
+   "tags": [
+    "Robotics",
+    "Pre-training & Data"
+   ],
+   "tldr": "Training on 86,000 simulated robot designs, and telling the policy each robot's physical parameters, lets one manipulation model control real arms it never saw in training.",
+   "why_selected": "It treats robot diversity as a scaling axis, shows no sign of saturation on one task, and tests zero-shot on three real platforms.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "A general robot model should work on a robot it has never seen, without fresh data. Today that rarely happens. Robots differ in geometry, motors, controllers and sensing, and the largest real manipulation datasets cover only a few dozen designs, which are sparse points in a huge space of possible bodies."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Some methods hide the robot behind abstractions such as contact points, motion flow or language descriptions of actions, which build in assumptions about the task. Others train directly on data from several robots, but with so few bodies the policy can memorize each one instead of learning how control depends on the body."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The authors make the body itself a source of training variety. Think of learning to drive in thousands of different cars, each with its specification sheet on the dashboard, rather than in three cars with no labels.\n\nTo generate believable robots, they fit statistics to 50 real arms, sample a small set of design choices such as joint layout and reach, and then derive masses, motor torques and controller gains by physical rules, so each robot is self-consistent. The policy, CORES, extends the existing π0.5 model with an encoding of these properties for every joint. This matters because two robots can look alike on camera yet respond differently to the same command."
+    },
+    {
+     "heading": "Results",
+     "body": "CORES trained on 1.4 million simulated demonstrations from about 86,000 generated robots, plus public data. On three unseen real platforms it beat all four baselines on every task. On a YAM arm it reached 72%, against 16% for LAP, 10% for OmniAct and 0% for π0.5. In a smaller simulated drawer-opening study, success on unseen robots rose from 10% with 49 training bodies to 61% with 1,581. Without the body encoding it was 46%."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Building many physical robots is prohibitively costly, so the result suggests that simulated robot diversity is a practical route to broader transfer. The evidence is still narrow: the real tests cover pick-and-place and drawer closing, and the method handles only rigid arms with five to seven joints and a gripper."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.31577",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.31577"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 7,
+    "alphaxiv_hot_days": 1,
+    "notable_authors": [
+     "Chelsea Finn"
+    ]
+   }
+  },
+  {
+   "id": "2612.33800",
+   "title": "Scaling Robotic Problem Solving Agents through RL in Programmable Physical Worlds",
+   "authors": [
+    "Xiaowen Qiu",
+    "Qinhong Zhou",
+    "Diyi Hu",
+    "Keyue Jiang",
+    "Zeyuan Yang",
+    "Yuncong Yang",
+    "Jiaben Chen",
+    "Hongxin Zhang",
+    "Chunru Lin",
+    "Aneesh Sathe",
+    "Yian Wang",
+    "Sunli Chen",
+    "David Held",
+    "Jiajun Wu",
+    "Thomas L. Griffiths",
+    "Yejin Choi",
+    "Wojciech Matusik",
+    "Joshua B. Tenenbaum",
+    "Hanqing Zeng",
+    "Chuang Gan"
+   ],
+   "affiliations": [
+    "University of Massachusetts Amherst",
+    "University College London",
+    "Carnegie Mellon University",
+    "Stanford University",
+    "Princeton University",
+    "Massachusetts Institute of Technology",
+    "Meta"
+   ],
+   "announced": "2026-12-21T20:00:00-05:00",
+   "primary_tag": "Robotics",
+   "tags": [
+    "Robotics",
+    "Reinforcement Learning",
+    "Agents"
+   ],
+   "tldr": "PRIME trains a 27B vision-language model to control robots by writing Python, using only success-or-failure rewards in simulation, and the skill carries over to a real arm.",
+   "why_selected": "Strong evidence that coding ability can be turned into robot control by reinforcement learning alone, with four held-out benchmarks and a real-robot test.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Coding agents work by writing a program, looking at the result and revising. Robots need the same flexibility, because the physical world gives misleading signals: a grasp command can run without error and still leave the gripper empty. The open question is how to train an agent to decide what to measure, when to move and how to recover."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Vision-language-action models learn low-level motions from human demonstrations. Systems that let language models write robot code usually only prompt the model and lean on separate perception tools. Of 17 recent studies the authors compare, 13 train on the LIBERO benchmark or its variants, so results there are not a test of new tasks."
+    },
+    {
+     "heading": "Key idea",
+     "body": "In PRIME, both the actions and the tasks are programs. On each turn the model writes Python that can read raw color-and-depth images, compute positions, move the arm, or simply look again. Results and errors come back on the next turn, as in a terminal session.\n\nThe tasks come from a second coding agent, which writes 512 simulated environments, each with a scene generator and an automatic success check that humans review. It is like a teacher who writes endless exercises and an answer checker, but never shows a worked solution. The robot agent receives only a pass or fail, so it must find its own strategies."
+    },
+    {
+     "heading": "Results",
+     "body": "Against the same model before training, zero-shot success rose from 19.0% to 56.5% on LIBERO and from 25.8% to 46.4% on RoboLab-120. Going from 32 to 512 environments with the same number of updates lifted LIBERO from 30.7% to 56.5%. After a missed grasp on LIBERO, the trained agent looked again 95.2% of the time, up from 67.3%. On a real xArm7, it succeeded in 92% of 25 trials, against 28% for the base model."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Variety of tasks, not demonstrations, drove the gains, which suggests that robot learning can build on progress in coding models. The authors note that PRIME is slow, that its reasoning degrades in long episodes, and that the real-world test covers only five tasks."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.33800",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.33800"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 34,
+    "alphaxiv_hot_days": 1,
+    "notable_authors": [
+     "Jiajun Wu",
+     "Yejin Choi",
+     "Joshua B. Tenenbaum"
+    ]
+   }
+  },
+  {
+   "id": "2612.32724",
+   "title": "Successor-Error Amplification in Temporal-Difference Learning",
+   "authors": [
+    "Shayan Karimi",
+    "Richard S. Sutton",
+    "Arsalan Sharifnassab"
+   ],
+   "affiliations": [
+    "University of Alberta",
+    "Openmind Research Institute"
+   ],
+   "announced": "2026-12-21T20:00:00-05:00",
+   "primary_tag": "Reinforcement Learning",
+   "tags": [
+    "Reinforcement Learning",
+    "Optimization",
+    "Theory"
+   ],
+   "tldr": "Temporal-difference learning can feed a state's value error back into itself through the state before it; a small change to the update direction reduces the harm.",
+   "why_selected": "A clear explanation of a basic flaw in one of reinforcement learning's core algorithms, co-authored by Richard Sutton, with a practical fix.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Temporal-difference (TD) learning estimates how good a state is by comparing it with the estimate for the next state. It underlies much of reinforcement learning. When states share parameters, updating one state also moves the estimate for the next, which is the very number used as the target. Whether that movement helps or hurts has been poorly understood."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "The usual remedy is to slow the target down. Target networks, for example, hold a copy of the parameters fixed for a number of steps. That leaves the update itself unchanged, and does not explain when the side effect on the next state is damaging."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Suppose the next state's value is too high. That raises the target, which pushes the current state's estimate up. Because the two states share features, the push spills over and raises the next state's estimate further. It resembles a microphone placed too near its own speaker: the error returns to its source and grows. The authors call this successor-error amplification. Monte Carlo learning, which uses actual observed returns, has no such loop.\n\nTheir fix, SSC-TD, removes part of the update that points along the next state's features, then rescales the step to its original length. Since spillover can also be useful, an adaptive version estimates from observed returns whether it is currently harmful, and suppresses it only then."
+    },
+    {
+     "heading": "Results",
+     "body": "The theory covers deterministic chains with constant positive feature overlap between neighbors. In the average-reward setting there, the spillover onto the next state never reduces its expected squared error. In streaming Atari prediction with linear function approximation, adaptive SSC-TD achieved lower lifetime mean squared error than TD on a majority of environments."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "It gives researchers a concrete mechanism to look for when value learning goes wrong, and suggests that generalization should be shaped by direction rather than treated as uniformly good. The limits are significant. With random transitions the method can shift the solution away from the true values, there is no general convergence result, and the analysis uses linear features rather than deep networks."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.32724",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.32724"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 12,
+    "alphaxiv_hot_days": 1,
+    "notable_authors": [
+     "Richard S. Sutton"
+    ]
+   }
+  },
+  {
+   "id": "2612.34760",
+   "title": "Formal Theorem Proving with Lean World Models",
+   "authors": [
+    "Lazar Milikic",
+    "Etienne Bamas",
+    "Vladyslav Shashkov",
+    "Rares-Darius Buhai",
+    "Radu Vintan",
+    "Ola Svensson",
+    "Emmanuel Abbe",
+    "Viktor Kunčak"
+   ],
+   "affiliations": [
+    "EPFL",
+    "Apple"
+   ],
+   "announced": "2026-12-21T20:00:00-05:00",
+   "primary_tag": "Reasoning",
+   "tags": [
+    "Reasoning",
+    "World Models",
+    "Reinforcement Learning"
+   ],
+   "tldr": "A theorem prover trained to predict the proof assistant's own responses as it writes solves more problems, and can flag many of its own failed proofs before Lean checks them.",
+   "why_selected": "A transferable idea, learning to simulate your verifier, with careful controls, matched-compute comparisons and released models, data and code.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Lean is a proof assistant: software that checks every step of a mathematical proof. People using it see, after each step, what remains to be proved. Most recent neural provers do not. They write a whole proof blind, so one wrong assumption about the current state can ruin the attempt."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Some provers call Lean after every step, which keeps them grounded but makes generation wait for the checker. Others first write informal reasoning learned from much larger models, which is costly to produce. Repair systems fix failed proofs, but need Lean's real error message first."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The authors train the model to imagine Lean's replies. As it writes a proof, it also writes what it expects Lean to display: the remaining goals, or an error. It is like a chess player who pictures the board after each move instead of reciting moves from memory.\n\nBecause it also predicts errors, the model can notice that an attempt has failed, write the likely error message, and start again within the same response. Real Lean feedback supplies the training targets, at one Lean run per proof attempt and with no teacher model. Supervised training is followed by reinforcement learning that rewards verified proofs and keeps training the predictions."
+    },
+    {
+     "heading": "Results",
+     "body": "With 32 tries per problem, the 8B model solved 75.54% of miniF2F and 16.35% of ProofNet, against 70.36% and 13.93% for a standard prover trained on the same proofs. Its responses are far longer, but with matched GPU time it still led by 2.2 points on miniF2F. It flagged 70.6% of the miniF2F attempts that Lean rejected, with 98.5% precision."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Any field with a strict automatic checker, such as code compilation, might borrow the idea of internalizing the checker. The gains are moderate, though. Repair alone accounted for only 4.3% of solved miniF2F problems in a separate test, and undergraduate-level ProofNet remains mostly unsolved."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.34760",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.34760"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 33,
+    "alphaxiv_hot_days": 1
+   }
+  }
+ ]
+}

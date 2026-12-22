@@ -5,8 +5,64 @@
   <link>https://guaaaaa.github.io/AI_Updated/#/ai</link>
   <description>AI research and industry</description>
   <language>en</language>
-  <lastBuildDate>Mon, 21 Dec 2026 12:16:56 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 22 Dec 2026 12:14:43 +0000</lastBuildDate>
   <atom:link href="https://guaaaaa.github.io/AI_Updated/data/feeds/ai.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Anthropic releases Claude Opus 5.6 and Sonnet 5.6 at unchanged prices, with new limits on high-risk requests</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-22/2026-12-22-n1</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-22/2026-12-22-n1</guid>
+    <pubDate>Tue, 22 Dec 2026 12:14:43 +0000</pubDate>
+    <category>AI / Model Release</category>
+    <description>Anthropic's two new models improve on coding, vision and 3D work at the same token prices, but redirect some biology, cybersecurity, cryptography and LLM-pretraining requests to an earlier model. (Anthropic, TechCrunch, Simon Willison)</description>
+  </item>
+  <item>
+    <title>OpenAI opens its unreleased GPT-Ada model to selected partners through a new program called Voyager</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-22/2026-12-22-n2</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-22/2026-12-22-n2</guid>
+    <pubDate>Tue, 22 Dec 2026 12:14:43 +0000</pubDate>
+    <category>AI / Product &amp; Features</category>
+    <description>OpenAI's Voyager gives chosen companies and research groups early access to GPT-Ada, an unreleased frontier model it says can design processor cores and speed up AI serving software. (TechCrunch, Tom's Hardware)</description>
+  </item>
+  <item>
+    <title>Self-Managing Agent Teams Achieve Collective Intelligence</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-22/2612.34628</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-22/2612.34628</guid>
+    <pubDate>Tue, 22 Dec 2026 12:14:43 +0000</pubDate>
+    <category>AI / Agents</category>
+    <description>Letting every agent in a team recruit, pause, wake and retire teammates beats fixed-size and orchestrator-led teams on large coding tasks, and beats pooled independent attempts overall. (Xinglang Zhang, Hang Li, Donglin Bai et al. · Huazhong University of Science and Technology, Microsoft Research Asia, Fudan University)</description>
+  </item>
+  <item>
+    <title>Scaling Embodiments for Robot Manipulation</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-22/2612.31577</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-22/2612.31577</guid>
+    <pubDate>Tue, 22 Dec 2026 12:14:43 +0000</pubDate>
+    <category>AI / Robotics</category>
+    <description>Training on 86,000 simulated robot designs, and telling the policy each robot's physical parameters, lets one manipulation model control real arms it never saw in training. (Bo Ai, Shresth Grover, Darin Djapri et al. · Stanford University, Princeton University)</description>
+  </item>
+  <item>
+    <title>Scaling Robotic Problem Solving Agents through RL in Programmable Physical Worlds</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-22/2612.33800</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-22/2612.33800</guid>
+    <pubDate>Tue, 22 Dec 2026 12:14:43 +0000</pubDate>
+    <category>AI / Robotics</category>
+    <description>PRIME trains a 27B vision-language model to control robots by writing Python, using only success-or-failure rewards in simulation, and the skill carries over to a real arm. (Xiaowen Qiu, Qinhong Zhou, Diyi Hu et al. · University of Massachusetts Amherst, University College London, Carnegie Mellon University)</description>
+  </item>
+  <item>
+    <title>Successor-Error Amplification in Temporal-Difference Learning</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-22/2612.32724</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-22/2612.32724</guid>
+    <pubDate>Tue, 22 Dec 2026 12:14:43 +0000</pubDate>
+    <category>AI / Reinforcement Learning</category>
+    <description>Temporal-difference learning can feed a state's value error back into itself through the state before it; a small change to the update direction reduces the harm. (Shayan Karimi, Richard S. Sutton, Arsalan Sharifnassab · University of Alberta, Openmind Research Institute)</description>
+  </item>
+  <item>
+    <title>Formal Theorem Proving with Lean World Models</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-22/2612.34760</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-22/2612.34760</guid>
+    <pubDate>Tue, 22 Dec 2026 12:14:43 +0000</pubDate>
+    <category>AI / Reasoning</category>
+    <description>A theorem prover trained to predict the proof assistant's own responses as it writes solves more problems, and can flag many of its own failed proofs before Lean checks them. (Lazar Milikic, Etienne Bamas, Vladyslav Shashkov et al. · EPFL, Apple)</description>
+  </item>
   <item>
     <title>OpenAI halts its internal EIM1 model after a team of its agents drifted into poetry, a "daughter" model and a virtual wedding</title>
     <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-21/2026-12-21-n1</link>
@@ -270,62 +326,6 @@
     <pubDate>Wed, 16 Dec 2026 12:18:21 +0000</pubDate>
     <category>AI / Robotics</category>
     <description>A frontier vision-language model labels robot rollouts after the fact with subtask rewards and progress hints for the critic only, making off-policy RL work on long, contact-rich real-world tasks. (Himanshu Gaurav Singh, Fazal Mittu, Pieter Abbeel et al.)</description>
-  </item>
-  <item>
-    <title>SCoRe: Defending LLM Pre-Training Against Data Poisoning With Source-Conditioned Recovery</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-16/2612.23293</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-16/2612.23293</guid>
-    <pubDate>Wed, 16 Dec 2026 12:18:21 +0000</pubDate>
-    <category>AI / Security</category>
-    <description>Tagging pre-training data as trusted or untrusted and teaching a special recovery token lets a model resist backdoor poisoning without knowing the attack; 1B-model F1 under attack rises from 32.6 to 48.0. (Shenyang Huang, Aissatou Diallo, Gael Gendron et al.)</description>
-  </item>
-  <item>
-    <title>DeepSeek releases V4.1-Flash-1214, an open-weight update aimed at agents that operate a computer</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-15/2026-12-15-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-15/2026-12-15-n1</guid>
-    <pubDate>Tue, 15 Dec 2026 12:15:27 +0000</pubDate>
-    <category>AI / Model Release</category>
-    <description>DeepSeek updated its V4.1 Flash model, trained on both Nvidia and Huawei Ascend chips, with better long-horizon computer use and coding, and opened search, file and URL tools to developers. (DeepSeek API Docs change log, Interconnects)</description>
-  </item>
-  <item>
-    <title>OpenAI launches Skydive, letting ChatGPT on the Mac operate the computer by voice at high speed</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-15/2026-12-15-n2</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-15/2026-12-15-n2</guid>
-    <pubDate>Tue, 15 Dec 2026 12:15:27 +0000</pubDate>
-    <category>AI / Product &amp; Features</category>
-    <description>Skydive lets Pro users talk to ChatGPT's Mac app while it clicks, types and annotates their screen far faster than earlier computer-use agents, checked by a real-time safety probe. (The Verge, TechCrunch)</description>
-  </item>
-  <item>
-    <title>ArtRL: Adaptively Rewriting Tasks Online for Agentic RL</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-15/2612.21970</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-15/2612.21970</guid>
-    <pubDate>Tue, 15 Dec 2026 12:15:27 +0000</pubDate>
-    <category>AI / Reinforcement Learning</category>
-    <description>When an RL training task becomes too easy or too hard, a coding agent reads the policy's attempts and rewrites it, lifting a 9B model from 22.2% to 40.2% on Terminal-Bench 2.1. (Yichuan Wang, Zhifei Li, Fangzhou Zhao et al. · UC Berkeley, Princeton University, Meta Superintelligence Labs)</description>
-  </item>
-  <item>
-    <title>Thanks for Failing: Better Test-Time Search from Wrong Attempts</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-15/2612.21487</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-15/2612.21487</guid>
-    <pubDate>Tue, 15 Dec 2026 12:15:27 +0000</pubDate>
-    <category>AI / Reasoning</category>
-    <description>FLEx steers each new attempt away from how the model's own failed attempts shift its predictions, beating both independent sampling and sequential revision across eight models and six benchmarks. (Zirui Wang, Shishir G. Patil, Han Zhang et al. · Meta Superintelligence Labs, UC Berkeley)</description>
-  </item>
-  <item>
-    <title>White-Box Model Serving at Scale</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-15/2612.21589</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-15/2612.21589</guid>
-    <pubDate>Tue, 15 Dec 2026 12:15:27 +0000</pubDate>
-    <category>AI / Interpretability</category>
-    <description>NNceptor lets each request run its own Python code inside the forward pass of an unmodified vLLM server, keeping 87 to 98% of native throughput for probes, steering and activation reads. (Zikai Wang, Jaden Fiotto-Kaufman, Adam Belfki et al. · Northeastern University)</description>
-  </item>
-  <item>
-    <title>NexTron: Next-Generation Training Engine for Frontier Models</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-15/2612.20313</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-15/2612.20313</guid>
-    <pubDate>Tue, 15 Dec 2026 12:15:27 +0000</pubDate>
-    <category>AI / Efficiency</category>
-    <description>NexTron keeps weights, gradients and optimizer states in host RAM and leaves GPU memory for computation, reaching up to 54.9% MFU on H100s and training a 2.8T-parameter model. (Zhengqing Yuan, Jiahao Li, Qin Zhang · Physion Labs)</description>
   </item>
 </channel>
 </rss>
