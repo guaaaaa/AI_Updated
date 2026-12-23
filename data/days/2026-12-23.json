@@ -1,0 +1,412 @@
+{
+ "date": "2026-12-23",
+ "edition": "weekday",
+ "generated_at": "2026-12-23T12:14:27+00:00",
+ "summary": "Moonshot launches a cheap Flash model with weights promised, OpenAI gives vetted defenders a stronger exploit-finding model, and five papers cover self-improving humanoids, open agentic training, agent swarms, rack-scale inference and 3D worlds.",
+ "news": [
+  {
+   "id": "2026-12-23-n1",
+   "story_key": "moonshot-kimi-k3-2-flash-launch",
+   "title": "Moonshot launches Kimi K3.2 Flash, its first small, fast model, and promises open weights within weeks",
+   "category": "Model Release",
+   "published": "2026-12-21T22:46:00-05:00",
+   "tldr": "Moonshot's Kimi K3.2 Flash handles text, images and video with a 1-million-token context at $0.30 per million input tokens, but the API and weights are not out yet.",
+   "why_selected": "A major open-weight lab enters the low-cost tier, with prices far below its own flagship and tuning for Chinese chips.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Beijing-based Moonshot AI, founded in 2023, makes the Kimi models. Its flagship, Kimi K3.1 Pro, was released in October and lists at $2 per million input tokens and $10 per million output tokens. Users had asked for something faster and cheaper for everyday work, the company says. Rivals already compete there: DeepSeek updated its low-cost V4.1 Flash on December 14, and Tencent is taking applications to test Hy4.1 Flash."
+    },
+    {
+     "heading": "What happened",
+     "body": "Moonshot introduced Kimi K3.2 Flash, its first attempt at a smaller model built for speed and cost. It has a 1-million-token context window and accepts images and video as well as text. It is rolling out in Kimi's website, apps, Kimi Work and Kimi Code. API access and open weights are due \"in the coming weeks\".\n\nPlanned API prices are $0.30 per million input tokens, $1.20 per million output tokens and $0.006 per million cached input tokens. Moonshot says the model is optimized for several chips, including Huawei's Ascend 950DT and T-Head's Zhenwu M890. It also says plainly that K3.1 Pro is stronger on demanding tasks and that a gap remains to other frontier models."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The planned prices are about 85% below K3.1 Pro for input and 88% below it for output. That matters most for agents, which make many calls. Moonshot suggests a division of labor in which K3.1 Pro plans and reviews while several Flash subagents explore code, make changes and run tests in parallel.\n\nIf the weights arrive as promised, developers could run and adapt the model themselves, subject to a license that has not been published. The chip support reflects Chinese developers' efforts to run AI on domestic hardware amid US export restrictions. For now, treat performance claims with care: the benchmark scores appear only in a company chart without a methodology, and Moonshot has published no figures supporting its claim of lossless quality on those chips."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Look for the API date, the license, the parameter count and independent tests. Moonshot itself warns that Flash over-explains, overthinks at its highest reasoning setting and may explore files outside a task's scope."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Moonshot AI",
+     "url": "https://www.kimi.com/blog/kimi-k3-2-flash"
+    },
+    {
+     "name": "International Business Times UK",
+     "url": "https://www.ibtimes.co.uk/moonshot-kimi-flash-ai-model-developer-prices-1840390"
+    },
+    {
+     "name": "FOSS Post",
+     "url": "https://fosspost.org/blog/moonshot-ai-unveils-kimi-k3-2-flash-with-1m-context-open-weights-coming-soon/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-n2",
+   "story_key": "openai-gpt-6-2-cyber-daybreak",
+   "title": "OpenAI releases GPT-6.2 Cyber to vetted security teams and loosens limits on its other models for defenders",
+   "category": "Model Release",
+   "published": "2026-12-21T12:00:00-05:00",
+   "tldr": "OpenAI's new restricted cybersecurity model targets vulnerability research and binary reverse engineering, while more security professionals get access to its general models with fewer refusals.",
+   "why_selected": "A more capable offensive-security model arrives together with a policy shift on who may use such capabilities.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "OpenAI offers security teams special access through a program called Daybreak. Its Red tier serves authorized attack simulation, penetration testing and exploit validation; its Blue tier is the defensive counterpart. In November the company released GPT-6 Cyber to selected Red customers and rated its ability to find vulnerabilities and develop exploits \"critical\", up from \"high\" for its predecessor. Security professionals have complained that ordinary models refuse legitimate work."
+    },
+    {
+     "heading": "What happened",
+     "body": "On Monday OpenAI released GPT-6.2 Cyber to select teams in Daybreak Red. The company describes it as its newest model for vulnerability research and binary reverse engineering, meaning the analysis of compiled software without its source code.\n\nIn OpenAI's own evaluation, it scored higher than GPT-6.3 Astra, Google's Gemini Titanium and Anthropic's Claude Mythos 5.2 on ExploitBench Plus, which tests whether a model can turn a known flaw into a working attack on part of Chrome. OpenAI says an early precursor found multiple vulnerabilities in a major mobile operating system. It also plans to add organizations to Daybreak Blue, relax restrictions on defenders and pilot a Daybreak program for cryptography researchers."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The release shows how labs are handling capabilities that help attackers and defenders alike: they gate access by identity and purpose instead of refusing everyone. The looser limits answer a practical complaint, since attackers can use open-weight models that may be less capable but carry fewer or no restrictions.\n\nThe economics are contested. Microsoft chief executive Satya Nadella warned against a world where each stronger frontier model forces businesses to pay more just to stay as secure as before. OpenAI did not answer TechCrunch's questions about price, and its data showed the model using twice as many tokens as GPT-6.3 Astra on ExploitBench Plus. The benchmark comparison is the company's own, so it is not independent evidence of a lead."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Watch pricing, how quickly Daybreak Blue grows and who qualifies. OpenAI pledged $1 billion in subsidized access for under-resourced defenders in September but has not said how much has been used."
+    }
+   ],
+   "sources": [
+    {
+     "name": "OpenAI",
+     "url": "https://openai.com/index/introducing-gpt-6-2-cyber"
+    },
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/"
+    },
+    {
+     "name": "The New Stack",
+     "url": "https://thenewstack.io/openai-gpt6-cyber-exploits/"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "2612.35514",
+   "title": "Do as SIMON Says: Agentic Self-Improving Motion Synthesis for Humanoid Robots",
+   "authors": [
+    "Runpei Dong",
+    "Xialin He",
+    "Saurabh Gupta",
+    "C. Karen Liu"
+   ],
+   "affiliations": [
+    "University of Illinois Urbana-Champaign",
+    "Stanford University",
+    "Amazon FAR"
+   ],
+   "announced": "2026-12-21T20:00:00-05:00",
+   "primary_tag": "Robotics",
+   "tags": [
+    "Robotics",
+    "Agents",
+    "RSI"
+   ],
+   "tldr": "Coding agents write, test and revise whole-body motion programs for a humanoid robot, storing what they learn as text and code without updating their own weights.",
+   "why_selected": "Strong simulated and real-robot results for an unusual idea: robot skill learning as iterative programming.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Humanoid robots must coordinate their whole body to crawl, climb stairs or lift boxes. Teaching each behavior usually takes demonstrations or task-specific training. A motion that looks right on paper can also fail physically, because the real body lags, slips or collides."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Policies trained on demonstrations need new data for new tasks. Coding agents can also control robots by calling tools, for example a pretrained walking policy, but then depend on what that policy can do. Black-box search over motions does not explain why an attempt failed."
+    },
+    {
+     "heading": "Key idea",
+     "body": "SIMON treats motion as software. A coding agent writes a program that specifies the robot's whole-body movement 50 times per second, runs it, reads the resulting traces and fixes the bug, much as a programmer uses a debugger.\n\nThe runtime is HERO-S, a learned controller that tracks the requested motion while correcting for drift in the robot's global position. Comparing the planned motion with the executed one shows where physics disagreed. In one crawling failure, for example, the agent saw that the waist bent far less than commanded and moved the torso pitch into the base instead.\n\nSolved programs become reusable skills, stored with written lessons. Later sessions read them as context, so improvement accumulates without changing the language model's weights."
+    },
+    {
+     "heading": "Results",
+     "body": "From scratch, one session per task group solved 98.4% of 1,856 simulated scenes, against 76.5% for a coding agent with learned walking. Transferred context raised first-attempt manipulation success on new scenes from 34.7% to 77.3%. On the 40-task HumanoidDojo benchmark it reached 48.3%, versus 30.8% for the best policy trained on 50 demonstrations. Synthesized data supported 53 successes in 60 real-robot trials."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The work suggests that robot skills can accumulate as inspectable code instead of only as weights. Real-world learning is still limited: direct practice on hardware gave 60.0% full-task success across six two-stage tasks. The authors also found that written lessons without an executable skill can slow later learning."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.35514",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.35514"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 14,
+    "alphaxiv_hot_days": 1,
+    "hf_upvotes": 74,
+    "org": "Amazon Frontier AI & Robotics"
+   }
+  },
+  {
+   "id": "2612.35428",
+   "title": "Intellect-4",
+   "authors": [
+    "Prime Intellect Team",
+    "Konstantin Ntounas",
+    "Mika Senghaas",
+    "Daniel Auras",
+    "Phi Nguyen",
+    "Fares Obeid",
+    "Garrett Goon",
+    "Florian Brand",
+    "Seth Karten",
+    "Sebastian Müller",
+    "Elie Bakouch",
+    "Mario Sieg",
+    "Alex Zhang",
+    "Radhika Gaonkar",
+    "Eli Gottlieb",
+    "Kyle Wong",
+    "Parker Pettit",
+    "Anirudh Ravichandran",
+    "Brendan Rappazzo",
+    "Ilija Lichkovski",
+    "Hubert Pyskło",
+    "Christian Reetz",
+    "Will Brown",
+    "Damian Barabonkov",
+    "Stu Cao",
+    "Andrew Kirillov",
+    "Simon Kirsten",
+    "Aiman Ismail",
+    "Sai Krishna",
+    "Scott Cabrinha",
+    "Minh Hoang",
+    "Kevin Thomas",
+    "Chi McIsaac",
+    "Jannik Straube",
+    "Johannes Hagemann",
+    "Vincent Weisser",
+    "Sami Jaghouar"
+   ],
+   "affiliations": [
+    "Prime Intellect"
+   ],
+   "announced": "2026-12-21T20:00:00-05:00",
+   "primary_tag": "Post-training",
+   "tags": [
+    "Post-training",
+    "Agents",
+    "Reinforcement Learning"
+   ],
+   "tldr": "Prime Intellect post-trains an open 284B-parameter model for long agentic tasks, releasing weights and much of the training stack behind it.",
+   "why_selected": "First on alphaXiv's Hot list, and an unusually detailed, largely open account of large-scale agentic reinforcement learning.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Agents that work for hours need training on equally long tasks. That is hard to run: one attempt can last up to 48 hours, use hundreds of thousands of tokens and depend on slow external tools. The data, the software around the model and the training system all have to be designed together."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Many capable models have open weights, but their post-training data pipelines and systems usually stay proprietary. Synchronous reinforcement learning (RL) also wastes hardware on such tasks, because every GPU waits for the slowest attempt to finish."
+    },
+    {
+     "heading": "Key idea",
+     "body": "INTELLECT-4 starts from DeepSeek-V4-Flash-Base and is trained together with the software harness it will use. Think of a craftsperson who trains with the same workshop they will later work in. The model writes Python in a persistent session, calls tools from code, compresses its own context and hands subtasks to sub-agents.\n\nThe training loop never waits. Inference, environments and the trainer each run at their own pace, with more than 20,000 attempts in flight. This means some attempts come from older versions of the model, so the system drops those more than 64 steps stale and corrects the remaining mismatch in the loss. RL used about 21,400 verifiable tasks, following supervised training on 136 billion tokens."
+    },
+    {
+     "heading": "Results",
+     "body": "RL ran for 1,130 steps over 9.5 days on 456 B200 GPUs. Against DeepSeek-V4-Flash-0731, which shares its base model, INTELLECT-4 wins 13 of 14 benchmarks, including ProgramBench (16.5% vs 6.5%) and APEX-Agents 1.1 (64.3% vs 55.3%). It trails on Terminal-Bench 2.1 (81.0% vs 82.7%). Its serving setup delivers 3.37 times the output per GPU of default vLLM."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The shared base model makes this a fairly direct test of post-training, and the released weights and tools give others something to build on. Comparisons remain imperfect, since the models ran in different harnesses and some scores are taken from published reports. INTELLECT-4 is also text-only."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.35428",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.35428"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 1,
+    "alphaxiv_hot_days": 1,
+    "hf_upvotes": 35,
+    "org": "Prime Intellect"
+   }
+  },
+  {
+   "id": "2612.31265",
+   "title": "Decentralized Agent Swarms: How Do Agents Communicate and Coordinate?",
+   "authors": [
+    "Haizhou Shi",
+    "Srijan Bansal",
+    "Zeyu Liu",
+    "Shrey Pandit",
+    "Yiran Zhao",
+    "Yang Li",
+    "Jiayu Wang",
+    "Shafiq Joty",
+    "Semih Yavuz"
+   ],
+   "affiliations": [
+    "Salesforce AI Research"
+   ],
+   "announced": "2026-12-20T20:00:00-05:00",
+   "primary_tag": "Agents",
+   "tags": [
+    "Agents",
+    "Evaluation & Benchmarks"
+   ],
+   "tldr": "A controlled study of swarms of up to eight coding agents finds that organization, such as workspaces, ownership and stopping rules, often matters more than richer communication.",
+   "why_selected": "Careful, practical evidence on when adding more agents helps, at a time when swarms are becoming a common design.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Running many agents in parallel sounds like an easy way to spend more compute on a hard task. Yet it is unclear when a swarm beats one agent, or which part of its design makes the difference."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Recent swarm systems each combine their own messaging scheme, workspace and way of merging code. Because everything changes at once, comparing them does not show what actually helps. Wall-clock time limits add noise, since they mix agent behavior with server load."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The authors take swarms apart and vary one piece at a time: communication channels, shared or separate workspaces, and rules for dividing work. They test four models and swarms of up to eight agents, and charge time by a standardized cost instead of raw latency.\n\nA useful concept is \"swarm debt\". Joining a team has overhead before teammates contribute anything, so a single agent inside a swarm harness can do worse than the same agent alone. More workers repay the debt only if the task leaves enough separate work for them, just as extra cooks help with a banquet but not with one omelette.\n\nThey also inspect the execution logs to see whether agents really verify and build on each other's work."
+    },
+    {
+     "heading": "Results",
+     "body": "Eight workers improved Qwen3.8-27B by 32% on NL2RepoBench, compared with 19% for the stronger GLM-5.3-Flash. Agents checked peers' ongoing work in fewer than 9% of tasks. Limiting frontier swarms to pull requests cut average scores by less than 3%, while a shared workspace took GPT-6-Luna from 19.1% to 37.9% on ProgramBench. Explicit ownership and stopping rules saved at least 33% of tokens at similar performance."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Teams building multi-agent systems may gain more from clear ownership and good integration than from more chatter. No setup won everywhere, though: separate workspaces overtook shared ones in some larger swarms. Most of the evidence comes from coding tasks, and the paper is described as work in progress."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.31265",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.31265"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 32,
+    "alphaxiv_hot_days": 1,
+    "hf_upvotes": 8,
+    "org": "Salesforce AI Research"
+   }
+  },
+  {
+   "id": "2612.35240",
+   "title": "StarInfer: Pooling Memory at Rack Scale for Inference in Large Scale-Up Domains",
+   "authors": [
+    "Ziming Mao",
+    "Zhongjie Chen",
+    "Jiaxiang Yu",
+    "William X. Zheng",
+    "Yifan Qiao",
+    "Yang Zhou",
+    "Scott Shenker",
+    "Ion Stoica"
+   ],
+   "affiliations": [
+    "UC Berkeley",
+    "UC Davis",
+    "Microsoft Research",
+    "ICSI"
+   ],
+   "announced": "2026-12-21T20:00:00-05:00",
+   "primary_tag": "Efficiency",
+   "tags": [
+    "Efficiency"
+   ],
+   "tldr": "StarInfer lets copies of a model in one GPU rack share cached state and weights over fast links, raising peak throughput up to 6.5 times on long-document questions.",
+   "why_selected": "It rethinks inference for rack-scale GPU systems and tests the idea on some of the largest open-weight models.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Serving large language models is often limited by GPU memory. Each model copy, or replica, stores its weights plus a cache of earlier computation, so repeated prompts need not be processed again. When memory runs out, useful cache is thrown away and recomputed."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Current engines manage each replica separately, even when several sit in one rack, so the same weights and cached prefixes are stored repeatedly. Systems such as Mooncake and LMCache pool slower host memory instead, while each replica still manages its GPU cache alone."
+    },
+    {
+     "heading": "Key idea",
+     "body": "StarInfer treats the rack's GPU memory as a shared library. Neighboring branches do not all need every book if a fast courier links them. The courier here is the rack's GPU interconnect, whose reach across 72 GPUs has raised cross-GPU bandwidth 17 times since the H100 generation, while memory capacity grew only two to three times.\n\nThree parts make sharing work. Replicas fetch cached state from each other, and eviction favors deleting copies whose loss causes the least recomputation. Transfers are cut into chunks and ordered by deadline, so a large weight copy does not block a small urgent one. Finally, replicas that process prompts keep only some model layers and fetch the rest while computing earlier ones, which frees memory for more cache."
+    },
+    {
+     "heading": "Results",
+     "body": "Tests used 16 GB200 GPUs and 24 GB300 GPUs with DeepSeek-V3.2, GLM-5.3, Kimi K3 and Qwen3.8. On NarrativeQA, StarInfer held a 96–99% prompt cache hit ratio, versus 35–71% for SGLang. Peak throughput reached up to 6.5 times the best host-memory baseline there, and up to 3.5 times on agentic coding traces."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Agents resend long, overlapping contexts, so better cache reuse could cut the cost of serving them. The gains depend on the setting: they are largest when the working set exceeds a replica's GPU and host memory, and the design assumes a fast interconnect joining several replicas."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.35240",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.35240"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 5,
+    "alphaxiv_hot_days": 1,
+    "notable_authors": [
+     "Ion Stoica"
+    ]
+   }
+  },
+  {
+   "id": "2612.35454",
+   "title": "Martel: A Persistent 3D World Generator",
+   "authors": [
+    "Martel Team",
+    "Zixuan Huang",
+    "Shreya Sharma",
+    "Mandy Xia",
+    "Paul Zhang",
+    "Jerry Chen",
+    "Nikunj Gupta",
+    "Eetu Martola",
+    "Chongjie Ye",
+    "Li Fei-Fei",
+    "Justin Johnson"
+   ],
+   "affiliations": [
+    "World Labs",
+    "Mainframe Industries"
+   ],
+   "announced": "2026-12-21T20:00:00-05:00",
+   "primary_tag": "Generative Models",
+   "tags": [
+    "Generative Models",
+    "Computer Vision"
+   ],
+   "tldr": "Martel turns one image into an explicit 3D world by generating geometry directly in space, so every viewpoint shows the same underlying scene.",
+   "why_selected": "Second on alphaXiv's Hot list, with a clear alternative to world generators that produce only views.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "One photo of a street shows building fronts but not what lies behind them. A generator must invent the hidden parts and then stick to its choice, so that a building looks the same however you walk around it. This consistency matters for any world people want to explore or edit."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "View-based generators learn from abundant images and video, but keeping long sequences consistent is difficult. Agents that build scenes with code can struggle with organic shapes such as tree branches. Generating 3D directly solves consistency by construction, but 3D training data is scarce."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Martel converts a view generator into a scene generator. Its predecessor, Atlas, was told where a camera stands and produced the picture from there. Martel is told where a block of space lies relative to the camera and produces the contents of that block. It inherits Atlas's pretrained weights, and so what Atlas learned from images.\n\nTo ease the data shortage, it stores geometry as each point's distance to the nearest surface. Both 3D assets and depth-camera captures can be converted to that format, which enlarges the training set. Worlds are built like a painting, rough sketch first: one model lays out an 80-meter block, then others refine overlapping 10-meter pieces jointly so that neighbors agree."
+    },
+    {
+     "heading": "Results",
+     "body": "The paper reports demonstrations, not benchmark scores, in the text we read. From one image, the 14-billion-parameter models generate 80-meter worlds as 3D Gaussians or as textured meshes that can be relit, with geometry decoded at about 1 cm resolution. Users can edit worlds through top-down maps and extend them by tiling further blocks."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Explicit scenes can be edited, relit and extended, which suits people who build 3D environments. The main limit is information: areas behind heavy occlusion and on back sides tend to be noisier, and one image says less about a world as it grows. The authors find top-down maps a much better guide for large worlds."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.35454",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.35454"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 2,
+    "alphaxiv_hot_days": 1
+   }
+  }
+ ]
+}

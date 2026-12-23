@@ -1,5 +1,99 @@
 [
  {
+  "id": "2026-12-23-n1",
+  "date": "2026-12-23",
+  "type": "news",
+  "title": "Moonshot launches Kimi K3.2 Flash, its first small, fast model, and promises open weights within weeks",
+  "tldr": "Moonshot's Kimi K3.2 Flash handles text, images and video with a 1-million-token context at $0.30 per million input tokens, but the API and weights are not out yet.",
+  "category": "Model Release",
+  "byline": "Moonshot AI, International Business Times UK, FOSS Post"
+ },
+ {
+  "id": "2026-12-23-n2",
+  "date": "2026-12-23",
+  "type": "news",
+  "title": "OpenAI releases GPT-6.2 Cyber to vetted security teams and loosens limits on its other models for defenders",
+  "tldr": "OpenAI's new restricted cybersecurity model targets vulnerability research and binary reverse engineering, while more security professionals get access to its general models with fewer refusals.",
+  "category": "Model Release",
+  "byline": "OpenAI, TechCrunch, The New Stack"
+ },
+ {
+  "id": "2612.35514",
+  "date": "2026-12-23",
+  "type": "paper",
+  "title": "Do as SIMON Says: Agentic Self-Improving Motion Synthesis for Humanoid Robots",
+  "tldr": "Coding agents write, test and revise whole-body motion programs for a humanoid robot, storing what they learn as text and code without updating their own weights.",
+  "primary_tag": "Robotics",
+  "tags": [
+   "Robotics",
+   "Agents",
+   "RSI"
+  ],
+  "byline": "Runpei Dong, Xialin He, Saurabh Gupta et al. · University of Illinois Urbana-Champaign, Stanford University, Amazon FAR",
+  "hf": 74,
+  "venue": null
+ },
+ {
+  "id": "2612.35428",
+  "date": "2026-12-23",
+  "type": "paper",
+  "title": "Intellect-4",
+  "tldr": "Prime Intellect post-trains an open 284B-parameter model for long agentic tasks, releasing weights and much of the training stack behind it.",
+  "primary_tag": "Post-training",
+  "tags": [
+   "Post-training",
+   "Agents",
+   "Reinforcement Learning"
+  ],
+  "byline": "Prime Intellect Team, Konstantin Ntounas, Mika Senghaas et al. · Prime Intellect",
+  "hf": 35,
+  "venue": null
+ },
+ {
+  "id": "2612.31265",
+  "date": "2026-12-23",
+  "type": "paper",
+  "title": "Decentralized Agent Swarms: How Do Agents Communicate and Coordinate?",
+  "tldr": "A controlled study of swarms of up to eight coding agents finds that organization, such as workspaces, ownership and stopping rules, often matters more than richer communication.",
+  "primary_tag": "Agents",
+  "tags": [
+   "Agents",
+   "Evaluation & Benchmarks"
+  ],
+  "byline": "Haizhou Shi, Srijan Bansal, Zeyu Liu et al. · Salesforce AI Research",
+  "hf": 8,
+  "venue": null
+ },
+ {
+  "id": "2612.35240",
+  "date": "2026-12-23",
+  "type": "paper",
+  "title": "StarInfer: Pooling Memory at Rack Scale for Inference in Large Scale-Up Domains",
+  "tldr": "StarInfer lets copies of a model in one GPU rack share cached state and weights over fast links, raising peak throughput up to 6.5 times on long-document questions.",
+  "primary_tag": "Efficiency",
+  "tags": [
+   "Efficiency"
+  ],
+  "byline": "Ziming Mao, Zhongjie Chen, Jiaxiang Yu et al. · UC Berkeley, UC Davis, Microsoft Research",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.35454",
+  "date": "2026-12-23",
+  "type": "paper",
+  "title": "Martel: A Persistent 3D World Generator",
+  "tldr": "Martel turns one image into an explicit 3D world by generating geometry directly in space, so every viewpoint shows the same underlying scene.",
+  "primary_tag": "Generative Models",
+  "tags": [
+   "Generative Models",
+   "Computer Vision"
+  ],
+  "byline": "Martel Team, Zixuan Huang, Shreya Sharma et al. · World Labs, Mainframe Industries",
+  "hf": null,
+  "venue": null
+ },
+ {
   "id": "2026-12-22-n1",
   "date": "2026-12-22",
   "type": "news",

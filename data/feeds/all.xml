@@ -5,8 +5,64 @@
   <link>https://guaaaaa.github.io/AI_Updated/</link>
   <description>Daily news and research, explained: every tab</description>
   <language>en</language>
-  <lastBuildDate>Wed, 23 Dec 2026 11:46:33 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 23 Dec 2026 12:14:27 +0000</lastBuildDate>
   <atom:link href="https://guaaaaa.github.io/AI_Updated/data/feeds/all.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Moonshot launches Kimi K3.2 Flash, its first small, fast model, and promises open weights within weeks</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2026-12-23-n1</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2026-12-23-n1</guid>
+    <pubDate>Wed, 23 Dec 2026 12:14:27 +0000</pubDate>
+    <category>AI / Model Release</category>
+    <description>Moonshot's Kimi K3.2 Flash handles text, images and video with a 1-million-token context at $0.30 per million input tokens, but the API and weights are not out yet. (Moonshot AI, International Business Times UK, FOSS Post)</description>
+  </item>
+  <item>
+    <title>OpenAI releases GPT-6.2 Cyber to vetted security teams and loosens limits on its other models for defenders</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2026-12-23-n2</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2026-12-23-n2</guid>
+    <pubDate>Wed, 23 Dec 2026 12:14:27 +0000</pubDate>
+    <category>AI / Model Release</category>
+    <description>OpenAI's new restricted cybersecurity model targets vulnerability research and binary reverse engineering, while more security professionals get access to its general models with fewer refusals. (OpenAI, TechCrunch, The New Stack)</description>
+  </item>
+  <item>
+    <title>Do as SIMON Says: Agentic Self-Improving Motion Synthesis for Humanoid Robots</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2612.35514</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2612.35514</guid>
+    <pubDate>Wed, 23 Dec 2026 12:14:27 +0000</pubDate>
+    <category>AI / Robotics</category>
+    <description>Coding agents write, test and revise whole-body motion programs for a humanoid robot, storing what they learn as text and code without updating their own weights. (Runpei Dong, Xialin He, Saurabh Gupta et al. · University of Illinois Urbana-Champaign, Stanford University, Amazon FAR)</description>
+  </item>
+  <item>
+    <title>Intellect-4</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2612.35428</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2612.35428</guid>
+    <pubDate>Wed, 23 Dec 2026 12:14:27 +0000</pubDate>
+    <category>AI / Post-training</category>
+    <description>Prime Intellect post-trains an open 284B-parameter model for long agentic tasks, releasing weights and much of the training stack behind it. (Prime Intellect Team, Konstantin Ntounas, Mika Senghaas et al. · Prime Intellect)</description>
+  </item>
+  <item>
+    <title>Decentralized Agent Swarms: How Do Agents Communicate and Coordinate?</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2612.31265</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2612.31265</guid>
+    <pubDate>Wed, 23 Dec 2026 12:14:27 +0000</pubDate>
+    <category>AI / Agents</category>
+    <description>A controlled study of swarms of up to eight coding agents finds that organization, such as workspaces, ownership and stopping rules, often matters more than richer communication. (Haizhou Shi, Srijan Bansal, Zeyu Liu et al. · Salesforce AI Research)</description>
+  </item>
+  <item>
+    <title>StarInfer: Pooling Memory at Rack Scale for Inference in Large Scale-Up Domains</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2612.35240</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2612.35240</guid>
+    <pubDate>Wed, 23 Dec 2026 12:14:27 +0000</pubDate>
+    <category>AI / Efficiency</category>
+    <description>StarInfer lets copies of a model in one GPU rack share cached state and weights over fast links, raising peak throughput up to 6.5 times on long-document questions. (Ziming Mao, Zhongjie Chen, Jiaxiang Yu et al. · UC Berkeley, UC Davis, Microsoft Research)</description>
+  </item>
+  <item>
+    <title>Martel: A Persistent 3D World Generator</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2612.35454</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2612.35454</guid>
+    <pubDate>Wed, 23 Dec 2026 12:14:27 +0000</pubDate>
+    <category>AI / Generative Models</category>
+    <description>Martel turns one image into an explicit 3D world by generating geometry directly in space, so every viewpoint shows the same underlying scene. (Martel Team, Zixuan Huang, Shreya Sharma et al. · World Labs, Mainframe Industries)</description>
+  </item>
   <item>
     <title>China threatens countermeasures and the EU promises opposition after Congress passes its chip export bill</title>
     <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-23/2026-12-23-n1</link>
@@ -430,62 +486,6 @@
     <pubDate>Mon, 21 Dec 2026 11:46:38 +0000</pubDate>
     <category>Tech / Cybersecurity</category>
     <description>A critical Keycloak flaw lets attackers sign in as other users, including administrators, without their passwords or MFA; incident responders are now investigating attacks where it is suspected. (BleepingComputer, CERT-EU)</description>
-  </item>
-  <item>
-    <title>Australia's Home Affairs department takes some online services offline after a cyber incident</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-21/2026-12-21-n3</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-21/2026-12-21-n3</guid>
-    <pubDate>Mon, 21 Dec 2026 11:46:38 +0000</pubDate>
-    <category>Tech / Cybersecurity</category>
-    <description>The department that leads Australia's cyber security policy pulled some forms and portals offline, the latest of more than 60 organisations hit in a wave of attacks that also reached Aldi and Kmart. (SBS News, Quartz)</description>
-  </item>
-  <item>
-    <title>The FDA proposes the first major overhaul of its clinical-trial rules since 1987 and names nine pairs for a fast-track pilot</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-12-19/2026-12-19-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-12-19/2026-12-19-n1</guid>
-    <pubDate>Sat, 19 Dec 2026 13:53:09 +0000</pubDate>
-    <category>Biology / Drugs &amp; Approvals</category>
-    <description>The FDA proposed a broad rewrite of the rules that govern clinical trials, its first major revision since 1987, and picked nine sponsor–institution pairs for a pilot meant to speed first-in-human studies. (FDA)</description>
-  </item>
-  <item>
-    <title>A 294-million-year-old plant-eater found inside a fossil burrow in Germany shows big land animals used underground chambers before the dinosaurs</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-12-19/2026-12-19-n2</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-12-19/2026-12-19-n2</guid>
-    <pubDate>Sat, 19 Dec 2026 13:53:09 +0000</pubDate>
-    <category>Biology / Evolution &amp; Ecology</category>
-    <description>A nearly complete skeleton of the metre-long herbivore Diadectes absitus, found in the filled-in chamber of a burrow at Bromacker near Gotha, ties a large early land vertebrate directly to underground living. (evangelisch.de (epd), Volksstimme)</description>
-  </item>
-  <item>
-    <title>Polyamine dysregulation causes resistance to sodium channel–targeting antiseizure medications</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-12-19/doi-10-1126-science-aef6278</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-12-19/doi-10-1126-science-aef6278</guid>
-    <pubDate>Sat, 19 Dec 2026 13:53:09 +0000</pubDate>
-    <category>Biology / Neurology &amp; mental health</category>
-    <description>In epilepsy, brain cells build up a polyamine molecule, N1-acetylspermidine, that interferes with how common antiseizure drugs bind sodium channels, offering a new explanation for drug resistance. (Kunihiko Araki, Rouhollah Habibey, Alessia Piergentili et al. · University Hospital Bonn; University of Bonn; Jülich Research Center; German Center for Neurodegenerative Diseases; University of Utah)</description>
-  </item>
-  <item>
-    <title>Repeated evolution of sociality is associated with reduced mutation rates in spiders</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-12-19/doi-10-1126-science-aeb4028</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-12-19/doi-10-1126-science-aeb4028</guid>
-    <pubDate>Sat, 19 Dec 2026 13:53:09 +0000</pubDate>
-    <category>Biology / Evolution &amp; ecology</category>
-    <description>Each of three independent origins of social living in Stegodyphus spiders came with a roughly halved germline mutation rate, measured by sequencing 202 parent-offspring families. (Jilong Ma, Anne Aagaard, Jesper Bechsgaard et al.)</description>
-  </item>
-  <item>
-    <title>Poleward redistribution of coastal harmful algal blooms in the Northern Hemisphere</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-12-19/doi-10-1038-s41559-026-03255-3</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/biology/day/2026-12-19/doi-10-1038-s41559-026-03255-3</guid>
-    <pubDate>Sat, 19 Dec 2026 13:53:09 +0000</pubDate>
-    <category>Biology / Evolution &amp; ecology</category>
-    <description>Twenty years of daily satellite images show coastal harmful algal blooms are not increasing worldwide but are shifting north in the Northern Hemisphere by about 14.6 km a year. (Lian Feng, Guobin Yu, Yanhui Dai et al. · Wuhan University; Bangor University)</description>
-  </item>
-  <item>
-    <title>The Met Office says 2026 will be the UK's warmest year on record, with England beating its old high by over 0.4°C</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/science/day/2026-12-19/2026-12-19-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/science/day/2026-12-19/2026-12-19-n1</guid>
-    <pubDate>Sat, 19 Dec 2026 13:21:22 +0000</pubDate>
-    <category>Science / Climate &amp; Earth</category>
-    <description>Provisional Met Office figures put 2026 on course for a UK mean of about 10.24°C, beating 2025's record of 10.10°C, with England's record broken by a wide margin. (Met Office, BBC News)</description>
   </item>
 </channel>
 </rss>

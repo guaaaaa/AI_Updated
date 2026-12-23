@@ -5,8 +5,64 @@
   <link>https://guaaaaa.github.io/AI_Updated/#/ai</link>
   <description>AI research and industry</description>
   <language>en</language>
-  <lastBuildDate>Tue, 22 Dec 2026 12:14:43 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 23 Dec 2026 12:14:27 +0000</lastBuildDate>
   <atom:link href="https://guaaaaa.github.io/AI_Updated/data/feeds/ai.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Moonshot launches Kimi K3.2 Flash, its first small, fast model, and promises open weights within weeks</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2026-12-23-n1</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2026-12-23-n1</guid>
+    <pubDate>Wed, 23 Dec 2026 12:14:27 +0000</pubDate>
+    <category>AI / Model Release</category>
+    <description>Moonshot's Kimi K3.2 Flash handles text, images and video with a 1-million-token context at $0.30 per million input tokens, but the API and weights are not out yet. (Moonshot AI, International Business Times UK, FOSS Post)</description>
+  </item>
+  <item>
+    <title>OpenAI releases GPT-6.2 Cyber to vetted security teams and loosens limits on its other models for defenders</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2026-12-23-n2</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2026-12-23-n2</guid>
+    <pubDate>Wed, 23 Dec 2026 12:14:27 +0000</pubDate>
+    <category>AI / Model Release</category>
+    <description>OpenAI's new restricted cybersecurity model targets vulnerability research and binary reverse engineering, while more security professionals get access to its general models with fewer refusals. (OpenAI, TechCrunch, The New Stack)</description>
+  </item>
+  <item>
+    <title>Do as SIMON Says: Agentic Self-Improving Motion Synthesis for Humanoid Robots</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2612.35514</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2612.35514</guid>
+    <pubDate>Wed, 23 Dec 2026 12:14:27 +0000</pubDate>
+    <category>AI / Robotics</category>
+    <description>Coding agents write, test and revise whole-body motion programs for a humanoid robot, storing what they learn as text and code without updating their own weights. (Runpei Dong, Xialin He, Saurabh Gupta et al. · University of Illinois Urbana-Champaign, Stanford University, Amazon FAR)</description>
+  </item>
+  <item>
+    <title>Intellect-4</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2612.35428</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2612.35428</guid>
+    <pubDate>Wed, 23 Dec 2026 12:14:27 +0000</pubDate>
+    <category>AI / Post-training</category>
+    <description>Prime Intellect post-trains an open 284B-parameter model for long agentic tasks, releasing weights and much of the training stack behind it. (Prime Intellect Team, Konstantin Ntounas, Mika Senghaas et al. · Prime Intellect)</description>
+  </item>
+  <item>
+    <title>Decentralized Agent Swarms: How Do Agents Communicate and Coordinate?</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2612.31265</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2612.31265</guid>
+    <pubDate>Wed, 23 Dec 2026 12:14:27 +0000</pubDate>
+    <category>AI / Agents</category>
+    <description>A controlled study of swarms of up to eight coding agents finds that organization, such as workspaces, ownership and stopping rules, often matters more than richer communication. (Haizhou Shi, Srijan Bansal, Zeyu Liu et al. · Salesforce AI Research)</description>
+  </item>
+  <item>
+    <title>StarInfer: Pooling Memory at Rack Scale for Inference in Large Scale-Up Domains</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2612.35240</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2612.35240</guid>
+    <pubDate>Wed, 23 Dec 2026 12:14:27 +0000</pubDate>
+    <category>AI / Efficiency</category>
+    <description>StarInfer lets copies of a model in one GPU rack share cached state and weights over fast links, raising peak throughput up to 6.5 times on long-document questions. (Ziming Mao, Zhongjie Chen, Jiaxiang Yu et al. · UC Berkeley, UC Davis, Microsoft Research)</description>
+  </item>
+  <item>
+    <title>Martel: A Persistent 3D World Generator</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2612.35454</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2612.35454</guid>
+    <pubDate>Wed, 23 Dec 2026 12:14:27 +0000</pubDate>
+    <category>AI / Generative Models</category>
+    <description>Martel turns one image into an explicit 3D world by generating geometry directly in space, so every viewpoint shows the same underlying scene. (Martel Team, Zixuan Huang, Shreya Sharma et al. · World Labs, Mainframe Industries)</description>
+  </item>
   <item>
     <title>Anthropic releases Claude Opus 5.6 and Sonnet 5.6 at unchanged prices, with new limits on high-risk requests</title>
     <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-22/2026-12-22-n1</link>
@@ -270,62 +326,6 @@
     <pubDate>Thu, 17 Dec 2026 12:15:11 +0000</pubDate>
     <category>AI / Generative Models</category>
     <description>Training an image or video autoencoder so its noisy latents, not just clean ones, carry semantic features yields latents that diffusion models both reconstruct and generate from better. (Shilong Zhang, Shoufa Chen, Yatai Ji et al. · Meta Superintelligence Labs, Meta AI, The University of Hong Kong)</description>
-  </item>
-  <item>
-    <title>Cosmos-Latent-Policy: Video Foundation Model is Action Policy Learner in Latent Space</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-17/2612.23913</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-17/2612.23913</guid>
-    <pubDate>Thu, 17 Dec 2026 12:15:11 +0000</pubDate>
-    <category>AI / Robotics</category>
-    <description>A robot policy reads motion priors from a video world model's conditioning states without ever generating video, matching heavier world-action models at a fraction of the training and inference cost. (Ziyu Shan, Xiao Ma, Gaoyuan Wu et al. · NVIDIA, Nanyang Technological University, Peking University)</description>
-  </item>
-  <item>
-    <title>Google brings a free, proactive Gemini agent to consumers in four countries</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-16/2026-12-16-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-16/2026-12-16-n1</guid>
-    <pubDate>Wed, 16 Dec 2026 12:18:21 +0000</pubDate>
-    <category>AI / Product &amp; Features</category>
-    <description>Google is rolling out Gemini agent, a free assistant that works in one continuous conversation, acts across Gmail, Calendar and Drive, calls businesses and can start conversations itself. (TechCrunch, Android Authority, Engadget, The Verge)</description>
-  </item>
-  <item>
-    <title>Google's Gemini Decision 2 and Nvidia's open Nemotron 3.5 Decision push "decision models" into the mainstream</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-16/2026-12-16-n2</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-16/2026-12-16-n2</guid>
-    <pubDate>Wed, 16 Dec 2026 12:18:21 +0000</pubDate>
-    <category>AI / Model Release</category>
-    <description>Google released Gemini Decision 2, which scores multimodal inputs against fixed questions in 120-170 ms, and Nvidia released an open 8-billion-parameter decision model the same day. (Google DeepMind, TechCrunch)</description>
-  </item>
-  <item>
-    <title>Operator Language Model: a world model of PDEs with the precision of numerical solvers</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-16/2612.22806</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-16/2612.22806</guid>
-    <pubDate>Wed, 16 Dec 2026 12:18:21 +0000</pubDate>
-    <category>AI / AI for Science &amp; Health</category>
-    <description>One 0.8-billion-parameter model solves 30 families of PDEs from text, sparse measurements or examples, and a classical solver then corrects its guess to solver precision. (Juan Diego Toscano, Qile Jiang, George Em Karniadakis · Brown University)</description>
-  </item>
-  <item>
-    <title>360{\deg}-JEPA: Latent Prediction Is All You Need</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-16/2612.22573</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-16/2612.22573</guid>
-    <pubDate>Wed, 16 Dec 2026 12:18:21 +0000</pubDate>
-    <category>AI / Computer Vision</category>
-    <description>Predicting a teacher's features along the same physical rays of rotated panoramas adapts ordinary vision encoders to 360-degree images in 1.5 GPU-hours, nearly closing the gap under camera tilt. (Yao Zhang, Shijie Lian, Bin Yu et al. · Wuhan University, Zhongguancun Academy, DeepCybo)</description>
-  </item>
-  <item>
-    <title>SENS: Self-Evolving LLM via OPD for Needs-Driven Synthesis</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-16/2612.20551</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-16/2612.20551</guid>
-    <pubDate>Wed, 16 Dec 2026 12:18:21 +0000</pubDate>
-    <category>AI / Post-training</category>
-    <description>A 4B model improves itself for nine rounds without external problems, using the gap between itself and its RL-trained copy to decide which practice problems to generate; AIME 2024 accuracy roughly doubles. (Yanfei Zhang, Xu Lin, Gengsheng Li et al.)</description>
-  </item>
-  <item>
-    <title>Semi-Privileged Critics for Real-World RL</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-16/2612.23433</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-16/2612.23433</guid>
-    <pubDate>Wed, 16 Dec 2026 12:18:21 +0000</pubDate>
-    <category>AI / Robotics</category>
-    <description>A frontier vision-language model labels robot rollouts after the fact with subtask rewards and progress hints for the critic only, making off-policy RL work on long, contact-rich real-world tasks. (Himanshu Gaurav Singh, Fazal Mittu, Pieter Abbeel et al.)</description>
   </item>
 </channel>
 </rss>

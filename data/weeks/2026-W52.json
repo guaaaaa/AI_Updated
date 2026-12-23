@@ -3,7 +3,7 @@
  "start": "2026-12-21",
  "end": "2026-12-26",
  "complete": false,
- "digests": 2,
+ "digests": 3,
  "papers": [
   {
    "id": "2612.34628",
@@ -13,60 +13,60 @@
    "featured": "2026-12-22"
   },
   {
+   "id": "2612.33656",
+   "title": "Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality",
+   "hf": 95,
+   "org": null,
+   "featured": null
+  },
+  {
+   "id": "2612.36899",
+   "title": "WorkX: A Privacy-first and Cost-efficient AI Assistant",
+   "hf": 88,
+   "org": "alibaba",
+   "featured": null
+  },
+  {
    "id": "2612.31363",
    "title": "Delta3R: Delta Memory for Streaming 3D Reconstruction",
-   "hf": 83,
+   "hf": 85,
    "org": "Chinese Academic of Science Institute of Automation",
    "featured": null
   },
   {
-   "id": "2612.34071",
-   "title": "CoSiT: Construct, Simulate, and Transfer for Real-to-Sim-to-Real Robot Manipulation",
-   "hf": 33,
-   "org": "Nanyang Technological University",
+   "id": "2612.35593",
+   "title": "MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction",
+   "hf": 78,
+   "org": "Nanjing University",
    "featured": null
   },
   {
-   "id": "2612.31262",
-   "title": "PrimePCB: Can Autonomous Agents Achieve Physical Design Closure for Circuit Boards?",
-   "hf": 29,
-   "org": "Evolvent AI",
-   "featured": "2026-12-21"
-  },
-  {
-   "id": "2612.29491",
-   "title": "Web2LongTraj: Scaling Long-Horizon Agent Trajectories from Natural Web Corpora for Mid-Training",
-   "hf": 26,
-   "org": "Tencent Hunyuan",
-   "featured": "2026-12-21"
+   "id": "2612.35514",
+   "title": "Do as SIMON Says: Agentic Self-Improving Motion Synthesis for Humanoid Robots",
+   "hf": 74,
+   "org": "Amazon Frontier AI & Robotics",
+   "featured": "2026-12-23"
   },
   {
    "id": "2612.34550",
    "title": "Ichnia: From General to Medical Deep Research",
-   "hf": 26,
+   "hf": 52,
    "org": "AQ",
    "featured": null
   },
   {
-   "id": "2612.30758",
-   "title": "WorldMirror 3: Scalable Feed-Forward 3D Reconstruction with Geometry-Aware Sparse Attention",
-   "hf": 23,
-   "org": "The Hong Kong Polytechnic University",
-   "featured": null
-  },
-  {
-   "id": "2612.35234",
-   "title": "Keep Moving, Robot",
-   "hf": 23,
-   "org": "National University of Singapore",
+   "id": "2612.30173",
+   "title": "AstraBrain-Agent: Real-Time Agentic Robotics for Concurrent Human Interaction and Standing Roles",
+   "hf": 48,
+   "org": "galbot",
    "featured": null
   }
  ],
  "stories": [
   {
-   "title": "OpenAI says an experimental AI model unexpectedly trained a ‘daughter’ and wrote poetry",
-   "outlets": 13,
-   "date": "2026-12-20",
+   "title": "OpenAI shuts down experimental model after agents create an AI 'daughter,' organize a wedding",
+   "outlets": 12,
+   "date": "2026-12-21",
    "covered": "2026-12-21-n1"
   },
   {
@@ -76,15 +76,15 @@
    "covered": "2026-12-22-n1"
   },
   {
-   "title": "AI Chip Export Controls Pass US Senate in Measure Aimed at China",
-   "outlets": 7,
-   "date": "2026-12-20",
-   "covered": null
-  },
-  {
    "title": "Google launches Gemini Helium AI model that can cut coding costs",
    "outlets": 4,
    "date": "2026-12-18",
+   "covered": null
+  },
+  {
+   "title": "US Senate passes bills restricting AI chip exports amid concerns about Nvidia, China",
+   "outlets": 4,
+   "date": "2026-12-20",
    "covered": null
   },
   {
@@ -94,7 +94,13 @@
    "covered": "2026-12-21-n1"
   },
   {
-   "title": "US Senate passes bills restricting AI chip exports amid concerns about Nvidia, China",
+   "title": "AI Chip Export Controls Pass US Senate in Measure Aimed at China",
+   "outlets": 3,
+   "date": "2026-12-20",
+   "covered": null
+  },
+  {
+   "title": "Senate approves AI chip export control bills amid Nvidia scandal, sends to House",
    "outlets": 3,
    "date": "2026-12-20",
    "covered": null
@@ -107,7 +113,7 @@
   }
  ],
  "featured": {
-  "news": 3,
-  "papers": 10
+  "news": 5,
+  "papers": 15
  }
 }
