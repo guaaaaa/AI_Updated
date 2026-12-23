@@ -1,0 +1,220 @@
+{
+ "date": "2026-12-23",
+ "edition": "weekday",
+ "generated_at": "2026-12-23T11:46:33+00:00",
+ "summary": "China threatens countermeasures and the EU objects to the new US chip bill, prosecutors name two alleged ShinyHunters members, Italy tests a digital-services law on Google and Microsoft, and the space station loses half its external cooling.",
+ "news": [
+  {
+   "id": "2026-12-23-n1",
+   "story_key": "china-eu-response-export-controls-modernization-act",
+   "title": "China threatens countermeasures and the EU promises opposition after Congress passes its chip export bill",
+   "category": "Tech Policy & Antitrust",
+   "published": "2026-12-22T09:26:00-05:00",
+   "tldr": "China's Commerce Ministry says it will retaliate if the US proceeds with its new chip export bill, while the EU says it will oppose any implementation that harms its members.",
+   "why_selected": "The reaction from Beijing and Brussels turns a US bill into a wider trade dispute, weeks before the US-China truce expires.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "On Monday, December 21, the US House voted 331-0 for the Export Controls Modernization Act, which had already cleared the Senate. The package, covered here yesterday, combines licensing rules for advanced AI chips, location checks for exported chips, and the MATCH Act. That last part presses US allies to align their own controls on chipmaking equipment with Washington's, or risk losing access to US technology."
+    },
+    {
+     "heading": "What happened",
+     "body": "On Tuesday, China's Commerce Ministry said it would \"resolutely take countermeasures\" if the United States insists on its course. It did not say what those would be. The ministry accused Washington of using \"long-arm jurisdiction, sanctions and coercion\" to make other countries follow its rules.\n\nThe European Union said it \"regrets the adoption by the US Congress of the Match Act\". It said it shares the goals of economic security and preventing technology leakage, but that controls reaching beyond US borders are not appropriate between close partners. It will \"continue to oppose any implementation of the bill that would harm the EU and its Member States\"."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The companies most exposed are not all American. JPMorgan Chase analysts estimated in November that the Dutch equipment maker ASML could immediately lose 10 percent of its revenue if abruptly cut off from China. Japan's Canon, Nikon and Tokyo Electron could also be hit hard, Ars Technica reports.\n\nChina has leverage too: forceful retaliation could cost the US and the EU access to rare earths and magnets. How much the bill changes is disputed. The Register argues that many of its headline measures largely write existing rules into law, and that Nvidia's H200 chip remains eligible for export to China with US approval. It does tighten controls on some older lithography machines, which print circuit patterns onto silicon."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Whether President Trump signs the bill is unknown, though support in Congress suggests a veto could be overridden. The US-China trade truce expires on January 10, and both sides had earlier signaled they intended to renew it."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Ars Technica",
+     "url": "https://arstechnica.com/tech-policy/2026/12/congress-just-made-it-a-lot-harder-for-trump-to-keep-his-trade-truce-with-china/"
+    },
+    {
+     "name": "CASRAI",
+     "url": "https://casrai.org/news/china-vows-countermeasures-us-export-controls-modernization-act-2026"
+    },
+    {
+     "name": "The Register",
+     "url": "https://www.theregister.com/public-sector/2026/12/22/congressional-christmas-crackdown-on-chinese-chip-sales-may-as-well-have-been-an-empty-box/5318211"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-n2",
+   "story_key": "shinyhunters-el-mainy-lenoir-indictment-unsealed",
+   "title": "US unseals charges against two French men accused of hacking as ShinyHunters and running BreachForums",
+   "category": "Cybersecurity",
+   "published": "2026-12-21T17:03:00-05:00",
+   "tldr": "A US indictment names two men held in France as alleged ShinyHunters members, accusing them of stealing data from more than 60 companies and of running the BreachForums marketplace.",
+   "why_selected": "The case names alleged central figures behind one of the most active data-theft brands and describes how its extortion business worked.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "ShinyHunters is a name used by financially motivated hackers who steal company data, then sell it or demand payment to keep it private. According to the indictment, the group formed in France in January 2020. Several sets of criminals have used the name in recent years. One earlier member, Sebastien Raoult, was extradited to the United States and sentenced to three years in prison in 2024."
+    },
+    {
+     "heading": "What happened",
+     "body": "On Monday, December 21, federal prosecutors in Seattle unsealed an indictment first filed in December 2025. It charges Adel Zohair El Mainy, 23, and Rafael Lenoir, 27, with conspiracy and conspiracy to commit wire fraud. El Mainy also faces wire fraud and aggravated identity theft counts. Both were arrested in France in 2025 and remain in custody there.\n\nProsecutors say the pair took part in stealing data from more than 60 companies in 2020 and 2021, then ran BreachForums, a marketplace for stolen data, from 2023 to 2025. It had more than 292,000 members by March 2025. The charges have not been tested at trial."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The filing gives an unusually detailed account of an extortion business. El Mainy allegedly targeted at least 30 victims between July 2023 and June 2025, demanding more than $30 million and collecting over $6.9 million.\n\nProsecutors also say he sometimes failed to destroy stolen data after promising to, credited other criminals' breaches to ShinyHunters, and understated ransoms to his partners to keep a larger share. For companies facing such demands, the allegations are a reminder that paying does not guarantee the data is gone. Arrests have not ended the activity either: breaches claimed under the ShinyHunters name continued this year, including one that exposed sensitive FBI data."
+    },
+    {
+     "heading": "What to watch",
+     "body": "The two men are awaiting prosecution in France, so any US trial may be some way off. The most serious US charge, conspiracy to commit wire fraud, carries a maximum of 27 years in prison."
+    }
+   ],
+   "sources": [
+    {
+     "name": "CyberScoop",
+     "url": "https://cyberscoop.com/unsealed-indictment-shinyhunters-breachforums-french-men-charged/"
+    },
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/shinyhunters-breachforums-suspects-us-indictment-unsealed"
+    },
+    {
+     "name": "Ars Technica",
+     "url": "https://arstechnica.com/tech-policy/2026/12/us-unseals-indictment-unmasking-two-allegedly-key-shinyhunters-hackers/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-n3",
+   "story_key": "italy-agcm-google-gemini-microsoft-game-pass-limits",
+   "title": "Italy investigates Google and Microsoft for changing Gemini and Game Pass limits on paying subscribers",
+   "category": "Tech Policy & Antitrust",
+   "published": "2026-12-21T12:00:00-05:00",
+   "tldr": "Italy's competition authority opened two cases over new usage limits on Google's AI plans and Xbox cloud gaming, its first use of a law on changes to digital services.",
+   "why_selected": "It is the regulator's first test of a consumer law on mid-contract changes, a common practice across subscription services.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Subscription services often change what customers get while the subscription is running. Article 135-vicies semel of Italy's Consumer Code governs such changes to digital content and services, and sets out protections for customers. Italy's competition authority, the AGCM, also enforces consumer law. It says these two cases are the first in which it has applied that article."
+    },
+    {
+     "heading": "What happened",
+     "body": "The AGCM opened one investigation into Google Ireland and another into Microsoft Ireland Operations.\n\nThe Google case concerns subscription plans that include its Gemini AI services. Google now bases usage limits on the computing resources needed to answer a request, rather than on the number of prompts. The authority suspects that customers did not get adequate notice, a right to cancel, or the option to stay on their original terms. It is also examining whether information about the limits is clear and complete.\n\nThe Microsoft case concerns Xbox Game Pass. Microsoft ended unlimited cloud gaming, which streams games over the internet, from November. Monthly allowances are now 15 hours on the Ultimate plan, 10 on Premium and five on Essential, with extra hours sold separately."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Both companies are rationing services that are costly to run. Microsoft blamed the rising cost of cloud gaming and estimated that four percent of Game Pass subscribers would be affected, acknowledging that \"for some players the practical result is a higher cost\". Google's support pages warn that limits \"may change without notice, including due to capacity constraints\".\n\nThe cases ask whether a provider can shift such costs onto people who have already signed up. If the authority finds that notice, exit rights or the old terms were required, other subscription services selling to Italian consumers would have reason to review how they introduce limits."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Opening an investigation is not a finding of wrongdoing, and the authority has yet to establish whether either company broke the law. The Register had asked both companies for comment."
+    }
+   ],
+   "sources": [
+    {
+     "name": "The Register",
+     "url": "https://www.theregister.com/saas/2026/12/22/italy-probes-google-and-microsoft-over-moving-subscription-goalposts/5318161"
+    },
+    {
+     "name": "Sky TG24",
+     "url": "https://tg24.sky.it/tecnologia/2026/12/21/antitrust-google-microsoft-abbonamenti"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-n4",
+   "story_key": "iss-loop-b-pump-failure-christmas-spacewalks",
+   "title": "NASA plans a Christmas Eve spacewalk after one of the space station's two cooling loops fails",
+   "category": "Space Industry",
+   "published": "2026-12-22T08:21:00-05:00",
+   "tldr": "An ammonia pump on the International Space Station failed on Monday, so astronauts will make at least two spacewalks from December 24 to install a 780-pound spare.",
+   "why_selected": "The station is running without a backup for a critical system, and the repair is a rare, complex one that starts tomorrow.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Electronics aboard the International Space Station produce heat that must be carried away. Water absorbs it inside the modules, then passes it to two external loops of ammonia, called Loop A and Loop B, which release it to space through large radiators. Ammonia is toxic, so it stays outside the crew areas. Failed pump modules have been replaced by spacewalkers twice before, in 2010 and 2013."
+    },
+    {
+     "heading": "What happened",
+     "body": "Loop B shut down at about 9:30 a.m. EST on Monday, December 21, after a power controller that works like a circuit breaker tripped following a voltage spike. Attempts to restart the pump failed. Teams turned off nonessential equipment, mainly in the Harmony, Columbus and Kibo modules, and the crew moved some of the cooling load to Loop A.\n\nOn Tuesday NASA scheduled the repair. NASA's Anil Menon and Canada's Joshua Kutryk will go out on Thursday, December 24, to prepare the failed pump for removal. A second spacewalk on December 26 is meant to install the spare, one of three aboard."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "NASA says the astronauts are safe and the station remains operational. In theory it could run this way for weeks or months, according to Ars Technica. The problem is the lost backup. If Loop A also failed, the crew could have to shut down almost everything in the US segment, possibly forcing an early return to Earth, CBS News reports.\n\nThe episode also shows the demands of keeping an aging outpost running. A bill that cleared the US Senate on December 18 contains language that could keep the station in orbit until 2032. A space industry source told The Register that this pump is no longer manufactured, which makes the remaining spares important."
+    },
+    {
+     "heading": "What to watch",
+     "body": "A third spacewalk would follow on December 29 if the crew needs more time. The 2010 replacement took three outings and the 2013 one took two."
+    }
+   ],
+   "sources": [
+    {
+     "name": "CBS News",
+     "url": "https://www.cbsnews.com/news/christmas-eve-spacewalk-space-station-cooling-system-repair/"
+    },
+    {
+     "name": "Ars Technica",
+     "url": "https://arstechnica.com/space/2026/12/nasa-schedules-emergency-spacewalks-for-space-station-due-to-thermal-issue/"
+    },
+    {
+     "name": "The Register",
+     "url": "https://www.theregister.com/science/2026/12/22/iss-has-cooling-loop-issues-nauts-reconfigure-jumper-cables-to-shift-thermal-load/5318141"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "2612.35740",
+   "title": "Does Quantum Advantage Survive Classical Baseline Tuning? ECG and Collider Anomaly Detection",
+   "authors": [
+    "Georgios Kritopoulos",
+    "Georgios Neofotistos",
+    "Georgios D. Barmparis",
+    "Giorgos P. Tsironis"
+   ],
+   "affiliations": [
+    "University of Crete; Harvard University; Tashkent University of Technology; Foundation for Research and Technology Hellas (FORTH)"
+   ],
+   "announced": "2026-12-22T20:00:00-05:00",
+   "primary_tag": "Quantum computing",
+   "tags": [
+    "Quantum computing"
+   ],
+   "tldr": "Quantum kernels that beat an untuned classical method at spotting abnormal heartbeats lost their edge once the classical method was properly tuned, and a particle-physics benchmark showed the same pattern.",
+   "why_selected": "It directly tests a common weakness in quantum advantage claims and rechecks a published particle-physics result.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Some studies report that quantum computers can improve machine learning. Such claims depend on what the quantum method is compared with. If the classical rival runs on default settings, or if data from the same patient appears in both training and test sets, an apparent advantage may come from the experiment's design."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "A kernel is a function that scores how similar two data points are. Quantum kernels compute that score from the states of a quantum circuit. Earlier work by Belis and colleagues reported substantial gains over classical kernels in spotting unusual particle collisions, but the released code for one classical reference kept a key setting at its default value."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The authors gave both sides similar tuning effort: 360 quantum configurations and 378 classical ones, all chosen on the same validation patients.\n\nThe task was to flag abnormal heartbeats in two public electrocardiogram databases, MIT-BIH and PTB-XL. A neural network first compressed each beat into eight numbers. An eight-qubit circuit, or a classical kernel, then compared beats, and a detector trained only on normal beats flagged the outliers. No patient appeared in more than one of the training, validation and test sets.\n\nThe team also compared circuits with and without entangling gates, which link qubits together, and reran the original collision benchmark with a tuned classical rival."
+    },
+    {
+     "heading": "Results",
+     "body": "Scores are AUC, where 1.0 is perfect and 0.5 is chance. On PTB-XL, the best quantum kernel beat an untuned classical kernel by 0.083, but was 0.006 below the best tuned one, a difference too small to distinguish from zero. On MIT-BIH the gap was 0.003, also indistinguishable. Entangling gates brought no detectable benefit. In the collision data, tuning the classical kernel also removed the quantum advantage in the settings examined."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The study suggests that claims of quantum advantage need carefully tuned classical comparisons. It has limits: all quantum kernels were simulated on classical computers, MIT-BIH offered only 21 test records, and small effects cannot be excluded. It does not show that quantum methods are useless."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.35740"
+   },
+   "signals": {
+    "venue": "arXiv",
+    "tier": "preprint",
+    "press": 1
+   }
+  }
+ ]
+}

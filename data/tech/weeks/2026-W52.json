@@ -3,18 +3,18 @@
  "start": "2026-12-21",
  "end": "2026-12-26",
  "complete": false,
- "digests": 2,
+ "digests": 3,
  "papers": [],
  "stories": [
   {
    "title": "SpaceX Starship Flight 16: When To Watch Monday’s Historic Double Catch",
-   "outlets": 9,
+   "outlets": 16,
    "date": "2026-12-20",
    "covered": "2026-12-22-n4"
   },
   {
    "title": "Apple Releases iOS 27.3.1 With Security Fixes",
-   "outlets": 4,
+   "outlets": 9,
    "date": "2026-12-21",
    "covered": "2026-12-22-n3"
   },
@@ -29,11 +29,29 @@
    "outlets": 3,
    "date": "2026-12-20",
    "covered": null
+  },
+  {
+   "title": "US Congress sends Trump sweeping chip export control bill targeting China",
+   "outlets": 3,
+   "date": "2026-12-21",
+   "covered": "2026-12-23-n1"
+  },
+  {
+   "title": "FTC accuses Roblox of making misleading safety claims to appeal to kids and their parents",
+   "outlets": 3,
+   "date": "2026-12-22",
+   "covered": null
+  },
+  {
+   "title": "Hyrule comes to life in the first Legend of Zelda movie trailer",
+   "outlets": 3,
+   "date": "2026-12-22",
+   "covered": null
   }
  ],
  "featured": {
-  "news": 7,
-  "papers": 0
+  "news": 11,
+  "papers": 1
  },
  "items": [
   {
@@ -77,6 +95,36 @@
    "date": "2026-12-22",
    "type": "news",
    "title": "SpaceX catches a Version 3 Starship booster for the first time and puts 24 Starlink satellites in orbit"
+  },
+  {
+   "id": "2026-12-23-n1",
+   "date": "2026-12-23",
+   "type": "news",
+   "title": "China threatens countermeasures and the EU promises opposition after Congress passes its chip export bill"
+  },
+  {
+   "id": "2026-12-23-n2",
+   "date": "2026-12-23",
+   "type": "news",
+   "title": "US unseals charges against two French men accused of hacking as ShinyHunters and running BreachForums"
+  },
+  {
+   "id": "2026-12-23-n3",
+   "date": "2026-12-23",
+   "type": "news",
+   "title": "Italy investigates Google and Microsoft for changing Gemini and Game Pass limits on paying subscribers"
+  },
+  {
+   "id": "2026-12-23-n4",
+   "date": "2026-12-23",
+   "type": "news",
+   "title": "NASA plans a Christmas Eve spacewalk after one of the space station's two cooling loops fails"
+  },
+  {
+   "id": "2612.35740",
+   "date": "2026-12-23",
+   "type": "paper",
+   "title": "Does Quantum Advantage Survive Classical Baseline Tuning? ECG and Collider Anomaly Detection"
   }
  ]
 }
