@@ -1,7 +1,14 @@
 {
- "updated": "2026-12-23T12:44:52+00:00",
+ "updated": "2026-12-23T13:21:04+00:00",
  "domain": "science",
  "days": [
+  {
+   "date": "2026-12-23",
+   "edition": "weekday",
+   "news": 3,
+   "papers": 3,
+   "backfill": false
+  },
   {
    "date": "2026-12-22",
    "edition": "weekday",
@@ -293,7 +300,7 @@
  "item_months": [
   {
    "month": "2026-12",
-   "n": 98
+   "n": 104
   },
   {
    "month": "2026-11",
@@ -325,16 +332,16 @@
   ]
  },
  "tag_counts": {
-  "Quantum physics": 34,
+  "Earth science": 30,
+  "Climate science": 20,
+  "Computational science & AI": 7,
+  "Quantum physics": 35,
+  "Condensed matter & materials": 41,
+  "Planetary science": 12,
+  "Chemistry": 22,
   "Astrophysics & cosmology": 15,
-  "Chemistry": 21,
-  "Earth science": 29,
-  "Climate science": 19,
   "Energy science": 10,
-  "Condensed matter & materials": 40,
   "Particle & nuclear physics": 2,
-  "Planetary science": 11,
-  "Computational science & AI": 6,
   "Clinical medicine": 1,
   "Drug discovery": 1,
   "Genetics & genomics": 1
@@ -349,11 +356,11 @@
   "Life Sciences"
  ],
  "category_counts": {
-  "Space & Astronomy": 32,
+  "Climate & Earth": 33,
+  "Physics": 17,
+  "Space & Astronomy": 33,
   "Chemistry & Materials": 3,
-  "Climate & Earth": 32,
   "Science Policy & Funding": 7,
-  "Physics": 16,
   "Energy": 2,
   "Life Sciences": 1
  },
