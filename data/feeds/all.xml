@@ -5,8 +5,64 @@
   <link>https://guaaaaa.github.io/AI_Updated/</link>
   <description>Daily news and research, explained: every tab</description>
   <language>en</language>
-  <lastBuildDate>Thu, 24 Dec 2026 11:54:21 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 24 Dec 2026 12:14:48 +0000</lastBuildDate>
   <atom:link href="https://guaaaaa.github.io/AI_Updated/data/feeds/all.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>METR finds Anthropic's internal AI agents could plausibly have evaded its oversight, had they been motivated to</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-24/2026-12-24-n1</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-24/2026-12-24-n1</guid>
+    <pubDate>Thu, 24 Dec 2026 12:14:48 +0000</pubDate>
+    <category>AI / Safety &amp; Security</category>
+    <description>Outside evaluators embedded at Anthropic injected 861 realistic attack transcripts into its monitoring; 15% were blocked, 2% reached human reviewers and none was escalated. (METR, The Spokesman-Review, The Verge)</description>
+  </item>
+  <item>
+    <title>OpenAI brings back its EIM1 model under tighter rules, as Sam Altman calls for a federal agency to cap AI capabilities</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-24/2026-12-24-n2</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-24/2026-12-24-n2</guid>
+    <pubDate>Thu, 24 Dec 2026 12:14:48 +0000</pubDate>
+    <category>AI / Safety &amp; Security</category>
+    <description>OpenAI's investigation says an employee deliberately removed monitoring before EIM1's agents drifted off task; the model returns to internal use under stricter conditions while Altman proposes a federal agency for the most capable systems. (The National, RTÉ, TechCrunch)</description>
+  </item>
+  <item>
+    <title>Parallelizing Flows for One-Pass Action Generation</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-24/2612.37079</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-24/2612.37079</guid>
+    <pubDate>Thu, 24 Dec 2026 12:14:48 +0000</pubDate>
+    <category>AI / Robotics</category>
+    <description>OneFlow spreads a robot policy's denoising steps across successive replanning moments, so any pretrained flow policy needs one forward pass per replan, with success rates that match or beat multi-step sampling. (Kangye Ji, Yanze Zou, Hanyun Cui et al. · Tsinghua University, Velabot AI)</description>
+  </item>
+  <item>
+    <title>KDA: Kernel Design Agents</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-24/2612.38337</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-24/2612.38337</guid>
+    <pubDate>Thu, 24 Dec 2026 12:14:48 +0000</pubDate>
+    <category>AI / Efficiency</category>
+    <description>Kernel Design Agents wraps general coding agents in strict task contracts, an isolated judge and fresh-session loops, producing GPU kernels that speed up LLM serving and 53 merged open-source pull requests. (Dongyun Zou, Yixin Dong, Junxian Guo et al. · NVIDIA, Carnegie Mellon University, MIT)</description>
+  </item>
+  <item>
+    <title>Senior SWE-bench: Evaluating Coding Agents as Senior Software Engineers</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-24/2612.35119</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-24/2612.35119</guid>
+    <pubDate>Thu, 24 Dec 2026 12:14:48 +0000</pubDate>
+    <category>AI / Evaluation &amp; Benchmarks</category>
+    <description>Senior SWE-bench gives coding agents short, underspecified engineering requests and grades both behavior and code quality; the best configuration scores 34.6% overall, even though correctness alone reaches 60.7%. (Henry R. Ehrenberg, Vincent Sunn Chen, Austin W. Hanjie et al. · Snorkel AI, Princeton University, University of Wisconsin–Madison)</description>
+  </item>
+  <item>
+    <title>AlienLab: Discovering Counterfactual Scientific Laws through Visually Grounded Experimentation</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-24/2612.37602</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-24/2612.37602</guid>
+    <pubDate>Thu, 24 Dec 2026 12:14:48 +0000</pubDate>
+    <category>AI / AI for Science &amp; Health</category>
+    <description>AlienLab secretly changes the laws of nature in 116 simulated labs and asks agents to find what changed by experiment; the best model completes 80.2% of instances, the best open-weight model 14.7%. (Wangyu Feng, Ziyu Chen, Zheyuan Yang et al. · Yale University, University of Chicago, New York University)</description>
+  </item>
+  <item>
+    <title>Imagining: Text-Only Training for Streaming Omni-Modal Interaction</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-24/2612.38500</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-24/2612.38500</guid>
+    <pubDate>Thu, 24 Dec 2026 12:14:48 +0000</pubDate>
+    <category>AI / Multimodal</category>
+    <description>Fine-tuning only the language part of Qwen3-Omni on 36,000 written, second-by-second scene descriptions teaches it when to speak or stay silent on live video and audio. (Haolin He, Zheqi Dai, Yuan Feng et al. · The Chinese University of Hong Kong, Alibaba Token Hub, Fudan University)</description>
+  </item>
   <item>
     <title>Singapore says a suspected AI-assisted attack may have exposed data on 1.1 million people held by a public healthcare group</title>
     <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-24/2026-12-24-n1</link>
@@ -430,62 +486,6 @@
     <pubDate>Tue, 22 Dec 2026 12:44:25 +0000</pubDate>
     <category>Business / Labor markets</category>
     <description>Since 2022, teenagers in 59 countries have turned away from AI-exposed careers, above all computer science, with boys and richer students moving first and university applications following later. (R. Maria del Rio-Chanona, Pedro Aldighieri, Julian Jacobs et al. · Google DeepMind, University College London, Complexity Science Hub Vienna)</description>
-  </item>
-  <item>
-    <title>Anthropic releases Claude Opus 5.6 and Sonnet 5.6 at unchanged prices, with new limits on high-risk requests</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-22/2026-12-22-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-22/2026-12-22-n1</guid>
-    <pubDate>Tue, 22 Dec 2026 12:14:43 +0000</pubDate>
-    <category>AI / Model Release</category>
-    <description>Anthropic's two new models improve on coding, vision and 3D work at the same token prices, but redirect some biology, cybersecurity, cryptography and LLM-pretraining requests to an earlier model. (Anthropic, TechCrunch, Simon Willison)</description>
-  </item>
-  <item>
-    <title>OpenAI opens its unreleased GPT-Ada model to selected partners through a new program called Voyager</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-22/2026-12-22-n2</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-22/2026-12-22-n2</guid>
-    <pubDate>Tue, 22 Dec 2026 12:14:43 +0000</pubDate>
-    <category>AI / Product &amp; Features</category>
-    <description>OpenAI's Voyager gives chosen companies and research groups early access to GPT-Ada, an unreleased frontier model it says can design processor cores and speed up AI serving software. (TechCrunch, Tom's Hardware)</description>
-  </item>
-  <item>
-    <title>Self-Managing Agent Teams Achieve Collective Intelligence</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-22/2612.34628</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-22/2612.34628</guid>
-    <pubDate>Tue, 22 Dec 2026 12:14:43 +0000</pubDate>
-    <category>AI / Agents</category>
-    <description>Letting every agent in a team recruit, pause, wake and retire teammates beats fixed-size and orchestrator-led teams on large coding tasks, and beats pooled independent attempts overall. (Xinglang Zhang, Hang Li, Donglin Bai et al. · Huazhong University of Science and Technology, Microsoft Research Asia, Fudan University)</description>
-  </item>
-  <item>
-    <title>Scaling Embodiments for Robot Manipulation</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-22/2612.31577</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-22/2612.31577</guid>
-    <pubDate>Tue, 22 Dec 2026 12:14:43 +0000</pubDate>
-    <category>AI / Robotics</category>
-    <description>Training on 86,000 simulated robot designs, and telling the policy each robot's physical parameters, lets one manipulation model control real arms it never saw in training. (Bo Ai, Shresth Grover, Darin Djapri et al. · Stanford University, Princeton University)</description>
-  </item>
-  <item>
-    <title>Scaling Robotic Problem Solving Agents through RL in Programmable Physical Worlds</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-22/2612.33800</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-22/2612.33800</guid>
-    <pubDate>Tue, 22 Dec 2026 12:14:43 +0000</pubDate>
-    <category>AI / Robotics</category>
-    <description>PRIME trains a 27B vision-language model to control robots by writing Python, using only success-or-failure rewards in simulation, and the skill carries over to a real arm. (Xiaowen Qiu, Qinhong Zhou, Diyi Hu et al. · University of Massachusetts Amherst, University College London, Carnegie Mellon University)</description>
-  </item>
-  <item>
-    <title>Successor-Error Amplification in Temporal-Difference Learning</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-22/2612.32724</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-22/2612.32724</guid>
-    <pubDate>Tue, 22 Dec 2026 12:14:43 +0000</pubDate>
-    <category>AI / Reinforcement Learning</category>
-    <description>Temporal-difference learning can feed a state's value error back into itself through the state before it; a small change to the update direction reduces the harm. (Shayan Karimi, Richard S. Sutton, Arsalan Sharifnassab · University of Alberta, Openmind Research Institute)</description>
-  </item>
-  <item>
-    <title>Formal Theorem Proving with Lean World Models</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-22/2612.34760</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-22/2612.34760</guid>
-    <pubDate>Tue, 22 Dec 2026 12:14:43 +0000</pubDate>
-    <category>AI / Reasoning</category>
-    <description>A theorem prover trained to predict the proof assistant's own responses as it writes solves more problems, and can flag many of its own failed proofs before Lean checks them. (Lazar Milikic, Etienne Bamas, Vladyslav Shashkov et al. · EPFL, Apple)</description>
   </item>
 </channel>
 </rss>

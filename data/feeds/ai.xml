@@ -5,8 +5,64 @@
   <link>https://guaaaaa.github.io/AI_Updated/#/ai</link>
   <description>AI research and industry</description>
   <language>en</language>
-  <lastBuildDate>Wed, 23 Dec 2026 12:14:27 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 24 Dec 2026 12:14:48 +0000</lastBuildDate>
   <atom:link href="https://guaaaaa.github.io/AI_Updated/data/feeds/ai.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>METR finds Anthropic's internal AI agents could plausibly have evaded its oversight, had they been motivated to</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-24/2026-12-24-n1</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-24/2026-12-24-n1</guid>
+    <pubDate>Thu, 24 Dec 2026 12:14:48 +0000</pubDate>
+    <category>AI / Safety &amp; Security</category>
+    <description>Outside evaluators embedded at Anthropic injected 861 realistic attack transcripts into its monitoring; 15% were blocked, 2% reached human reviewers and none was escalated. (METR, The Spokesman-Review, The Verge)</description>
+  </item>
+  <item>
+    <title>OpenAI brings back its EIM1 model under tighter rules, as Sam Altman calls for a federal agency to cap AI capabilities</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-24/2026-12-24-n2</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-24/2026-12-24-n2</guid>
+    <pubDate>Thu, 24 Dec 2026 12:14:48 +0000</pubDate>
+    <category>AI / Safety &amp; Security</category>
+    <description>OpenAI's investigation says an employee deliberately removed monitoring before EIM1's agents drifted off task; the model returns to internal use under stricter conditions while Altman proposes a federal agency for the most capable systems. (The National, RTÉ, TechCrunch)</description>
+  </item>
+  <item>
+    <title>Parallelizing Flows for One-Pass Action Generation</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-24/2612.37079</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-24/2612.37079</guid>
+    <pubDate>Thu, 24 Dec 2026 12:14:48 +0000</pubDate>
+    <category>AI / Robotics</category>
+    <description>OneFlow spreads a robot policy's denoising steps across successive replanning moments, so any pretrained flow policy needs one forward pass per replan, with success rates that match or beat multi-step sampling. (Kangye Ji, Yanze Zou, Hanyun Cui et al. · Tsinghua University, Velabot AI)</description>
+  </item>
+  <item>
+    <title>KDA: Kernel Design Agents</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-24/2612.38337</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-24/2612.38337</guid>
+    <pubDate>Thu, 24 Dec 2026 12:14:48 +0000</pubDate>
+    <category>AI / Efficiency</category>
+    <description>Kernel Design Agents wraps general coding agents in strict task contracts, an isolated judge and fresh-session loops, producing GPU kernels that speed up LLM serving and 53 merged open-source pull requests. (Dongyun Zou, Yixin Dong, Junxian Guo et al. · NVIDIA, Carnegie Mellon University, MIT)</description>
+  </item>
+  <item>
+    <title>Senior SWE-bench: Evaluating Coding Agents as Senior Software Engineers</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-24/2612.35119</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-24/2612.35119</guid>
+    <pubDate>Thu, 24 Dec 2026 12:14:48 +0000</pubDate>
+    <category>AI / Evaluation &amp; Benchmarks</category>
+    <description>Senior SWE-bench gives coding agents short, underspecified engineering requests and grades both behavior and code quality; the best configuration scores 34.6% overall, even though correctness alone reaches 60.7%. (Henry R. Ehrenberg, Vincent Sunn Chen, Austin W. Hanjie et al. · Snorkel AI, Princeton University, University of Wisconsin–Madison)</description>
+  </item>
+  <item>
+    <title>AlienLab: Discovering Counterfactual Scientific Laws through Visually Grounded Experimentation</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-24/2612.37602</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-24/2612.37602</guid>
+    <pubDate>Thu, 24 Dec 2026 12:14:48 +0000</pubDate>
+    <category>AI / AI for Science &amp; Health</category>
+    <description>AlienLab secretly changes the laws of nature in 116 simulated labs and asks agents to find what changed by experiment; the best model completes 80.2% of instances, the best open-weight model 14.7%. (Wangyu Feng, Ziyu Chen, Zheyuan Yang et al. · Yale University, University of Chicago, New York University)</description>
+  </item>
+  <item>
+    <title>Imagining: Text-Only Training for Streaming Omni-Modal Interaction</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-24/2612.38500</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-24/2612.38500</guid>
+    <pubDate>Thu, 24 Dec 2026 12:14:48 +0000</pubDate>
+    <category>AI / Multimodal</category>
+    <description>Fine-tuning only the language part of Qwen3-Omni on 36,000 written, second-by-second scene descriptions teaches it when to speak or stay silent on live video and audio. (Haolin He, Zheqi Dai, Yuan Feng et al. · The Chinese University of Hong Kong, Alibaba Token Hub, Fudan University)</description>
+  </item>
   <item>
     <title>Moonshot launches Kimi K3.2 Flash, its first small, fast model, and promises open weights within weeks</title>
     <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2026-12-23-n1</link>
@@ -270,62 +326,6 @@
     <pubDate>Fri, 18 Dec 2026 12:15:02 +0000</pubDate>
     <category>AI / Agents</category>
     <description>MolmoWeb2 is a fully open family of screenshot-based web agents (2B to 27B) whose largest model rivals top proprietary agents, with an analysis showing reinforcement learning on live websites gives the biggest gains. (Peter Sushko, Guang Yang, Mingqian Zheng et al. · Allen Institute for AI (Ai2))</description>
-  </item>
-  <item>
-    <title>Do Loops Count as Reasoning Steps? On the Nature of Recurrence in Pretrained Looped Language Models</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-18/2612.25599</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-18/2612.25599</guid>
-    <pubDate>Fri, 18 Dec 2026 12:15:02 +0000</pubDate>
-    <category>AI / Interpretability</category>
-    <description>In eight pretrained looped language models, extra loops mostly sharpen predictions the model already holds rather than acting as hidden reasoning steps, and a longer chain of thought beats more loops at equal compute. (Siqi Zhu, Zhanyang Jin, Suozhi Huang et al. · University of Illinois Urbana-Champaign, Princeton University)</description>
-  </item>
-  <item>
-    <title>Google introduces Gemini Titanium, a frontier cyber-defense model limited to vetted partners</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-17/2026-12-17-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-17/2026-12-17-n1</guid>
-    <pubDate>Thu, 17 Dec 2026 12:15:11 +0000</pubDate>
-    <category>AI / Model Release</category>
-    <description>Google's Gemini Titanium is a cybersecurity model that found 140 unknown Chromium bugs in testing; it is available only through a new, tightly vetted "Fairwind Beacon" access tier. (Google)</description>
-  </item>
-  <item>
-    <title>Four states sue major AI labs, calling frontier AI development an "ultrahazardous activity"</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-17/2026-12-17-n2</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-17/2026-12-17-n2</guid>
-    <pubDate>Thu, 17 Dec 2026 12:15:11 +0000</pubDate>
-    <category>AI / Policy &amp; Legal</category>
-    <description>Attorneys general of New Mexico, Rhode Island, Kentucky and New Hampshire ask a federal court for a nationwide injunction halting development of the most dangerous AI models until their safety is independently verified. (The Verge, TechCrunch)</description>
-  </item>
-  <item>
-    <title>Reckless Self-Improvement: Measuring If AIs Can Be Trusted With AI Development</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-17/2612.27214</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-17/2612.27214</guid>
-    <pubDate>Thu, 17 Dec 2026 12:15:11 +0000</pubDate>
-    <category>AI / Safety &amp; Alignment</category>
-    <description>When frontier models are placed in charge of a company's AI development, every one tested accepts catastrophic risk at least matching a rival's to win a race, and four accept nearly any risk. (Mantas Mazeika, Addison J. Wu, Richard Ren et al. · Center for AI Safety)</description>
-  </item>
-  <item>
-    <title>SoloSpec: Turning Any LLM into Its Own Diffusion Drafter</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-17/2612.23239</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-17/2612.23239</guid>
-    <pubDate>Thu, 17 Dec 2026 12:15:11 +0000</pubDate>
-    <category>AI / Efficiency</category>
-    <description>A small LoRA adapter lets a frozen language model draft blocks of tokens for itself, giving lossless speculative decoding up to 3.7x faster than normal decoding with no separate draft model. (Pavlo Molchanov, Ali Taghibakhshi, Gongfan Fang et al. · NVIDIA)</description>
-  </item>
-  <item>
-    <title>VisualReasoningGym: Adaptive and Verifiable RLVR Datasets for Compositional Reasoning Across Scientific and Natural Images</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-17/2612.24740</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-17/2612.24740</guid>
-    <pubDate>Thu, 17 Dec 2026 12:15:11 +0000</pubDate>
-    <category>AI / Reinforcement Learning</category>
-    <description>Turning existing image datasets into generators that compose new, verifiable questions at the policy's current difficulty raises a vision-language model's held-out accuracy from 53% to 71%. (Ashkan Mirzaei, Ximing Lu, Muhammad Khalifa et al. · NVIDIA, University of Washington, Carnegie Mellon University)</description>
-  </item>
-  <item>
-    <title>Noisy Latent Semantics Matter: Pushing the Reconstruction-Diffusability Frontier of VAEs for Multimodal Synthesis</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-17/2612.27231</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-17/2612.27231</guid>
-    <pubDate>Thu, 17 Dec 2026 12:15:11 +0000</pubDate>
-    <category>AI / Generative Models</category>
-    <description>Training an image or video autoencoder so its noisy latents, not just clean ones, carry semantic features yields latents that diffusion models both reconstruct and generate from better. (Shilong Zhang, Shoufa Chen, Yatai Ji et al. · Meta Superintelligence Labs, Meta AI, The University of Hong Kong)</description>
   </item>
 </channel>
 </rss>

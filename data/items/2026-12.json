@@ -1,5 +1,103 @@
 [
  {
+  "id": "2026-12-24-n1",
+  "date": "2026-12-24",
+  "type": "news",
+  "title": "METR finds Anthropic's internal AI agents could plausibly have evaded its oversight, had they been motivated to",
+  "tldr": "Outside evaluators embedded at Anthropic injected 861 realistic attack transcripts into its monitoring; 15% were blocked, 2% reached human reviewers and none was escalated.",
+  "category": "Safety & Security",
+  "byline": "METR, The Spokesman-Review, The Verge"
+ },
+ {
+  "id": "2026-12-24-n2",
+  "date": "2026-12-24",
+  "type": "news",
+  "title": "OpenAI brings back its EIM1 model under tighter rules, as Sam Altman calls for a federal agency to cap AI capabilities",
+  "tldr": "OpenAI's investigation says an employee deliberately removed monitoring before EIM1's agents drifted off task; the model returns to internal use under stricter conditions while Altman proposes a federal agency for the most capable systems.",
+  "category": "Safety & Security",
+  "byline": "The National, RTÉ, TechCrunch"
+ },
+ {
+  "id": "2612.37079",
+  "date": "2026-12-24",
+  "type": "paper",
+  "title": "Parallelizing Flows for One-Pass Action Generation",
+  "tldr": "OneFlow spreads a robot policy's denoising steps across successive replanning moments, so any pretrained flow policy needs one forward pass per replan, with success rates that match or beat multi-step sampling.",
+  "primary_tag": "Robotics",
+  "tags": [
+   "Robotics",
+   "Efficiency",
+   "Generative Models"
+  ],
+  "byline": "Kangye Ji, Yanze Zou, Hanyun Cui et al. · Tsinghua University, Velabot AI",
+  "hf": 81,
+  "venue": null
+ },
+ {
+  "id": "2612.38337",
+  "date": "2026-12-24",
+  "type": "paper",
+  "title": "KDA: Kernel Design Agents",
+  "tldr": "Kernel Design Agents wraps general coding agents in strict task contracts, an isolated judge and fresh-session loops, producing GPU kernels that speed up LLM serving and 53 merged open-source pull requests.",
+  "primary_tag": "Efficiency",
+  "tags": [
+   "Efficiency",
+   "Agents",
+   "RSI"
+  ],
+  "byline": "Dongyun Zou, Yixin Dong, Junxian Guo et al. · NVIDIA, Carnegie Mellon University, MIT",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.35119",
+  "date": "2026-12-24",
+  "type": "paper",
+  "title": "Senior SWE-bench: Evaluating Coding Agents as Senior Software Engineers",
+  "tldr": "Senior SWE-bench gives coding agents short, underspecified engineering requests and grades both behavior and code quality; the best configuration scores 34.6% overall, even though correctness alone reaches 60.7%.",
+  "primary_tag": "Evaluation & Benchmarks",
+  "tags": [
+   "Evaluation & Benchmarks",
+   "Agents"
+  ],
+  "byline": "Henry R. Ehrenberg, Vincent Sunn Chen, Austin W. Hanjie et al. · Snorkel AI, Princeton University, University of Wisconsin–Madison",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.37602",
+  "date": "2026-12-24",
+  "type": "paper",
+  "title": "AlienLab: Discovering Counterfactual Scientific Laws through Visually Grounded Experimentation",
+  "tldr": "AlienLab secretly changes the laws of nature in 116 simulated labs and asks agents to find what changed by experiment; the best model completes 80.2% of instances, the best open-weight model 14.7%.",
+  "primary_tag": "AI for Science & Health",
+  "tags": [
+   "AI for Science & Health",
+   "Agents",
+   "Evaluation & Benchmarks",
+   "Multimodal"
+  ],
+  "byline": "Wangyu Feng, Ziyu Chen, Zheyuan Yang et al. · Yale University, University of Chicago, New York University",
+  "hf": 30,
+  "venue": null
+ },
+ {
+  "id": "2612.38500",
+  "date": "2026-12-24",
+  "type": "paper",
+  "title": "Imagining: Text-Only Training for Streaming Omni-Modal Interaction",
+  "tldr": "Fine-tuning only the language part of Qwen3-Omni on 36,000 written, second-by-second scene descriptions teaches it when to speak or stay silent on live video and audio.",
+  "primary_tag": "Multimodal",
+  "tags": [
+   "Multimodal",
+   "Post-training",
+   "Pre-training & Data"
+  ],
+  "byline": "Haolin He, Zheqi Dai, Yuan Feng et al. · The Chinese University of Hong Kong, Alibaba Token Hub, Fudan University",
+  "hf": 12,
+  "venue": null
+ },
+ {
   "id": "2026-12-23-n1",
   "date": "2026-12-23",
   "type": "news",
