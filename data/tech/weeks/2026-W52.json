@@ -3,7 +3,7 @@
  "start": "2026-12-21",
  "end": "2026-12-26",
  "complete": false,
- "digests": 3,
+ "digests": 4,
  "papers": [],
  "stories": [
   {
@@ -20,9 +20,21 @@
   },
   {
    "title": "Senate passes chip curbs targeting Nvidia at 11th hour",
-   "outlets": 3,
+   "outlets": 4,
    "date": "2026-12-20",
    "covered": "2026-12-21-n1"
+  },
+  {
+   "title": "SpaceX says it found ‘extensive’ unauthorized drone use by Ukraine after Starlink speed limits",
+   "outlets": 4,
+   "date": "2026-12-23",
+   "covered": null
+  },
+  {
+   "title": "Apple Loop: iPhone 18 Release Date, MacBook Neo 2 Details, iPhone 20 Pro Leaks",
+   "outlets": 3,
+   "date": "2026-12-18",
+   "covered": null
   },
   {
    "title": "SpaceX aborts Starship test flight due to fuel leak",
@@ -41,17 +53,11 @@
    "outlets": 3,
    "date": "2026-12-22",
    "covered": null
-  },
-  {
-   "title": "Hyrule comes to life in the first Legend of Zelda movie trailer",
-   "outlets": 3,
-   "date": "2026-12-22",
-   "covered": null
   }
  ],
  "featured": {
-  "news": 11,
-  "papers": 1
+  "news": 15,
+  "papers": 2
  },
  "items": [
   {
@@ -125,6 +131,36 @@
    "date": "2026-12-23",
    "type": "paper",
    "title": "Does Quantum Advantage Survive Classical Baseline Tuning? ECG and Collider Anomaly Detection"
+  },
+  {
+   "id": "2026-12-24-n1",
+   "date": "2026-12-24",
+   "type": "news",
+   "title": "Singapore says a suspected AI-assisted attack may have exposed data on 1.1 million people held by a public healthcare group"
+  },
+  {
+   "id": "2026-12-24-n2",
+   "date": "2026-12-24",
+   "type": "news",
+   "title": "SpaceX confirms it set the Starlink speed limit that cut off Ukrainian military drones in October"
+  },
+  {
+   "id": "2026-12-24-n3",
+   "date": "2026-12-24",
+   "type": "news",
+   "title": "The web's main standards body resets every account password after an intruder entered through its HTML checker"
+  },
+  {
+   "id": "2026-12-24-n4",
+   "date": "2026-12-24",
+   "type": "news",
+   "title": "The FCC orders an end to US imports and sales of drones and cameras from nine brands it ties to DJI"
+  },
+  {
+   "id": "2612.36463",
+   "date": "2026-12-24",
+   "type": "paper",
+   "title": "Real-time adaptive nonlinear feedforward in a measurement-based optical quantum computing platform"
   }
  ]
 }

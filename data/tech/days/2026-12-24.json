@@ -1,0 +1,217 @@
+{
+ "date": "2026-12-24",
+ "edition": "weekday",
+ "generated_at": "2026-12-24T11:54:21+00:00",
+ "summary": "Singapore discloses a health data breach that may affect 1.1 million people, SpaceX confirms it set the Starlink speed limit in Ukraine, W3C resets every password after a break-in, and the FCC bars DJI look-alikes.",
+ "news": [
+  {
+   "id": "2026-12-24-n1",
+   "story_key": "singapore-nhg-health-crm-breach",
+   "title": "Singapore says a suspected AI-assisted attack may have exposed data on 1.1 million people held by a public healthcare group",
+   "category": "Cybersecurity",
+   "published": "2026-12-24T04:21:57-05:00",
+   "tldr": "Intruders reached a customer database at Singapore's NHG Health three times in August and September; names, ID numbers and chronic disease codes of 1.1 million people may have been accessed.",
+   "why_selected": "A breach of public healthcare data affecting more than a million people, confirmed by the operator, the health tech agency and the minister.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "NHG Health is a public healthcare group in Singapore, and Synapxe is the national health tech agency. The affected system is a customer relationship management (CRM) system, the kind of software organizations use to keep track of the people they serve. The two organizations disclosed the incident in a joint statement on Thursday, December 24."
+    },
+    {
+     "heading": "What happened",
+     "body": "Synapxe said someone gained unauthorized access to the CRM system on three occasions from August to September. The access was discovered only on December 22, during a check for cybersecurity threats, and was then disabled.\n\nThe data that may have been accessed belongs to 1.1 million people. It includes names, contact details, National Registration Identity Card numbers, ages and administrative codes for chronic diseases. Medication records, hospitalization details and diagnostic reports are stored elsewhere and were not reachable through this breach, according to Health Minister Ong Ye Kung.\n\nOng said there was no evidence that the data had been altered, downloaded or taken out, and that no ransom demand had been received. The minister apologized for the breach."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Identity card numbers and disease codes cannot be changed as easily as a password. If the data did leave the system, it could make scam messages more convincing, because a sender could refer to a real person's health condition.\n\nThe gap between the access and its discovery also matters: about three months passed after the last known entry. The absence of evidence that data was taken is therefore an early finding, not a final one.\n\nOfficials suspect that AI tools were used. Ong described the incident as possibly \"yet another opportunistic attack using AI tools to exploit vulnerabilities\", and said a lone attacker with a powerful, widely available tool could breach defenses that many parties took months to build. The reports do not explain what technical evidence supports that suspicion."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Investigations continue, and Synapxe says it is adding checks and safeguards for internet-facing systems. Ong said questions already raised for next month's parliamentary session would be answered, including plans to strengthen security and prepare the public for possible breaches."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Reuters via The Star",
+     "url": "https://www.thestar.com.my/tech/tech-news/2026/12/24/singapore-healthcare-group-targeted-in-suspected-ai-hack-over-1-million-residents039-data-potentially-breached"
+    },
+    {
+     "name": "South China Morning Post",
+     "url": "https://www.scmp.com/news/asia/southeast-asia/article/3379266/suspected-ai-hack-hits-singapore-health-group-11m-residents-data-exposed"
+    },
+    {
+     "name": "The Independent Singapore",
+     "url": "https://theindependent.sg/what-i-have-been-dreading-has-happened-singapore-health-minister-ong-ye-kung-says-around-1-1-million-residents-data-may-have-been-breached"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-24-n2",
+   "story_key": "spacex-confirms-starlink-speed-limit-ukraine",
+   "title": "SpaceX confirms it set the Starlink speed limit that cut off Ukrainian military drones in October",
+   "category": "Telecom & Internet",
+   "published": "2026-12-23T12:56:00-05:00",
+   "tldr": "SpaceX says it capped how fast Starlink terminals in Ukraine could move at 80 mph after learning of possible drone use; the limit remains over Russian-occupied areas.",
+   "why_selected": "The operator of a network that a country at war depends on confirmed its own role in a disruption that lawmakers are investigating.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Ukraine's military relies on SpaceX's satellite internet for communications and for flying drones, including interceptors that defend cities. SpaceX sells Starlink to the public and Starshield to governments. In mid-October, connections to fast-moving Ukrainian drones began failing. Kyiv, the White House and SpaceX founder Elon Musk gave conflicting accounts of who was responsible, and Musk said Starshield limits were decided by the US government."
+    },
+    {
+     "heading": "What happened",
+     "body": "In a statement on Wednesday, December 23, SpaceX said it imposed the limit itself. It learned in mid-October that subscriptions bought by the US Air Force for Ukraine might be used for drone warfare. It then set a default cap of 80 mph on Starlink-based communications in the country. The cap applies to how fast a terminal, the antenna that connects to the satellites, can physically move before it loses service. It does not limit data speed.\n\nThe contract covers about 3,500 lines for land and sea use and excludes aircraft, SpaceX said. The company has not published the agreement. It says it later lifted the limit in areas controlled by Ukraine but kept it in Russian-occupied territory."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The case shows how a private company's enforcement of its service terms can affect military operations. Ukraine says service was disrupted for nearly two weeks, until October 24. President Volodymyr Zelensky said the limits grounded 2,000 interceptor drones, and that civilians died while service was restricted. No public evidence ties a specific death to the limits.\n\nImportant questions remain open. The statement does not say who at SpaceX made the decision or whether Washington was consulted first. Ukraine's embassy in Washington said it understood that low-speed drones were covered and that Kyiv was never warned of misuse. Air Force Secretary Troy Meink wrote that SpaceX complied with the contract, but questioned whether a commercial service contract suited combat."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Democrats, who have opened inquiries, take control of Congress on January 3 and could seek Musk's testimony. SpaceX expects a separate government-owned satellite network to be fully operational in Ukraine by the end of March, which would move such decisions to the US government."
+    }
+   ],
+   "sources": [
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/spacex-confirms-it-imposed-ukraine-starlink-limits"
+    },
+    {
+     "name": "Ars Technica",
+     "url": "https://arstechnica.com/space/2026/12/facing-congressional-inquiries-spacex-details-its-restrictions-on-starlink-in-ukraine/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-24-n3",
+   "story_key": "w3c-breach-nu-html-checker",
+   "title": "The web's main standards body resets every account password after an intruder entered through its HTML checker",
+   "category": "Cybersecurity",
+   "published": "2026-12-21T12:00:00-05:00",
+   "tldr": "An attacker spent about 32 hours inside W3C's network, copying password hashes and reading staff and board email; the organization says its published web standards were not changed.",
+   "why_selected": "The breached organization maintains core web standards, and the flawed tool is also run by others, who need to update it.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "The World Wide Web Consortium (W3C) develops many of the technical standards behind the web, including HTML, CSS and the WebAuthn login standard. Its members include large technology companies, universities and governments. W3C also runs free public checking tools. One of them, the HTML validator, tells developers whether a page follows the rules, and is powered by open-source software called the Nu HTML Checker."
+    },
+    {
+     "heading": "What happened",
+     "body": "W3C disclosed on December 21 that an attacker had used a critical flaw in the checker to run commands on its servers. The intruder got in on December 19 and spent about 32 hours moving through internal systems with compromised keys and passwords. An alert about an unauthorized access token exposed the intrusion on December 20, and W3C cut off access that day.\n\nThe attacker copied stored password hashes, which are scrambled versions of passwords, and reached member and participant databases, internal documents, source code, and some staff and board mailboxes. W3C reset all account passwords, revoked keys and sessions, and began rebuilding servers. It says its published specifications were not modified."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The integrity of the standards appears intact, which limits the damage to the web itself. The more immediate risk is fraud. The attacker searched the stolen mail for payment, banking and cryptocurrency terms, which W3C says suggests a financial motive. W3C warns that phishing messages may now quote real conversations.\n\nHashes can also be attacked offline, so anyone who reused a W3C password elsewhere should change it there too. W3C has not said how many people are affected or which hashing method it used.\n\nThe flaw reaches beyond W3C because other organizations can run the same checker on public servers. Versions before 26.12.22 are affected, and administrators are advised to update, look for signs of compromise and replace any credentials the service could reach."
+    },
+    {
+     "heading": "What to watch",
+     "body": "The HTML validator and several related tools were taken offline, so automated checks that depend on them may fail. W3C has promised a fuller report once its investigation ends. It also plans to separate internet-facing services from its internal systems."
+    }
+   ],
+   "sources": [
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/"
+    },
+    {
+     "name": "SMTPedia",
+     "url": "https://smtpedia.com/w3c-breach-html-validator-password-hashes-staff-mailboxes/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-24-n4",
+   "story_key": "fcc-bans-dji-white-label-brands-xag",
+   "title": "The FCC orders an end to US imports and sales of drones and cameras from nine brands it ties to DJI",
+   "category": "Tech Policy & Antitrust",
+   "published": "2026-12-22T12:00:00-05:00",
+   "tldr": "Products from nine companies the FCC calls DJI \"white-label\" entities, plus agricultural drone maker XAG, can no longer be imported or marketed once a 60-day period ends; owners can keep using theirs.",
+   "why_selected": "It is the first time the FCC has used its power to restrict already approved equipment against drones, and it removes products now on sale.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "The Federal Communications Commission (FCC) issues the equipment authorizations that drones and wireless cameras need for sale in the US. On December 22, 2025, the agency added foreign-made drones and equipment from DJI, the world's biggest drone maker, to its Covered List of products considered a national security risk. Drones and cameras closely resembling DJI's were meanwhile being sold under other names."
+    },
+    {
+     "heading": "What happened",
+     "body": "On December 22, two FCC bureaus barred continued imports and marketing of devices from nine companies: Anzu, Cogito, Fikaxo, Lyno Dynamics, Skyhigh Tech, Spatial Hover, SZ Knowact, WaveGo and Xtra. The order applies even to products the FCC had already approved, and to stock already in the country. It also covers foreign-made drones and critical components from agricultural drone maker XAG.\n\nThe FCC found that DJI has substantial responsibility for or control over how the nine brands' devices are designed or made. Its evidence includes a DJI logo in Anzu's internal photos and a DJI employee's name in the data of an Xtra filing. Anzu says it shares no royalties with DJI."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "According to DroneXL, a specialist site whose reporting the FCC cites, this is the first time the agency has used its power to limit existing approvals on drones. It means that approval at launch no longer guarantees that a product can stay on sale. Retailers must stop selling affected models, including the Skyrover X1 drone and Xtra's cameras.\n\nThe FCC did not test whether these products are a security risk. It said the law binds it to the executive branch's earlier finding. Some commenters objected that nobody had shown a flaw specific to these devices. People who already own one can continue to use it."
+    },
+    {
+     "heading": "What to watch",
+     "body": "DroneXL reports that the ban takes effect 60 days after publication in the Federal Register, which had not happened by December 23. Enforcement is uncertain: The Verge says it has found banned DJI cameras, and an Xtra camera without FCC authorization, easy to buy."
+    }
+   ],
+   "sources": [
+    {
+     "name": "The Verge",
+     "url": "https://www.theverge.com/gadgets/1062644/fcc-dji-white-label-ban"
+    },
+    {
+     "name": "DroneXL",
+     "url": "https://dronexl.co/2026/12/23/fcc-bans-dji-white-label-drones-xag-imports/"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "2612.36463",
+   "title": "Real-time adaptive nonlinear feedforward in a measurement-based optical quantum computing platform",
+   "authors": [
+    "Atsushi Sakaguchi",
+    "Shota Yokoyama",
+    "Warit Asavanant",
+    "Kan Takase",
+    "Hironari Nagayoshi",
+    "Jun-ichi Yoshikawa",
+    "Takuji Hiraoka",
+    "Akira Furusawa",
+    "Hidehiro Yonezawa"
+   ],
+   "affiliations": [
+    "RIKEN Center for Quantum Computing; The University of Tokyo; OptQC Corp."
+   ],
+   "announced": "2026-12-22T20:00:00-05:00",
+   "primary_tag": "Quantum computing",
+   "tags": [
+    "Quantum computing"
+   ],
+   "tldr": "Researchers in Japan added real-time nonlinear control to a 101-mode optical quantum computing platform and ran a key gate circuit, though not yet in a truly quantum regime.",
+   "why_selected": "An experiment on a working large-scale optical platform that adds a control function needed for universal computing, with clearly stated limits.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Some quantum computers store information in continuous properties of light waves instead of two-level qubits. Large optical machines of this type exist, but the operations they perform are \"Gaussian\", or linear. A machine limited to those can be simulated by an ordinary computer, so it cannot deliver the full benefits of quantum computing."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "The usual route to stronger, \"non-Gaussian\" operations is to measure part of the light and use the result to adjust what happens next, with help from a specially prepared light state. An earlier experiment showed this kind of nonlinear feedforward, but only in a stand-alone setup handling a single input. Fitting it into a scalable system remained a challenge."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The team built nonlinear feedforward into a platform that computes by measuring a large web of entangled light. The platform handles 101 input modes, or separate channels of light, arranged in time slots and running at a clock rate of 100 MHz.\n\nAs each measurement result arrives, electronics apply a chosen mathematical function to it and use the answer to set a later operation. It is like a production line where each inspection changes the settings of the next machine. Because the function can be arbitrary, one platform can run many kinds of circuit.\n\nThe main test was the cubic phase gate, a basic building block that, combined with linear operations, allows universal computing with light. The team then chained two such circuits to perform one step of a method for telling two faint light signals apart."
+    },
+    {
+     "heading": "Results",
+     "body": "In the gate test, the outputs clearly showed non-Gaussian features. In the chained circuit, average outputs agreed well with theory, with a fitted slope of 1.004 ± 0.005 between the intended and measured interaction strength. The authors' version needs two cubic gates per step, compared with four in an earlier proposal."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The work places a required control function inside a scalable machine. The main caveat is large: without the special light states, operations stay in a classical regime. The authors calculate that entanglement noise must fall to about -12.9 decibels, with better special states than any reported so far."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.36463"
+   },
+   "signals": {
+    "venue": "arXiv",
+    "tier": "preprint",
+    "press": 1
+   }
+  }
+ ]
+}
