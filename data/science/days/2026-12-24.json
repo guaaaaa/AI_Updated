@@ -1,0 +1,283 @@
+{
+ "date": "2026-12-24",
+ "edition": "weekday",
+ "generated_at": "2026-12-24T13:20:29+00:00",
+ "summary": "A star that siphons gas from its planet, a planet-imaging milestone for Roman, reading an atom without lighting it, data-center pollution seen from orbit, entangled molecules and invented citations.",
+ "news": [
+  {
+   "id": "2026-12-24-n1",
+   "story_key": "ds-tuc-a-b-magnetic-siphoning-hubble",
+   "title": "Hubble finds a young star whose magnetic field appears to funnel its planet's escaping atmosphere inward",
+   "category": "Space & Astronomy",
+   "published": "2026-12-24T05:00:00-05:00",
+   "tldr": "Hydrogen escaping from the young planet DS Tucanae A b streams toward its star at 100 to 400 km per second, best explained by gas caught on the star's magnetic field lines.",
+   "why_selected": "A type of star-planet interaction not seen before, in a peer-reviewed study based on repeated Hubble observations.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Planets that orbit close to young stars can lose their atmospheres. Strong radiation and stellar winds, the streams of particles a star gives off, can blow the gas away into space. Models predict that this loss is most intense early in a planet's life, when its star is most magnetically active. Until now, though, observations have offered few constraints on what the star's magnetic field does to the escaping gas."
+    },
+    {
+     "heading": "What happened",
+     "body": "A team led by Leonardo dos Santos of the Space Telescope Science Institute studied DS Tucanae A b, a Neptune-sized planet about 140 light-years away. It circles a young, Sun-like star every eight days, at a distance of less than 13 million kilometers. The results were published Thursday in Nature Astronomy.\n\nHubble observed in ultraviolet light, which reveals hydrogen and how fast it is moving. The team expected gas flowing outward with the star's wind. Instead they saw hydrogen streaming toward the star at 100 to 400 kilometers per second, with gas both ahead of the planet and behind it. An earlier preprint of the work says a similar signal appeared in both mid-2022 and early 2023, and that models with only stellar wind and radiation pressure cannot explain it.\n\nThe best match came from models in which the outflow travels inward until the star's magnetic field captures it. The gas then follows the field lines down into the star. NASA calls this magnetic siphoning."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The planet may be losing more than four Earth masses per billion years, and it weighs less than 15 Earths. That might suggest its thick atmosphere could eventually vanish, leaving a dense, rocky core. However, the loss is likely to slow as the star ages and calms. The siphoning itself is inferred by comparing data with models, not seen directly."
+    },
+    {
+     "heading": "What to watch",
+     "body": "A new Hubble program is examining more planetary systems for similar signs. Co-author Parke Loyd says early indications are that many planets have escaping atmospheres, and that this \"might become something of a pattern.\""
+    }
+   ],
+   "sources": [
+    {
+     "name": "NASA",
+     "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere/"
+    },
+    {
+     "name": "Sciety (preprint abstract)",
+     "url": "https://sciety.org/articles/activity/10.21203/rs.3.rs-8176281/v1"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-24-n2",
+   "story_key": "roman-coronagraph-threshold-10-million",
+   "title": "NASA's Roman telescope dims a star more than 10 million times, passing the key test for its planet-imaging instrument",
+   "category": "Space & Astronomy",
+   "published": "2026-12-22T13:11:58-05:00",
+   "tldr": "Roman's coronagraph has met NASA's minimum requirement for success ahead of schedule, suppressing starlight about 100 times better than Hubble's, a step toward photographing Jupiter-like planets.",
+   "why_selected": "A mission milestone that proves in space a technology needed to image planets like our own.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Nearly all known planets beyond the solar system were found indirectly, through their effect on their stars. Photographing one is hard because a star can be hundreds of millions of times brighter than its planets. A coronagraph is an instrument that blocks the star so that faint objects beside it can be seen. So far, direct images have been limited to huge, young planets still glowing with the heat of their formation."
+    },
+    {
+     "heading": "What happened",
+     "body": "NASA said on December 22 that the coronagraph on its Nancy Grace Roman Space Telescope had reduced a star's light by a factor of more than 10 million. That passes the minimum the agency set for the instrument to count as a success, and it came during commissioning, ahead of schedule.\n\nA mask first covers the star. Two flexible mirrors, each a little bigger than a golf ball, then cancel light that spills around it. About 1,600 pistons behind each mirror adjust its shape to correct for microscopic flaws in the telescope. The team tuned the mirrors on the star Beta Carinae, over dozens of hourslong rounds, then turned to a dimmer star, 11 Ursae Minoris, between December 1 and 4.\n\nFinally, they rotated the spacecraft. Specks caused by the telescope turn with it, like a smudge on a camera lens, so software can remove them and leave any real planets behind."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The suppression is about 100 times better than that of Hubble's coronagraph. Light reflected by a planet carries information about its atmosphere, so better suppression could reveal what distant worlds are made of. Yet an Earth-like planet is about 10 billion times fainter than a star like the Sun, so a large gap remains."
+    },
+    {
+     "heading": "What to watch",
+     "body": "The team will observe stars with different properties over the coming months, and may image planets similar in size and brightness to Jupiter. The lessons feed into the Habitable Worlds Observatory, a NASA concept for a telescope that would study Earth-like planets."
+    }
+   ],
+   "sources": [
+    {
+     "name": "NASA",
+     "url": "https://science.nasa.gov/blogs/roman/2026/12/22/nasas-roman-coronagraph-achieves-key-goal/"
+    },
+    {
+     "name": "NASA (Beta Carinae demonstration)",
+     "url": "https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-successfully-masks-glare-of-nearby-star-beta-carinae/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-24-n3",
+   "story_key": "mit-polariton-rydberg-atom-remote-readout",
+   "title": "Physicists read the state of a single atom without shining light on it, over 100 times faster than usual",
+   "category": "Physics",
+   "published": "2026-12-23T12:30:00-05:00",
+   "tldr": "An MIT-led team sensed an atom outside a light beam through its pull on light-matter hybrids called polaritons, a possible route to faster readout in quantum computers.",
+   "why_selected": "A new, nondestructive way to measure an atom that targets a known bottleneck in quantum computing.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Quantum computers built from single atoms must regularly read out their qubits, the units that hold quantum information, to find and correct errors. The usual way is to shine light on an atom and collect the photons, but measuring an atom normally collapses its quantum state. Readout is also slow: MIT physicist Vladan Vuletić calls it the time-limiting step for such a machine."
+    },
+    {
+     "heading": "What happened",
+     "body": "Vuletić's group and collaborators report in Physical Review X that they detected an atom's state using light that never touched it. They sent single photons through a cloud of Rydberg atoms, which are excited to very high energy and so interact strongly with their surroundings. Inside the cloud the photons became polaritons, hybrids of light and matter that can feel other atoms.\n\nA separate Rydberg atom sat outside the cloud. Its presence, depending on its state, changed how many photons came out. Counting them revealed the state within tens of microseconds, which the team says is over 100 times faster than usual methods.\n\nThe researchers also varied the distance between atom and polaritons. Close up, the interaction looked classical. At the farthest distance it was clearly quantum, with part of the atom appearing to dip in and out of the cloud. In between, the atom's excitation hopped fully to the polaritons and back."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Because the counted photons do not come from the atom itself, its quantum nature can be preserved. A fast, gentle readout could ease error correction. The team also says it is the first to characterize the conditions for this shift from classical to quantum behavior between an atom and a separate polariton cloud."
+    },
+    {
+     "heading": "What to watch",
+     "body": "This is a laboratory demonstration, not a working part of a computer. The open question is whether it can serve large machines: Vuletić's group is building one with 10,000 atoms. He is also a co-founder of QuEra Computing, which aims to build large quantum computers."
+    }
+   ],
+   "sources": [
+    {
+     "name": "MIT News",
+     "url": "https://news.mit.edu/2026/physicists-use-light-to-see-atom-without-illuminating-it-1223"
+    },
+    {
+     "name": "Phys.org",
+     "url": "https://phys.org/news/2026-12-physicists-atom-illuminating.html"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "doi-10-1073-pnas-2629795123",
+   "title": "Quantifying AI data center nitrogen oxide (NOx) emissions from space",
+   "authors": [
+    "Kevin D. GauldDaniel J. VaronNicholas BalasusDaniel H. Cusworthahttps://ror.org/042nb2s44Massachusetts Institute of Technology",
+    "Department of Aeronautics and Astronautics",
+    "Cambridge",
+    "MA 02139bhttps://ror.org/042nb2s44Massachusetts Institute of Technology",
+    "Institute for Data",
+    "Systems",
+    "and Society",
+    "Cambridge",
+    "MA 02139cCarbon Mapper",
+    "Pasadena",
+    "CA 91101"
+   ],
+   "affiliations": [
+    "Massachusetts Institute of Technology; Carbon Mapper"
+   ],
+   "announced": "2026-12-08T00:00:00-05:00",
+   "primary_tag": "Earth science",
+   "tags": [
+    "Earth science",
+    "Energy science"
+   ],
+   "tldr": "A NASA satellite tracked nitrogen oxide pollution from the gas turbines powering one giant AI data center, at about 19 times the rate expected under its permit for permanent turbines.",
+   "why_selected": "The first satellite measurement of a data center's emissions, checked against smokestack monitors at seven power plants.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "AI data centers increasingly run on their own natural gas turbines. These release nitrogen oxides (NOx), gases that feed smog and acid rain and can harm the lungs and heart. The authors say this pollution had not been measured with atmospheric observations, even though some sites operate what amount to private power plants with potentially limited transparency."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "US power plants must report readings taken inside their smokestacks. Satellites have mapped nitrogen dioxide since the 1990s, but instruments in low orbit revisit a place about once a day. A single pass is also noisy, so a modest plume near a city can be lost in the urban background."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The team used TEMPO, a NASA instrument in a fixed position above North America that takes hourly readings. They studied the gas plant in Southaven, Mississippi, that powers the Colossus 2 data center in nearby Memphis, from August 2025 to August 2026.\n\nThe trick is to stack many blurry pictures. Wind blows a plume in a different direction each hour, so the researchers rotated every image until the winds lined up, then averaged two weeks at a time. Random noise faded while the plume grew clearer. They then subtracted the city's pollution, as measured before the turbines arrived. Finally, they ran the same method on seven power plants with smokestack monitors. The satellite read low by a factor of about 1.78, so they corrected for that."
+    },
+    {
+     "heading": "Results",
+     "body": "A plume first appeared in December 2025, at about 530 kilograms of NOx per hour. After February 2026 the average was 870, give or take 165, with a peak near 1,250 in August. The permit for 41 permanent turbines with pollution controls implies about 47, some 19 times less. As of late July, only 14 of the 69 turbines in place had such controls."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Satellites could independently check large sites that lack public monitoring. This is one facility, the correction factor matters, and emissions at the permitted level would be too faint for this method to detect. The comparison is also with a permit for permanent turbines, not the temporary fleet now running."
+    }
+   ],
+   "links": {
+    "paper": "https://www.pnas.org/doi/abs/10.1073/pnas.2629795123",
+    "doi": "https://doi.org/10.1073/pnas.2629795123"
+   },
+   "signals": {
+    "venue": "PNAS",
+    "tier": "major"
+   }
+  },
+  {
+   "id": "doi-10-1038-s41586-026-11481-9",
+   "title": "Creating spin-squeezed states of molecules trapped in optical tweezers",
+   "authors": [
+    "Connor M. Holland",
+    "Callum L. Welsh",
+    "Yukai Lu",
+    "David Wellnitz",
+    "Xing-Yan Chen",
+    "Ana Maria Rey",
+    "Lawrence W. Cheuk"
+   ],
+   "affiliations": [],
+   "announced": "2026-12-23T00:00:00-05:00",
+   "primary_tag": "Quantum physics",
+   "tags": [
+    "Quantum physics"
+   ],
+   "tldr": "Researchers entangled a row of up to eight molecules so that their shared quantum noise fell below the usual limit, then stored that advantage for up to 100 milliseconds.",
+   "why_selected": "The first spin-squeezed states in molecules, which are sensitive probes for physics beyond the Standard Model.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Measurements with independent quantum particles hit a floor called the standard quantum limit: each particle gives a slightly random answer, and that randomness sets the best possible precision. Entanglement, which links the particles' outcomes, can beat the limit. Molecules would benefit greatly, because many are highly sensitive to undiscovered physics, but they are hard to control."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Spin squeezing, a form of entanglement that lowers noise in one chosen direction, has already improved atomic clocks. Squeezed light has likewise helped gravitational wave detectors. Atom experiments often rely on optical cavities or highly excited states, where losses can limit performance. In molecules, spin-squeezed states had not been achieved."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The journal page was unavailable, so this account relies on the authors' preprint. The team held calcium monofluoride molecules in a line of eight optical tweezers, tightly focused laser beams that each trap one molecule, spaced 2.1 micrometers apart. Two rotational states of each molecule act as the \"up\" and \"down\" of a tiny spin.\n\nThese molecules are polar, with a positive and a negative end, so neighbors influence one another through electric forces. Left to interact for a few milliseconds, their random errors become linked. Picture the uncertainty as a round balloon: squeezing makes it thinner one way and fatter another. The total does not vanish, but a measurement along the thin direction is sharper. Microwave pulses shielded the molecules from outside noise and could also reshape their interactions."
+    },
+    {
+     "heading": "Results",
+     "body": "The best states gave a gain of 3.0 decibels, roughly halving the noise relative to the signal, or 2.2 decibels without correcting for measurement errors. The states also improved sensitivity to fields that vary from site to site. Moved into states that do not interact, the molecules kept a practical advantage for up to 100 milliseconds."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The authors see a scalable platform for sensing and for precision tests of fundamental physics. For now it is a proof of principle with at most eight molecules, and reshaping the interactions brought no further gain, which the team attributes to noise that builds up over longer runs."
+    }
+   ],
+   "links": {
+    "paper": "https://www.nature.com/articles/s41586-026-11481-9",
+    "doi": "https://doi.org/10.1038/s41586-026-11481-9"
+   },
+   "signals": {
+    "venue": "Nature",
+    "tier": "flagship"
+   }
+  },
+  {
+   "id": "doi-10-1038-s41586-026-11457-9",
+   "title": "Large language model use distorts the scientific record with hallucinated citations",
+   "authors": [
+    "Zhenyue Zhao",
+    "Yihe Wang",
+    "Toby Stuart",
+    "Mathijs de Vaan",
+    "Paul Ginsparg",
+    "Yian Yin"
+   ],
+   "affiliations": [
+    "Cornell University; University of California Los Angeles; Tsinghua University; University of California Berkeley"
+   ],
+   "announced": "2026-12-23T00:00:00-05:00",
+   "primary_tag": "Computational science & AI",
+   "tags": [
+    "Computational science & AI"
+   ],
+   "tldr": "An audit of 111 million references estimates that nearly 147,000 citations to nonexistent work entered four research collections in 2025, spread thinly across many papers.",
+   "why_selected": "A large-scale measurement of how AI errors enter the scientific record, relevant to every field that relies on citations.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Large language models can invent plausible facts, including references to papers that do not exist. Scientists increasingly use such tools to find citations. Isolated cases have been reported, but nobody knew how common the problem was across the literature, or who was affected."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Some studies asked chatbots for references and counted the fakes, which ignores any checking by human authors. Others scanned selected conferences or preprint servers for suspicious entries, often finding tens to hundreds of cases. Proving that one odd reference is fake is slow, since it may just be misspelled or missing from a database."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The journal page was unavailable, so this account relies on the authors' preprint. Citations make a good test because a cited work either exists or does not. The team gathered 111 million references from 2.5 million papers in arXiv, bioRxiv, SSRN and PubMed Central, and searched for each title in large scholarly databases and then Google Scholar.\n\nRather than label single references as fake, they compared rates over time. Some references always fail to match because of typos or gaps in the databases, and that background was stable through late 2022. The rise above it is counted as hallucination. It is like estimating a flu outbreak from extra sick days above the normal level, without testing each worker."
+    },
+    {
+     "heading": "Results",
+     "body": "By August 2025 the excess had reached 0.39% of references in arXiv, 0.21% in bioRxiv, 0.27% in PubMed Central and 1.91% in SSRN, a social science and law repository. For all of 2025 the team estimates 146,932 invented citations. Most affected papers contained only a small share of them. Invented references also tended to credit authors who were already highly cited."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The errors reached journal papers as well as preprints, so existing checks miss many of them. The authors consider their count a likely lower bound. Still, it is a statistical estimate that projects the final months of 2025, and the link to AI writing tools is a correlation."
+    }
+   ],
+   "links": {
+    "paper": "https://www.nature.com/articles/s41586-026-11457-9",
+    "doi": "https://doi.org/10.1038/s41586-026-11457-9"
+   },
+   "signals": {
+    "venue": "Nature",
+    "tier": "flagship",
+    "press": 1
+   }
+  }
+ ]
+}
