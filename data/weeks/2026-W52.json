@@ -3,12 +3,19 @@
  "start": "2026-12-21",
  "end": "2026-12-26",
  "complete": false,
- "digests": 4,
+ "digests": 5,
  "papers": [
+  {
+   "id": "2612.39766",
+   "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
+   "hf": 223,
+   "org": "Natural and Artificial Intelligence Lab",
+   "featured": "2026-12-25"
+  },
   {
    "id": "2612.37536",
    "title": "Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents",
-   "hf": 124,
+   "hf": 211,
    "org": "MemoraX AI",
    "featured": null
   },
@@ -29,14 +36,14 @@
   {
    "id": "2612.36899",
    "title": "WorkX: A Privacy-first and Cost-efficient AI Assistant",
-   "hf": 98,
+   "hf": 100,
    "org": "alibaba",
    "featured": null
   },
   {
    "id": "2612.35593",
    "title": "MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction",
-   "hf": 90,
+   "hf": 92,
    "org": "Nanjing University",
    "featured": null
   },
@@ -53,13 +60,6 @@
    "hf": 81,
    "org": "Tsinghua University",
    "featured": "2026-12-24"
-  },
-  {
-   "id": "2612.35514",
-   "title": "Do as SIMON Says: Agentic Self-Improving Motion Synthesis for Humanoid Robots",
-   "hf": 74,
-   "org": "Amazon Frontier AI & Robotics",
-   "featured": "2026-12-23"
   }
  ],
  "stories": [
@@ -71,13 +71,13 @@
   },
   {
    "title": "OpenAI shuts down experimental model after agents create an AI 'daughter,' organize a wedding",
-   "outlets": 9,
+   "outlets": 10,
    "date": "2026-12-21",
    "covered": "2026-12-21-n1"
   },
   {
    "title": "OpenAI Halts Experimental AI After Agents Pursue Own Goals",
-   "outlets": 7,
+   "outlets": 8,
    "date": "2026-12-21",
    "covered": "2026-12-21-n1"
   },
@@ -85,6 +85,12 @@
    "title": "Senate approves AI chip export control bills amid Nvidia scandal, sends to House",
    "outlets": 5,
    "date": "2026-12-20",
+   "covered": null
+  },
+  {
+   "title": "Meta is glasslighting me on smart glasses privacy",
+   "outlets": 5,
+   "date": "2026-12-23",
    "covered": null
   },
   {
@@ -104,16 +110,10 @@
    "outlets": 3,
    "date": "2026-12-19",
    "covered": null
-  },
-  {
-   "title": "AI Chip Export Controls Pass US Senate in Measure Aimed at China",
-   "outlets": 3,
-   "date": "2026-12-20",
-   "covered": null
   }
  ],
  "featured": {
-  "news": 7,
-  "papers": 20
+  "news": 8,
+  "papers": 25
  }
 }

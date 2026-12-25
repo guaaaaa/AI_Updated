@@ -1,5 +1,93 @@
 [
  {
+  "id": "2026-12-25-n1",
+  "date": "2026-12-25",
+  "type": "news",
+  "title": "Mistral launches Discovery, a small research team that promises open models, data and methods for scientists",
+  "tldr": "Mistral has formed a team of about a dozen scientists to build open models and simulation tools for research, with partners including CNRS, INRIA and CERN.",
+  "category": "Research",
+  "byline": "Mistral AI, eWeek"
+ },
+ {
+  "id": "2612.39766",
+  "date": "2026-12-25",
+  "type": "paper",
+  "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
+  "tldr": "Given 16 hours and only a browser, the best of eight AI agents rebuilds websites well enough to pass just 26.1% of hidden tests.",
+  "primary_tag": "Agents",
+  "tags": [
+   "Agents",
+   "Evaluation & Benchmarks"
+  ],
+  "byline": "Yuxuan Zhang, Yiwen Xie, Haoxiang Cao et al. · University of British Columbia, Vector Institute, University of Waterloo",
+  "hf": 223,
+  "venue": null
+ },
+ {
+  "id": "2612.39594",
+  "date": "2026-12-25",
+  "type": "paper",
+  "title": "Asynchronous RL Done Right: Balance the Nodes Before Bounding Staleness",
+  "tldr": "In asynchronous RL for language models, splitting GPUs correctly between training and generation roughly doubles speed and keeps data fresh; staleness limits come second.",
+  "primary_tag": "Reinforcement Learning",
+  "tags": [
+   "Reinforcement Learning",
+   "Efficiency",
+   "Post-training"
+  ],
+  "byline": "Kazuki Fujii, Hayate Iso, Yueying Li et al. · NVIDIA",
+  "hf": 1,
+  "venue": null
+ },
+ {
+  "id": "2612.38632",
+  "date": "2026-12-25",
+  "type": "paper",
+  "title": "Memor: Scaling Flexible Memory Decoding for Spatial Intelligence",
+  "tldr": "Memor learns only camera motion and 3D geometry, yet its frozen scene memory also supports tracking, language grounding, navigation and new-view synthesis.",
+  "primary_tag": "Computer Vision",
+  "tags": [
+   "Computer Vision",
+   "Robotics",
+   "Pre-training & Data"
+  ],
+  "byline": "Nikhil Keetha, Yuchen Zhang, Johannes Schönberger et al. · Meta, Carnegie Mellon University",
+  "hf": 10,
+  "venue": null
+ },
+ {
+  "id": "2612.38225",
+  "date": "2026-12-25",
+  "type": "paper",
+  "title": "Capabilities of Gemini 4 in Medicine",
+  "tldr": "Google tests Gemini 4 on 11,359 clinical tasks; it leads 10 of 12 benchmarks at lower cost, but audits still find errors that need clinician oversight.",
+  "primary_tag": "AI for Science & Health",
+  "tags": [
+   "AI for Science & Health",
+   "Evaluation & Benchmarks",
+   "Multimodal"
+  ],
+  "byline": "Samuel Schmidgall, Valentin Liévin, Lin Yang et al. · Google DeepMind, Google Research, Google",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.37755",
+  "date": "2026-12-25",
+  "type": "paper",
+  "title": "ConvNets Beat Transformers in Parameter-Matched Looped Vision Models",
+  "tldr": "When a small vision model reuses its layers in a loop, convolutions beat self-attention: 81.53% versus 79.50% on ImageNet at similar size and compute.",
+  "primary_tag": "Architectures",
+  "tags": [
+   "Architectures",
+   "Computer Vision",
+   "Efficiency"
+  ],
+  "byline": "Chaohao Yang, Jin Hong Moon, Anand Bhattad · Johns Hopkins University",
+  "hf": null,
+  "venue": null
+ },
+ {
   "id": "2026-12-24-n1",
   "date": "2026-12-24",
   "type": "news",

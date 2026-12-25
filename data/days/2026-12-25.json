@@ -1,0 +1,505 @@
+{
+ "date": "2026-12-25",
+ "edition": "weekday",
+ "generated_at": "2026-12-25T12:15:01+00:00",
+ "summary": "Mistral opens a science research team built around open models, while new papers test agents that rebuild websites, tune asynchronous RL, scale one 3D scene memory, evaluate Gemini 4 in medicine and revive looped ConvNets.",
+ "news": [
+  {
+   "id": "2026-12-25-n1",
+   "story_key": "mistral-discovery-science-team-launch",
+   "title": "Mistral launches Discovery, a small research team that promises open models, data and methods for scientists",
+   "category": "Research",
+   "published": "2026-12-22T10:58:00-05:00",
+   "tldr": "Mistral has formed a team of about a dozen scientists to build open models and simulation tools for research, with partners including CNRS, INRIA and CERN.",
+   "why_selected": "A leading open-weight lab commits to publishing the methods, datasets and thinking traces behind its science work, as access to top models becomes a live issue.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Mistral, the French company behind several open-weight models (models whose parameters can be downloaded), argues that science has a dependency problem: a handful of companies decide who can use the strongest systems and what they may ask. The announcement follows its recent Mistral 5 Flash and Nano models, and comes shortly after Anthropic said Claude would block certain requests about pretraining AI models."
+    },
+    {
+     "heading": "What happened",
+     "body": "On December 22, Mistral announced Mistral Discovery, a research team that has already been working for a few months. It has about a dozen scientists, and the company says it will grow significantly in the coming year.\n\nThe team has two missions: to do fundamental research with scientists inside and outside Mistral, and to use hard scientific problems to improve its next open models. It plans machine-learning simulations of atoms, molecules, materials and proteins, aimed at clean energy, chemical engineering and drug discovery.\n\nMistral lists partnerships with CNRS, INRIA, universities, CERN, ASML and Samsung. With CERN it has signed a statement of intent to build a physics model trained on billions of simulated Large Hadron Collider collisions. It has also released two preprints with École Polytechnique on neural networks for quantum matter."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The promise goes beyond open weights. Mistral says it will release methodologies, datasets and thinking traces so that others can reproduce and extend its work. For a university group, that could matter more than a few benchmark points.\n\nCost is the second argument. Mistral says its small Nano model can bring research-grade mathematical reasoning to a single laptop, and that its Mistral 5 models lead open-weight rivals on the physics benchmark CritPt and the mathematics benchmark RiemannBench. These are the company's own claims. As eWeek notes, benchmark performance does not establish scientific reliability, and open weights alone do not make a whole research workflow reproducible."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Whether outside scientists can reproduce the team's findings, which licenses and datasets accompany the releases, and whether the CERN statement of intent becomes a working model. An open mathematics dataset, being built with CNRS and INRIA, is one early test."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Mistral AI",
+     "url": "https://mistral.ai/news/mistral-discovery/"
+    },
+    {
+     "name": "eWeek",
+     "url": "https://www.eweek.com/news/mistral-discovery-scientific-ai-emea-france/"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "2612.39766",
+   "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
+   "authors": [
+    "Yuxuan Zhang",
+    "Yiwen Xie",
+    "Haoxiang Cao",
+    "Shaoyong Li",
+    "Hao Zhang",
+    "Dingjie Song",
+    "Junwen Miao",
+    "Tianlin Qu",
+    "Xinyang Bai",
+    "Yuxuan Wu",
+    "Jiarong Liang",
+    "Songcheng Cai",
+    "Qiulin Shang",
+    "Qiqi Lin",
+    "Rui-Jie Zhu",
+    "Cong Wei",
+    "Ruoxi Ning",
+    "Ziyang Wu",
+    "Yubo Wang",
+    "Cheng Luo",
+    "Haowen Xue",
+    "Yanfu Chen",
+    "Yulin Qiu",
+    "Liya Zhu",
+    "Zonglin Wu",
+    "Yipeng Zhu",
+    "Xinrui Qin",
+    "Xiangchao Chen",
+    "Zelin Zhao",
+    "Zining Huang",
+    "Yueyang Wang",
+    "Zehao Jin",
+    "Wenlong Deng",
+    "Jingyuan Zhang",
+    "Mingyang Gao",
+    "Jingzhe Ding",
+    "Xingwei Qu",
+    "Jiajun Shi",
+    "Keming Wu",
+    "Ziyan Jiang",
+    "Weicheng Gu",
+    "Xian Wu",
+    "Xueguang Ma",
+    "Wentao Ma",
+    "Yi Lu",
+    "Yuyu Zhang",
+    "Jimmy Lin",
+    "Haodong Duan",
+    "Rui Meng",
+    "Ge Zhang",
+    "Dongfu Jiang",
+    "Wenhu Chen",
+    "Ping Nie",
+    "Shen Yan",
+    "Kelsey R. Allen"
+   ],
+   "affiliations": [
+    "University of British Columbia",
+    "Vector Institute",
+    "University of Waterloo",
+    "Carnegie Mellon University"
+   ],
+   "announced": "2026-12-23T20:00:00-05:00",
+   "primary_tag": "Agents",
+   "tags": [
+    "Agents",
+    "Evaluation & Benchmarks"
+   ],
+   "tldr": "Given 16 hours and only a browser, the best of eight AI agents rebuilds websites well enough to pass just 26.1% of hidden tests.",
+   "why_selected": "Strong community attention and a clean, hard test of whether agents can learn how a system works by using it; tasks and tests are released.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Coding agents are usually told what to build. Real software work often starts from something less tidy: an existing system whose rules must be discovered by using it. Can an agent explore an unfamiliar website, work out its hidden logic and recreate it?"
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Web-agent benchmarks check whether an agent can finish a set task on an existing site, such as buying a ticket. Website-generation benchmarks hand over screenshots, sketches or a written specification at the start. Neither asks the agent to find out for itself how a site behaves and then build a working copy."
+    },
+    {
+     "heading": "Key idea",
+     "body": "WebsiteBench treats rebuilding as a test of understanding. Think of a cook who may taste a dish as often as they like, but never sees the recipe.\n\nExperts built 70 local sites modeled on services such as Fandango and Airtable. An agent gets a browser and 16 hours, while the source code stays sealed. It can return to the original at any time, but receives no feedback from the graders.\n\nThe 46,916 hidden tests go beyond appearance. In the cinema example, booked seats must still be taken when another user looks, and after the server restarts. Every scored check covers behavior that could be discovered through the browser or the public instructions, so failures are not caused by secret requirements."
+    },
+    {
+     "heading": "Results",
+     "body": "Overall pass rates run from 7.3% (Qwen3.8-Max) to 26.1% (Claude Opus 5.5), with GPT-6.1 Sol second at 20.2%. Opus 5.5 passes 71.2% of tests on individual page responses but only 21.8% of browser workflow tests. It is also expensive, at a mean of $305 per attempt against $36 for GPT-6.1 Sol. Even when agents had used a state-changing workflow on the original site, 89.7% of those workflows failed in their copy."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Agents copy surfaces far better than behavior, which matters to anyone hoping to use them to replace or migrate old software. Seeing a workflow was rarely enough to reproduce it, so more browsing alone may not close the gap. The main caveats are one trial per model and site, simplified local replicas, and failure analysis that is correlational rather than causal."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.39766",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.39766",
+    "code": "https://github.com/TIGER-AI-Lab/WebsiteBench"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 34,
+    "alphaxiv_hot_days": 2,
+    "hf_upvotes": 223,
+    "org": "Natural and Artificial Intelligence Lab"
+   }
+  },
+  {
+   "id": "2612.39594",
+   "title": "Asynchronous RL Done Right: Balance the Nodes Before Bounding Staleness",
+   "authors": [
+    "Kazuki Fujii",
+    "Hayate Iso",
+    "Yueying Li",
+    "Pavani Majety",
+    "Pantea Zardoshti",
+    "Zichao Yue",
+    "Shreya Gupta",
+    "Rahul Raman",
+    "Akash Mehra",
+    "Parth Mannan",
+    "Terry Kong",
+    "Jon Barker",
+    "Vitaly Kurin",
+    "Jorge Albericio Latorre",
+    "Preyesh Dalmia",
+    "Jonathan Raiman",
+    "Saurabh Mishra",
+    "Ashwath Aithal",
+    "Mohammad Shoeybi",
+    "Bita Darvish Rouhani"
+   ],
+   "affiliations": [
+    "NVIDIA"
+   ],
+   "announced": "2026-12-23T20:00:00-05:00",
+   "primary_tag": "Reinforcement Learning",
+   "tags": [
+    "Reinforcement Learning",
+    "Efficiency",
+    "Post-training"
+   ],
+   "tldr": "In asynchronous RL for language models, splitting GPUs correctly between training and generation roughly doubles speed and keeps data fresh; staleness limits come second.",
+   "why_selected": "Turns a poorly understood tuning problem into a simple rule, backed by 59 controlled runs and an early-warning signal for collapse.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Reinforcement learning (RL) for language models alternates between generating answers and updating the model. Running the two at the same time on separate GPUs avoids idle hardware, but the trainer then learns from answers written by older versions of the model. How much of this \"staleness\" is safe, and what causes it, has been unclear."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Current systems mostly set a cap on staleness: answers produced too many model versions ago are thrown out and regenerated. But two systems with the same cap can train on data of very different ages. The cap does not address where the delay comes from."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Picture a kitchen and a dining room. If the cooks work faster than the guests eat, plates pile up and the food goes cold. Discarding old plates helps, but the real fix is to balance cooks and guests.\n\nHere the cooks are the GPU nodes generating answers, and the guests are the nodes training on them. With too few training nodes, finished answers queue up until they reach the staleness cap. With enough, the queue stays nearly empty, and staleness depends mainly on how many answers are in progress at once.\n\nThe authors express this as a queueing relation. Their advice is to find the split at which both sides take equal time, using short profiling runs, and only then set the cap slightly above the natural staleness level."
+    },
+    {
+     "heading": "Results",
+     "body": "On eight nodes with Qwen3-4B, moving from one training node and seven generation nodes to a 2:6 split cut the average step from 338 to 157 seconds, and staleness settled around 3. Across the tested models, reaching a target score on AIME mathematics problems was 1.47 to 2.24 times faster. Eight of the 59 runs collapsed, all with too few training nodes and staleness above 15."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Teams doing RL post-training can gain speed and stability by reallocating hardware they already have. The work also offers a warning signal: the gap between training and generation probabilities, compared with its early level, rose before reward fell in all eight collapses. The multi-turn agent tests were short, at 60 steps, and did not measure final task accuracy."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.39594",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.39594"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 8,
+    "alphaxiv_hot_days": 2,
+    "hf_upvotes": 1,
+    "org": "NVIDIA"
+   }
+  },
+  {
+   "id": "2612.38632",
+   "title": "Memor: Scaling Flexible Memory Decoding for Spatial Intelligence",
+   "authors": [
+    "Nikhil Keetha",
+    "Yuchen Zhang",
+    "Johannes Schönberger",
+    "Duncan Zauss",
+    "Manuel Lopez-Antequera",
+    "Mehar Khurana",
+    "Darshil Jariwala",
+    "Minsik Jeon",
+    "Saksham Sharma",
+    "Jay Karhade",
+    "Omar Alama",
+    "Lorenzo Bertoni",
+    "Linfei Pan",
+    "Kevin Sheridan",
+    "Khiem Vuong",
+    "Jensen Zhou",
+    "Christian Richardt",
+    "Peter Hedman",
+    "Samuel Rota Bulò",
+    "Shubham Tulsiani",
+    "Sebastian Scherer",
+    "Wenshan Wang",
+    "Deva Ramanan",
+    "Peter Kontschieder"
+   ],
+   "affiliations": [
+    "Meta",
+    "Carnegie Mellon University"
+   ],
+   "announced": "2026-12-23T20:00:00-05:00",
+   "primary_tag": "Computer Vision",
+   "tags": [
+    "Computer Vision",
+    "Robotics",
+    "Pre-training & Data"
+   ],
+   "tldr": "Memor learns only camera motion and 3D geometry, yet its frozen scene memory also supports tracking, language grounding, navigation and new-view synthesis.",
+   "why_selected": "Evidence that one geometry-trained backbone can serve many spatial tasks, with large reconstruction gains and a planned model release.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Robots, headsets and mapping systems all need to understand 3D space: where the camera is, what is nearby, how things move. Today each of these abilities largely has its own model, so progress on one does little for the others."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Many systems adapt video generators or vision-language models, whose training never directly supervises camera motion or real-world scale. Geometry models do learn these, but are mostly used for reconstruction alone or as an add-on to another model. Classical structure-from-motion pipelines, which match points across photos, rely on optimization for each scene."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Memor separates building a memory of a scene from asking questions about it. Think of a surveyor who walks through a building once and makes a detailed internal map; different visitors can then ask different questions without a new survey.\n\nThe backbone turns a set of images into memory tokens and is trained only to recover camera poses and metric geometry. Each task then sends its own type of query, such as a 3D point, a camera ray, a phrase, or a noisy token for image generation. A light decoder looks up the answer in the shared memory.\n\nThe same weights can build the memory from all images at once or update it as new ones arrive. Adding a task means training a small decoder while the 6-billion-parameter backbone stays frozen."
+    },
+    {
+     "heading": "Results",
+     "body": "On the authors' TDX benchmark, covering 23 datasets, Memor cuts camera trajectory error to 0.030, against 0.055 for VGGT-Ω, the next best on that measure. On scenes of up to 2,048 views it matches or beats classical pipelines without their final refinement step. In 4D tracking of moving points it scores 84.3 against 77.3 for OpenD4RT. The tracking, grounding and navigation decoders each used under 5% of the pretraining compute."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The result suggests geometry could be a foundation for spatial AI rather than a side feature, and all four downstream tasks improved as pretraining grew. Robotics teams should take note. Pretraining used over 365 million internal images, which few groups can match, and the authors say it remains open whether one memory can serve every spatial task."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.38632",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.38632",
+    "code": "https://github.com/facebookresearch/memor"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 70,
+    "alphaxiv_hot_days": 1,
+    "hf_upvotes": 10,
+    "org": "Meta"
+   }
+  },
+  {
+   "id": "2612.38225",
+   "title": "Capabilities of Gemini 4 in Medicine",
+   "authors": [
+    "Samuel Schmidgall",
+    "Valentin Liévin",
+    "Lin Yang",
+    "Ningren Han",
+    "Anil Palepu",
+    "Wei-Hung Weng",
+    "Debanshu Das",
+    "Feng Li",
+    "Jun Cheng",
+    "Mike Schaekermann",
+    "Jihyeon Lee",
+    "Po-Hsuan Cameron Chen",
+    "Yongshuo Zong",
+    "Ellery Wulczyn",
+    "Ines Mezerreg",
+    "Theo Guidroz",
+    "Théo Moutakanni",
+    "Ulysse Marteau-Ferey",
+    "Charlotte Caucheteux",
+    "Antonin Dauvin",
+    "Maxime Kayser",
+    "Min Woo Sun",
+    "Alex Bijamov",
+    "Alex Castro-Ros",
+    "Flavien Prost",
+    "James Atwood",
+    "Tim Strother",
+    "Alvin Rajkomar",
+    "Andrew Marshall",
+    "Thi Avrahami",
+    "Kate Olszewska",
+    "Iñaki Iturrate",
+    "Dillon Obika",
+    "Yun Liu",
+    "Cheng-Chun Lee",
+    "Beltrán Labrador",
+    "Abbi Ward",
+    "Anca Stefanoiu",
+    "Lu Yang",
+    "Divy Thakkar",
+    "Pablo Duque",
+    "Patrick Siegler",
+    "Supriya Vijay",
+    "Jonathan Krause",
+    "Jeremy Lai",
+    "Bhawesh Kumar",
+    "Qinghan Xue",
+    "Jimmy Hu",
+    "Jonas Kemp",
+    "Pavlos Kollias",
+    "Christopher Semturs",
+    "Peggy Bui",
+    "Jay Hartford",
+    "Justin Chen",
+    "Nichole Young-Lin",
+    "Dave Steiner",
+    "Julian Acosta",
+    "Nnamdi Ezeanochie",
+    "Lily Sooklal",
+    "Nina Gonzalez",
+    "Hannah Lawrence",
+    "Xin Liu",
+    "Daniel McDuff",
+    "Samuel Jacob Margolis",
+    "Shriya G. Reddy",
+    "Bruna Gomes",
+    "Euan A. Ashley",
+    "Daniel McKinnon",
+    "Lynn Feng",
+    "Felix Richter",
+    "Jake A. Kleinmahon",
+    "Arya S. Rao",
+    "Yasha Ektefaie",
+    "Kenneth B. Hsu",
+    "Pardis C. Sabeti",
+    "Dhyey Mavani",
+    "Chaitanya Asawa",
+    "Abhinav Lal",
+    "Akhilesh Gandhi",
+    "Shashank ND",
+    "Jayanth S. Pratap",
+    "Jeffrey K. Jopling",
+    "Seth S. Martin",
+    "Aleksandra Faust",
+    "David Racz",
+    "Jacqueline Shreibati",
+    "Heather Cole-Lewis",
+    "Megan Jones Bell",
+    "Dale R. Webster",
+    "Katherine Chou",
+    "Saurabh Tiwary",
+    "Raia Hadsell",
+    "Joëlle Barral",
+    "Srini Narayanan",
+    "Avinatan Hassidim",
+    "Yossi Matias",
+    "Benoit Schillings",
+    "Heng-Tze Cheng",
+    "David Thacker",
+    "Shwetak Patel"
+   ],
+   "affiliations": [
+    "Google DeepMind",
+    "Google Research",
+    "Google"
+   ],
+   "announced": "2026-12-23T20:00:00-05:00",
+   "primary_tag": "AI for Science & Health",
+   "tags": [
+    "AI for Science & Health",
+    "Evaluation & Benchmarks",
+    "Multimodal"
+   ],
+   "tldr": "Google tests Gemini 4 on 11,359 clinical tasks; it leads 10 of 12 benchmarks at lower cost, but audits still find errors that need clinician oversight.",
+   "why_selected": "Top of the alphaXiv Hot list, and an unusually broad look at general models doing clinical work instead of answering exam questions.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Doctors are adopting AI faster than evidence is accumulating. The paper cites a survey in which 81% of US physicians reported using AI professionally in 2026, up from 38% in 2023. Yet it is unclear how well general models handle real workflows such as long records, scans and hospital software."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Earlier medical evaluations leaned heavily on static exam questions and used little real patient data. Earlier systems such as Med-Gemini also depended on medical fine-tuning and prompts written for each task, so their scores say little about an off-the-shelf model working through a clinical job."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The study works like a job trial instead of a written exam. Six model families, four of them Gemini 4 variants plus Claude Opus 5.5 and GPT-6 Astra, get the same tools and instructions, with no medical fine-tuning.\n\nThe 12 test suites include operating simulated insurance and records portals, reading scanned charts, interpreting images and holding telehealth consultations. Each model runs at three effort levels, so the authors can plot accuracy against cost and ask which model is worth paying for at each budget.\n\nSix case studies with outside partners then look for problems that benchmarks miss, using messier data and audits after each run."
+    },
+    {
+     "heading": "Results",
+     "body": "Gemini 4 models led 10 of 12 suites at peak effort; GPT-6 Astra narrowly led the other two. The strongest variant, Neon, averaged 67.0% at an estimated 2.6 times lower cost than Opus 5.5. Its overall lead over Opus 5.5 was not statistically significant (p = 0.10), although it won all seven independent external suites. With equal caching assumptions, the cost advantage shrinks to about 1.9 times."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "General models now look competent across a wide range of clinical tasks, and price may decide which one gets used. But Google funded and ran the study, and four of the suites are internal. The case studies used earlier Gemini 4 variants and were not formal safety evaluations, and audits found inaccurate citations and incomplete care plans. The authors themselves call for prospective trials."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.38225",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.38225"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 1,
+    "alphaxiv_hot_days": 2,
+    "notable_authors": [
+     "Raia Hadsell"
+    ]
+   }
+  },
+  {
+   "id": "2612.37755",
+   "title": "ConvNets Beat Transformers in Parameter-Matched Looped Vision Models",
+   "authors": [
+    "Chaohao Yang",
+    "Jin Hong Moon",
+    "Anand Bhattad"
+   ],
+   "affiliations": [
+    "Johns Hopkins University"
+   ],
+   "announced": "2026-12-22T20:00:00-05:00",
+   "primary_tag": "Architectures",
+   "tags": [
+    "Architectures",
+    "Computer Vision",
+    "Efficiency"
+   ],
+   "tldr": "When a small vision model reuses its layers in a loop, convolutions beat self-attention: 81.53% versus 79.50% on ImageNet at similar size and compute.",
+   "why_selected": "A simple, surprising challenge to the assumption that looped models should be Transformers, tested on recognition, self-supervision and generation.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Vision models usually improve by adding parameters. An alternative is looping: apply the same layers several times, gaining depth without extra weights. Interest in the idea has returned, mostly around Transformers. But is self-attention still the right building block if a model makes several passes anyway?"
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Self-attention lets distant parts of an image interact in one step. A convolution sees only a small neighborhood, so convolutional networks (ConvNets) normally need many layers to connect far-apart regions. That limited reach is a longstanding argument against them, and looped Transformers inherit the advantage."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Looping removes much of the convolution's handicap. Think of passing a message along a row of people: each person speaks only to their neighbors, but after enough rounds the news reaches everyone. Every repeat of the same local filter extends how far information travels, at no cost in parameters.\n\nThe authors' Looped ConvNeXt also chooses where to loop. The network works at four resolutions, and a late-stage block holds nearly 60 times as many parameters as an early one for about the same compute. Sharing weights late therefore saves the most. In one version, 10 distinct blocks do the work of 18, cutting parameters from 28.6 to 11.9 million with the compute per image unchanged."
+    },
+    {
+     "heading": "Results",
+     "body": "With about 12 million parameters and 10 billion operations per image, Looped ConvNeXt reaches 81.53% top-1 accuracy on ImageNet-1K, against 79.50% for the best looped vision Transformer tested. It leads at every pass count from one to six. In image generation with about 104 million parameters, it scores 3.80 against 4.67 on FID, where lower is better, with guidance."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Researchers exploring looped architectures have a reason to test convolutions first. The limits are clear: these are small models, looping costs extra compute, and gains over ordinary ConvNets of equal size were sometimes under 0.2 points. In one generation layout without the multi-resolution design, the Transformer stayed slightly ahead at 800,000 iterations."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.37755",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.37755"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 7,
+    "alphaxiv_hot_days": 2
+   }
+  }
+ ]
+}

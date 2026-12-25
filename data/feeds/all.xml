@@ -5,8 +5,56 @@
   <link>https://guaaaaa.github.io/AI_Updated/</link>
   <description>Daily news and research, explained: every tab</description>
   <language>en</language>
-  <lastBuildDate>Fri, 25 Dec 2026 11:46:25 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 25 Dec 2026 12:15:01 +0000</lastBuildDate>
   <atom:link href="https://guaaaaa.github.io/AI_Updated/data/feeds/all.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Mistral launches Discovery, a small research team that promises open models, data and methods for scientists</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-25/2026-12-25-n1</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-25/2026-12-25-n1</guid>
+    <pubDate>Fri, 25 Dec 2026 12:15:01 +0000</pubDate>
+    <category>AI / Research</category>
+    <description>Mistral has formed a team of about a dozen scientists to build open models and simulation tools for research, with partners including CNRS, INRIA and CERN. (Mistral AI, eWeek)</description>
+  </item>
+  <item>
+    <title>WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-25/2612.39766</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-25/2612.39766</guid>
+    <pubDate>Fri, 25 Dec 2026 12:15:01 +0000</pubDate>
+    <category>AI / Agents</category>
+    <description>Given 16 hours and only a browser, the best of eight AI agents rebuilds websites well enough to pass just 26.1% of hidden tests. (Yuxuan Zhang, Yiwen Xie, Haoxiang Cao et al. · University of British Columbia, Vector Institute, University of Waterloo)</description>
+  </item>
+  <item>
+    <title>Asynchronous RL Done Right: Balance the Nodes Before Bounding Staleness</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-25/2612.39594</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-25/2612.39594</guid>
+    <pubDate>Fri, 25 Dec 2026 12:15:01 +0000</pubDate>
+    <category>AI / Reinforcement Learning</category>
+    <description>In asynchronous RL for language models, splitting GPUs correctly between training and generation roughly doubles speed and keeps data fresh; staleness limits come second. (Kazuki Fujii, Hayate Iso, Yueying Li et al. · NVIDIA)</description>
+  </item>
+  <item>
+    <title>Memor: Scaling Flexible Memory Decoding for Spatial Intelligence</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-25/2612.38632</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-25/2612.38632</guid>
+    <pubDate>Fri, 25 Dec 2026 12:15:01 +0000</pubDate>
+    <category>AI / Computer Vision</category>
+    <description>Memor learns only camera motion and 3D geometry, yet its frozen scene memory also supports tracking, language grounding, navigation and new-view synthesis. (Nikhil Keetha, Yuchen Zhang, Johannes Schönberger et al. · Meta, Carnegie Mellon University)</description>
+  </item>
+  <item>
+    <title>Capabilities of Gemini 4 in Medicine</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-25/2612.38225</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-25/2612.38225</guid>
+    <pubDate>Fri, 25 Dec 2026 12:15:01 +0000</pubDate>
+    <category>AI / AI for Science &amp; Health</category>
+    <description>Google tests Gemini 4 on 11,359 clinical tasks; it leads 10 of 12 benchmarks at lower cost, but audits still find errors that need clinician oversight. (Samuel Schmidgall, Valentin Liévin, Lin Yang et al. · Google DeepMind, Google Research, Google)</description>
+  </item>
+  <item>
+    <title>ConvNets Beat Transformers in Parameter-Matched Looped Vision Models</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-25/2612.37755</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-25/2612.37755</guid>
+    <pubDate>Fri, 25 Dec 2026 12:15:01 +0000</pubDate>
+    <category>AI / Architectures</category>
+    <description>When a small vision model reuses its layers in a loop, convolutions beat self-attention: 81.53% versus 79.50% on ImageNet at similar size and compute. (Chaohao Yang, Jin Hong Moon, Anand Bhattad · Johns Hopkins University)</description>
+  </item>
   <item>
     <title>PaperCut urges customers to take print servers off the internet until a December 28 fix, as attackers exploit unpatched flaws</title>
     <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-25/2026-12-25-n1</link>
@@ -438,54 +486,6 @@
     <pubDate>Wed, 23 Dec 2026 12:14:27 +0000</pubDate>
     <category>AI / Robotics</category>
     <description>Coding agents write, test and revise whole-body motion programs for a humanoid robot, storing what they learn as text and code without updating their own weights. (Runpei Dong, Xialin He, Saurabh Gupta et al. · University of Illinois Urbana-Champaign, Stanford University, Amazon FAR)</description>
-  </item>
-  <item>
-    <title>Intellect-4</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2612.35428</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2612.35428</guid>
-    <pubDate>Wed, 23 Dec 2026 12:14:27 +0000</pubDate>
-    <category>AI / Post-training</category>
-    <description>Prime Intellect post-trains an open 284B-parameter model for long agentic tasks, releasing weights and much of the training stack behind it. (Prime Intellect Team, Konstantin Ntounas, Mika Senghaas et al. · Prime Intellect)</description>
-  </item>
-  <item>
-    <title>Decentralized Agent Swarms: How Do Agents Communicate and Coordinate?</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2612.31265</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2612.31265</guid>
-    <pubDate>Wed, 23 Dec 2026 12:14:27 +0000</pubDate>
-    <category>AI / Agents</category>
-    <description>A controlled study of swarms of up to eight coding agents finds that organization, such as workspaces, ownership and stopping rules, often matters more than richer communication. (Haizhou Shi, Srijan Bansal, Zeyu Liu et al. · Salesforce AI Research)</description>
-  </item>
-  <item>
-    <title>StarInfer: Pooling Memory at Rack Scale for Inference in Large Scale-Up Domains</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2612.35240</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2612.35240</guid>
-    <pubDate>Wed, 23 Dec 2026 12:14:27 +0000</pubDate>
-    <category>AI / Efficiency</category>
-    <description>StarInfer lets copies of a model in one GPU rack share cached state and weights over fast links, raising peak throughput up to 6.5 times on long-document questions. (Ziming Mao, Zhongjie Chen, Jiaxiang Yu et al. · UC Berkeley, UC Davis, Microsoft Research)</description>
-  </item>
-  <item>
-    <title>Martel: A Persistent 3D World Generator</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2612.35454</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2612.35454</guid>
-    <pubDate>Wed, 23 Dec 2026 12:14:27 +0000</pubDate>
-    <category>AI / Generative Models</category>
-    <description>Martel turns one image into an explicit 3D world by generating geometry directly in space, so every viewpoint shows the same underlying scene. (Martel Team, Zixuan Huang, Shreya Sharma et al. · World Labs, Mainframe Industries)</description>
-  </item>
-  <item>
-    <title>China threatens countermeasures and the EU promises opposition after Congress passes its chip export bill</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-23/2026-12-23-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-23/2026-12-23-n1</guid>
-    <pubDate>Wed, 23 Dec 2026 11:46:33 +0000</pubDate>
-    <category>Tech / Tech Policy &amp; Antitrust</category>
-    <description>China's Commerce Ministry says it will retaliate if the US proceeds with its new chip export bill, while the EU says it will oppose any implementation that harms its members. (Ars Technica, CASRAI, The Register)</description>
-  </item>
-  <item>
-    <title>US unseals charges against two French men accused of hacking as ShinyHunters and running BreachForums</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-23/2026-12-23-n2</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-23/2026-12-23-n2</guid>
-    <pubDate>Wed, 23 Dec 2026 11:46:33 +0000</pubDate>
-    <category>Tech / Cybersecurity</category>
-    <description>A US indictment names two men held in France as alleged ShinyHunters members, accusing them of stealing data from more than 60 companies and of running the BreachForums marketplace. (CyberScoop, The Record, Ars Technica)</description>
   </item>
 </channel>
 </rss>
