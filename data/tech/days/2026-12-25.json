@@ -1,0 +1,173 @@
+{
+ "date": "2026-12-25",
+ "edition": "weekday",
+ "generated_at": "2026-12-25T11:46:25+00:00",
+ "summary": "PaperCut asks customers to take print servers offline until a December 28 fix, Singapore prepares the first charges against Megaspeed, a Dutch court halts sales of Meta's smart glasses, and Microsoft works on a Windows file-sharing flaw.",
+ "news": [
+  {
+   "id": "2026-12-25-n1",
+   "story_key": "papercut-ng-mf-december-zero-day-advance-notice",
+   "title": "PaperCut urges customers to take print servers off the internet until a December 28 fix, as attackers exploit unpatched flaws",
+   "category": "Cybersecurity",
+   "published": "2026-12-24T08:02:50-05:00",
+   "tldr": "PaperCut says internet-facing NG and MF print servers are under targeted attack through flaws with no released fix, and asks administrators to block outside access until December 28.",
+   "why_selected": "The flaws are already being exploited, no patch is out yet, and the vendor's advice requires action during the holidays.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "PaperCut NG and MF are print management products that organizations run on their own servers. The company says self-hosted products that sit between internal and external networks are being actively targeted, and that the briefings it received pointed to its large install base and the types of organizations that use it. This is the second significant AI-assisted attack aimed at PaperCut in a few months, after one in August."
+    },
+    {
+     "heading": "What happened",
+     "body": "In an advance notice dated December 24, PaperCut said it is aware of targeted exploitation of servers that can be reached from the internet. It said security intelligence groups and Anthropic's security research lab had briefed it on complex, multi-step attacks generated with AI.\n\nFixes will arrive in versions 26.0.8 and 25.0.15 on Monday, December 28, at 23:00 UTC (6 p.m. in New York). BleepingComputer reports that the current versions, 26.0.7 and 25.0.14, are affected, and that the fixes cannot be brought to version 24 or earlier. PaperCut Hive, Pocket, Mobility Print and Print Deploy are not affected by these attacks."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Customers who installed this month's earlier security updates are still exposed, so for now the main protection is blocking access. PaperCut recommends taking servers offline even where that is inconvenient, and says a reverse proxy, a gateway placed in front of a server, is not enough on its own. Remote users should connect through a VPN instead.\n\nThe company thinks the timing is probably deliberate, to take advantage of low holiday staffing. It also explains why it announced the release early: across the industry, automated bots are turning published fixes into working attacks within 24 to 48 hours. That leaves administrators little time to update once the patch is public. The notice does not say how many servers were attacked, and PaperCut says it does not know who is responsible."
+    },
+    {
+     "heading": "What to watch",
+     "body": "PaperCut plans to publish the vulnerability identifiers and details with the release. Administrators should check now for unfamiliar accounts, unexpected plugin files and missing logs, and reserve a maintenance window for December 28 or 29."
+    }
+   ],
+   "sources": [
+    {
+     "name": "PaperCut",
+     "url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/"
+    },
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-25-n2",
+   "story_key": "singapore-megaspeed-criminal-proceeds-charges",
+   "title": "Singapore prepares to charge Megaspeed over criminal proceeds, the first charges in its probe of the Nvidia chip buyer",
+   "category": "Chips & Hardware",
+   "published": "2026-12-24T09:33:47-05:00",
+   "tldr": "Court records show Megaspeed will face two charges on December 28 under a Singapore law on the benefits of crime, amid allegations that it smuggled Nvidia chips to China.",
+   "why_selected": "These would be the first criminal charges against the company at the center of a major dispute over chip export controls.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Megaspeed is a Singapore cloud company. It is alleged to have helped move Nvidia chips to China in breach of US export controls, and it has denied any criminal wrongdoing. Singapore has been investigating it since February 2025. The affair also reached Nvidia's chief executive, Jensen Huang, who acknowledged a relationship with former Megaspeed executive Alice Huang. The two are not related."
+    },
+    {
+     "heading": "What happened",
+     "body": "Megaspeed will be charged on Monday, December 28, according to court records reported by Reuters on December 24. It faces two charges under Singapore's Corruption, Drug Trafficking and Other Serious Crimes (Confiscation of Benefits) Act. A person familiar with the matter told NBC News that they concern possessing, using, concealing and transferring the benefits of criminal conduct.\n\nEarlier in the week, Singapore also appointed an inspector to examine the affairs of Megaspeed and three other companies, alongside the criminal investigation. NBC News said Megaspeed had no lawyer listed in the court system as of early Thursday and did not respond to a request for comment."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "NBC News says these would be the first criminal charges in Singapore's investigation. They rest on local law about criminal proceeds, not on US export rules, which shows a second way for governments to pursue companies suspected of diverting chips.\n\nThe sums at issue are large. Engadget, citing The Wall Street Journal, says Megaspeed arranged for $12 billion of Nvidia chips to be sent to China between March 2024 and June 2025. That month, Nvidia put the company on its private \"no-sell\" list, but the US Commerce Department added it to its public trade blacklist only late last month. The US Justice Department is investigating Megaspeed but has not charged the company itself."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Monday's hearing may show which transactions the charges cover. In the United States, Commerce Secretary Howard Lutnick has said he expects Alice Huang to be indicted; the Justice Department declined to comment on its investigation."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Reuters via Yahoo Finance",
+     "url": "https://finance.yahoo.com/news/megaspeed-international-charged-singapore-court-051034203.html"
+    },
+    {
+     "name": "NBC News",
+     "url": "https://www.nbcnews.com/business/corporations/megaspeed-facing-criminal-charges-singapore-rcna616278"
+    },
+    {
+     "name": "Engadget",
+     "url": "https://www.engadget.com/2356265/singapore-plans-charges-against-megaspeed/"
+    },
+    {
+     "name": "Quartz",
+     "url": "https://qz.com/singapore-megaspeed-criminal-charges-nvidia-chip-smuggling-122426"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-25-n3",
+   "story_key": "dutch-court-bans-meta-smart-glasses-sales",
+   "title": "A Dutch court orders Meta to stop selling its smart glasses in the Netherlands over covert filming",
+   "category": "Tech Policy & Antitrust",
+   "published": "2026-12-24T07:34:55-05:00",
+   "tldr": "An Amsterdam court granted a preliminary injunction halting sales of Meta's camera glasses and barring the company from using recordings of Dutch residents to train AI; Meta will appeal.",
+   "why_selected": "A national sales ban on a mainstream wearable tests whether a recording light is enough to protect people who are filmed.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Meta's smart glasses put a camera and microphone in frames that look like ordinary eyewear. The product launched in 2021 as Ray-Ban Stories and gained AI features two years later. A small light shows when the glasses are recording, but critics say it does too little to alert the people being filmed. The Dutch consumer association Consumentenbond and the rights groups Offlimits and The Firewall brought the cases against Meta."
+    },
+    {
+     "heading": "What happened",
+     "body": "On Thursday, December 24, the Amsterdam District Court granted a preliminary injunction, a temporary order, banning sales of the glasses in the Netherlands. The court found it \"sufficiently plausible\" that they are used to record others unnoticed, and that this can lead to large-scale violations of privacy. The Verge reports that the judge also found breaches of the GDPR, the European Union's data protection law.\n\nMeta must also stop processing recordings of Dutch residents or using them to train AI models. Penalties can reach €100,000 a day, up to €10 million. The Verge says Meta has until January 18 to comply."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The ruling puts responsibility on the maker as well as the wearer. Meta told the court that users are responsible for how they use the product, and the court rejected that argument. Evidence cited in the ruling described hundreds of women who were secretly filmed, with the images shared to thousands of people in a Telegram group.\n\nExisting owners are affected too: The Register says the order essentially blocks the AI features on glasses already sold in the country, because it bars remote processing on Meta's servers. Meta says the findings rest on \"an incorrect assessment\" of how its products work, that its safeguards go beyond those of any smartphone, and that the glasses are especially helpful to people who are blind or have low vision."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Meta plans to appeal, but The Register reports that the penalties apply whether or not it does. The Firewall is urging policymakers to go further and ban all \"spy wearables\"."
+    }
+   ],
+   "sources": [
+    {
+     "name": "The Verge",
+     "url": "https://www.theverge.com/tech/1062676/meta-glasses-ban-sales-court-netherlands"
+    },
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/24/dutch-court-bans-sale-of-meta-pervert-glasses-citing-public-privacy-risks/"
+    },
+    {
+     "name": "The Register",
+     "url": "https://www.theregister.com/personal-tech/2026/12/24/dutch-court-bans-meta-pervert-glasses/5318437"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-25-n4",
+   "story_key": "windows-smb-cve-2026-126983-gmac-signing",
+   "title": "Microsoft offers workarounds for an unpatched Windows file-sharing flaw that lets attackers forge signed traffic",
+   "category": "Cybersecurity",
+   "published": "2026-12-23T12:00:00-05:00",
+   "tldr": "A weakness in the SMB 3.1.1 protocol could let someone who intercepts network traffic read or change shared files; Samba has a fix, while Windows has only mitigations so far.",
+   "why_selected": "The weakness is in the design of a protocol used across Windows and Linux, and it is public before Windows has a patch.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Server Message Block, or SMB, is the protocol Windows uses to share files over a network. Samba is the open source software that lets Linux and Unix systems speak it. SMB messages can carry a cryptographic signature that proves nobody altered them on the way. One signing method, AES-GMAC, depends on a number called a nonce that must never be used twice with the same key."
+    },
+    {
+     "heading": "What happened",
+     "body": "In an advisory on Wednesday, December 23, Microsoft warned that SMB 3.1.1 can reuse those numbers. An attacker positioned to intercept a session's traffic could then forge signed messages and read, modify or delete files the signed-in user can access, without an account on the server.\n\nThe flaw, CVE-2026-126983, affects Windows 11 versions 23H2 through 26H2 and Windows Server 2022 and 2025. Microsoft is developing a patch. It knows of no exploitation and rates it \"less likely\". Samba fixed its own software on December 10 in versions 4.25.3, 4.24.10 and 4.23.14."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Signing exists to stop this kind of tampering, and Samba says that mandatory signing no longer protects an affected session. It traces part of the problem to the protocol as specified, so other implementations can be affected as well.\n\nThe attack is hard to carry out: the intruder must already be able to intercept traffic, and only sessions that chose AES-GMAC signing are exposed. The workarounds also have costs. Requiring SMB encryption shuts out clients older than SMB 3.0. Removing AES-GMAC can crash systems that use RDMA, a technique for fast direct memory transfers between machines. The third option, turning off the multichannel feature, reduces performance on machines with several network connections."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Neither report gives a date for the Windows patch. Until it arrives, Microsoft advises limiting SMB traffic to trusted parts of the network, which reduces the exposure but does not remove it."
+    }
+   ],
+   "sources": [
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/"
+    },
+    {
+     "name": "The Register",
+     "url": "https://www.theregister.com/security/2026/12/24/apply-mitigations-now-for-this-unpatched-windows-smb-bug/5318418"
+    },
+    {
+     "name": "Samba",
+     "url": "https://www.samba.org/samba/security/CVE-2026-126983.html"
+    }
+   ]
+  }
+ ],
+ "papers": []
+}
