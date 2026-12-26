@@ -8,7 +8,8 @@ data/state/jobs/:
           (CC BY 4.0, cite "Indeed Hiring Lab"), raw CSVs from github.com/hiring-lab/job_postings_tracker -> indeed.json
 
 Usage: python3 pipeline/jobs_history.py --hn [--refresh-last 2] --indeed --exposure   (full rebuild)
-       daily runs call hn_update() and indeed() from fetch_jobs.py on Mondays and the first days of a month
+       daily runs call hn_update() and indeed() from fetch_jobs.py on Mondays and the first days of a month, and
+       bls() every day (it asks BLS only for codes that are missing or a month old)
 """
 import argparse
 import csv
@@ -210,36 +211,100 @@ def exposure():
 
 
 # ---------------------------------------------------------------- official statistics
-def bls():
+BLS_CALLS = 6      # requests a day at most: keyless BLS allows 25 a day per address, which other users may share
+BLS_RECHECK = 30   # days until a code that BLS has answered for is asked again (the figures are annual)
+
+
+def _bls_post(ids, key):
+    """One BLS request -> (series list, reason it failed or None, may a smaller request work?)."""
+    url = f"https://api.bls.gov/publicAPI/{'v2' if key else 'v1'}/timeseries/data/"
+    body = {"seriesid": ids, **({"registrationkey": key} if key else {})}
+    try:
+        r = json.loads(http_get(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"},
+                                timeout=60, retries=1))
+    except (RuntimeError, ValueError) as e:
+        m = re.search(r"HTTP Error (\d+)", str(e))
+        if m and m.group(1) == "429":
+            return [], "BLS request limit reached", False
+        return [], f"BLS answered with error {m.group(1)}" if m else "BLS could not be reached", bool(m) and m.group(1) in ("400", "413")
+    if r.get("status") == "REQUEST_SUCCEEDED":
+        return (r.get("Results") or {}).get("series", []), None, False
+    msg = " ".join(str(x) for x in r.get("message") or []) or str(r.get("status"))
+    if re.search(r"threshold|limit", msg, re.I):
+        return [], "BLS request limit reached", False
+    return [], "BLS refused the request: " + (msg.replace(key, "***") if key else msg)[:160], True
+
+
+def bls(today=None):
     """BLS Occupational Employment and Wage Statistics (US, national): employment and annual median wage for every
-    SOC code the roles use -> bls.json. Uses BLS_API_KEY (v2) when set, else the keyless v1 API (25 series a call)."""
+    SOC code the roles use -> bls.json {soc: figures, status: per code}. Resumable: each run asks only for codes that
+    are missing (first) or were last answered BLS_RECHECK days ago, saves after every request, and leaves the rest
+    for the next run; a refused request is split, so one bad code cannot hold back the others. A failure never drops known
+    figures. "no_data" is set only when BLS answered and has nothing. Uses BLS_API_KEY (v2) when set, else the
+    keyless v1 API (25 series a request)."""
     import os
     import jobs_classify as JC
+    from common import today_et
+    today = today or today_et()
+    path = OUT / "bls.json"
+    out = json.loads(path.read_text()) if path.exists() else {}
+    out["source"] = "U.S. Bureau of Labor Statistics, Occupational Employment and Wage Statistics (national)"
+    figs, status = out.setdefault("soc", {}), out.setdefault("status", {})
     socs = sorted({s for r in JC.roles() for s in r.get("soc", [])})
-    ids = [f"OEUN{'0' * 13}{soc.replace('-', '')}{dt_}" for soc in socs for dt_ in ("01", "13")]
+
+    def due(c):
+        done = status.get(c, {}).get("checked")
+        return not done or (today - dt.date.fromisoformat(done)).days >= BLS_RECHECK
+    todo = sorted((c for c in socs if due(c)), key=lambda c: (c in figs, status.get(c, {}).get("tried", ""), c))
+    if not todo:
+        return
     key = os.environ.get("BLS_API_KEY")
-    url, size = ("https://api.bls.gov/publicAPI/v2/timeseries/data/", 50) if key else ("https://api.bls.gov/publicAPI/v1/timeseries/data/", 24)
-    prev = json.loads((OUT / "bls.json").read_text()) if (OUT / "bls.json").exists() else {}
-    out = {"source": "U.S. Bureau of Labor Statistics, Occupational Employment and Wage Statistics (national)",
-           "soc": dict(prev.get("soc", {}))}   # keep earlier values when a call is refused (keyless daily limit)
-    for k in range(0, len(ids), size):
-        body = {"seriesid": ids[k:k + size], **({"registrationkey": key} if key else {})}
-        r = json.loads(http_get(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"}, timeout=60))
-        if r.get("status") != "REQUEST_SUCCEEDED":
-            log(f"  WARNING BLS: {r.get('status')} {(r.get('message') or [''])[:1]}")
-        for srs in (r.get("Results") or {}).get("series", []):
-            sid, data = srs["seriesID"], srs.get("data") or []
-            if not data:
-                continue
-            soc = f"{sid[17:19]}-{sid[19:23]}"
-            v = data[0]["value"]
-            rec = out["soc"].setdefault(soc, {})
-            rec["year"] = data[0]["year"]
-            rec["employment" if sid.endswith("01") else "median_wage"] = int(float(v)) if v not in ("-", "*", "#") else None
-        time.sleep(1)
+    size = 25 if key else 12   # codes per request: two series each, at most 50 (v2) or 25 (v1)
+    queue, calls = [todo[k:k + size] for k in range(0, len(todo), size)], 0
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "bls.json").write_text(json.dumps(out, indent=0))
-    log(f"  bls.json: {len(out['soc'])} occupations")
+    while queue and calls < BLS_CALLS:
+        batch = queue.pop(0)
+        if calls:
+            time.sleep(1)
+        calls += 1
+        series, err, split = _bls_post([f"OEUN{'0' * 13}{c.replace('-', '')}{t}" for c in batch for t in ("01", "13")], key)
+        got = {s["seriesID"]: s.get("data") or [] for s in series}
+        for c in batch:
+            sid = f"OEUN{'0' * 13}{c.replace('-', '')}"
+            st = status.setdefault(c, {})
+            st["tried"] = today.isoformat()
+            if err or sid + "01" not in got or sid + "13" not in got:
+                st["error"] = err or "BLS left this code out of its answer"
+                continue
+            st.pop("error", None)
+            st["checked"] = today.isoformat()
+            rec, notes = {}, []
+            for t, field in (("01", "employment"), ("13", "median_wage")):
+                if got[sid + t]:
+                    d = got[sid + t][0]
+                    v = str(d["value"]).replace(",", "")
+                    rec["year"] = max(d["year"], rec.get("year", ""))
+                    rec[field] = int(float(v)) if re.fullmatch(r"\d+(\.\d+)?", v) else None
+                    if rec[field] is None:
+                        notes += [f["text"] for f in d.get("footnotes") or [] if f.get("text")]
+            if rec.get("employment") is None and rec.get("median_wage") is None:
+                st["no_data"] = True
+            else:
+                st.pop("no_data", None)
+                figs[c] = rec
+            st.pop("note", None)
+            if notes:
+                st["note"] = " ".join(dict.fromkeys(notes))
+        path.write_text(json.dumps(out, indent=0, sort_keys=True))
+        if err:
+            log(f"  WARNING BLS: {err} ({len(batch)} codes left for a later try)")
+            if split and len(batch) > 1:
+                queue[:0] = [batch[:len(batch) // 2], batch[len(batch) // 2:]]
+            elif not split:
+                break   # limit reached or no connection: the next daily run goes on from here
+    left = [c for c in socs if c not in figs and not status.get(c, {}).get("no_data")]
+    log(f"  bls.json: {len([c for c in socs if c in figs])} of {len(socs)} occupations, {calls} requests" +
+        (f"; still to fetch: {', '.join(left)}" if left else ""))
 
 
 JOBBANK = ("https://open.canada.ca/data/dataset/b0e112e9-cf53-4e79-8838-23cd98debe5b/resource/cb52e1d0-ab62-4357-91cc-d8f5a2114e02/"
