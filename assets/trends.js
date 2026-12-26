@@ -14,7 +14,8 @@
   const signed = (x) => `${x >= 0 ? "+" : "−"}${Math.abs(x * 100).toFixed(0)}%`;
   let H = null;            // helpers from app.js
   let cache = { trends: null, sums: new Map(), files: new Map() };
-  let resizeT = null, lastArgs = null, lastHash = null;
+  let resizeT = null, lastArgs = null;
+  const kept = { chart: "board", show: "moving", sort: "momentum", part: "research" };   // the reader's choices, kept while moving between pages
 
   function svg(tag, attrs, ...kids) {
     const n = document.createElementNS(NS, tag);
@@ -51,6 +52,47 @@
       hide() { tip.hidden = true; },
     };
   }
+  // A chart read by pointing at it: hover with a mouse, tap or drag with a finger (the reading then stays until the
+  // next tap elsewhere; a vertical drag still scrolls the page).
+  function scrub(node, move, clear) {
+    node.style.touchAction = "pan-y";
+    node.addEventListener("pointermove", move);
+    node.addEventListener("pointerdown", move);
+    node.addEventListener("pointercancel", clear);
+    node.addEventListener("pointerleave", (e) => {
+      if (e.pointerType !== "touch") { clear(); return; }
+      const off = (ev) => { if (node.contains(ev.target)) return; document.removeEventListener("pointerdown", off, true); clear(); };
+      document.addEventListener("pointerdown", off, true);
+    });
+  }
+  // The marks of a dot chart: one Tab stop for all of them (arrow keys move between them); a mouse names a dot on hover
+  // and opens it with a click, a finger names it with the first tap and opens it with the second.
+  function dots(host, marks, tip) {
+    let armed = null;
+    const at = (i) => { marks.forEach((m, j) => m.node.setAttribute("tabindex", j === i ? 0 : -1)); };
+    marks.forEach((m, i) => {
+      const n = m.node, hide = () => { tip.hide(); };
+      n.addEventListener("pointermove", (e) => { if (e.pointerType !== "touch") m.show(e); });
+      n.addEventListener("pointerleave", (e) => { if (e.pointerType !== "touch") hide(); });
+      n.addEventListener("focus", () => { if (n.matches(":focus-visible")) m.show(null); });
+      n.addEventListener("blur", () => { hide(); armed = null; });
+      n.addEventListener("click", (e) => {
+        if (e.pointerType === "touch" && armed !== n) { e.preventDefault(); armed = n; m.show(e, true); return; }
+        if (m.open) m.open();
+      });
+      n.addEventListener("keydown", (e) => {
+        const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (step) { e.preventDefault(); const j = (i + step + marks.length) % marks.length; at(j); marks[j].node.focus(); }
+        else if (e.key === "Enter" && m.open) m.open();
+      });
+    });
+    at(0);
+    document.addEventListener("pointerdown", function off(e) {
+      if (!host.isConnected) { document.removeEventListener("pointerdown", off, true); return; }
+      if (armed && !armed.contains(e.target)) { armed = null; tip.hide(); }
+    }, true);
+  }
+  const tapHint = () => H.el("div", { class: "tip-foot", text: "Tap again to open" });
   const tipRow = (value, label, colorVar) => H.el("div", { class: "tip-row" },
     colorVar ? H.el("span", { class: "tip-key", style: `background: var(${colorVar})` }) : null,
     H.el("strong", { text: value }), H.el("span", { text: label }));
@@ -100,15 +142,14 @@
       const cross = svg("line", { y1: pt, y2: Hh - pb, class: "crosshair", visibility: "hidden" });
       s.append(cross);
       const tip = tooltip(panel);
-      s.addEventListener("pointermove", (ev) => {
+      scrub(s, (ev) => {
         const r = s.getBoundingClientRect(), px = ((ev.clientX - r.left) / r.width) * W;
         const i = Math.max(0, Math.min(n - 1, Math.round(((px - pl) / (W - pl - pr)) * (n - 1))));
         cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("visibility", "visible");
         const b = panel.getBoundingClientRect();
         tip.show(ev.clientX - b.left, ev.clientY - b.top, [H.el("div", { class: "tip-head", text: xLabels[i] }),
           tipRow(pct(vals[i], 2), P.unit || "of new papers", P.color)]);
-      });
-      s.addEventListener("pointerleave", () => { tip.hide(); cross.setAttribute("visibility", "hidden"); });
+      }, () => { tip.hide(); cross.setAttribute("visibility", "hidden"); });
       panel.append(s);
       grid.append(panel);
     }
@@ -121,13 +162,13 @@
     const W = Math.max(320, lastWidth()), labelW = Math.min(230, W * 0.4), n = xLabels.length;
     const cw = Math.max(6, (W - labelW - 8) / Math.max(1, n)), ch = 17, gap = 2, padT = 20;
     const Hh = padT + rows.length * ch + 6;
-    const s = svg("svg", { viewBox: `0 0 ${W} ${Hh}`, width: "100%", height: Hh, role: "img", "aria-label": caption });
+    const s = svg("svg", { viewBox: `0 0 ${W} ${Hh}`, width: "100%", height: Hh, role: "group", tabindex: 0, "aria-label": `${caption}. Arrow keys read the cells; the data table below holds them all.` });
     const step = Math.ceil(n / Math.max(1, Math.floor((W - labelW) / 52)));
     xLabels.forEach((l, i) => {
       if ((n - 1 - i) % step) return;
       s.append(svg("text", { x: labelW + i * cw + cw / 2, y: 12, class: "axis", "text-anchor": "middle" }, l));
     });
-    const tip = tooltip(box);
+    const tip = tooltip(box), cells = rows.map(() => []);
     rows.forEach((r, ri) => {
       const yy = padT + ri * ch;
       const mean = r.values.reduce((a, b) => a + b, 0) / Math.max(1, n);
@@ -137,8 +178,8 @@
       r.values.forEach((v, i) => {
         const dev = mean ? v / mean - 1 : 0, k = Math.min(1, Math.abs(dev) / 0.6);
         const cell = svg("rect", { x: labelW + i * cw + gap / 2, y: yy + gap / 2, width: cw - gap, height: ch - gap, rx: 3,
-          class: "cell", tabindex: 0, style: `fill: color-mix(in oklab, var(${dev >= 0 ? "--div-warm" : "--div-cool"}) ${Math.round(k * 100)}%, var(--div-mid))`,
-          "aria-label": `${r.label}, ${xLabels[i]}: ${pct(v, 2)}, ${signed(dev)} vs its average` });
+          class: "cell", style: `fill: color-mix(in oklab, var(${dev >= 0 ? "--div-warm" : "--div-cool"}) ${Math.round(k * 100)}%, var(--div-mid))`,
+          "aria-hidden": "true" });
         const show = (ev) => {
           const b = box.getBoundingClientRect(), cr = cell.getBoundingClientRect();
           tip.show((ev && ev.clientX ? ev.clientX : cr.right) - b.left, (ev && ev.clientY ? ev.clientY : cr.top) - b.top, [
@@ -146,12 +187,24 @@
             tipRow(pct(v, 2), r.unit || "of new papers"), tipRow(signed(dev), `vs its ${n}-month average`)]);
         };
         cell.addEventListener("pointermove", show);
-        cell.addEventListener("focus", () => show(null));
-        cell.addEventListener("pointerleave", () => tip.hide());
-        cell.addEventListener("blur", () => tip.hide());
+        cell.addEventListener("pointerdown", show);
+        cell.addEventListener("pointerleave", (e) => { if (e.pointerType !== "touch") tip.hide(); });
+        cells[ri].push({ cell, show });
         s.append(cell);
       });
     });
+    let cur = null;
+    const mark = (to) => { if (cur) cur.cell.classList.remove("at"); cur = to; if (cur) { cur.cell.classList.add("at"); cur.show(null); } else tip.hide(); };
+    let cy = 0, cx = n - 1;
+    s.addEventListener("keydown", (e) => {
+      const d = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key];
+      if (!d || e.altKey || e.ctrlKey || e.metaKey) return;
+      e.preventDefault();
+      if (cur) { cy = Math.max(0, Math.min(rows.length - 1, cy + d[0])); cx = Math.max(0, Math.min(n - 1, cx + d[1])); }
+      mark(cells[cy][cx]);
+      cur.cell.scrollIntoView({ block: "nearest" });
+    });
+    s.addEventListener("blur", () => mark(null));
     box.append(s, H.el("div", { class: "div-scale" }, H.el("span", { text: "below its usual level" }), H.el("i", { class: "div-bar" }),
       H.el("span", { text: "above its usual level" })));
     return box;
@@ -211,7 +264,7 @@
         maturing.length ? `maturing: ${maturing.slice(0, 2).map((d) => short(d.name)).join(", ")}` : ""].filter(Boolean).join("; ") + ".",
       heat: `In the last 3 months ${short(hot[0].d.name)} and ${short(hot[1].d.name)} ran furthest above their usual level; ` +
         `${short(hot[hot.length - 1].d.name)} ran furthest below.`,
-      terms: t0 ? `'${t0.term}' appeared in ${t0.now} titles in ${win}, ${((t0.now + 5) / (t0.prev + 5)).toFixed(1)}× the previous 3 months, from ${t0.teams} teams.`
+      terms: t0 ? `'${t0.term}' appeared in ${t0.now} titles in ${win}, ${t0.prev >= 1 ? `${(t0.now / t0.prev).toFixed(1)}× its rate in the previous 3 months` : "up from almost none in the previous 3 months"}, from ${t0.teams} teams.`
         : "No title phrase moved beyond noise level.",
       industry: !T.news ? "" : sigCats.length
         ? `${sigCats.map((c) => `${c.name} (${pp(c.share / c.share_prev - 1)})`).join(", ")} ${sigCats.length > 1 ? "are the only significant shifts" : "is the only significant shift"} in news coverage; every other category moved within noise.`
@@ -235,31 +288,32 @@
     const root = H.el("div"), body = H.el("div");
     const D = T.directions;
     const n = (s) => D.filter((d) => (s === "rising" ? d.status === "rising" || d.status === "new" : d.status === s)).length;
-    const st = { show: "moving", sort: "momentum" };
+    const st = kept;
     const sorts = { momentum: (a, b) => b.z_prev - a.z_prev, year: (a, b) => (b.rel_year ?? -9) - (a.rel_year ?? -9), size: (a, b) => b.share - a.share };
     const draw = () => {
       const rows = D.filter((d) => st.show === "all" || (st.show === "moving" ? d.status !== "steady"
         : st.show === "rising" ? d.status === "rising" || d.status === "new" : d.status === st.show))
         .sort(sorts[st.sort]);
-      body.replaceChildren(H.el("div", { class: "table-wrap" }, H.el("table", { class: "board" },
+      body.replaceChildren(H.el("div", { class: "table-wrap" }, H.el("table", { class: `board by-${st.sort}` },
         H.el("thead", {}, H.el("tr", {}, ["Direction", "24 months", "Share now", "3 months", "1 year", "Attention"].map((h, i) =>
-          H.el("th", { class: ["", "c-spark", "num", "num c-3m", "num", "num c-att"][i], text: h })))),
+          H.el("th", { class: ["", "c-spark", "num", "num c-3m", "num c-1y", "num c-att"][i], text: h })))),
         H.el("tbody", {}, rows.map((d) => H.el("tr", { class: d.status, onclick: (e) => { if (!e.target.closest("a")) location.hash = dirHref(d.id); } },
           H.el("td", { class: "c-name" }, statusTag(d), H.el("a", { href: dirHref(d.id), text: d.name }), H.el("a", { class: "c-field", href: fieldHref(d.group), text: d.group })),
           H.el("td", { class: "c-spark" }, sparkline(d.series, STCOL[d.status])),
           H.el("td", { class: "num", text: pct(d.share, 2) }),
           H.el("td", { class: "num c-3m", text: pp(d.rel_prev) }),
-          H.el("td", { class: "num", text: times(d.rel_year) }),
+          H.el("td", { class: "num c-1y", text: times(d.rel_year) }),
           H.el("td", { class: "num c-att", text: d.attention == null ? "–" : `${pct(d.attention, 1)} ${d.attention_prev == null ? "" : d.attention > d.attention_prev * 1.15 ? "↑" : d.attention < d.attention_prev / 1.15 ? "↓" : "·"}` })))))));
     };
     root.append(H.el("div", { class: "line-controls" },
       segmented([["moving", `Moving ${n("rising") + n("fading")}`], ["rising", `Rising ${n("rising")}`], ["fading", `Fading ${n("fading")}`],
-        ["all", `All ${D.length}`]], "moving", (k) => { st.show = k; draw(); }, "Show"),
-      segmented([["momentum", "Momentum"], ["year", "1-year growth"], ["size", "Size"]], "momentum", (k) => { st.sort = k; draw(); }, "Sort by")),
+        ["all", `All ${D.length}`]], st.show, (k) => { st.show = k; draw(); }, "Show"),
+      segmented([["momentum", "Momentum"], ["year", "1-year growth"], ["size", "Size"]], st.sort, (k) => { st.sort = k; draw(); }, "Sort by")),
       body,
       H.el("p", { class: "board-key", text: "Share now = share of all new papers in the last 3 months. 3 months = change against the 3 months before. " +
         "1 year = share now as a multiple of a year earlier. Attention = share of Hugging Face upvotes (↑/↓ = moved over 15%). " +
-        "↑ rising, ↓ fading and ★ new passed the noise filters; · is noise-level movement. Select a row for its page." }));
+        "↑ rising, ↓ fading and ★ new passed the noise filters; · is noise-level movement. " +
+        "Momentum ranks by how clearly a share moved over 3 months, not by the size of the change: a small change in a big direction can be clearer than a large one in a small direction. Select a row for its page." }));
     draw();
     return root;
   }
@@ -275,13 +329,13 @@
     const index = (d) => { const r = roll3(d.series).slice(b), base = r[0] || 1e-9; return r.map((v) => Math.min(16, Math.max(1 / 8, v / base))); };
     const draw = () => {
       const list = D.filter((d) => chosen.has(d.id));
-      const W = Math.max(320, lastWidth()), Hh = 340, padL = 44, labW = Math.min(190, W * 0.3), padT = 12, padB = 28, x1 = W - labW - 8;
+      const W = Math.max(320, lastWidth()), Hh = 340, padL = 44, narrow = W < 520, labW = narrow ? 46 : Math.min(190, W * 0.3), padT = 12, padB = 28, x1 = W - labW - 8;
       const series = list.map((d) => ({ d, v: index(d) }));
       const all = series.flatMap((s) => s.v);
       const lo = Math.log2(Math.min(0.5, ...all)), hi = Math.log2(Math.max(2, ...all));
       const x = (i) => padL + (i * (x1 - padL)) / Math.max(1, labels.length - 1);
       const y = (v) => padT + (1 - (Math.log2(v) - lo) / (hi - lo)) * (Hh - padT - padB);
-      const s = svg("svg", { viewBox: `0 0 ${W} ${Hh}`, width: "100%", height: Hh, role: "img",
+      const s = svg("svg", { viewBox: `0 0 ${W} ${Hh}`, width: "100%", height: Hh, role: "group",
         "aria-label": "Each direction's share of new papers as a multiple of its share a year earlier (log scale)" });
       for (let e = Math.ceil(lo); e <= Math.floor(hi); e++) {
         const v = 2 ** e;
@@ -296,26 +350,28 @@
       }
       const ends = spread(series.map((sr, i) => ({ i, y0: y(sr.v[sr.v.length - 1]) })), padT + 4, Hh - padB);
       for (const e of ends) {
-        const { d, v } = series[e.i], lx = x1 + 10;
+        const { d } = series[e.i], lx = x1 + 10;
         if (Math.abs(e.y - e.y0) > 2) s.append(svg("path", { d: `M${x1 + 3},${e.y0} L${lx - 3},${e.y}`, class: "leader" }));
         const a = svg("a", { href: dirHref(d.id) }, svg("text", { x: lx, y: e.y + 4, class: "end-label hi" },
-          `${fit(short(d.name), Math.floor((labW - 40) / 6.2))} ${times(v[v.length - 1] - 1)}`, svg("title", {}, d.name)));
+          `${narrow ? "" : `${fit(short(d.name), Math.floor((labW - 40) / 6.2))} `}${times(d.rel_year)}`, svg("title", {}, d.name)));
         s.append(a);
       }
       const cross = svg("line", { y1: padT, y2: Hh - padB, class: "crosshair", visibility: "hidden" });
       s.append(cross);
       const box = H.el("div", { class: "viz-plot" }, s);
       const tip = tooltip(box);
-      s.addEventListener("pointermove", (ev) => {
+      scrub(s, (ev) => {
         const r = s.getBoundingClientRect(), px = ((ev.clientX - r.left) / r.width) * W;
         const i = Math.max(0, Math.min(labels.length - 1, Math.round(((px - padL) / (x1 - padL)) * (labels.length - 1))));
         cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("visibility", "visible");
         const bb = box.getBoundingClientRect();
         tip.show(ev.clientX - bb.left, ev.clientY - bb.top, [H.el("div", { class: "tip-head", text: `${labels[i]} · vs ${labels[0]}` }),
           ...series.map((sr) => ({ sr, v: sr.v[i] })).sort((p, q) => q.v - p.v).map(({ sr, v }) => tipRow(times(v - 1), short(sr.d.name), col(sr.d)))]);
-      });
-      s.addEventListener("pointerleave", () => { tip.hide(); cross.setAttribute("visibility", "hidden"); });
-      chartBox.replaceChildren(box);
+      }, () => { tip.hide(); cross.setAttribute("visibility", "hidden"); });
+      // a phone has no room for names at the lines' ends: they go below, in the order of the lines
+      const names = narrow ? H.el("ul", { class: "end-names" }, ends.map((e) => series[e.i].d).map((d) =>
+        H.el("li", {}, H.el("strong", { text: times(d.rel_year) }), H.el("a", { href: dirHref(d.id), text: short(d.name) })))) : null;
+      chartBox.replaceChildren(...[box, names].filter(Boolean));
     };
     const pick = H.el("select", { class: "period-select", "aria-label": "Add or remove a direction",
       onchange: (e) => { const id = e.target.value; if (id) { chosen.has(id) ? chosen.delete(id) : chosen.add(id); draw(); } e.target.value = ""; } },
@@ -336,8 +392,8 @@
     const x0 = Math.min(...xs) - 0.1, x1 = Math.max(...xs) + 0.1, y0 = Math.min(-1, ...ys) - 0.2, y1 = Math.max(2, ...ys) + 0.3;
     const X = (v) => padL + ((v - x0) / (x1 - x0)) * (W - padL - padR), Y = (v) => padT + (1 - (v - y0) / (y1 - y0)) * (Hh - padT - padB);
     const med = D.map((d) => d.share).sort((a, b) => a - b)[Math.floor(D.length / 2)];
-    const s = svg("svg", { viewBox: `0 0 ${W} ${Hh}`, width: "100%", height: Hh, role: "img",
-      "aria-label": "Each direction's size (share of new papers) against its growth over a year" });
+    const s = svg("svg", { viewBox: `0 0 ${W} ${Hh}`, width: "100%", height: Hh, role: "group",
+      "aria-label": "Each direction's size (share of new papers) against its growth over a year. Arrow keys move between the dots." });
     for (const t of [0.0005, 0.001, 0.003, 0.01, 0.03, 0.1]) {
       const v = Math.log10(t);
       if (v < x0 || v > x1) continue;
@@ -355,24 +411,22 @@
     for (const [t, qx, qy, anchor] of q) s.append(svg("text", { x: qx, y: qy, class: "quad", "text-anchor": anchor }, t));
     const box = H.el("div", { class: "viz-plot" });
     const tip = tooltip(box);
-    const placed = [];
+    const placed = [], marks = [];
     const order = D.slice().sort((a, b) => (a.status === "steady") - (b.status === "steady"));
     for (const d of order.slice().reverse()) {    // flagged dots drawn last (on top)
       const cx = X(Math.log10(d.share)), cy = Y(Math.log2(Math.max(1 / 8, Math.min(16, 1 + d.rel_year))));
       const g = svg("a", { href: dirHref(d.id), class: "dot", "aria-label": `${d.name}: ${pct(d.share, 2)}, ${times(d.rel_year)} vs a year ago` },
         svg("circle", { cx, cy, r: 11, class: "hit" }),
         svg("circle", { cx, cy, r: d.status === "steady" ? 4 : 5.5, class: "mark", style: `fill: var(${STCOL[d.status]})` }));
-      const show = (ev) => { const bb = box.getBoundingClientRect(), cr = g.getBoundingClientRect();
+      const show = (ev, tapped) => { const bb = box.getBoundingClientRect(), cr = g.getBoundingClientRect();
         tip.show((ev && ev.clientX ? ev.clientX : cr.right) - bb.left, (ev && ev.clientY ? ev.clientY : cr.top) - bb.top, [
           H.el("div", { class: "tip-head", text: `${d.name} · ${STATUS[d.status][1]}` }),
           tipRow(pct(d.share, 2), "of new papers (last 3 months)"), tipRow(times(d.rel_year), "vs a year earlier"),
-          tipRow(pp(d.rel_prev), "vs the previous 3 months")]); };
-      g.addEventListener("pointermove", show);
-      g.addEventListener("focus", () => show(null));
-      g.addEventListener("pointerleave", () => tip.hide());
-      g.addEventListener("blur", () => tip.hide());
+          tipRow(pp(d.rel_prev), "vs the previous 3 months"), ...(tapped ? [tapHint()] : [])]); };
+      marks.push({ node: g, show });
       s.append(g);
     }
+    dots(box, marks, tip);
     // labels: flagged directions and the largest ones, skipped when they would overlap
     for (const d of order) {
       if (d.status === "steady" && d.share < 0.025) continue;
@@ -513,9 +567,7 @@
       show(true);
       onScrub(i);
     };
-    s.addEventListener("pointermove", move);
-    s.addEventListener("pointerdown", move);
-    s.addEventListener("pointerleave", () => { show(false); if (lit) lit.classList.remove("on"); onScrub(null); });
+    scrub(s, move, () => { show(false); if (lit) lit.classList.remove("on"); onScrub(null); });
     return s;
   }
 
@@ -663,18 +715,20 @@
     main.replaceChildren(...out);
   }
 
-  // Trends page: the six fields as index tiles (past year, 21-day average share).
+  // Trends page: the six fields as index tiles, by the field page's own 1-year reading (the two must agree).
   function fieldTiles(daily) {
-    const r = { months: 12, k: 21 };
+    const r = RANGES.find((x) => x.key === "1Y");
     return H.el("section", { class: "card", id: "fields" },
-      H.el("div", { class: "card-top" }, H.el("span", { class: "kind", text: "Fields" }), H.el("span", { class: "card-date", text: "share of new papers · past year" })),
+      H.el("div", { class: "card-top" }, H.el("span", { class: "kind", text: "Fields" }), H.el("span", { class: "card-date", text: "share of new papers · change over the past year" })),
       H.el("div", { class: "field-tiles" }, GROUPS.filter((g) => daily.groups[g]).map((g) => {
         const x = daily.groups[g], S = series(daily, x.n, x.up), cv = curve("share", S, r), [a, b] = ends(cv.vals);
         const v0 = cv.vals[a], v1 = cv.vals[b], up = v1 >= v0, z = changeZ("share", S, cv.from, r.k), quiet = Math.abs(z) < 2;
         return H.el("a", { class: "field-tile", href: fieldHref(g) },
           H.el("span", { class: "ft-name", text: g }),
           H.el("span", { class: "ft-row" }, H.el("strong", { text: pct(v1, 1) }),
-            H.el("span", { class: `hold-chg ${up ? "up" : "down"}${quiet ? " quiet" : ""}`, text: `${up ? "▲" : "▼"} ${Math.abs((v1 / v0 - 1) * 100).toFixed(0)}%` })),
+            H.el("span", { class: `hold-chg ${up ? "up" : "down"}${quiet ? " quiet" : ""}`, 
+              text: (() => { const rel = Math.abs(v1 / v0 - 1); return `${up ? "▲" : "▼"} ${(rel * 100).toFixed(rel < 0.1 ? 1 : 0)}%`; })() }),
+            quiet ? H.el("span", { class: "ft-noise", text: "within noise" }) : null),
           (() => { const l = miniLine(cv.vals, quiet ? "--viz-context" : up ? "--div-warm" : "--div-cool", 140, 30); l.setAttribute("preserveAspectRatio", "none"); return l; })());
       })));
   }
@@ -683,7 +737,9 @@
     const box = H.el("div", { class: "viz-plot movers" });
     const groups = [["Emerging", up, true], ["Fading", down, false]].filter((g) => g[1].length);
     if (!groups.length) { box.append(H.el("p", { class: "note", text: "No title term moved beyond noise level." })); return box; }
-    const W = Math.max(320, lastWidth()), labelW = Math.min(220, W * 0.4), rh = 22, headH = 22, valW = 110;
+    const W = Math.max(320, lastWidth()), labelW = Math.min(220, W * 0.4), rh = 22, headH = 22;
+    const val = (m) => `${m.now} vs ${Math.round(m.prev)}${m.teams && W >= 520 ? ` · ${m.teams} teams` : ""}`;
+    const valW = 12 + 6.8 * Math.max(...groups.flatMap((g) => g[1].map((m) => val(m).length)));
     const change = (m) => (m.now + 5) / (m.prev + 5) - 1;
     const maxAbs = Math.max(0.5, ...groups.flatMap((g) => g[1].map((m) => Math.abs(change(m)))));
     const span = W - labelW - valW;
@@ -698,7 +754,7 @@
         s.append(svg("text", { x: labelW - 8, y: yy + 13, class: "row-label", "text-anchor": "end" }, m.term));
         s.append(svg("path", { d: `M${labelW},${yy + 2} h${len - 4} a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h${-(len - 4)} z`,
           style: `fill: var(${isUp ? "--div-warm" : "--div-cool"})` }));
-        s.append(svg("text", { x: labelW + len + 6, y: yy + 13, class: "val" }, `${m.now} vs ${m.prev}${m.teams ? ` · ${m.teams} teams` : ""}`));
+        s.append(svg("text", { x: labelW + len + 6, y: yy + 13, class: "val" }, val(m)));
         yy += rh;
       }
       yy += 8;
@@ -716,26 +772,29 @@
     if (!dates.length) return box;
     const t0 = H.dObj(dates[0]).getTime(), t1 = H.dObj(dates[dates.length - 1]).getTime() || t0 + 1;
     const x = (iso) => labelW + 14 + ((H.dObj(iso).getTime() - t0) / Math.max(1, t1 - t0)) * (W - labelW - 30);
-    const s = svg("svg", { viewBox: `0 0 ${W} ${Hh}`, width: "100%", height: Hh, role: "img",
-      "aria-label": "Every featured paper and news story by date and topic group" });
+    const s = svg("svg", { viewBox: `0 0 ${W} ${Hh}`, width: "100%", height: Hh, role: "group",
+      "aria-label": "Every featured paper and news story by date and topic group. Arrow keys move between the dots." });
     lanes.forEach((l, li) => {
       const yy = padT + li * lh + lh / 2;
       s.append(svg("line", { x1: labelW, x2: W - 6, y1: yy, y2: yy, class: "lane" }));
       s.append(svg("circle", { cx: 6, cy: yy, r: 4, style: `fill: var(${l === "News" ? "--viz-news" : GVAR[l]})` }));
-      s.append(svg("text", { x: 16, y: yy + 4, class: "row-label" }, l));
+      s.append(svg("text", { x: 16, y: yy + 4, class: "row-label" }, fit(l, Math.floor((labelW - 16) / 6.6)), svg("title", {}, l)));
     });
     // month / week ticks: Mondays
     const seen = new Set();
+    let lastX = -99;
     for (const d of dates) {
       const D = H.dObj(d), mon = new Date(D); mon.setDate(D.getDate() - ((D.getDay() + 6) % 7));
       const iso = H.isoOf(mon);
       if (seen.has(iso) || iso < dates[0]) continue;
       seen.add(iso);
+      if (x(iso) - lastX < 46) continue;                         // (labels keep clear of each other on a phone)
+      lastX = x(iso);
       s.append(svg("text", { x: x(iso), y: Hh - 6, class: "axis", "text-anchor": "middle" },
         mon.toLocaleDateString("en-US", { month: "short", day: "numeric" })));
     }
     const tip = tooltip(box);
-    const jitter = {};
+    const jitter = {}, marks = [];
     for (const it of items) {
       const lane = it.type === "news" ? "News" : groupOf[it.primary_tag];
       const li = lanes.indexOf(lane);
@@ -743,25 +802,21 @@
       const key = `${lane}|${it.date}`, k = (jitter[key] = (jitter[key] || 0) + 1) - 1;
       const yy = padT + li * lh + lh / 2 + ((k % 3) - 1) * 8, xx = x(it.date) + Math.floor(k / 3) * 7;
       const r = it.type === "news" ? 5 : Math.min(9, 4 + Math.sqrt(it.hf || 0) / 2.2);
-      const g = svg("g", { class: "dot", tabindex: 0, role: "link", "aria-label": `${it.title} (${it.date})` },
+      const g = svg("g", { class: "dot", role: "link", "aria-label": `${it.title} (${it.date})` },
         svg("circle", { cx: xx, cy: yy, r: 12, class: "hit" }),
         svg("circle", { cx: xx, cy: yy, r, style: `fill: var(${lane === "News" ? "--viz-news" : GVAR[lane]})`, class: "mark" }));
-      const show = (ev) => {
+      const show = (ev, tapped) => {
         const b = box.getBoundingClientRect(), cr = g.getBoundingClientRect();
         tip.show((ev && ev.clientX ? ev.clientX : cr.right) - b.left, (ev && ev.clientY ? ev.clientY : cr.top) - b.top, [
           H.el("div", { class: "tip-head", text: `${it.type === "news" ? "News · " + it.category : "Paper · " + it.primary_tag} · ${H.fmtShort(it.date)}` }),
           H.el("div", { class: "tip-title", text: it.title }),
-          H.el("div", { class: "tip-foot", text: it.tldr })]);
+          H.el("div", { class: "tip-foot", text: it.tldr }), ...(tapped ? [tapHint()] : [])]);
       };
       const open = () => { location.hash = `#/day/${it.date}/${it.id}`; };
-      g.addEventListener("pointermove", show);
-      g.addEventListener("focus", () => show(null));
-      g.addEventListener("pointerleave", () => tip.hide());
-      g.addEventListener("blur", () => tip.hide());
-      g.addEventListener("click", open);
-      g.addEventListener("keydown", (e) => { if (e.key === "Enter") open(); });
+      marks.push({ node: g, show, open });
       s.append(g);
     }
+    if (marks.length) dots(box, marks, tip);
     box.append(s);
     return box;
   }
@@ -785,7 +840,7 @@
     };
     const marker = (tok) => {
       if (/stats$/.test(tok)) return H.el("a", { class: "ref stats", href: "javascript:void 0", title: label(tok),
-        onclick: (e) => { e.preventDefault(); const c = document.getElementById("field-charts"); if (c) c.scrollIntoView({ behavior: "smooth" }); },
+        onclick: (e) => { e.preventDefault(); showChart(tok === "news stats" ? "industry" : "board"); },
         text: tok === "news stats" ? "news" : "field" });
       const u = target(tok), n = number(tok);
       const ext = u && /^https:/.test(u);
@@ -818,11 +873,11 @@
 
   // A small segmented switch; calls onPick(key) and marks the chosen button.
   function segmented(options, current, onPick, label) {
-    const seg = H.el("div", { class: "seg", role: "tablist", "aria-label": label });
+    const seg = H.el("div", { class: "seg", role: "group", "aria-label": label });
     for (const [key, text] of options) {
-      const b = H.el("button", { role: "tab", class: key === current ? "on" : null, "aria-selected": String(key === current), text });
+      const b = H.el("button", { type: "button", class: key === current ? "on" : null, "aria-pressed": String(key === current), dataset: { key }, text });
       b.addEventListener("click", () => {
-        for (const x of seg.children) { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", String(x === b)); }
+        for (const x of seg.children) { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", String(x === b)); }
         onPick(key);
       });
       seg.append(b);
@@ -830,7 +885,7 @@
     return seg;
   }
 
-  function summaryCard(s) {
+  function summaryCard(s, T) {
     const L = refLinker(s);
     const part = (key) => {
       L.reset();
@@ -841,16 +896,19 @@
       return H.el("section", { class: `sum-part ${key}` },
         H.el("div", { class: "trend-chips" }, trendChips(p.heating, true), trendChips(p.cooling, false)),
         themes,
+        H.el("p", { class: "board-key", text: (key === "research" ? "Reading the numbers: percentages in brackets compare a share with the 3 months before. " : "") +
+          "z says how clear a change is against chance: beyond 3 (or −3) it is very unlikely to be a fluke. \"field\" and \"news\" open the charts behind a claim" +
+          (T && T.month !== s.id ? `; those now cover ${span3(T.window)}, not ${monthLabel(s.id)}.` : ".") }),
         ev.length ? H.el("details", { class: "evidence" }, H.el("summary", { text: `Evidence (${ev.length})` }), H.el("ol", {}, ev)) : null);
     };
-    const holder = H.el("div", {}, part("research"));
+    const holder = H.el("div", {}, part(kept.part));
     const period = monthLabel(s.id);
     return H.el("article", { class: "card summary", id: `sum-${s.kind}-${s.id}` },
       H.el("div", { class: "card-top" },
         H.el("span", { class: "kind", text: "Monthly summary" }),
         H.el("a", { class: "card-date", href: `#/trends/month/${s.id}`, text: period })),
       H.el("h2", { class: "sum-headline", text: s.headline }),
-      segmented([["research", "Research"], ["industry", "Industry"]], "research", (k) => holder.replaceChildren(part(k)), "Summary part"),
+      segmented([["research", "Research"], ["industry", "Industry"]], kept.part, (k) => { kept.part = k; holder.replaceChildren(part(k)); }, "Summary part"),
       holder);
   }
 
@@ -873,16 +931,19 @@
     const base = opt.base || "data/", link = opt.link || ((date, id) => `#/day/${date}/${id}`);
     // default: the latest complete week (the current one is still filling up); arrows reach the rest
     let i = wantId ? weeks.findIndex((w) => w.id === wantId) : weeks.findIndex((w) => w.complete);
+    const missing = wantId && i < 0, href = opt.week || ((id) => `#/ai/trends/week/${id}`);
     if (i < 0) i = 0;
+    const step = (w, name, key, sign) => (w ? H.el("a", { class: "icon-btn small", href: href(w.id), "aria-label": name, dataset: { keep: key }, text: sign })
+      : H.el("button", { class: "icon-btn small", "aria-label": name, disabled: true, text: sign }));
     const card = H.el("section", { class: "card week-card", id: "week-review" });
     const draw = async () => {
       const w = weeks[i];
       let j;
       try { j = await H.getJSON(`${base}weeks/${w.id}.json`); } catch (e) { card.replaceChildren(H.el("p", { class: "note", text: "Could not load this week." })); return; }
       const nav = H.el("div", { class: "week-nav" },
-        H.el("button", { class: "icon-btn small", "aria-label": "Previous week", disabled: i >= weeks.length - 1, onclick: () => { i++; draw(); }, text: "‹" }),
+        step(weeks[i + 1], "Previous week", "week-prev", "‹"),
         H.el("span", { text: fmtRange(j.start, j.end) + (j.complete ? "" : " (so far)") }),
-        H.el("button", { class: "icon-btn small", "aria-label": "Next week", disabled: i <= 0, onclick: () => { i--; draw(); }, text: "›" }));
+        step(weeks[i - 1], "Next week", "week-next", "›"));
       const papers = H.el("ol", { class: "rank" }, j.papers.map((p) => H.el("li", {},
         H.el("a", { href: p.featured ? link(p.featured, p.id) : `https://arxiv.org/abs/${p.id}`,
           target: p.featured ? null : "_blank", rel: p.featured ? null : "noopener", text: p.title }),
@@ -896,6 +957,7 @@
         H.el("span", { class: "rank-meta", text: `${x.type === "news" ? "News" : (opt.paperWord || "Paper")} · ${day(x.date)}` }))));
       card.replaceChildren(
         H.el("div", { class: "card-top" }, H.el("span", { class: "kind", text: "Week in review" }), nav),
+        missing ? H.el("p", { class: "note", text: "There is no review for that week. Showing the latest." }) : "",
         H.el("div", { class: "week-cols" },
           items ? H.el("div", {}, H.el("h4", { text: "Featured this week" }), j.items.length ? items : H.el("p", { class: "note", text: "Nothing yet." }))
             : H.el("div", {}, H.el("h4", { text: "Most-upvoted papers" }), j.papers.length ? papers : H.el("p", { class: "note", text: "No data." })),
@@ -905,6 +967,14 @@
     };
     await draw();
     return card;
+  }
+
+  // Opens one chart of "The field in numbers" and goes to it.
+  function showChart(key) {
+    const c = document.getElementById("field-charts"), b = c && c.querySelector(`[data-key="${key}"]`);
+    if (!b) return;
+    b.click(); b.focus({ preventScroll: true });
+    c.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }
 
   function chartsCard(T, idx, S) {
@@ -927,7 +997,7 @@
           heatGrid(rows, months, "Research directions by month"),
           table("Monthly share of new papers per direction", ["Direction", ...months], rows.map((r) => [r.label, ...r.values.map((v) => pct(v, 2))])));
       },
-      terms: () => set(F.terms, `Title phrases whose use changed most in ${winTxt} against the 3 months before, used by many separate teams.`,
+      terms: () => set(F.terms, `Title phrases whose use changed most in ${winTxt} against the 3 months before, used by many separate teams. "140 vs 16" reads: 140 titles now, against the 16 the earlier rate would give for as many papers.`,
         termBars(T.terms_up, T.terms_down)),
       industry: () => {
         const N = T.news;
@@ -946,11 +1016,12 @@
         "Each dot is a paper or news story from the digests, by date and topic group; bigger dots had more Hugging Face upvotes. Select one to open it.",
         constellation(idx.items, S.groupOf)),
     };
-    views.board();
+    const pick = (k) => { kept.chart = k; views[k](); };
+    pick(views[kept.chart] ? kept.chart : "board");
     return H.el("section", { class: "card viz-card", id: "field-charts" },
       H.el("div", { class: "viz-head" }, H.el("h3", { text: "The field in numbers" }),
         segmented([["board", "Leaderboard"], ["growth", "Growth"], ["map", "Momentum map"], ["heat", "Heat map"], ["terms", "Terms"],
-          ["industry", "Industry"], ["featured", "Our picks"]], "board", (k) => views[k](), "Chart")),
+          ["industry", "Industry"], ["featured", "Our picks"]], kept.chart, pick, "Chart")),
       lead, sub, body);
   }
 
@@ -959,16 +1030,14 @@
     const idx = S.index, sums = (idx.summaries || []).filter((x) => x.kind === "monthly"), weeks = idx.weeks || [];
     let T = null;
     try { T = cache.trends || (cache.trends = await H.getJSON("data/trends.json")); } catch (e) { T = null; }
-    const fresh = lastHash !== location.hash;   // a resize re-render keeps the scroll position
-    lastHash = location.hash;
-    if (route.kind === "direction" || route.kind === "field") return stockPage(main, route.kind, route.id, T).then(() => { if (fresh) window.scrollTo({ top: 0 }); });
+    if (route.kind === "direction" || route.kind === "field") return stockPage(main, route.kind, route.id, T);
     const out = [H.el("div", { class: "day-head" }, H.el("div", {},
       H.el("h1", { text: "Trends" }),
       H.el("div", { class: "day-meta", text: "Where AI research and the industry are heading, measured across the whole field and summarized monthly." })))];
     let focus = route.kind === "monthly" ? sums.find((x) => x.id === route.id) : null;
     if (route.kind === "monthly" && !focus) out.push(H.el("p", { class: "note", text: "That monthly summary does not exist (yet). Showing the latest." }));
     const first = focus || sums[0];
-    if (first) out.push(summaryCard(await getSummary("monthly", first.id)));
+    if (first) out.push(summaryCard(await getSummary("monthly", first.id), T));
     else out.push(H.el("p", { class: "note", text: "The first monthly summary is published on the 1st." }));
     const wk = await weekCard(weeks, route.kind === "weekly" ? route.id : null).catch(() => null);
     if (wk) out.push(wk);
@@ -984,8 +1053,6 @@
         sums.map(row)));
     }
     main.replaceChildren(...out);
-    if (!fresh) return;
-    if (route.kind === "weekly" && wk) wk.scrollIntoView({ block: "start" }); else window.scrollTo({ top: 0 });
   }
 
   // Re-render charts only when the width really changes (a scrollbar appearing must not reset the open tab).
@@ -995,7 +1062,7 @@
     resizeT = setTimeout(() => {
       if (Math.abs(window.innerWidth - lastW) < 40) return;
       lastW = window.innerWidth;
-      if (lastArgs && /^#\/trends/.test(location.hash)) render(...lastArgs);
+      if (lastArgs && lastArgs[2].current === lastArgs[1]) render(...lastArgs);
     }, 250);
   });
 

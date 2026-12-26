@@ -89,6 +89,13 @@ Live: https://guaaaaa.github.io/AI_Updated/ (`#/ai`, `#/business`, `#/science`, 
   a click re-plans only if where the text lies changed (`openTextBoxes(false, true)`). The soft-field canvas is drawn
   small, stretched and blurred 1px in style.css (without the blur, laptop screens show the stretch as a grid).
   `window.__bgxArt.info()` is for checks (`halo`: the fade's runs, time, canvases painted, slots, held, clusters).
+- Reading state (app.js): every history entry keeps its place (`leavePlace`/`returnToPlace`: scroll, opened stories,
+  lists, shelves, the focused link; sessionStorage), so Back, Forward and reload return there; page renderers never
+  scroll or focus, `route` does. Routes run one at a time (`onRoute`). A search matches every word in any order
+  (`matcher`; quotes for a phrase), covers one topic and links to the others. On narrow windows the filters are a modal
+  sheet that stays open while filters are set (`S.keepSheet`). Charts are read with `scrub` (hover, tap or drag) or
+  `dots` (one Tab stop with arrow keys; on touch the first tap names a dot, the second opens it) in trends.js; an
+  address that is not a page opens Today.
 - UI follows Apple's design guidelines. CSS: `style.css` (everything but colours: glass sidebar + toolbar from 900px,
   else a floating tab bar + search button; Apple label/fill tokens; cards as Liquid Glass tinted by the tab's hue), then
   `themes.css`. Icons: `assets/icons.js` (Phosphor, MIT). Text on glass keeps >= 4.5:1 in every sky phase. When a
