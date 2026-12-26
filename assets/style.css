@@ -197,7 +197,7 @@ body {
 }
 /* layered backdrop (themes.css): the day's story fingerprint (app.js) > the tab's glows > the sky for this hour */
 body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--scene); background-color: var(--base); }
-:root[data-tab] body::before { background: var(--fp, none), var(--tab-scene), var(--sky, var(--scene)); background-color: var(--base); }
+:root[data-tab] body::before { background: var(--fp, none), var(--tab-scene), var(--sky-scene, var(--scene)); background-color: var(--base); }
 /* the night sky's stars stay in the sky: they fade out before the text column gets busy */
 body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .8;
   background: var(--stars, none); -webkit-mask: linear-gradient(#000, transparent 42%); mask: linear-gradient(#000, transparent 42%); }
@@ -557,7 +557,7 @@ body { overflow-x: hidden; overflow-x: clip; }
    night sky) in dark mode, "collage" (painted-paper vines) in light mode. The CSS sky above then steps aside (it
    stays as the fallback) and the content glass takes the scheme's colours. */
 .bgx { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; contain: strict; background-color: var(--base); }
-.bgx-sky { position: absolute; inset: -7vh -3vw; background: var(--fp, none), var(--tab-scene), var(--sky, var(--scene)); background-color: var(--base); will-change: transform, opacity; }
+.bgx-sky { position: absolute; inset: -7vh -3vw; background: var(--fp, none), var(--tab-scene), var(--sky-scene, var(--scene)); background-color: var(--base); will-change: transform, opacity; }
 /* a painted layer: backdrop.js sizes it, paints it once and gives it an animation on the scroll timeline */
 .bgx-l { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform, opacity; }
 /* the art that fades behind open text: two boxes that backdrop.js blends as a whole (it sets their mix-blend-mode:
@@ -573,7 +573,7 @@ body { overflow-x: hidden; overflow-x: clip; }
    plain alpha, painted with the sky (a layer of its own, or a blend mode, would cost the compositor a pass over the
    whole screen in every frame). By day the paper's mottling is painted on the sheet of paper (backdrop.js). */
 :root[data-backdrop="voyage"] .bgx-sky { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
-  var(--fp, none), var(--tab-scene), var(--sky, var(--scene)); background-color: var(--base); }
+  var(--fp, none), var(--tab-scene), var(--sky-scene, var(--scene)); background-color: var(--base); }
 :root[data-backdrop] body::before, :root[data-backdrop] body::after { content: none; }
 /* no brown at night: dark orange reads as brown on a night sky, so Business's hue and the peach story groups step to
    rose-copper (their dots and labels keep peach) */

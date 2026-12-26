@@ -144,7 +144,7 @@ def backdrop_css():
            + f"  --tab-scene: {tab_scene('light')};" + nl + f"  --fp-l: {fl}; --fp-c: {fc}; --fp-a: {fa};" + nl
            + f"  --edge: {edge_l};" + nl + "}"]
     for ph in SKY["light"]:
-        out.append(f':root[data-sky-light="{ph}"] {{ --sky: {sky_value("light", ph)}; }}')
+        out.append(f':root[data-sky-light="{ph}"] {{ --sky-scene: {sky_value("light", ph)}; }}')
     li, lc = TAB_INK["light"]
     out.append(f':root[data-tab]:not([data-tab="today"]) {{ --accent: oklch({li} {lc} var(--th)); }}')
     dark_root = (f"  --tab-scene: {tab_scene('dark')};" + nl + f"  --fp-l: {dl}; --fp-c: {dc}; --fp-a: {da};" + nl + f"  --edge: {edge_d};")
@@ -155,7 +155,7 @@ def backdrop_css():
         for ph, spec in SKY["dark"].items():
             stars_v = ", ".join(stars(spec[2])) or "none"
             phase_sel = sel.replace(":root", ':root[data-sky-dark="' + ph + '"]', 1)
-            body.append(f"{phase_sel} {{ --sky: {sky_value('dark', ph)}; --stars: {stars_v}; }}")
+            body.append(f"{phase_sel} {{ --sky-scene: {sky_value('dark', ph)}; --stars: {stars_v}; }}")
         tab_sel = sel.replace(":root", ':root[data-tab]:not([data-tab="today"])', 1)
         body.append(f"{tab_sel} {{ {dark_tab} }}")
         out += ([wrap] + body + ["}"]) if wrap else body
