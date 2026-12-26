@@ -179,7 +179,7 @@
   // degrees: 0 on the meridian, east negative) and its distance from the pole (of the plate's radius). A zigzag
   // chain that has just risen in the east: each star is up for a long way from there (80 to 156 degrees), and no
   // two share a circle, so one star's path never runs through another's place.
-  const RETE = [[-74, 0.6], [-58, 0.84], [-44, 0.52], [-30, 0.76], [-17, 0.44], [-4, 0.68], [14, 0.36]];
+  const RETE = [[-74, 0.6], [-58, 0.84], [-44, 0.52], [-30, 0.76], [-17, 0.44], [-4, 0.68]];
   // The rete is geared to the scroll: GEAR degrees clockwise for every px, on every page (a full turn in 7200 px).
   // The same scroll is always the same turn, whatever the page's length, and nothing else ever turns it. The scroll
   // timeline's animation (style.css) runs over SPAN px of scroll, far more than any page has, and ends at --turn-end.

@@ -113,7 +113,6 @@ TAB_GLOWS = {"light": [(0, .905, .075, .82, "6% -10%", "1000px 760px"), (45, .92
              "dark": [(0, .42, .14, .50, "96% -6%", "1000px 760px"), (40, .34, .12, .40, "0% 18%", "900px 700px")]}
 FINGERPRINT = {"light": (.915, .06, .60), "dark": (.44, .12, .30)}   # L, C, alpha of each story-group glow
 TAB_INK = {"light": (.47, .10), "dark": (.84, .09)}                    # per-tab link colour
-JOBS_HUE = 350
 
 
 def sky_value(mode, phase):
@@ -144,7 +143,7 @@ def backdrop_css():
            + f"  --tab-scene: {tab_scene('light')};" + nl + f"  --fp-l: {fl}; --fp-c: {fc}; --fp-a: {fa};" + nl
            + f"  --edge: {edge_l};" + nl + "}"]
     for ph in SKY["light"]:
-        out.append(f':root[data-sky-light="{ph}"] {{ --sky: {sky_value("light", ph)}; }}')
+        out.append(f':root[data-sky-light="{ph}"] {{ --sky-scene: {sky_value("light", ph)}; }}')
     li, lc = TAB_INK["light"]
     out.append(f':root[data-tab]:not([data-tab="today"]) {{ --accent: oklch({li} {lc} var(--th)); }}')
     dark_root = (f"  --tab-scene: {tab_scene('dark')};" + nl + f"  --fp-l: {dl}; --fp-c: {dc}; --fp-a: {da};" + nl + f"  --edge: {edge_d};")
@@ -155,7 +154,7 @@ def backdrop_css():
         for ph, spec in SKY["dark"].items():
             stars_v = ", ".join(stars(spec[2])) or "none"
             phase_sel = sel.replace(":root", ':root[data-sky-dark="' + ph + '"]', 1)
-            body.append(f"{phase_sel} {{ --sky: {sky_value('dark', ph)}; --stars: {stars_v}; }}")
+            body.append(f"{phase_sel} {{ --sky-scene: {sky_value('dark', ph)}; --stars: {stars_v}; }}")
         tab_sel = sel.replace(":root", ':root[data-tab]:not([data-tab="today"])', 1)
         body.append(f"{tab_sel} {{ {dark_tab} }}")
         out += ([wrap] + body + ["}"]) if wrap else body
@@ -281,7 +280,7 @@ def checks(s, lt, dt, validator):
             worst = min(contrast(tok[k], b) for b in bgs)
             if worst < 4.5:
                 bad.append(f"{mode} {k} {tok[k]} contrast {worst:.2f}")
-    hues = [d.get("hue", 172) for d in json.loads((ROOT / "config" / "domains.json").read_text())["domains"]] + [JOBS_HUE]
+    hues = [d.get("hue", 172) for d in json.loads((ROOT / "config" / "domains.json").read_text())["domains"]]
     for mode in ("light", "dark"):
         # (colour, opacity) of everything that can sit behind a card: sky stops (opaque), sky glows, tab glows, fingerprint glows
         layers = []

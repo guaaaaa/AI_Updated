@@ -999,6 +999,5 @@
     }, 250);
   });
 
-  window.AIUTrends = { init(helpers) { H = helpers; }, render, weekCard,
-    kit: { svg, stockChart, segmented, miniLine, ends, longDate, startIndex, cum, wsum, pct, pp, times, STATUS, dirHref, fieldHref, lastWidth, table } };
+  window.AIUTrends = { init(helpers) { H = helpers; }, render, weekCard };
 })();

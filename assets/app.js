@@ -1,5 +1,5 @@
 /* Updated — static front end. One tab per domain (data/domains.json): AI (data/index.json + data/days/) and the
-   other domains (data/<id>/index.json + data/<id>/days/), plus the Jobs board. Trends view: assets/trends.js (AI).
+   other domains (data/<id>/index.json + data/<id>/days/). Trends view: assets/trends.js (AI).
    Routes: #/<domain>[/day/<date>[/<item>] | /browse?... | /trends...]; old #/day, #/trends, #/browse links are AI.
    All content is rendered with textContent (never innerHTML) so digest text can't inject markup. */
 (() => {
@@ -119,11 +119,13 @@
   function parseRoute() {
     const full = location.hash.replace(/^#/, "").replace(/^\/health(?=\/|$)/, "/biology");   // Health became Biology
     if (full === "" || full === "/" || full === "/today") return { view: "today", dom: S.dom || "ai" };
-    const j = full.match(/^\/jobs(?:\/([\w-]+))?/);
-    if (j) return { view: "jobs", id: j[1] || null, dom: S.dom || "ai" };
     const dm = full.match(/^\/([a-z]+)(\/.*)?$/);
     const known = dm && S.domains.some((d) => d.id === dm[1]);
     const dom = known ? dm[1] : "ai", h = known ? dm[2] || "" : full;   // old links without a domain are AI
+    if (!known && !/^\/(day|trends|browse)(?=[/?]|$)/.test(h)) {         // not a page (any more): show Today, at its own address
+      history.replaceState(null, "", "#/");
+      return { view: "today", dom: S.dom || "ai" };
+    }
     const m = h.match(/^\/day\/(\d{4}-\d{2}-\d{2})(?:\/([\w.-]+))?/);
     if (m) return { view: "day", date: m[1], item: m[2] || null, dom };
     const t = dom === "ai" && h.match(/^\/trends(?:\/(week|month|direction|field)\/([\w.-]+))?/);
@@ -150,7 +152,7 @@
 
   async function route() {
     let r = parseRoute();
-    if (r.view !== "jobs" && r.view !== "today" && r.dom !== S.dom) {
+    if (r.view !== "today" && r.dom !== S.dom) {
       const keep = r.view === "browse" ? { ...S.f } : null;
       await useDomain(r.dom);
       if (keep) r = parseRoute();   // browse filters were parsed before the switch reset them
@@ -160,18 +162,17 @@
       r.date = r.date || S.dates[0];
       if (r.date) S.calMonth = new Date(dObj(r.date).getFullYear(), dObj(r.date).getMonth(), 1);
     }
-    const tab = r.view === "jobs" || r.view === "today" ? r.view : r.dom, tabD = S.domains.find((d) => d.id === tab);
+    const tab = r.view === "today" ? "today" : r.dom, tabD = S.domains.find((d) => d.id === tab);
     document.documentElement.dataset.tab = tab;
-    document.documentElement.style.setProperty("--tab-hue", String(tab === "jobs" ? 350 : (tabD && tabD.hue) || 172));   // style.css derives --th from it
-    const wide = r.view === "trends" || r.view === "jobs" || r.view === "today";
+    document.documentElement.style.setProperty("--tab-hue", String((tabD && tabD.hue) || 172));   // style.css derives --th from it
+    const wide = r.view === "trends" || r.view === "today";
     $(".layout").classList.toggle("wide", wide);
-    const cur = r.view === "jobs" || r.view === "today" ? r.view : r.dom;
     for (const a of document.querySelectorAll("#viewNav a")) {
-      const on = a.dataset.sub ? r.view === "trends" && a.dataset.sub === r.dom : a.dataset.view === cur && r.view !== "trends";
+      const on = a.dataset.sub ? r.view === "trends" && a.dataset.sub === r.dom : a.dataset.view === tab && r.view !== "trends";
       a.classList.toggle("on", on);
       if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     }
-    const tabKey = r.view === "today" || r.view === "jobs" ? r.view : "topics";
+    const tabKey = r.view === "today" ? "today" : "topics";
     if (tabKey === "topics") S.lastTopic = r.dom;
     for (const a of document.querySelectorAll("#tabBar a")) {
       const on = a.dataset.tab === tabKey;
@@ -180,7 +181,7 @@
       a.querySelector("svg").replaceWith(ico(a.dataset.icon, on));
       if (a.dataset.tab === "topics") a.href = `#/${S.lastTopic || "ai"}`;
     }
-    document.title = r.view === "jobs" ? "Jobs · Updated" : r.view === "today" ? "Today · Updated" : `${S.D.name} · Updated`;
+    document.title = r.view === "today" ? "Today · Updated" : `${S.D.name} · Updated`;
     if (!wide) syncSidebar(r); else S.current = r;
     const main = $("#main");
     main.replaceChildren(el("div", { class: "loading", text: "Loading…" }));
@@ -189,10 +190,9 @@
       if (r.view === "today") await renderToday();
       else if (r.view === "day") await renderDay(r.date, r.item);
       else if (r.view === "trends") await window.AIUTrends.render(main, r, S);
-      else if (r.view === "jobs") await window.AIUJobs.render(main, r, S);
       else if (r.view === "week") await renderWeek(r.id);
       else renderBrowse();
-      if (r.view !== "jobs" && r.view !== "today" && !main.querySelector("a.back")) {
+      if (r.view !== "today" && !main.querySelector("a.back")) {
         const head = main.querySelector(".day-head");
         if (S.D.trends) { const sn = subNav(r.view === "trends" ? "trends" : "digest"); if (head) head.after(sn); else main.prepend(sn); }
         main.prepend(topicSeg(r.dom));
@@ -207,13 +207,11 @@
     $("#filtersToggle").classList.toggle("active", Boolean(filtersActive()));
   }
 
-  // Controls: a range track fills up to the knob; a segmented row that scrolls fades at the edge that hides more.
-  const fillRange = (i) => i.style.setProperty("--pct", `${((i.value - i.min) / ((i.max - i.min) || 1)) * 100}%`);
+  // A segmented row that scrolls fades at the edge that hides more.
   const segEdge = (g) => { g.classList.toggle("scrolls", g.scrollLeft + g.clientWidth < g.scrollWidth - 2); g.classList.toggle("scrolled", g.scrollLeft > 2); };
   let fxQueued = false;
   function controlFx() {
     fxQueued = false;
-    for (const i of document.querySelectorAll('#main input[type="range"]')) fillRange(i);
     for (const g of document.querySelectorAll("#main .seg, #main .sub-nav")) segEdge(g);
   }
   const queueFx = () => { if (!fxQueued) { fxQueued = true; requestAnimationFrame(controlFx); } };
@@ -612,7 +610,6 @@
     S.setFilters = setFilters;
     new MutationObserver(queueFx).observe($("#main"), { childList: true, subtree: true });
     addEventListener("resize", queueFx);
-    document.addEventListener("input", (e) => { if (e.target.matches && e.target.matches('input[type="range"]')) fillRange(e.target); });
     document.addEventListener("scroll", (e) => { const g = e.target; if (g.classList && (g.classList.contains("seg") || g.classList.contains("sub-nav"))) segEdge(g); }, true);
     $("#filtersToggle").addEventListener("click", () => setFilters(!$("#sidebar").classList.contains("open"), window.innerWidth >= 900));
     $("#sheetDone").addEventListener("click", () => setFilters(false, false));
@@ -620,7 +617,7 @@
     $("#tabSearch").addEventListener("click", () => {
       S.wantSearch = true;
       const r = S.current || {};
-      if (r.view === "today" || r.view === "jobs") location.hash = `#/${S.lastTopic || "ai"}/browse`;
+      if (r.view === "today") location.hash = `#/${S.lastTopic || "ai"}/browse`;
       else { S.wantSearch = false; setFilters(true, false); $("#search").focus({ preventScroll: true }); }
     });
     const wideMQ = matchMedia("(min-width: 900px)"), box = $("#searchBox");
@@ -650,10 +647,8 @@
       el("p", { class: "nav-group", text: "Topics" }),
       ...S.domains.flatMap((d) => [
         el("a", { href: `#/${d.id}`, dataset: { view: d.id } }, tile(d.id, d.hue || 172), el("span", { text: d.name })),
-        ...(d.trends ? [el("a", { href: `#/${d.id}/trends`, class: "nav-sub", dataset: { sub: d.id } }, ico("trend-up"), el("span", { text: "Trends" }))] : [])]),
-      el("p", { class: "nav-group", text: "Careers" }),
-      el("a", { href: "#/jobs", dataset: { view: "jobs" } }, el("span", { class: "tile-ico jobs" }, ico("briefcase", true)), el("span", { text: "Jobs" })));
-    $("#tabBar").replaceChildren(...[["today", "#/", "sun-horizon", "Today"], ["topics", "#/ai", "newspaper", "Topics"], ["jobs", "#/jobs", "briefcase", "Jobs"]]
+        ...(d.trends ? [el("a", { href: `#/${d.id}/trends`, class: "nav-sub", dataset: { sub: d.id } }, ico("trend-up"), el("span", { text: "Trends" }))] : [])]));
+    $("#tabBar").replaceChildren(...[["today", "#/", "sun-horizon", "Today"], ["topics", "#/ai", "newspaper", "Topics"]]
       .map(([k, href, icon, label]) => el("a", { href, dataset: { tab: k, icon } }, ico(icon), el("span", { text: label }))));
     $("#tabSearch").append(ico("magnifying-glass"));
     $("#filtersToggle").append(ico("sliders-horizontal"));
@@ -663,7 +658,6 @@
       ...S.domains.flatMap((d) => [" · ", el("a", { href: d.feed || `data/feeds/${d.id}.xml`, text: d.name })]));
     const helpers = { el, getJSON, getDay, dObj, fmtShort, fmtLong, isoOf, safeUrl, glanceList };
     if (window.AIUTrends) window.AIUTrends.init(helpers);
-    if (window.AIUJobs) window.AIUJobs.init(helpers, window.AIUTrends && window.AIUTrends.kit);
     await useDomain("ai");
     if (window.__sky) setInterval(window.__sky, 10 * 60 * 1000);   // the sky follows the clock
     wire();
