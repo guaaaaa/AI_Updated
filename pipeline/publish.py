@@ -3,7 +3,7 @@ deploy of that commit -> confirm the live site serves the new digest or summary.
 
 Usage: python pipeline/publish.py --date 2026-11-02 [--message "..."] [--no-push]
        python pipeline/publish.py --summary weekly/2026-W45      (or monthly/2026-11)
-Exit code 0 only when the content is verifiably live. Two jobs publishing the same morning is fine:
+Exit code 0 only when the content is verifiably live. Two tabs publishing the same morning is fine:
 a push conflict on the generated files (data/index.json, data/trends.json, data/weeks/) is resolved by regenerating them.
 """
 import argparse
@@ -18,8 +18,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import DAYS, DOM, DOMAIN, DOMAINS, ROOT, SUMMARIES, config  # noqa: E402
 
-GENERATED = {"data/index.json", "data/trends.json", "data/daily.json", "data/jobs.json", "data/domains.json"}
-is_generated = lambda f: (f in GENERATED or f.startswith(("data/weeks/", "data/directions/", "data/fields/", "data/jobs/",
+GENERATED = {"data/index.json", "data/trends.json", "data/daily.json", "data/domains.json"}
+is_generated = lambda f: (f in GENERATED or f.startswith(("data/weeks/", "data/directions/", "data/fields/",
                                                            "data/items/", "data/feeds/"))
                           or bool(re.match(r"data/[a-z]+/(index\.json$|items/|weeks/)", f)))  # rebuilt by build_index.py
 
@@ -46,7 +46,7 @@ def rebase_onto(branch):
         for f in conflicted:
             sh("git", "checkout", "--ours", f, check=False)
         sh(sys.executable, "pipeline/build_index.py")
-        sh("git", "add", *GENERATED, "data/weeks", "data/directions", "data/fields", "data/jobs", "data/items", "data/feeds",
+        sh("git", "add", *GENERATED, "data/weeks", "data/directions", "data/fields", "data/items", "data/feeds",
            *[f"data/{d['id']}/{x}" for d in DOMAINS if d["id"] != "ai" for x in ("index.json", "items", "weeks")
              if (ROOT / "data" / d["id"] / x).exists()])
         r = subprocess.run(["git", "-c", "core.editor=true", "rebase", "--continue"], cwd=ROOT,

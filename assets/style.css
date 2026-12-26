@@ -375,7 +375,6 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 }
 .tile-ico .ico { width: 17px; height: 17px; }
 .tile-ico.today { background: linear-gradient(180deg, oklch(0.74 0.15 62), oklch(0.6 0.19 32)); }
-.tile-ico.jobs { --nh: 350; }
 
 /* ---------------------------------------------------------------- toolbar and small buttons */
 .toolbar { top: 12px; right: 16px; display: flex; gap: 2px; padding: 4px; border-radius: 999px; }
@@ -944,57 +943,6 @@ body { overflow-x: hidden; overflow-x: clip; }
 .field-tile .spark { width: 100%; height: 30px; }
 .field-tile .spark path { vector-effect: non-scaling-stroke; }
 
-/* job board */
-.board.jobs td { vertical-align: middle; }
-.board.jobs td.num strong, .board.jobs td .sub { display: block; }
-.board.jobs .sub { font-size: 11px; color: var(--label-2); font-weight: 400; margin-top: 1px; white-space: nowrap; }
-.board.jobs .rank-n { color: var(--label-2); width: 28px; }
-.board.jobs .c-score { min-width: 120px; }
-.board.jobs .c-score strong { font-variant-numeric: tabular-nums; margin-left: 8px; }
-.score-bar { display: inline-block; width: 72px; height: 6px; border-radius: 999px; background: var(--fill-3); vertical-align: middle; overflow: hidden; }
-.score-bar span { display: block; height: 100%; border-radius: 999px; background: var(--accent); }
-.board.jobs strong.up, .expo-w.up { color: var(--up-ink); }
-.board.jobs strong.down, .expo-w.down { color: var(--down-ink); }
-.few { display: inline-block; margin-left: 8px; font-size: 10.5px; font-weight: 600; color: var(--label-2); padding: 0 7px; border-radius: 999px; background: var(--fill-3); }
-.weights-card summary { cursor: pointer; list-style: none; }
-.weights-card summary::-webkit-details-marker { display: none; }
-.weights { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 28px; margin: 10px 0 8px; }
-.weight { display: grid; grid-template-columns: 120px 1fr 18px; align-items: center; gap: 4px 10px; font-size: 13px; }
-.weight input { width: 100%; accent-color: var(--accent); }
-.weight output { font-variant-numeric: tabular-nums; color: var(--label-2); text-align: right; }
-.w-help { grid-column: 1 / -1; font-size: 11.5px; color: var(--label-2); line-height: 1.4; margin-bottom: 6px; }
-/* sliders: a thin track filled to the knob, a white knob with a soft shadow */
-.weight input[type="range"] { -webkit-appearance: none; appearance: none; height: 28px; background: transparent; accent-color: auto; }
-.weight input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px;
-  background: linear-gradient(90deg, var(--accent) var(--pct, 50%), var(--fill-2) var(--pct, 50%)); }
-.weight input[type="range"]::-moz-range-track { height: 4px; border-radius: 2px; background: var(--fill-2); }
-.weight input[type="range"]::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--accent); }
-.weight input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -10px; border-radius: 50%;
-  background: #fff; border: 0; box-shadow: 0 0.5px 4px rgba(0, 0, 0, .12), 0 6px 13px rgba(0, 0, 0, .12), 0 0 0 0.5px rgba(0, 0, 0, .04); }
-.weight input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 0;
-  box-shadow: 0 0.5px 4px rgba(0, 0, 0, .12), 0 6px 13px rgba(0, 0, 0, .12); }
-.stock-switches { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; min-width: 0; max-width: 100%; }
-.crit { display: grid; gap: 4px; }
-.crit-row { display: grid; grid-template-columns: 130px 1fr 34px; align-items: center; gap: 2px 12px; padding: 5px 0; }
-.crit-name { font-size: 13.5px; }
-.crit-bar { height: 7px; border-radius: 999px; background: var(--fill-3); overflow: hidden; }
-.crit-bar span { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
-.crit-val { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; font-size: 13px; }
-.crit-help { grid-column: 1 / -1; font-size: 11.5px; color: var(--label-2); line-height: 1.4; }
-.expo { display: grid; margin-top: 6px; }
-.expo-row { display: grid; grid-template-columns: minmax(0, 1fr) 44px 110px 160px; align-items: center; gap: 10px; padding: 7px 6px; border-bottom: 1px solid var(--separator);
-  color: var(--label); font-size: 13.5px; border-radius: 8px; }
-.expo-row:hover { background: var(--fill-3); text-decoration: none; }
-.expo-row:last-child { border-bottom: 0; }
-.expo-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.expo-w { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
-.expo-m { color: var(--label-2); font-size: 12px; font-variant-numeric: tabular-nums; }
-.expo-bar { position: relative; height: 8px; }
-.expo-bar::before { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--viz-grid-strong); }
-.expo-bar span { position: absolute; top: 0; height: 100%; border-radius: 3px; }
-.expo-bar span.pos { left: 50%; background: var(--div-warm); }
-.expo-bar span.neg { right: 50%; background: var(--div-cool); }
-
 /* ======================================================================= narrower windows */
 @media (max-width: 900px) {
   .sidebar { position: static; margin: 0; padding: 0; }
@@ -1011,16 +959,6 @@ body { overflow-x: hidden; overflow-x: clip; }
   .hold .spark { display: none; }
   .hold-name { white-space: normal; line-height: 1.35; }
   .stock-big { font-size: 34px; }
-  .weights { grid-template-columns: 1fr; }
-  .board.jobs .c-entry, .board.jobs .c-ai, .board.jobs .c-spark { display: none; }
-  .board.jobs .c-score { min-width: 0; }
-  .board.jobs .score-bar { width: 40px; }
-  .expo-row { grid-template-columns: minmax(0, 1fr) 40px 90px; }
-  .expo-bar { grid-column: 1 / -1; }
-  .stock-switches { justify-content: flex-start; width: 100%; }
-  .board.jobs .rank-n, .board.jobs .score-bar { display: none; }
-  .board.jobs .c-field { margin-left: 0; }
-  .board.jobs td, .board.jobs th { padding: 7px 5px; }
 }
 @media (max-width: 620px) {
   .board .c-3m, .board .c-att, .board .c-spark { display: none; }
@@ -1111,29 +1049,6 @@ body { overflow-x: hidden; overflow-x: clip; }
 }
 /* wide windows: the sidebar lists topics and Trends, so the in-page switchers go */
 @media (min-width: 900px) { .main .topic-seg, .main .sub-nav { display: none; } }
-
-/* iPhone: the job board becomes a list (HIG lists and tables: one column of rows on iPhone).
-   Each row: role and family on the left, openings and pay, then the score; the role page holds the rest. */
-@media (max-width: 700px) {
-  .board.jobs, .board.jobs tbody { display: block; }
-  .board.jobs thead { display: none; }
-  .board.jobs tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto 46px; grid-template-areas: "name open score" "name pay score";
-    column-gap: 12px; align-items: center; padding: 11px 2px; border-bottom: 0.5px solid var(--separator); }
-  .board.jobs tbody tr:last-child { border-bottom: 0; }
-  .board.jobs td { display: block; padding: 0; border: 0; }
-  .board.jobs td:nth-child(1), .board.jobs td:nth-child(n+6), .board.jobs td .sub { display: none; }
-  .board.jobs td:nth-child(2) { grid-area: name; min-width: 0; }
-  .board.jobs td:nth-child(3) { grid-area: score; text-align: right; }
-  .board.jobs td:nth-child(4) { grid-area: open; text-align: right; align-self: end; }
-  .board.jobs td:nth-child(5) { grid-area: pay; text-align: right; align-self: start; }
-  .board.jobs .c-name a { font: 600 16px/21px var(--font); color: var(--label); }
-  .board.jobs .c-field { margin: 1px 0 0; font-size: 13px; line-height: 18px; color: var(--label-2); }
-  .board.jobs td.c-score strong { display: block; margin: 0; font: 600 20px/24px var(--font-display); color: var(--label); }
-  .board.jobs td.c-score::after { content: "score"; display: block; font: 400 11px/13px var(--font); color: var(--label-2); }
-  .board.jobs td:nth-child(4) strong { font: 500 15px/20px var(--font); color: var(--label); }
-  .board.jobs td:nth-child(4) strong::after { content: " open"; font-weight: 400; color: var(--label-2); }
-  .board.jobs td:nth-child(5) strong { font: 400 13px/18px var(--font); color: var(--label-2); }
-}
 
 /* ---------------------------------------------------------------- accessibility states */
 @media (prefers-reduced-transparency: reduce) {
