@@ -4,13 +4,18 @@ open-postings registry + one line of daily role metrics for the job board.
 State (committed, so a fresh run can diff against yesterday):
   data/state/jobs/open.tsv          open US/Canada postings in tracked roles: key, company, role, title, ctry, level,
                                     remote, yrs, phd, equity, cur, pmin, pmax, published, first_seen, url
-  data/state/jobs/boards.json       per board: first day seen, last good day, open postings by role and in total
-  data/state/jobs/daily/YYYY-MM.jsonl  one line per day: {date, boards_ok, roles: {role: {US|CA|NA: metrics}}}
+  data/state/jobs/boards.json       per board: first day seen, last good day, open postings by role and in total, and
+                                    while it does not answer: error {date, reason}
+  data/state/jobs/daily/YYYY-MM.jsonl  one line per day: {date, boards_ok, boards_expired, failed: {reason: boards},
+                                    roles: {role: {US|CA|NA: metrics}}}
 
 A posting is "new" the first day we see it on a board we already tracked the day before (a newly added board is a
 baseline, not new hiring); "closed" the day it disappears from a board that answered. A board that fails keeps its
 postings and is left out of that day's chain ratio, so outages never look like hiring swings. chain = open postings
 today / yesterday over boards that answered both days; the index is the running product of chains.
+
+A board silent for more than SILENT_DAYS is expired: its postings stay in open.tsv but leave every count and list
+until it answers again. That day is a new baseline (no new, closed or chain), as for a newly added board.
 
 Usage: python3 pipeline/fetch_jobs.py [--date YYYY-MM-DD] [--workers 8]
 """
@@ -22,17 +27,39 @@ import json
 import statistics
 import sys
 import time
+import urllib.error
 from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ats  # noqa: E402
 import jobs_classify as JC  # noqa: E402
-from common import CONFIG, STATE, today_et  # noqa: E402
+from common import CONFIG, STATE, bot_check, today_et  # noqa: E402
 
 OUT = STATE / "jobs"
 COLS = ["key", "company", "role", "title", "ctry", "level", "remote", "yrs", "phd", "equity", "cur", "pmin", "pmax", "published", "first_seen", "url"]
 CTRY = ("US", "CA", "NA")
+SILENT_DAYS = 14   # a guess: about 1% of open postings close per day (Dec 2026), so ~1 in 7 is gone by then
+
+
+def board_of(key):
+    return key.rsplit(":", 1)[0]
+
+
+def expired(board, day):
+    """True when a board's last good answer is more than SILENT_DAYS before `day` (or it never answered)."""
+    last = (board or {}).get("last_ok")
+    return not last or (day - dt.date.fromisoformat(last)).days > SILENT_DAYS
+
+
+def failure_reason(e):
+    """Short, stable reason for a board that did not answer, from http_get's error or the client's own."""
+    c = e.__cause__ or e
+    if isinstance(c, urllib.error.HTTPError):
+        return f"bot check (HTTP {c.code})" if bot_check(c) else f"HTTP {c.code}"
+    if isinstance(c, urllib.error.URLError):
+        return f"no connection ({str(c.reason)[:80]})"
+    return type(c).__name__
 
 
 def log(*a):
@@ -83,8 +110,17 @@ def snapshot(day, workers=8):
     results = []
     with cf.ThreadPoolExecutor(workers) as ex:
         results = list(ex.map(fetch, emps))
-    ok, failed = [r for r in results if not isinstance(r[1], Exception)], [r[0]["name"] for r in results if isinstance(r[1], Exception)]
-    log(f"  jobs: {len(ok)}/{len(emps)} boards answered" + (f"; failed: {', '.join(failed[:12])}" if failed else ""))
+    ok = [r for r in results if not isinstance(r[1], Exception)]
+    failed = defaultdict(list)
+    for emp, e, _ in results:
+        if isinstance(e, Exception):
+            reason = failure_reason(e)
+            failed[reason].append(emp["name"])
+            boards.setdefault(f"{emp['ats']}:{emp['token']}", {"name": emp["name"], "first_day": today})["error"] = {"date": today, "reason": reason}
+    log(f"  jobs: {len(ok)}/{len(emps)} boards answered")
+    if failed:   # prepare.py passes WARNING lines on, so a board that goes silent is noticed the same day
+        log("  WARNING job boards that did not answer: " +
+            "; ".join(f"{r}: {', '.join(n)}" for r, n in sorted(failed.items(), key=lambda x: -len(x[1]))))
 
     # Workday lists multi-site postings as "3 Locations": read those postings' pages for their countries (new ones only)
     def wd_locs(item):
@@ -103,11 +139,11 @@ def snapshot(day, workers=8):
 
     by_board = defaultdict(dict)
     for k, r in reg.items():
-        by_board[k.rsplit(":", 1)[0]][k] = r
+        by_board[board_of(k)][k] = r
     new_keys, closed, need_detail, totals = set(), [], [], {}
     for emp, posts, _ in ok:
         bkey = f"{emp['ats']}:{emp['token']}"
-        tracked_before = bkey in boards and boards[bkey].get("last_ok")
+        tracked_before = not expired(boards.get(bkey), day)
         seen, total_na = {}, 0
         for p in posts:
             key = f"{bkey}:{p['id']}"
@@ -133,8 +169,9 @@ def snapshot(day, workers=8):
                     need_detail.append((emp, p, key))
         for key, r in by_board.get(bkey, {}).items():
             if key not in seen:
-                start = r.get("published") or r.get("first_seen") or today
-                closed.append({**r, "days": max(0, (day - dt.date.fromisoformat(start[:10])).days)})
+                if tracked_before:
+                    start = r.get("published") or r.get("first_seen") or today
+                    closed.append({**r, "days": max(0, (day - dt.date.fromisoformat(start[:10])).days)})
                 reg.pop(key, None)
         reg.update(seen)
         totals[bkey] = total_na
@@ -163,10 +200,12 @@ def snapshot(day, workers=8):
     # ---- daily metrics
     prev_counts = {k: v.get("open", {}) for k, v in boards.items()}
     ok_keys = {f"{e['ats']}:{e['token']}" for e, _, _ in ok}
-    common = {k for k in ok_keys if boards.get(k, {}).get("last_ok")}
+    common = {k for k in ok_keys if not expired(boards.get(k), day)}
+    gone = {k for k, b in boards.items() if k not in ok_keys and expired(b, day)}
+    live = [r for r in reg.values() if board_of(r["key"]) not in gone]
     cur_counts = defaultdict(Counter)
-    for r in reg.values():
-        b = r["key"].rsplit(":", 1)[0]
+    for r in live:
+        b = board_of(r["key"])
         for c in r["ctry"].split("|"):
             cur_counts[b][f"{r['role']}|{c}"] += 1
         cur_counts[b][f"{r['role']}|NA"] += 1
@@ -176,7 +215,7 @@ def snapshot(day, workers=8):
         cur_counts[b]["_all|NA"] = n
 
     rows = defaultdict(list)
-    for r in reg.values():
+    for r in live:
         for c in r["ctry"].split("|") + ["NA"]:
             rows[(r["role"], c)].append(r)
     closed_by = defaultdict(list)
@@ -226,11 +265,13 @@ def snapshot(day, workers=8):
     for e, _, _ in ok:
         k = f"{e['ats']}:{e['token']}"
         boards.setdefault(k, {"name": e["name"], "first_day": today})
+        boards[k].pop("error", None)
         boards[k].update({"last_ok": today, "open": dict(cur_counts[k])})
     OUT.mkdir(parents=True, exist_ok=True)
     save_registry(reg)
     bpath.write_text(json.dumps(boards, indent=0, sort_keys=True))
-    line = {"date": today, "boards": len(emps), "boards_ok": len(ok), "baseline_boards": len(ok_keys - common), "roles": out_roles}
+    line = {"date": today, "boards": len(emps), "boards_ok": len(ok), "baseline_boards": len(ok_keys - common),
+            "boards_expired": len(gone), "failed": {r: len(n) for r, n in sorted(failed.items())}, "roles": out_roles}
     dpath = OUT / "daily" / f"{today[:7]}.jsonl"
     dpath.parent.mkdir(parents=True, exist_ok=True)
     kept = [l for l in (dpath.read_text().splitlines() if dpath.exists() else []) if l and json.loads(l)["date"] != today]

@@ -120,6 +120,8 @@
         body,
         H.el("p", { class: "board-key", text: `Openings: tracked employers' US/Canada postings on ${B.tracker_last ? H.fmtShort(B.tracker_last) : "–"}` +
           (B.tracker_days > 1 ? "" : " (daily snapshots started today; weekly changes appear as they build up)") +
+          (B.expired && B.expired.length ? `. Not counted: ${B.expired.length} employers whose boards have not answered for over ${B.silent_days} days (` +
+            `${B.expired.slice(0, 4).map((x) => x.name).join(", ")}${B.expired.length > 4 ? " and others" : ""})` : "") +
           ". Pay: median of posted ranges. Entry: share of intern and junior postings. AI outlook: research tailwind (▲ research momentum favours the role, ▼ it points to automation). " +
           "Hiring trend: share of Hacker News hiring ads naming the role, last 3 years. Select a row for its page." })));
     draw();
@@ -281,7 +283,7 @@
       P.recent.length ? H.el("ol", { class: "rank" }, P.recent.map((p) => H.el("li", {},
         H.safeUrl(p.url) ? H.el("a", { href: p.url, target: "_blank", rel: "noopener", text: p.title }) : H.el("span", { text: p.title }),
         H.el("span", { class: "rank-meta", text: [p.company, p.ctry.replace("|", " & "), p.pay ? `${money(+p.pay[0], p.pay[2])}–${money(+p.pay[1], p.pay[2])}` : "",
-          p.published ? H.fmtShort(p.published) : ""].filter(Boolean).join(" · ") })))) : H.el("p", { class: "note", text: "None right now." }));
+          p.published ? H.fmtShort(p.published) : "", p.checked ? `last checked ${H.fmtShort(p.checked)}` : ""].filter(Boolean).join(" · ") })))) : H.el("p", { class: "note", text: "None right now." }));
     main.replaceChildren(
       H.el("div", { class: "day-head" }, H.el("div", {},
         H.el("a", { class: "back", href: "#/jobs", text: "← Jobs" }),
