@@ -22,6 +22,9 @@ Domains are listed in `config/domains.json`; each has its own sources and taxono
 Each domain has its own Claude Code cloud scheduled task (Mon–Sat, ET): Tech 6:43, AI 7:09, Business 7:41,
 Science 8:17, Biology 8:49, staggered so their news searches never overlap.
 
+If a tab has no digest by mid-morning (Mon–Sat), `.github/workflows/missing-digest.yml` opens an issue assigned to the
+owner; `python3 pipeline/check_missing.py [FIRST [LAST]]` runs the same check by hand.
+
 Shared science outlets and multidisciplinary journals are split by subject (`common.life_science`): items about living
 things go to Biology, the rest to Science. Each story and paper appears on one tab only: the candidate lists show what
 other tabs ran in the last 3 days, and the validator flags repeats. News needs a primary source or two independent

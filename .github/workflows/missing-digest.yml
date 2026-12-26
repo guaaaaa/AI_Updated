@@ -1,0 +1,40 @@
+name: Missing digest check
+
+# Opens an issue assigned to the owner when a tab has no digest for today.
+# The last daily run (Biology) publishes by about 9:00 New York time; 15:23 UTC is 10:23 there in winter, 11:23 in summer.
+on:
+  schedule:
+    - cron: "23 15 * * 1-6"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Day to check, YYYY-MM-DD (empty: today)"
+        required: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: master   # what is published now, even if the run started late
+      - name: Check, and open an issue if a digest is missing
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DAY: ${{ inputs.date }}
+          OWNER: ${{ github.repository_owner }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          DAY="${DAY:-$(TZ=America/New_York date +%F)}"
+          if REPORT=$(python3 pipeline/check_missing.py "$DAY" 2>&1); then
+            echo "$REPORT"
+            exit 0
+          fi
+          echo "$REPORT"
+          gh issue create --repo "$GITHUB_REPOSITORY" --assignee "$OWNER" \
+            --title "Missing digest: $DAY" \
+            --body "$(printf 'The digest check failed for %s:\n\n```\n%s\n```\n\nCheck that day in the Claude Code scheduled tasks. [Workflow run](%s)' "$DAY" "$REPORT" "$RUN_URL")"
