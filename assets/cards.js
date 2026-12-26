@@ -565,8 +565,8 @@
     };
 
     // ---------- the plan: each card's pair from the deck, its border's place, its numbers (the whole page at once)
-    // a card that holds a chart, a table, a sparkline or sliders stays clean: nothing may sit beside a data mark
-    const skip = (card) => card.matches(".weights-card") || !!card.querySelector("canvas, table, svg:not(.ico), .viz-plot, .stock-plot");
+    // a card that holds a chart, a table or a sparkline stays clean: nothing may sit beside a data mark
+    const skip = (card) => !!card.querySelector("canvas, table, svg:not(.ico), .viz-plot, .stock-plot");
     // a top zone of this card meets a bottom zone of the card above it. A border that runs along the gap between two
     // cards (its style's `gap`) has the whole gap: prev then holds "b*" for any place on the upper card's bottom edge
     const clash = (place, prev, gap) => place.some((z) => z[0] === "t" && (prev.includes("b" + z[1]) || (gap && prev.includes("b*"))));

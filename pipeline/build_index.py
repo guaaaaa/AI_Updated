@@ -151,11 +151,6 @@ def main():
     allfeed.sort(key=lambda e: e["when"], reverse=True)
     write_feed(FEEDS / "all.xml", "Updated · all tabs", "Daily news and research, explained: every tab", SITE, allfeed[:60])
     build_trends()
-    try:   # the job board (data/jobs.json, data/jobs/) -- never blocks a digest
-        import build_jobs
-        build_jobs.build()
-    except Exception as e:
-        print(f"WARNING jobs build failed: {e}", file=sys.stderr)
 
 
 def build_trends():

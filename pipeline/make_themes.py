@@ -113,7 +113,6 @@ TAB_GLOWS = {"light": [(0, .905, .075, .82, "6% -10%", "1000px 760px"), (45, .92
              "dark": [(0, .42, .14, .50, "96% -6%", "1000px 760px"), (40, .34, .12, .40, "0% 18%", "900px 700px")]}
 FINGERPRINT = {"light": (.915, .06, .60), "dark": (.44, .12, .30)}   # L, C, alpha of each story-group glow
 TAB_INK = {"light": (.47, .10), "dark": (.84, .09)}                    # per-tab link colour
-JOBS_HUE = 350
 
 
 def sky_value(mode, phase):
@@ -281,7 +280,7 @@ def checks(s, lt, dt, validator):
             worst = min(contrast(tok[k], b) for b in bgs)
             if worst < 4.5:
                 bad.append(f"{mode} {k} {tok[k]} contrast {worst:.2f}")
-    hues = [d.get("hue", 172) for d in json.loads((ROOT / "config" / "domains.json").read_text())["domains"]] + [JOBS_HUE]
+    hues = [d.get("hue", 172) for d in json.loads((ROOT / "config" / "domains.json").read_text())["domains"]]
     for mode in ("light", "dark"):
         # (colour, opacity) of everything that can sit behind a card: sky stops (opaque), sky glows, tab glows, fingerprint glows
         layers = []
