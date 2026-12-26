@@ -206,6 +206,11 @@ def earliest_submission_for(start):
     return t - dt.timedelta(hours=1)
 
 
+def bot_check(e):
+    """True when an HTTP error is Cloudflare's challenge page: the site refuses automated requests."""
+    return "challenge" in ((getattr(e, "headers", None) or {}).get("cf-mitigated") or "").lower()
+
+
 def http_get(url, headers=None, timeout=60, retries=5, backoff=4, data=None):
     h = {"User-Agent": UA, "Accept-Encoding": "gzip"}
     h.update(headers or {})
@@ -221,7 +226,7 @@ def http_get(url, headers=None, timeout=60, retries=5, backoff=4, data=None):
         except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
             last = e
             code = getattr(e, "code", None)
-            if code in (400, 401, 403, 404, 410):
+            if code in (400, 401, 403, 404, 410) or bot_check(e):   # a bot check is an answer: never retry or get round it
                 break
             if code in (429, 503):  # rate limited: honour Retry-After, else back off hard
                 ra = e.headers.get("Retry-After") if getattr(e, "headers", None) else None
@@ -229,7 +234,7 @@ def http_get(url, headers=None, timeout=60, retries=5, backoff=4, data=None):
                 time.sleep(min(wait, 120))
             else:
                 time.sleep(backoff * (attempt + 1))
-    raise RuntimeError(f"GET failed {url}: {last}")
+    raise RuntimeError(f"GET failed {url}: {last}") from last
 
 
 def recent_digests(d, lookback=DEDUP_LOOKBACK_DAYS):

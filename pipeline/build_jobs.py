@@ -20,6 +20,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import jobs_classify as JC  # noqa: E402
 from common import DATA, STATE, UTC  # noqa: E402
+from fetch_jobs import SILENT_DAYS, board_of, expired  # noqa: E402
 
 J = STATE / "jobs"
 METRICS = ("open", "chain", "new", "closed", "closed_days", "companies", "top3", "pay_mid", "pay_p25", "pay_p75", "pay_n",
@@ -85,6 +86,12 @@ def build():
     if (J / "open.tsv").exists():
         with open(J / "open.tsv", newline="", encoding="utf-8") as f:
             reg = list(csv.DictReader(f, delimiter="\t"))
+    # boards that did not answer on the last snapshot day: expired ones leave the lists, the others are labelled
+    boards, last = _load("boards.json", {}), lines[-1]["date"] if lines else None
+    silent = {k: b for k, b in boards.items() if last and (b.get("last_ok") or "") < last}
+    gone = {k for k, b in silent.items() if expired(b, dt.date.fromisoformat(last))}
+    n_gone = Counter(board_of(p["key"]) for p in reg if board_of(p["key"]) in gone)
+    reg = [p for p in reg if board_of(p["key"]) not in gone]
 
     def exposure(r, kind):
         vals = [expo[s][kind] for s in r.get("soc", []) if s in expo and expo[s].get(kind) is not None]
@@ -167,7 +174,8 @@ def build():
         page = {**row, "soc": r.get("soc"), "noc": r.get("noc"), "tracker": tr, "hn": h, "indeed_series": {c: idd.get(c) for c in ("US", "CA")},
                 "exposures": contrib, "top_companies": comp,
                 "recent": [{"title": p["title"], "company": p["company"], "ctry": p["ctry"], "url": p.get("url") or None, "published": p.get("published"),
-                            "pay": [p["pmin"], p["pmax"], p["cur"]] if p.get("pmin") else None, "level": p["level"]} for p in recent]}
+                            "pay": [p["pmin"], p["pmax"], p["cur"]] if p.get("pmin") else None, "level": p["level"],
+                            "checked": silent[board_of(p["key"])]["last_ok"] if board_of(p["key"]) in silent else None} for p in recent]}
         (out_dir / f"{rid}.json").write_text(json.dumps(page, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         keep.add(f"{rid}.json")
     for f in out_dir.glob("*.json"):
@@ -177,6 +185,8 @@ def build():
             "tracker_since": lines[0]["date"] if lines else None, "tracker_last": lines[-1]["date"] if lines else None,
             "boards": lines[-1]["boards_ok"] if lines else 0, "hn_months": len(hn["months"]) if hn else 0,
             "open_total": lines[-1]["roles"]["_tracked"]["NA"]["open"] if lines else None,
+            "silent_days": SILENT_DAYS,
+            "expired": sorted(({"name": boards[k]["name"], "last_ok": boards[k].get("last_ok"), "n": n_gone[k]} for k in gone), key=lambda x: (-x["n"], x["name"])),
             "groups": json.loads((JC.CONFIG / "jobs.json").read_text())["groups"], "roles": board}
     (DATA / "jobs.json").write_text(json.dumps(meta, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"jobs.json: {len(board)} roles; tracker {meta['tracker_days']} days; {meta['open_total']} open postings")

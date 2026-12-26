@@ -96,7 +96,11 @@ enters through a labelled heuristic. No AI usage: everything is fetched and coun
   `config/employer_candidates.txt`). Open postings live in `data/state/jobs/open.tsv`; each day adds a line of role
   metrics to `data/state/jobs/daily/`. New and closed postings are counted only on boards seen the day before, and
   openings are chain-linked over boards that answered both days, so outages and newly added employers never look
-  like hiring swings. Snapshots started on Nov 4, 2026 and cannot be backfilled.
+  like hiring swings. A board silent for more than 14 days (`SILENT_DAYS`, a guess: about 1% of open postings close
+  each day) is expired: its postings leave every count and list until it answers again, and that day is a new
+  baseline. Postings of a board silent for less are kept and labelled "last checked". Why a board failed is in
+  `boards.json` (`error`) and in the run's source warnings. Since mid-November 2026 most Workday boards appear to
+  answer automated requests with a bot check; the fetcher records that and does not try to get round it. Snapshots started on Nov 4, 2026 and cannot be backfilled.
 - **Official statistics** (`pipeline/jobs_history.py --official`): BLS occupational employment and median wages
   (US; set `BLS_API_KEY` for more than the keyless daily allowance) and Job Bank 3-year employment outlooks
   (Canada, by economic region).
