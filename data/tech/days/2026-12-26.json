@@ -1,0 +1,173 @@
+{
+ "date": "2026-12-26",
+ "edition": "weekend",
+ "generated_at": "2026-12-26T11:46:11+00:00",
+ "summary": "Google finds a year-old backdoor in a Linux scheduling tool, Trump says he will sign the chip export bill, Bank of India halts online transfers, and Roblox settles with Texas.",
+ "news": [
+  {
+   "id": "2026-12-26-n1",
+   "story_key": "anacron-backdoor-cve-2026-159651-debian-ubuntu",
+   "title": "Google finds a backdoor that sat for a year in a Debian scheduling tool and shipped with Ubuntu 26.10",
+   "category": "Cybersecurity",
+   "published": "2026-12-24T12:00:00-05:00",
+   "tldr": "Code hidden in Debian's anacron package since December 2025 could run one secret program with full system rights; Debian, Ubuntu and Kali Linux have released fixes.",
+   "why_selected": "Malicious code passed into a trusted Linux package and reached a released Ubuntu desktop before anyone noticed.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Anacron is a small Linux utility that runs scheduled jobs on computers that are not always switched on, such as laptops. If a machine was off when a task was due, anacron runs it later. It typically runs as root, the account with full control of the system. Debian packages the tool, and other Linux distributions, including Ubuntu and Kali Linux, build on Debian's packages."
+    },
+    {
+     "heading": "What happened",
+     "body": "On Thursday, December 24, Google Security disclosed that Debian's anacron package had contained a backdoor since December 18, 2025. It arrived in a change presented as a bug fix that added integrity checks. Google found it while auditing Debian packages and told Debian privately on December 23. Debian removed the code the next day.\n\nThe flaw, CVE-2026-159651, affects versions 2.3-46 through 2.3-53. These reached Debian's testing and unstable branches, Kali Linux, and Ubuntu 26.10 Desktop, released on October 15. Kali and Ubuntu had fixes on December 25. Debian 12 and 13 and Ubuntu 24.04 and 26.04 LTS, the long-term support releases, are not affected."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The case shows how one accepted change to a trusted package can spread to other systems that reuse it. On Ubuntu 26.10 desktops, the affected version was installed by default.\n\nThe immediate danger is narrower than that suggests. The backdoor responds only to one specific file, which Google has not recovered, and an attacker needs a way to place that file on the machine first. Ubuntu says the matching content may realistically be known only to the backdoor's author, and rates the flaw 7.0 out of 10. Google's post reports no exploitation, but it is unclear whether the backdoor was ever used. Tenable warns that others could use it if the original file became public."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Ubuntu 26.10 users should install version 2.3-50ubuntu1.1, including on new systems, because the original desktop images contain the affected package. Still unknown are what the hidden program was meant to do and whether anyone ran it."
+    }
+   ],
+   "sources": [
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/"
+    },
+    {
+     "name": "Tenable",
+     "url": "https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor"
+    },
+    {
+     "name": "Ubuntu",
+     "url": "https://ubuntu.com/security/CVE-2026-159651"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-26-n2",
+   "story_key": "trump-commits-to-sign-export-controls-modernization-act",
+   "title": "Trump says he will sign the chip export bill he had criticized, and China again threatens countermeasures",
+   "category": "Tech Policy & Antitrust",
+   "published": "2026-12-24T12:38:00-05:00",
+   "tldr": "Trump ruled out a veto of the Export Controls Modernization Act, two days after saying it would hurt US chipmakers; China is reportedly weighing curbs on rare earth exports.",
+   "why_selected": "The president's pledge removes the main doubt over a law that would reshape the global trade in advanced chips and chipmaking tools.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "The Export Controls Modernization Act passed both chambers of Congress without a dissenting vote this week. It gives Congress more power over exports of advanced chips, requires companies to track their chips to prevent smuggling, and calls for US allies to tighten limits on chipmaking equipment sold to China. Whether President Trump would accept it was unclear: on Tuesday he told The Wall Street Journal that it would harm the US chip industry."
+    },
+    {
+     "heading": "What happened",
+     "body": "On Thursday, December 24, Trump told NBC News by phone: \"I think it's a bill that can cause lots of problems, but I'm going to sign it.\" He said he would not veto it and would sign \"soon\", once it was sent to him. The White House did not immediately say when that would be.\n\nOnly a day earlier, he had warned in a text message that the bill would \"likely cause a large-scale trade war, and worse\".\n\nChina's embassy in Washington called on the US to halt the legislation and said Beijing would otherwise respond with \"resolute countermeasures\". Reuters reported on Wednesday that China was considering broad new limits on rare earth exports, possibly an outright ban, if the bill became law."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Rare earths and the magnets made from them go into products across the US economy, and China dominates their supply. A ban would therefore reach well beyond the chip industry.\n\nThe law could also hurt sales at AMD, Broadcom and the Dutch equipment maker ASML, and strain relations with Japan and the Netherlands, where major suppliers of chipmaking tools are based. It arrives just as Washington and Beijing extend their trade truce by six months. A senior US official said that agreement is narrow and does not cover export controls, so the truce does not settle this dispute."
+    },
+    {
+     "heading": "What to watch",
+     "body": "The signing date comes first, then China's response. The Commerce Department will put the rules into effect, and one analyst expects chip companies to look for ways to comply while limiting the law's scope."
+    }
+   ],
+   "sources": [
+    {
+     "name": "The Standard (Reuters)",
+     "url": "https://www.thestandard.com.hk/world/article/352286/Trump-to-sign-China-AI-chip-crackdown-bill-despite-retaliation-threat"
+    },
+    {
+     "name": "Devdiscourse (Reuters)",
+     "url": "https://www.devdiscourse.com/article/international/4025803-trump-to-sign-bill-restricting-chinas-access-to-ai-chips-beijing-warns-of-countermeasures"
+    },
+    {
+     "name": "South China Morning Post",
+     "url": "https://www.scmp.com/news/china/diplomacy/article/3379293/trump-says-hell-sign-sweeping-chip-bills-china-vows-resolute-countermeasures"
+    },
+    {
+     "name": "KUTV",
+     "url": "https://kutv.com/news/nation-world/chip-export-restrictions-could-trigger-trade-war-and-rattle-stocks-trump-warns-congress-president"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-26-n3",
+   "story_key": "bank-of-india-suspends-digital-transactions-december",
+   "title": "Bank of India halts online transfers and QR payments after a suspected theft of customer logins",
+   "category": "Cybersecurity",
+   "published": "2026-12-24T11:03:00-05:00",
+   "tldr": "The state-owned lender suspended internet banking and mobile transactions until further notice, amid a run of cyber incidents at Indian banks this month.",
+   "why_selected": "A large state-owned bank cut off digital payments for its customers, and several other Indian lenders reported incidents in the same weeks.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Bank of India is a state-owned lender. Its customers move money through Omni Retail, its internet banking service for individuals, Omni Biz, the version for companies, and the Omni Neo mobile app. Days earlier, the bank had suspended mobile banking at its subsidiary in Uganda after detecting an attempt at unauthorized access. No link between the two cases has been confirmed."
+    },
+    {
+     "heading": "What happened",
+     "body": "On Thursday, December 24, the bank told customers that both internet banking services would be unavailable until further notice. The mobile app still shows account information but cannot move money, and QR code payments are paused.\n\nAccording to The420, an Indian news site, the bank detected a suspected incident in the transaction flow of its internet banking system and suspects that some customers' login details were compromised. It also stopped customers from adding new payees, so that stolen logins could not be used to send money elsewhere. It has not said how many customers may be affected."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The shutdown limits possible theft, but it also cuts customers off from everyday digital payments with no date for their return. The bank says the incident has had no material impact on its domestic operations, finances or business continuity, based on findings so far.\n\nIt is not an isolated case. Bank of Maharashtra reported last week that fraudsters took about 925 million rupees by manipulating its online banking system, in 1,113 transactions sent to accounts at 57 banks between December 14 and 17. CSB Bank reported unauthorized transactions in some accounts, and Indian Bank recently restored online services after a three-day outage. The reports do not say that the incidents are connected."
+    },
+    {
+     "heading": "What to watch",
+     "body": "The bank says it will tell customers when services return. Its technical assessment should show whether logins were in fact stolen, how many accounts were exposed, and whether any money was taken."
+    }
+   ],
+   "sources": [
+    {
+     "name": "The Siasat Daily",
+     "url": "https://www.siasat.com/bank-of-india-suspends-digital-services-over-cyberattack-threats-3607512/"
+    },
+    {
+     "name": "The Hans India",
+     "url": "https://www.thehansindia.com/business/bank-of-india-temporarily-suspends-digital-banking-services-amid-cyberattack-threats-1155372"
+    },
+    {
+     "name": "The420",
+     "url": "https://the420.in/bank-of-india-halts-fund-transfers-and-qr-payments-after-suspected-credential-compromise/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-26-n4",
+   "story_key": "roblox-texas-75-million-child-safety-settlement",
+   "title": "Roblox agrees to pay Texas $75 million and accept outside audits to settle a child safety lawsuit",
+   "category": "Tech Policy & Antitrust",
+   "published": "2026-12-23T12:00:00-05:00",
+   "tldr": "The gaming platform must strengthen age checks, restrict contact between adults and children, and set default screen-time limits for under-13s, days after the FTC filed its own lawsuit.",
+   "why_selected": "The settlement sets concrete, audited safety duties for a platform popular with children while a federal case is just beginning.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Roblox is an online platform where people play games and chat with one another, and many of its users are children. Texas sued the company in November 2025, accusing it of misrepresenting how well its safety measures worked, exposing children to sexually explicit content, and failing to warn parents adequately about sexual predators. It is one of a growing number of legal actions against Roblox over child safety."
+    },
+    {
+     "heading": "What happened",
+     "body": "Texas Attorney General Ken Paxton announced the settlement on Wednesday, December 23. Roblox will pay the state $75 million and change how the platform works for young users.\n\nIt must strengthen age verification, tighten limits on communication between adults and children, and add safeguards against grooming and sexual exploitation. Children under 13 will get default screen-time limits. Parents will get broader controls and notices about potentially dangerous interactions. Roblox must also cooperate more closely with law enforcement and undergo independent audits of its compliance. The company did not immediately respond to TechCrunch's request for comment."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The required changes may matter more than the payment. Default limits apply without a parent having to find a setting, and outside audits give the state a way to check whether promised protections exist in practice.\n\nThat question is also central to a newer federal case. Days before the settlement, the Federal Trade Commission, joined by Pennsylvania and Utah, sued Roblox and its chief executive, David Baszucki, alleging that they deceived parents about safety features. Roblox rejects those claims as \"flawed\". It says it was among the first in the industry to require a real age check before users can chat, and that it will keep adding protections for younger users."
+    },
+    {
+     "heading": "What to watch",
+     "body": "The Texas deal does not end the FTC's lawsuit or the other cases against Roblox. The reports do not say when the changes must be in place, or whether they will apply to users outside Texas."
+    }
+   ],
+   "sources": [
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/24/roblox-to-pay-75m-to-settle-texas-child-safety-lawsuit/"
+    },
+    {
+     "name": "Engadget",
+     "url": "https://www.engadget.com/2356172/roblox-will-pay-75-million-to-settle-lawsuit-by-texas-ag-ken-paxton/"
+    }
+   ]
+  }
+ ],
+ "papers": []
+}

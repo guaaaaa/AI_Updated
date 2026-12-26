@@ -2,8 +2,8 @@
  "week": "2026-W52",
  "start": "2026-12-21",
  "end": "2026-12-26",
- "complete": false,
- "digests": 5,
+ "complete": true,
+ "digests": 6,
  "papers": [],
  "stories": [
   {
@@ -14,7 +14,7 @@
   },
   {
    "title": "Apple Releases iOS 27.3.1 With Security Fixes",
-   "outlets": 9,
+   "outlets": 10,
    "date": "2026-12-21",
    "covered": "2026-12-22-n3"
   },
@@ -31,6 +31,18 @@
    "covered": "2026-12-21-n1"
   },
   {
+   "title": "2026 Was the Year of ‘Too Big to Fire’",
+   "outlets": 4,
+   "date": "2026-12-21",
+   "covered": null
+  },
+  {
+   "title": "US Congress sends Trump sweeping chip export control bill targeting China",
+   "outlets": 4,
+   "date": "2026-12-21",
+   "covered": "2026-12-23-n1"
+  },
+  {
    "title": "Apple Loop: iPhone 18 Release Date, MacBook Neo 2 Details, iPhone 20 Pro Leaks",
    "outlets": 3,
    "date": "2026-12-18",
@@ -41,22 +53,10 @@
    "outlets": 3,
    "date": "2026-12-20",
    "covered": null
-  },
-  {
-   "title": "2026 Was the Year of ‘Too Big to Fire’",
-   "outlets": 3,
-   "date": "2026-12-21",
-   "covered": null
-  },
-  {
-   "title": "US Congress sends Trump sweeping chip export control bill targeting China",
-   "outlets": 3,
-   "date": "2026-12-21",
-   "covered": "2026-12-23-n1"
   }
  ],
  "featured": {
-  "news": 19,
+  "news": 23,
   "papers": 2
  },
  "items": [
@@ -185,6 +185,30 @@
    "date": "2026-12-25",
    "type": "news",
    "title": "Microsoft offers workarounds for an unpatched Windows file-sharing flaw that lets attackers forge signed traffic"
+  },
+  {
+   "id": "2026-12-26-n1",
+   "date": "2026-12-26",
+   "type": "news",
+   "title": "Google finds a backdoor that sat for a year in a Debian scheduling tool and shipped with Ubuntu 26.10"
+  },
+  {
+   "id": "2026-12-26-n2",
+   "date": "2026-12-26",
+   "type": "news",
+   "title": "Trump says he will sign the chip export bill he had criticized, and China again threatens countermeasures"
+  },
+  {
+   "id": "2026-12-26-n3",
+   "date": "2026-12-26",
+   "type": "news",
+   "title": "Bank of India halts online transfers and QR payments after a suspected theft of customer logins"
+  },
+  {
+   "id": "2026-12-26-n4",
+   "date": "2026-12-26",
+   "type": "news",
+   "title": "Roblox agrees to pay Texas $75 million and accept outside audits to settle a child safety lawsuit"
   }
  ]
 }
