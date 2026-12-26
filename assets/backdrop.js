@@ -712,7 +712,7 @@
   }
   function paintSky() {
     const cs = getComputedStyle(R);
-    sky.style.setProperty("--sky", ease(cs.getPropertyValue("--sky").trim()));
+    sky.style.setProperty("--sky-scene", ease(cs.getPropertyValue("--sky-scene").trim()));
     sky.style.setProperty("--tab-scene", ease(cs.getPropertyValue("--tab-scene").trim()));
     sky.style.setProperty("--fp", scene.fp ? fpGlows() : "none");
   }
