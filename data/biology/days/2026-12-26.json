@@ -1,0 +1,315 @@
+{
+ "date": "2026-12-26",
+ "edition": "weekend",
+ "generated_at": "2026-12-26T13:53:57+00:00",
+ "summary": "A vaccine that keeps H. pylori from gripping the stomach prevents cancer in mice, the enzyme that makes most of Earth's methane is seen in its working state, and a parasite controls its genes like a dimmer switch.",
+ "news": [
+  {
+   "id": "2026-12-26-n1",
+   "story_key": "h-pylori-baba-therapeutic-vaccine-mice-gastric-cancer-umea",
+   "title": "A vaccine that stops H. pylori from gripping the stomach wall protects chronically infected mice from stomach cancer",
+   "category": "Microbes & Infectious Disease",
+   "published": "2026-12-23T14:00:00-05:00",
+   "tldr": "Vaccinating mice that already carried H. pylori raised antibodies that block the bacterium's grip on the stomach and protected them from gastric cancer; the vaccine has not been shown to work in people.",
+   "why_selected": "Two linked, peer-reviewed studies suggest a way to prevent cancer from a very common infection without treating every carrier with antibiotics.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Helicobacter pylori is a bacterium that lives in the stomach and is carried by most of the world's population. Most carriers never feel ill, but long-lasting inflammation can lead to ulcers and cancer. Around one million new cases of stomach cancer are diagnosed each year, and most are linked to this microbe. Antibiotics can clear it, but treating every carrier could worsen antibiotic resistance."
+    },
+    {
+     "heading": "What happened",
+     "body": "On December 23, a team led from Umeå University in Sweden published two studies in Science Translational Medicine. Both concern BabA, a protein the bacterium uses like a claw to hold on to sugar molecules in the stomach lining.\n\nThe first study found that some people naturally make antibodies that block this grip. Levels varied as much as a hundredfold between individuals, and low levels were a risk factor for duodenal ulcers and stomach cancer.\n\nIn the second, the researchers vaccinated mice with a stabilized form of BabA after a chronic infection was established. The mice, engineered to carry a human-type sugar that BabA binds, made blocking antibodies, had less inflammation and were protected from cancer."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The usual antibodies against H. pylori do not cure the infection. This work suggests that the type of antibody matters: those that loosen the bacterium's hold seem to limit the damage. Because the vaccine was given after infection, the approach might one day help people who already carry the microbe, rather than only those not yet exposed.\n\nThere is a second route as well. When the blocking antibodies themselves were given intravenously to chronically infected mice, they cured the animals' stomach inflammation, so antibodies could in principle be used directly as a treatment.\n\nThe main limit is the evidence so far. Protection from cancer was shown in a specially designed mouse model. Vaccination also produced blocking antibodies in rhesus macaques, but the abstract does not report cancer protection in them."
+    },
+    {
+     "heading": "What to watch",
+     "body": "The next question is whether the vaccine is safe and protective in humans. The researchers say they still have much to learn before they know that. The reports we read give no date for a human trial."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Umeå University (EurekAlert)",
+     "url": "https://www.eurekalert.org/news-releases/1157184"
+    },
+    {
+     "name": "Science Translational Medicine abstract, vaccine study (PubMed)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/43233280/"
+    },
+    {
+     "name": "Science Translational Medicine abstract, antibody study (PubMed)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/43233281/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-26-n2",
+   "story_key": "active-methyl-coenzyme-m-reductase-structure-nature-december-2026",
+   "title": "Scientists get the first atomic view of the enzyme behind most of the world's methane while it is still active",
+   "category": "Cell & Molecular Biology",
+   "published": "2026-12-23T12:00:00-05:00",
+   "tldr": "By keeping a very oxygen-sensitive microbial enzyme intact, researchers mapped its active form and saw how losing one electron shuts it down, a starting point for blocking or copying methane production.",
+   "why_selected": "It fills a gap of nearly 40 years in the biochemistry of a major greenhouse gas, with two X-ray methods agreeing on the structure.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Most of the world's methane is made by microbes that live without oxygen, in places such as bogs, rice paddies and cow stomachs. They make it with an enzyme, a protein that speeds up a chemical reaction, called methyl-coenzyme M reductase, or MCR. Other microbes run the same enzyme in reverse to consume methane. At its center sits a nickel atom that does the key chemistry."
+    },
+    {
+     "heading": "What happened",
+     "body": "In Nature on December 23, a team from the University of Michigan, SLAC National Accelerator Laboratory, Lawrence Berkeley National Laboratory and other institutions reported the structure of MCR in its active state. Earlier structures showed only inactive forms, because oxygen quickly strips an electron from the nickel and disables the enzyme.\n\nThe researchers grew enzyme crystals in an oxygen-free chamber and sealed them in hair-thin quartz tubes. Active crystals are forest green and turn yellow when oxygen reaches them, which let the team check their state.\n\nThey then used two X-ray approaches, including laser pulses short enough to record each crystal before the beam damages it. Both gave the same structure."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The active form differs from the inactive ones in a telling way. In the inactive enzyme, the nickel is held by a part of the protein and by a helper molecule. In the active one, a single water molecule takes their place.\n\nLosing one electron sets off what the authors call a protein quake: shifts spread through the enzyme and close the tunnel that its raw materials use to enter. That explains, atom by atom, how oxygen turns it off.\n\nKnowing the working shape could help chemists design molecules that fit the active site and block methane production, or build catalysts that make methane as a fuel. Both are possibilities, not results. This study describes a structure and tested no inhibitor."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Watch for studies that use the structure to follow the reaction step by step or to design inhibitors. The authors also expect their oxygen-free methods to help with other enzymes that oxygen destroys."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Michigan Medicine via Phys.org",
+     "url": "https://phys.org/news/2026-12-rays-capture-atomic-snapshot-key.html"
+    },
+    {
+     "name": "Nature abstract (PubMed)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/43234960/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-26-n3",
+   "story_key": "toxoplasma-upstream-augs-tune-translation-molecular-cell",
+   "title": "The Toxoplasma parasite turns protein production down gradually, where human cells tend to slam on the brakes",
+   "category": "Cell & Molecular Biology",
+   "published": "2026-12-24T12:00:00-05:00",
+   "tldr": "Extra \"start\" signals that can sharply cut protein production in human cells act like a dimmer in Toxoplasma, a rule the team learned well enough to design RNA sequences that behave as predicted.",
+   "why_selected": "It shows a basic step of gene control working differently in a parasite estimated to infect about a third of humanity.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Toxoplasma gondii is a single-celled parasite estimated to chronically infect about one-third of the world's population. It switches between a fast-multiplying form and a dormant one that persists in tissue cysts. That switch depends partly on translation, the step in which cell machines called ribosomes read messenger RNA, a working copy of a gene, and build a protein."
+    },
+    {
+     "heading": "What happened",
+     "body": "In Molecular Cell on December 24, Whitehead Institute researchers described how the parasite controls that step. Ribosomes normally begin at a three-letter signal, AUG. Many Toxoplasma messages carry extra AUGs ahead of the real one, sometimes more than 10.\n\nIn human cells, even one extra signal can sharply reduce output of the intended protein. By mapping ribosomes in parasites growing inside human cells, the team found that parasite ribosomes assemble at many extra AUGs but seldom start building there. Each one lowers output a little.\n\nTests of more than 30,000 synthetic sequences in the parasite confirmed the pattern."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The machinery that makes proteins is remarkably similar across living things, so a parasite that treats the same signal differently from its host is a notable exception. The lead scientist, Sebastian Lourido, says the extra signals tune protein levels in a way very different from how humans do it.\n\nThe team also showed that it could use the rule. A machine-learning model trained on the test results guided the design of seven new sequences. The four meant to work well were translated 10 to 40 times more efficiently than the three meant to work poorly.\n\nDifferences between human and parasite machinery could eventually inform new drugs, but this is basic research in cultured cells. No treatment was tested, and which parts of the machinery cause the difference remains unknown."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Malaria parasites also have long lead-in sequences with many extra AUGs. Whether they follow the same rule is an open question, as is whether Toxoplasma's behavior changes between its life stages."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Whitehead Institute via Phys.org",
+     "url": "https://phys.org/news/2026-12-parasite-rewrites-protein-production.html"
+    },
+    {
+     "name": "Molecular Cell abstract (PubMed)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/43240561/"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "doi-10-1073-pnas-2614968123",
+   "title": "Cryptic species in the dinosaur fossil record",
+   "authors": [
+    "James G. NapoliMark J. PowersAlexander A. RuebenstahlJared T. VorisMeghan R. ForcellatiTsogtbaatar ChinzorigBhart-Anjan S. BhullarPeter J. MakovickyAlan H. TurnerPhilip J. CurrieJohn J. FlynnMark A. Norellahttps://ror.org/05qghxh33Department of Anatomical Sciences",
+    "Stony Brook University",
+    "Stony Brook",
+    "NY 11794bhttps://ror.org/03thb3e06Division of Paleontology",
+    "American Museum of Natural History",
+    "New York",
+    "NY 10024chttps://ror.org/01bqnjh41Paleontology",
+    "North Carolina Museum of Natural Sciences",
+    "Raleigh",
+    "NC 27601dhttps://ror.org/0160cpw27Department of Biological Sciences",
+    "University of Alberta",
+    "Edmonton",
+    "AB T6G 2R3",
+    "Canadaehttps://ror.org/03v76x132Department of Earth and Planetary Sciences",
+    "Yale University",
+    "New Haven",
+    "CT 06511fhttps://ror.org/03yjb2x39Department of Geoscience",
+    "University of Calgary",
+    "Calgary",
+    "AB T2N 1N4",
+    "Canadaghttps://ror.org/03thb3e06Richard Gilder Graduate School",
+    "American Museum of Natural History",
+    "New York",
+    "NY 10024hhttps://ror.org/04tj63d06Department of Biological Sciences",
+    "North Carolina State University",
+    "Raleigh",
+    "NC 27695ihttps://ror.org/04qfh2k37Institute of Paleontology",
+    "Mongolian Academy of Sciences",
+    "Ulaanbaatar 13330",
+    "Mongoliajhttps://ror.org/017zqws13Department of Earth and Environmental Sciences"
+   ],
+   "affiliations": [
+    "Stony Brook University; American Museum of Natural History; University of Alberta; Yale University; University of Calgary; North Carolina Museum of Natural Sciences; Mongolian Academy of Sciences; University of Minnesota"
+   ],
+   "announced": "2026-12-07T00:00:00-05:00",
+   "primary_tag": "Evolution & ecology",
+   "tags": [
+    "Evolution & ecology"
+   ],
+   "tldr": "A statistical method calibrated on living animals splits fossils long labeled Velociraptor mongoliensis into four species, one of them in a new genus, and suggests other dinosaur species may be hidden too.",
+   "why_selected": "It replaces a largely subjective judgment in paleontology with a testable method, and revises one of the best-known dinosaurs.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "How do you tell whether two similar fossils belong to different species, or to a young and an old animal of the same one? Skeletons change greatly as animals grow, and individuals vary. Closely related living species often differ only in subtle bone features, so real species can go unnoticed in the fossil record."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Until the early 20th century, paleontologists often named a new species for nearly every find. The field then became stricter and put many differences down to growth or individual variation. Either way, the line was drawn by expert judgment, and specialists often disagreed about which features counted."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The authors built a framework called PRION that asks how much, and in what ways, members of one living species differ from each other. It then judges whether the gap between two fossils is larger than that normal spread.\n\nNot all features count equally. Traits set early in life, such as where nerves and blood vessels pass through the skull and how skull bones meet, barely change with growth. They work somewhat like fingerprints: size and proportions shift with age, but these details stay. According to National Geographic, the living reference animals were alligators.\n\nThe team applied the method to a large set of fossils labeled Velociraptor mongoliensis, most of them collected in the Gobi Desert in the 1990s."
+    },
+    {
+     "heading": "Results",
+     "body": "The material split into four species. Besides the original Velociraptor mongoliensis, there are two new ones, V. galtuul and V. djadokhtari, and a new genus and species, Pterolestes fenex, whose name means \"wing thief\". The famous \"Fighting Dinosaurs\" specimen, locked in combat with a Protoceratops, keeps the original name. The species look alike and are separated by a small number of subtle traits."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "If the method holds up, dinosaur diversity may have been undercounted, and studies that pooled these fossils may have mixed species. The main caveat is calibration. An outside paleontologist told National Geographic that it needs tests on more living species, to show that it does not produce false positives. The lead author agrees that more testing is needed."
+    }
+   ],
+   "links": {
+    "paper": "https://www.pnas.org/doi/abs/10.1073/pnas.2614968123",
+    "doi": "https://doi.org/10.1073/pnas.2614968123"
+   },
+   "signals": {
+    "venue": "PNAS",
+    "tier": "major"
+   }
+  },
+  {
+   "id": "doi-10-1056-nejmoa2612594",
+   "title": "Ivosidenib and Intensive Chemotherapy in IDH1-Mutant Acute Myeloid Leukemia",
+   "authors": [
+    "Bas J. Wouters Hartmut Döhner Patrycja L. Gradowska Christian Récher Paula Marlton Pierre Peterlin Walter Fiedler Arnaud Pigneux Marjolein Donker Jean-Baptiste Micol Martin Carré Marie-Anne Hospital Andrea Lenartova Thomas Pabst Geerte L. van Sluis Anne Banos Hervé Dombret Laimonas Griškevičius Jean-Valere Malfuson Cécile Pautas Jörg Westermann Amine Belhabri Maarten F. Corsten Jürgen Krauter Anna van Rhenen Céline Berthon Anke Delie Ulrich Germing Jörg P. Halter Maël Heiblig Emilie Lemasle Markus G. Manz Enrico Schalk Marcus M. Schittenhelm Jorge Sierra Pascal Turlure Andreas Voß Jordi Esteve Catherine M. Flynn Gunnar Juliusson Mika Kontro Andrew H. Wei Johan Maertens Martin Höglund Arnold Ganser Marc H.G.P. Raaijmakers H. Berna Beverloo Jacqueline Cloos Michaela Feuring Michael Heuser Peter J.M. Valk Gerwin Huls Gert J. Ossenkoppele Bob Löwenberg and Konstanze Döhnerthe HOVON150/AMLSG29-18 Study Investigators*"
+   ],
+   "affiliations": [
+    "Erasmus University Medical Center Rotterdam; Ulm University Hospital; HOVON Foundation"
+   ],
+   "announced": "2026-12-13T00:00:00-05:00",
+   "primary_tag": "Oncology",
+   "tags": [
+    "Oncology",
+    "Drug development"
+   ],
+   "tldr": "In a 487-patient randomized trial, adding the targeted drug ivosidenib to intensive chemotherapy raised estimated three-year survival from 56.8% to 76.8% in newly diagnosed leukemia with an IDH1 mutation.",
+   "why_selected": "A placebo-controlled phase 3 trial with a large overall survival gain, presented in the plenary session of the American Society of Hematology annual meeting.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Acute myeloid leukemia, or AML, is a cancer of the blood. In up to 10% of cases the cells carry a mutation in a gene called IDH1 that promotes the cancer. Patients fit enough for it receive intensive chemotherapy, but the disease often progresses or returns: in this trial's placebo group, only about a third were free of such events at two years."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Ivosidenib, a pill that blocks the mutant IDH1 protein, is already approved in the US and Europe for certain patients with this mutation. Earlier work had shown that combining it with intensive chemotherapy was feasible. What was missing was a direct comparison with intensive chemotherapy alone."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Chemotherapy attacks dividing cells broadly, while ivosidenib blocks the cancer-promoting effect of one specific mutation. The trial asked whether doing both from the start beats chemotherapy alone, a little like mowing weeds while also cutting off what feeds them.\n\nPatients had newly diagnosed AML with an IDH1 mutation, or a closely related bone marrow disorder. They were randomly assigned to daily ivosidenib or a placebo alongside their first chemotherapy. The drug or placebo continued through the follow-up phase, which could include a stem cell transplant, and then alone as maintenance. Neither patients nor doctors knew who received which. The median age was 61, and 191 centers in Europe and Australia took part."
+    },
+    {
+     "heading": "Results",
+     "body": "At two years, an estimated 73.5% of the ivosidenib group were alive and event-free, meaning no relapse or similar setback, against 34.7% on placebo (hazard ratio 0.32, 95% confidence interval 0.23 to 0.44). Estimated three-year survival was 76.8% against 56.8%, a 51% lower risk of death (hazard ratio 0.49, 0.35 to 0.68). Serious adverse events were more common with ivosidenib, at 62% against 51%."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The investigators say the data support a new standard of care for this group. The combination is not yet approved and needs regulatory review. Patients who also had a FLT3 mutation were excluded, so the benefit for them is unknown. Servier, which makes ivosidenib, funded the study and supplied the drug."
+    }
+   ],
+   "links": {
+    "paper": "https://www.nejm.org/doi/full/10.1056/NEJMoa2612594",
+    "doi": "https://doi.org/10.1056/NEJMoa2612594"
+   },
+   "signals": {
+    "venue": "The New England Journal of Medicine",
+    "tier": "flagship"
+   }
+  },
+  {
+   "id": "doi-10-1016-s0140-6736-26-01499-6",
+   "title": "Efficacy and safety of amlitelimab, a non-depleting anti-OX40 ligand antibody, as monotherapy in moderate-to-severe atopic dermatitis: results from the COAST-1 and COAST-2 randomised phase 3 trials",
+   "authors": [
+    "Linda Stein Gold",
+    "H Chih-ho Hong",
+    "Eric Simpson",
+    "Pedro Mendes-Bastos",
+    "Nina Magnolo",
+    "Ziad Reguiai",
+    "Ken Igawa",
+    "Kenji Kabashima",
+    "Jinhua Xu",
+    "Ahmed Ameen",
+    "Guy Gherardi",
+    "Melanie Espinasse",
+    "Gaowei Nian",
+    "Pei Li",
+    "Natalie Rynkiewicz",
+    "Karl Yen",
+    "Benjamin Planquette",
+    "Charlotte Bernigaud",
+    "COAST-1 and COAST-2 investigators"
+   ],
+   "affiliations": [
+    "Henry Ford Health; University of British Columbia; Oregon Health & Science University; Hospital CUF Descobertas; University Hospital Münster; Polyclinique Courlancy-Bezannes; Dokkyo Medical University"
+   ],
+   "announced": "2026-11-30T00:00:00-05:00",
+   "primary_tag": "Immunology",
+   "tags": [
+    "Immunology",
+    "Drug development"
+   ],
+   "tldr": "Two phase 3 trials with 1,190 participants found that amlitelimab clears eczema more often than placebo, even when given every 12 weeks, but the gains were modest and one trial missed its European goals.",
+   "why_selected": "Two matching randomized trials test an earlier point of attack on an immune-driven skin disease, and the full report shows both the benefit and where it fell short.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Atopic dermatitis, a form of eczema, is a disease in which an overactive immune response leaves skin inflamed and itchy. The patients studied here had moderate-to-severe disease covering at least a tenth of the body. The trial authors describe a high unmet need for treatment."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "By the time skin is inflamed, immune cells called T cells have multiplied and are releasing cytokines, the chemical messages that drive inflammation. Amlitelimab is meant to act before that stage. The open question was how well it works on its own, which called for large trials against a placebo."
+    },
+    {
+     "heading": "Key idea",
+     "body": "T cells need a go-ahead from other immune cells before they multiply. One such signal is a protein called OX40 ligand. Amlitelimab is an antibody that covers it, a bit like taking the starter's pistol away rather than chasing the runners. It is also \"non-depleting\", meaning it blocks the signal without killing the cells that carry it.\n\nThe trials, COAST-1 and COAST-2, had the same design. People aged 12 or older were randomly assigned to injections every 4 weeks, every 12 weeks, or a placebo, for 24 weeks. The main question was how many reached clear or almost clear skin."
+    },
+    {
+     "heading": "Results",
+     "body": "In COAST-1 (601 people), 21% on the 4-week schedule and 23% on the 12-week schedule reached that goal, against 9% on placebo. In COAST-2 (589 people), it was 25% and 26% against 15%. Both met the US goal. Under the analysis used for Europe and Japan, COAST-2 missed. Serious adverse events occurred in 1% to 2% on the drug and 3% on placebo."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Dosing every 12 weeks worked about as well as dosing every 4 weeks, which could mean far fewer injections. The effect is modest, though: roughly 10 to 13 more people in every 100 reached clear or almost clear skin than on placebo. The trials lasted 24 weeks and did not compare amlitelimab with other drugs. Sanofi funded them."
+    }
+   ],
+   "links": {
+    "paper": "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(26)01499-6/fulltext?rss=yes",
+    "doi": "https://doi.org/10.1016/S0140-6736(26)01499-6"
+   },
+   "signals": {
+    "venue": "The Lancet",
+    "tier": "flagship"
+   }
+  }
+ ]
+}

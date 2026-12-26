@@ -1,7 +1,14 @@
 {
- "updated": "2026-12-26T13:20:49+00:00",
+ "updated": "2026-12-26T13:53:58+00:00",
  "domain": "biology",
  "days": [
+  {
+   "date": "2026-12-26",
+   "edition": "weekend",
+   "news": 3,
+   "papers": 3,
+   "backfill": false
+  },
   {
    "date": "2026-12-25",
    "edition": "weekday",
@@ -307,7 +314,7 @@
  "item_months": [
   {
    "month": "2026-12",
-   "n": 109
+   "n": 115
   },
   {
    "month": "2026-11",
@@ -345,18 +352,18 @@
   ]
  },
  "tag_counts": {
+  "Evolution & ecology": 26,
+  "Oncology": 11,
+  "Drug development": 17,
+  "Immunology": 11,
   "Neuroscience": 24,
-  "Evolution & ecology": 25,
   "Infectious disease": 11,
   "Microbiology": 13,
-  "Drug development": 15,
   "Development & aging": 12,
   "Genetics & genomics": 29,
   "Cardiovascular": 14,
-  "Oncology": 10,
   "Molecular & cell biology": 22,
   "Devices & diagnostics": 5,
-  "Immunology": 10,
   "Neurology & mental health": 11,
   "Epidemiology": 11,
   "Gene & cell therapy": 7,
@@ -380,7 +387,8 @@
   "Global Health"
  ],
  "category_counts": {
-  "Microbes & Infectious Disease": 13,
+  "Microbes & Infectious Disease": 14,
+  "Cell & Molecular Biology": 2,
   "Genetics & Genomics": 6,
   "Evolution & Ecology": 12,
   "Public Health": 16,
@@ -396,7 +404,7 @@
    "id": "2026-W52",
    "start": "2026-12-21",
    "end": "2026-12-26",
-   "complete": false
+   "complete": true
   },
   {
    "id": "2026-W51",
