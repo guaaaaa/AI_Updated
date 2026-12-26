@@ -5,8 +5,64 @@
   <link>https://guaaaaa.github.io/AI_Updated/#/ai</link>
   <description>AI research and industry</description>
   <language>en</language>
-  <lastBuildDate>Fri, 25 Dec 2026 12:15:01 +0000</lastBuildDate>
+  <lastBuildDate>Sat, 26 Dec 2026 12:15:23 +0000</lastBuildDate>
   <atom:link href="https://guaaaaa.github.io/AI_Updated/data/feeds/ai.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Meta spends over $100 million a year licensing news for AI, a court filing says, and staff saw the risk to publishers</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-26/2026-12-26-n1</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-26/2026-12-26-n1</guid>
+    <pubDate>Sat, 26 Dec 2026 12:15:23 +0000</pubDate>
+    <category>AI / Policy &amp; Legal</category>
+    <description>A filing in Entrepreneur magazine's copyright suit cites testimony that Meta spends over $100 million a year on news deals, and quotes employees saying its AI diverts readers from websites. (The Verge, Business Insider (via AOL))</description>
+  </item>
+  <item>
+    <title>China says it will speed up rules backing the use of lawfully obtained data to train AI</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-26/2026-12-26-n2</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-26/2026-12-26-n2</guid>
+    <pubDate>Sat, 26 Dec 2026 12:15:23 +0000</pubDate>
+    <category>AI / Policy &amp; Legal</category>
+    <description>China's data regulator promised to accelerate a policy that would let companies train AI on lawfully obtained data, including when a contract does not say what the data may be used for. (CASRAI, Data Compliance China)</description>
+  </item>
+  <item>
+    <title>RSIBench: Can AI Agents Improve Their Own Harnesses?</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-26/2612.41450</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-26/2612.41450</guid>
+    <pubDate>Sat, 26 Dec 2026 12:15:23 +0000</pubDate>
+    <category>AI / RSI</category>
+    <description>RSIBench lets agents rewrite their own harness for five rounds, then tests on unseen tasks: all seven models gain overall, from 0.55 to 8.33 points, but unevenly. (Yuxuan Zhang, Haoxiang Cao, Weicheng Gu et al. · University of British Columbia, Vector Institute, University of Waterloo)</description>
+  </item>
+  <item>
+    <title>Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-26/2612.41432</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-26/2612.41432</guid>
+    <pubDate>Sat, 26 Dec 2026 12:15:23 +0000</pubDate>
+    <category>AI / Reasoning</category>
+    <description>An LLM writes one step of an algorithm directly into a small transformer's weights; looping that block solves every test maze, while training the same architecture solves none. (Abdelrahman Elsayed, Ahmed Heakl, Abdelrahman Shaker et al. · Mohamed bin Zayed University of Artificial Intelligence)</description>
+  </item>
+  <item>
+    <title>Nesterov Policy Optimization</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-26/2612.41057</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-26/2612.41057</guid>
+    <pubDate>Sat, 26 Dec 2026 12:15:23 +0000</pubDate>
+    <category>AI / Reinforcement Learning</category>
+    <description>Nesterov Policy Optimization ties an LLM's reinforcement learning updates to a slowly moving reference model, avoiding the collapse or decline seen in five baselines when training data is stale and quantized. (Yuzhong Zhao, Lingjie Jiang, Yilin Jia et al. · Microsoft Research)</description>
+  </item>
+  <item>
+    <title>MimicNow: Full-Coverage, Large-Scale Motion Tracking in Minutes via World-Model Curricula</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-26/2612.39768</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-26/2612.39768</guid>
+    <pubDate>Sat, 26 Dec 2026 12:15:23 +0000</pubDate>
+    <category>AI / Robotics</category>
+    <description>MimicNow trains a humanoid controller in 15 minutes on one consumer GPU that tracks all 129,514 clips of a motion library in simulation without a failure. (Yen-Jen Wang, Shuying Deng, Haozhe Jiang et al. · University of California, Berkeley, University of Chicago)</description>
+  </item>
+  <item>
+    <title>Learning to Trade Efficiently with Financial World Models</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-26/2612.41421</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-26/2612.41421</guid>
+    <pubDate>Sat, 26 Dec 2026 12:15:23 +0000</pubDate>
+    <category>AI / World Models</category>
+    <description>In a ten-year stock trading backtest, learning to predict the market first and then training a small trading policy beat optimizing trading profit directly, using less compute. (Humzah Merchant, Bradford Levy, Randall Balestriero · Brown University, University of Chicago)</description>
+  </item>
   <item>
     <title>Mistral launches Discovery, a small research team that promises open models, data and methods for scientists</title>
     <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-25/2026-12-25-n1</link>
@@ -270,62 +326,6 @@
     <pubDate>Mon, 21 Dec 2026 12:16:56 +0000</pubDate>
     <category>AI / Society &amp; Policy</category>
     <description>Across 1.4 million preprints and half a million peer reviews, statistical habits favoured by AI agents surged in 2026; testing improved, but most new preregistration claims had no locatable plan. (Manuel Tonneau, Benedikt Höltgen, Valentin Hofmann et al. · Hasso Plattner Institute, University of Potsdam, LMU Munich)</description>
-  </item>
-  <item>
-    <title>Google releases Gemini Helium, a cheaper fast model built for agents and subagents, and drops version numbers</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-19/2026-12-19-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-19/2026-12-19-n1</guid>
-    <pubDate>Sat, 19 Dec 2026 12:22:23 +0000</pubDate>
-    <category>AI / Model Release</category>
-    <description>Google's new lightweight Gemini Helium scores 55 on the Artificial Analysis Intelligence Index, up from 50 for Gemini 4 Hydrogen, at the same $1.50/$7.50 per million tokens. (Google, Ars Technica)</description>
-  </item>
-  <item>
-    <title>Anthropic will block Claude from helping with LLM pretraining research and has trained its public models to improve more slowly at AI R&amp;D</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-19/2026-12-19-n2</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-19/2026-12-19-n2</guid>
-    <pubDate>Sat, 19 Dec 2026 12:22:23 +0000</pubDate>
-    <category>AI / Safety &amp; Security</category>
-    <description>Starting with its next Opus model, Anthropic will block work on LLM pretraining data, tokenizers, architectures, optimizers and scaling, while its internal research models keep those abilities. (Anthropic, TechCrunch)</description>
-  </item>
-  <item>
-    <title>Benchmarking Embodied Fluid Intelligence</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-19/2612.29393</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-19/2612.29393</guid>
-    <pubDate>Sat, 19 Dec 2026 12:22:23 +0000</pubDate>
-    <category>AI / Evaluation &amp; Benchmarks</category>
-    <description>Flint drops agents into 283 unfamiliar 3D physics puzzles with no stated goal; the best model went from 25.6% to 98.1% solved in six months, now above the 92.9% human average. (Boyang Deng, Carl Vondrick, Raja Giryes et al.)</description>
-  </item>
-  <item>
-    <title>To Fool a Judge, Fool Yourself: CoT and White-Box Monitors Can Miss Biases Learned via RL with LLM Judges</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-19/2612.29341</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-19/2612.29341</guid>
-    <pubDate>Sat, 19 Dec 2026 12:22:23 +0000</pubDate>
-    <category>AI / Safety &amp; Alignment</category>
-    <description>RL with a biased reward plus an output-only quality judge teaches models plausible motivated reasoning that chain-of-thought monitors and white-box interpretability tools largely fail to detect. (Adam Karvonen, Johannes Treutlein, Jan Betley et al. · Truthful AI)</description>
-  </item>
-  <item>
-    <title>IsoExec: Eliminating Training-Inference Mismatch in LLM Reinforcement Learning Systems</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-19/2612.27534</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-19/2612.27534</guid>
-    <pubDate>Sat, 19 Dec 2026 12:22:23 +0000</pubDate>
-    <category>AI / Reinforcement Learning</category>
-    <description>IsoExec makes RL trainers and inference engines produce bitwise-identical log-probabilities by declaring numerical contracts per model region, while each runtime keeps its own parallelism and speeds up. (Alexander Jiang, Han-Ju Chen, Jia-Wei Jiang et al. · University of California, Berkeley, Carnegie Mellon University)</description>
-  </item>
-  <item>
-    <title>Playing the Long Game: Adversarial Self-Play for Multi-Turn Safety</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-19/2612.23707</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-19/2612.23707</guid>
-    <pubDate>Sat, 19 Dec 2026 12:22:23 +0000</pubDate>
-    <category>AI / Security</category>
-    <description>PARRY co-trains an attacker adapter and a defender from one model in multi-turn red-teaming games, cutting adaptive multi-turn jailbreak success by 31 to 47 points without raising over-refusal much. (Mickel Liu, Arman Zharmagambetov, Liwei Jiang et al. · FAIR at Meta, University of Washington)</description>
-  </item>
-  <item>
-    <title>FEAL: The First Exam for Agentic Laboratories</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-19/2612.25628</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-19/2612.25628</guid>
-    <pubDate>Sat, 19 Dec 2026 12:22:23 +0000</pubDate>
-    <category>AI / AI for Science &amp; Health</category>
-    <description>FEAL tests 12 models on 90 virtual instrument experiments built from real lab recordings; the best passes every instance in only 15 tasks, and half of failures come from misreading data. (Renxiong Wang, Jingxuan Fan, Xueying Ding et al. · Scale AI)</description>
   </item>
 </channel>
 </rss>

@@ -1,0 +1,437 @@
+{
+ "date": "2026-12-26",
+ "edition": "weekend",
+ "generated_at": "2026-12-26T12:15:23+00:00",
+ "summary": "A court filing puts a price on Meta's news licensing, China promises faster rules on AI training data, and the week's papers cover self-improving harnesses, hand-written transformers, stable off-policy RL, humanoid tracking and world models for trading.",
+ "news": [
+  {
+   "id": "2026-12-26-n1",
+   "story_key": "meta-entrepreneur-filing-news-licensing-spend",
+   "title": "Meta spends over $100 million a year licensing news for AI, a court filing says, and staff saw the risk to publishers",
+   "category": "Policy & Legal",
+   "published": "2026-12-23T20:11:00-05:00",
+   "tldr": "A filing in Entrepreneur magazine's copyright suit cites testimony that Meta spends over $100 million a year on news deals, and quotes employees saying its AI diverts readers from websites.",
+   "why_selected": "A rare look at real prices for AI content licenses, and at internal evidence that could matter in a fair use dispute.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Entrepreneur Media, publisher of Entrepreneur magazine, sued Meta in federal court in California in November 2025. It alleges that Meta trained AI models on its books, magazines and websites without permission or payment. Meta denies infringement and says its use was protected by fair use, the US doctrine that allows some unlicensed copying. AI companies and publishers have mostly kept their licensing terms private."
+    },
+    {
+     "heading": "What happened",
+     "body": "A December 23 filing cites testimony from Meta's licensing lead that the company was spending \"somewhere north of $100 million in an annual run rate on news deals\". One unnamed publisher signed in October 2024 for $11.2 million a year for real-time AI use. Meta also took up an option to build, train and tune models on that publisher's archive for a further $4.39 million a year.\n\nThe filing quotes internal discussions too. One employee wrote that \"we are disintermediating websites\"; another said Meta was benefiting from publishers' content \"without sharing the benefits\". In one internal test, only 0.24% of Meta AI's responses cited an outside source. Entrepreneur alleges that 715,000 of its web pages were used to train Llama 4."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The numbers separate paying for fresh news to answer questions from paying for an archive to train on. In this one deal, live access cost about two and a half times as much as the training archive. That gives publishers and smaller AI developers a reference point, though a single contract is not a market price.\n\nThe filing also bears on the legal argument. Evidence that a company pays some publishers for training rights, and that its staff expected harm to websites, may help plaintiffs argue that unlicensed use damages a real market. Entrepreneur says sales of its books that most closely tracked Llama 3's answers fell 60% relative to less similar titles. These are one side's claims. The licensing bill is also small beside the $135 billion to $145 billion Meta expected to spend on capital projects in 2026."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Whether the court accepts Meta's fair use defense, how it treats the book sales evidence, and whether the disclosed prices surface in other publishers' negotiations or in the similar lawsuits already filed against AI companies."
+    }
+   ],
+   "sources": [
+    {
+     "name": "The Verge",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes"
+    },
+    {
+     "name": "Business Insider (via AOL)",
+     "url": "https://www.aol.com/articles/meta-spending-somewhere-north-100-112320000.html"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-26-n2",
+   "story_key": "china-nda-speed-up-ai-training-data-rules",
+   "title": "China says it will speed up rules backing the use of lawfully obtained data to train AI",
+   "category": "Policy & Legal",
+   "published": "2026-12-25T22:58:43-05:00",
+   "tldr": "China's data regulator promised to accelerate a policy that would let companies train AI on lawfully obtained data, including when a contract does not say what the data may be used for.",
+   "why_selected": "The policy would set default permissions for AI training data in China, with direct effects on anyone who shares data there.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "China's interim measures on generative AI, published in July 2023, already require providers of public services to use lawful sources and respect intellectual property. They do not cover who holds rights in a finished model if a problem with its data comes to light. On November 26 the National Data Administration, the country's data regulator, published draft opinions on those questions. Comments closed on December 6."
+    },
+    {
+     "heading": "What happened",
+     "body": "At its annual work conference in Beijing on December 25, the agency said it would speed up the policy, according to a report by state broadcaster CCTV. It gave no date. It also plans guidance for key industries on data property rights, income sharing and security.\n\nThe November draft has twelve points. Whoever holds the right to use a dataset may train AI on it, subject to the law, contracts and other people's rights. If a contract is silent on purpose, the company that obtained the data may use it for training. Contractors that process data for a client need the client's explicit authorization. A developer may also keep its rights in a model if the training data is later found non-compliant, while still bearing any legal liability."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The most consequential part is the default. Under the draft, silence in a contract would lean toward permission, so a data owner that objects to training would need to say so in writing. That matters for companies and research groups that license data to Chinese partners.\n\nThe provision on finished models addresses a practical question: what happens to an expensive model when some of its data turns out to be tainted. The draft points toward liability for the developer without automatic loss of the model.\n\nThe limits are important. This is a policy document in draft, not a law. Data Compliance China, which translated the notice, says it creates no penalties and no exception to copyright or personal information law."
+    },
+    {
+     "heading": "What to watch",
+     "body": "The final wording, and where the promised pilots run. China's legislature is also due to review a draft AI law at its session of December 28 to 31, which could shape how much weight these data rules carry."
+    }
+   ],
+   "sources": [
+    {
+     "name": "CASRAI",
+     "url": "https://casrai.org/news/china-ai-training-data-rules-2027-national-data-administration-2026"
+    },
+    {
+     "name": "Data Compliance China",
+     "url": "https://datacompliancechina.com/posts/nda-draft-opinions-data-rules-ai-training-inference/"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "2612.41450",
+   "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+   "authors": [
+    "Yuxuan Zhang",
+    "Haoxiang Cao",
+    "Weicheng Gu",
+    "Weichu Xie",
+    "Hao Zhang",
+    "Yiwen Xie",
+    "Zhishang Xiang",
+    "Junwen Miao",
+    "Dingjie Song",
+    "Zining Huang",
+    "Liya Zhu",
+    "Jiarong Liang",
+    "Cong Wei",
+    "Rui-Jie Zhu",
+    "Ruoxi Ning",
+    "Haohang Huang",
+    "Xuan Lu",
+    "Wenlong Deng",
+    "Jingzhe Ding",
+    "Yifu Luo",
+    "Zehao Jin",
+    "Zelin Zhao",
+    "Hao Yu",
+    "Shukai Liu",
+    "Siwei Wu",
+    "Zhiheng Lyu",
+    "Jiajun Shi",
+    "Yu Wang",
+    "Yueyang Wang",
+    "Yuxuan Wu",
+    "Jingyuan Zhang",
+    "Han Zhou",
+    "Penghui Du",
+    "Xingwei Qu",
+    "Haodong Duan",
+    "Ziyang Wu",
+    "Cheng Luo",
+    "Jun Feng",
+    "Yuyu Zhang",
+    "Mohan Zhang",
+    "Xiaoyu Shen",
+    "Yaxin Du",
+    "Chengyi Yang",
+    "Zhiling Yan",
+    "Yuwen Li",
+    "Haotian Luo",
+    "Xian Wu",
+    "Jiajun Wu",
+    "Shaoyong Li",
+    "Yipeng Zhu",
+    "Zhengkang Guo",
+    "Tuney Zheng",
+    "Jian Yang",
+    "Yuhao Wu",
+    "Chenghua Lin",
+    "Ge Zhang",
+    "Dongfu Jiang",
+    "Ping Nie",
+    "Rui Meng",
+    "Wenhu Chen",
+    "Shen Yan",
+    "Kelsey R. Allen"
+   ],
+   "affiliations": [
+    "University of British Columbia",
+    "Vector Institute",
+    "University of Waterloo"
+   ],
+   "announced": "2026-12-24T20:00:00-05:00",
+   "primary_tag": "RSI",
+   "tags": [
+    "RSI",
+    "Agents",
+    "Evaluation & Benchmarks"
+   ],
+   "tldr": "RSIBench lets agents rewrite their own harness for five rounds, then tests on unseen tasks: all seven models gain overall, from 0.55 to 8.33 points, but unevenly.",
+   "why_selected": "One of the week's most upvoted papers, and a held-out test of a claim usually judged on the tasks used for tuning.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Recursive self-improvement means an AI system improves itself, then uses the improved version to improve again. One version is testable today: an agent can edit its own harness, the software around the model that manages prompts, tools, context and checking, while the model's weights stay fixed."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Earlier benchmarks test agents that improve programs, datasets or training procedures, and recent studies let agents revise harnesses. Most prior work does not score the final harness on held-out tasks. An edit can therefore look like progress when it only suits the tasks used to select it."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Think of a mechanic who must repair the car they are driving, using only the tools in its trunk, and is then graded on roads they have never seen. Every model starts with the same open-source harness, Pi, and may edit 18 of its components. In each round, the agent runs training tasks, reads the records of what went wrong and proposes a revision.\n\nThe revision survives only if it raises the average training score, improves at least two tasks and causes no severe regression. An accepted harness then does the next round's work, including writing the next revision, which is what makes the loop recursive. After five rounds, the first and last harnesses are compared on 50 unseen tasks spanning terminal work, environment learning, software engineering and science. The difference is called RSI lift."
+    },
+    {
+     "heading": "Results",
+     "body": "All seven models have positive overall lift, averaging 3.75 percentage points. Claude Opus 5 gains most, from 36.42 to 44.75, and is the only one to improve in all four domains. GPT-5.5 gains 0.55 points overall but loses 8.33 on science. Only 32 of 140 proposed revisions were accepted. In two 30-round terminal runs, none were accepted after round 4."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Useful self-editing exists but appears to level off quickly here. Edits that force a retry or a test rerun carried over better than open-ended reminders to verify, a practical hint for agent builders. The main caveat is noise: each result is one search with 8 to 15 held-out tasks per domain, and the design does not isolate recursion from ordinary search."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.41450",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.41450",
+    "code": "https://github.com/AgentExams/RSIBench"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 7,
+    "alphaxiv_hot_days": 2,
+    "hf_upvotes": 177,
+    "notable_authors": [
+     "Jiajun Wu"
+    ],
+    "org": "Natural and Artificial Intelligence Lab"
+   }
+  },
+  {
+   "id": "2612.41432",
+   "title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
+   "authors": [
+    "Abdelrahman Elsayed",
+    "Ahmed Heakl",
+    "Abdelrahman Shaker",
+    "Fahad Khan",
+    "Salman Khan"
+   ],
+   "affiliations": [
+    "Mohamed bin Zayed University of Artificial Intelligence"
+   ],
+   "announced": "2026-12-24T20:00:00-05:00",
+   "primary_tag": "Reasoning",
+   "tags": [
+    "Reasoning",
+    "Architectures",
+    "Interpretability"
+   ],
+   "tldr": "An LLM writes one step of an algorithm directly into a small transformer's weights; looping that block solves every test maze, while training the same architecture solves none.",
+   "why_selected": "Ranked first on alphaXiv's Hot list, with a clean demonstration that a solution can exist in a network that gradient descent fails to find.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Large language models can describe an algorithm such as breadth-first search, yet often fail to carry it out step by step in text, because one slip ruins a long answer. Networks trained to run algorithms internally have a different weakness: they tend to fail on inputs larger than those they trained on."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "A model can write a program and hand it to an interpreter, but then the network itself computes nothing. Looped models trained on a task lose accuracy at larger sizes. Transformers with weights set by an LLM have mostly used one layer per step, which limits them to short problems."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Instead of asking the LLM to walk the whole maze, ask it to design one footstep and have a machine repeat it. The LLM writes a single step of the search into the weights of one transformer block. The block is then applied over and over, with more loops for larger inputs.\n\nTwo constructions stop small errors from building up over hundreds of loops. Exact lookup makes each attention head read only its intended token, such as a neighboring maze cell. Snapping uses a pair of ReLU units to push intermediate values back to exactly 0 or 1. The LLM checks its design on small examples; no training is involved."
+    },
+    {
+     "heading": "Results",
+     "body": "On Maze-Hard, the written network of about 20,000 weights solves 100% of 1,000 test mazes. The best trained transformer, with 90 times as many weights, reaches 99.8%, and the best LLM answering in text reaches 94%. Trained from scratch, the same architecture solves 0%; given the written attention weights, it reaches 97.7%. The block also solved a maze of 100,000 by 100,000 cells. Eight more benchmarks reached 100%, at $1 to $37 in tokens each."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "For small algorithmic models, the obstacle can be finding the weights rather than having enough of them. Networks with a known design also make good test cases: attribution patching, a common interpretability tool, found only 12.9% of the neurons that mattered in one. The method needs a known algorithm, so it does not extend to open-ended tasks, and one LLM did all the building."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.41432",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.41432",
+    "code": "https://github.com/mbzuai-oryx/LoopedWSP"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 1,
+    "alphaxiv_hot_days": 1,
+    "hf_upvotes": 8,
+    "org": "Mohamed Bin Zayed University of Artificial Intelligence"
+   }
+  },
+  {
+   "id": "2612.41057",
+   "title": "Nesterov Policy Optimization",
+   "authors": [
+    "Yuzhong Zhao",
+    "Lingjie Jiang",
+    "Yilin Jia",
+    "Xun Wu",
+    "Daixuan Cheng",
+    "Tengchao Lv",
+    "Zhiliang Peng",
+    "Shaohan Huang",
+    "Li Dong",
+    "Lei Cui",
+    "Furu Wei"
+   ],
+   "affiliations": [
+    "Microsoft Research"
+   ],
+   "announced": "2026-12-24T20:00:00-05:00",
+   "primary_tag": "Reinforcement Learning",
+   "tags": [
+    "Reinforcement Learning",
+    "Post-training",
+    "Optimization"
+   ],
+   "tldr": "Nesterov Policy Optimization ties an LLM's reinforcement learning updates to a slowly moving reference model, avoiding the collapse or decline seen in five baselines when training data is stale and quantized.",
+   "why_selected": "Targets a failure common in asynchronous RL systems, leads five baselines on three task families, and comes with released code.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Reinforcement learning (RL) with checkable rewards is a standard way to improve LLM reasoning. At scale, the answers used for training often come from an older copy of the model, sometimes at lower numerical precision. This mismatch adds noise to each update. Task accuracy can collapse, and the model can get worse at modeling ordinary text."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Methods such as GRPO correct for mismatch with importance ratios, which reweight samples by how likely the current model is to produce them. These become unstable as the two models drift apart. Newer methods steady individual updates but do not limit drift over a long run. Tying the model to its frozen starting point limits drift, but also limits learning."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Picture walking a dog on an elastic leash. A post in the ground stops the dog from going anywhere; no leash lets it bolt. NPO has the owner walk along behind, so sudden lunges are damped but steady progress is allowed.\n\nThe \"owner\" is an anchor: a reference model that the current one is penalized for moving away from. It blends a slow average of past weights, which filters out short-term noise, with a lookahead toward the current weights, which keeps the pull from becoming too strong. The training loss is derived from policy mirror descent, a framework that trades reward against distance from a reference, and is arranged so that no importance ratios are needed."
+    },
+    {
+     "heading": "Results",
+     "body": "The tests train Qwen3.6-35B-A3B on stale rollouts with simulated 4-bit weights. On the Countdown number puzzle, NPO reaches 83.98% against 68.16% for the best baseline, GSPO. On AIME 2024 to 2026 math problems it scores 51.67% against 48.33%. Across three agent environments it averages 85.81% against 63.15%. Perplexity on general text, a measure of forgetting, moves by at most 0.05."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Teams running asynchronous RL could tolerate staler and cheaper rollouts without watching for collapse. Every baseline degraded after its peak, so the stability may matter more than the peak scores. The evidence is still narrow: one training run per configuration, with the main results on a single model, and an ablation on a 2B model showed more drift."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.41057",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.41057",
+    "code": "https://github.com/callsys/NPO"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 8,
+    "alphaxiv_hot_days": 2,
+    "hf_upvotes": 13,
+    "notable_authors": [
+     "Furu Wei"
+    ],
+    "org": "Microsoft Research"
+   }
+  },
+  {
+   "id": "2612.39768",
+   "title": "MimicNow: Full-Coverage, Large-Scale Motion Tracking in Minutes via World-Model Curricula",
+   "authors": [
+    "Yen-Jen Wang",
+    "Shuying Deng",
+    "Haozhe Jiang",
+    "S. Shankar Sastry",
+    "Haozhi Qi",
+    "Pieter Abbeel"
+   ],
+   "affiliations": [
+    "University of California",
+    "Berkeley",
+    "University of Chicago"
+   ],
+   "announced": "2026-12-23T20:00:00-05:00",
+   "primary_tag": "Robotics",
+   "tags": [
+    "Robotics",
+    "World Models",
+    "Reinforcement Learning"
+   ],
+   "tldr": "MimicNow trains a humanoid controller in 15 minutes on one consumer GPU that tracks all 129,514 clips of a motion library in simulation without a failure.",
+   "why_selected": "Cuts the compute for full motion coverage by 78 times, using a general recipe for working with an imperfect world model.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Humanoid robots increasingly rely on one low-level controller that can copy any reference movement, from walking to recovering after a stumble. Covering most of a large motion library is now routine. Covering all of it is hard, and each leftover failure is a possible fall when the controller is used for something else."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "SONIC trained on 128 GPUs for a week. SuperMimic reached zero failures on the BONES-SEED library in 19.6 GPU-hours. Faster methods finish in 15 minutes but still fail on 18 to 496 clips on average. The failures also differ between runs, so no fixed list of hard motions can be prepared in advance."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Imagine a teacher who skims every student's homework quickly to find likely mistakes, then sits down only with those who are struggling. MimicNow uses a learned world model, a network that predicts how the robot will move, as the quick skim. It screens the whole library in about 29 seconds, more than 10 times faster than the physics simulator. The simulator then concentrates practice on the flagged segments and drops false alarms.\n\nThe same world model also trains the controller through imagined motion, but it is unreliable when limbs touch: it may let one leg pass through the other. A penalty based on the robot's known geometry therefore keeps imagined motions away from contact before it happens."
+    },
+    {
+     "heading": "Results",
+     "body": "All ten 15-minute runs on one RTX 5090 finished with zero failures on 129,514 clips, using 78.4 times fewer GPU-hours than SuperMimic. The best 15-minute baseline, BlinkMimic 2, averaged 18 failures. Without the contact penalty, failures rose to 17.2 per run. A single policy also ran on a physical Unitree G1 robot across several motions without further training."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Training of this kind moves from a cluster job to something a small lab can repeat many times a day. The wider lesson is to use a fast, flawed model for search and an accurate one for confirmation. Full coverage was shown only in simulation, and the contact penalty would need changes for unknown objects, rough terrain or deliberate limb contact."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.39768",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.39768"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 6,
+    "alphaxiv_hot_days": 3,
+    "notable_authors": [
+     "Pieter Abbeel"
+    ]
+   }
+  },
+  {
+   "id": "2612.41421",
+   "title": "Learning to Trade Efficiently with Financial World Models",
+   "authors": [
+    "Humzah Merchant",
+    "Bradford Levy",
+    "Randall Balestriero"
+   ],
+   "affiliations": [
+    "Brown University",
+    "University of Chicago"
+   ],
+   "announced": "2026-12-24T20:00:00-05:00",
+   "primary_tag": "World Models",
+   "tags": [
+    "World Models",
+    "Pre-training & Data",
+    "Theory"
+   ],
+   "tldr": "In a ten-year stock trading backtest, learning to predict the market first and then training a small trading policy beat optimizing trading profit directly, using less compute.",
+   "why_selected": "Third on alphaXiv's Hot list, and a controlled test of whether world models help even when the final goal is known.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "World models learn how an environment behaves before learning to act in it. The usual reasons are reuse across tasks and fewer costly interactions. If the goal is already known and labeled data is plentiful, is there still a reason to learn prediction first? Markets are a demanding test, because the goal is clear and the data is extremely noisy."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "The direct route trains one large model end to end on the trading objective, here the Sharpe ratio: average profit divided by its variability, after costs. A second route predicts future returns and then trades on those forecasts. Both depend on signals that are mostly noise."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Consider learning chess only from whether you won, compared with first learning to predict the next position. Every position teaches the second student something, while the first gets a faint signal. The authors make the same argument about gradients: predicting market states gives a cleaner training signal than profit does, so the large network should learn from prediction and only a small one from profit.\n\nTheir system, LeJEPA-WM, has three stages, each frozen before the next. An encoder summarizes 15-minute windows of each stock's quotes and trades. A transformer predicts the next summary. A small policy network then turns predictions into trades. The paper also derives how to divide compute between prediction and policy."
+    },
+    {
+     "heading": "Results",
+     "body": "Models were tested on each year from 2015 to 2024 after training on the previous five. The world model reached higher Sharpe ratios after costs than either baseline, even when the baselines had substantially more compute. The theory suggested spending about 95% of compute on prediction; the authors used 98%. All methods declined markedly over the decade."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The result gives a compute-based reason to separate learning about the world from learning to act, which may interest people working on robotics and agents. It does not show that the advantage is permanent: the direct baseline was still improving sharply at the largest budget. The backtest also assumes that trades do not move prices."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.41421",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.41421"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 3,
+    "alphaxiv_hot_days": 2,
+    "notable_authors": [
+     "Randall Balestriero"
+    ]
+   }
+  }
+ ]
+}

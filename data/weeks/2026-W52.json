@@ -2,8 +2,8 @@
  "week": "2026-W52",
  "start": "2026-12-21",
  "end": "2026-12-26",
- "complete": false,
- "digests": 5,
+ "complete": true,
+ "digests": 6,
  "papers": [
   {
    "id": "2612.39766",
@@ -15,14 +15,35 @@
   {
    "id": "2612.37536",
    "title": "Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents",
-   "hf": 211,
+   "hf": 213,
    "org": "MemoraX AI",
+   "featured": null
+  },
+  {
+   "id": "2612.41450",
+   "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+   "hf": 177,
+   "org": "Natural and Artificial Intelligence Lab",
+   "featured": "2026-12-26"
+  },
+  {
+   "id": "2612.31362",
+   "title": "Spatial Intelligence: Foundations, Architectures, Methodologies, Applications and Challenges",
+   "hf": 158,
+   "org": null,
+   "featured": null
+  },
+  {
+   "id": "2612.41291",
+   "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
+   "hf": 138,
+   "org": "3dgameagentbench",
    "featured": null
   },
   {
    "id": "2612.33656",
    "title": "Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality",
-   "hf": 106,
+   "hf": 115,
    "org": null,
    "featured": null
   },
@@ -39,27 +60,6 @@
    "hf": 100,
    "org": "alibaba",
    "featured": null
-  },
-  {
-   "id": "2612.35593",
-   "title": "MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction",
-   "hf": 92,
-   "org": "Nanjing University",
-   "featured": null
-  },
-  {
-   "id": "2612.31363",
-   "title": "Delta3R: Delta Memory for Streaming 3D Reconstruction",
-   "hf": 85,
-   "org": "Chinese Academic of Science Institute of Automation",
-   "featured": null
-  },
-  {
-   "id": "2612.37079",
-   "title": "Parallelizing Flows for One-Pass Action Generation",
-   "hf": 81,
-   "org": "Tsinghua University",
-   "featured": "2026-12-24"
   }
  ],
  "stories": [
@@ -82,15 +82,15 @@
    "covered": "2026-12-21-n1"
   },
   {
-   "title": "Senate approves AI chip export control bills amid Nvidia scandal, sends to House",
-   "outlets": 5,
-   "date": "2026-12-20",
+   "title": "Meta is glasslighting me on smart glasses privacy",
+   "outlets": 6,
+   "date": "2026-12-23",
    "covered": null
   },
   {
-   "title": "Meta is glasslighting me on smart glasses privacy",
+   "title": "Senate approves AI chip export control bills amid Nvidia scandal, sends to House",
    "outlets": 5,
-   "date": "2026-12-23",
+   "date": "2026-12-20",
    "covered": null
   },
   {
@@ -113,7 +113,7 @@
   }
  ],
  "featured": {
-  "news": 8,
-  "papers": 25
+  "news": 10,
+  "papers": 30
  }
 }

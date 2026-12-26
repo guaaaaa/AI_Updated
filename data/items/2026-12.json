@@ -1,5 +1,103 @@
 [
  {
+  "id": "2026-12-26-n1",
+  "date": "2026-12-26",
+  "type": "news",
+  "title": "Meta spends over $100 million a year licensing news for AI, a court filing says, and staff saw the risk to publishers",
+  "tldr": "A filing in Entrepreneur magazine's copyright suit cites testimony that Meta spends over $100 million a year on news deals, and quotes employees saying its AI diverts readers from websites.",
+  "category": "Policy & Legal",
+  "byline": "The Verge, Business Insider (via AOL)"
+ },
+ {
+  "id": "2026-12-26-n2",
+  "date": "2026-12-26",
+  "type": "news",
+  "title": "China says it will speed up rules backing the use of lawfully obtained data to train AI",
+  "tldr": "China's data regulator promised to accelerate a policy that would let companies train AI on lawfully obtained data, including when a contract does not say what the data may be used for.",
+  "category": "Policy & Legal",
+  "byline": "CASRAI, Data Compliance China"
+ },
+ {
+  "id": "2612.41450",
+  "date": "2026-12-26",
+  "type": "paper",
+  "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+  "tldr": "RSIBench lets agents rewrite their own harness for five rounds, then tests on unseen tasks: all seven models gain overall, from 0.55 to 8.33 points, but unevenly.",
+  "primary_tag": "RSI",
+  "tags": [
+   "RSI",
+   "Agents",
+   "Evaluation & Benchmarks"
+  ],
+  "byline": "Yuxuan Zhang, Haoxiang Cao, Weicheng Gu et al. · University of British Columbia, Vector Institute, University of Waterloo",
+  "hf": 177,
+  "venue": null
+ },
+ {
+  "id": "2612.41432",
+  "date": "2026-12-26",
+  "type": "paper",
+  "title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
+  "tldr": "An LLM writes one step of an algorithm directly into a small transformer's weights; looping that block solves every test maze, while training the same architecture solves none.",
+  "primary_tag": "Reasoning",
+  "tags": [
+   "Reasoning",
+   "Architectures",
+   "Interpretability"
+  ],
+  "byline": "Abdelrahman Elsayed, Ahmed Heakl, Abdelrahman Shaker et al. · Mohamed bin Zayed University of Artificial Intelligence",
+  "hf": 8,
+  "venue": null
+ },
+ {
+  "id": "2612.41057",
+  "date": "2026-12-26",
+  "type": "paper",
+  "title": "Nesterov Policy Optimization",
+  "tldr": "Nesterov Policy Optimization ties an LLM's reinforcement learning updates to a slowly moving reference model, avoiding the collapse or decline seen in five baselines when training data is stale and quantized.",
+  "primary_tag": "Reinforcement Learning",
+  "tags": [
+   "Reinforcement Learning",
+   "Post-training",
+   "Optimization"
+  ],
+  "byline": "Yuzhong Zhao, Lingjie Jiang, Yilin Jia et al. · Microsoft Research",
+  "hf": 13,
+  "venue": null
+ },
+ {
+  "id": "2612.39768",
+  "date": "2026-12-26",
+  "type": "paper",
+  "title": "MimicNow: Full-Coverage, Large-Scale Motion Tracking in Minutes via World-Model Curricula",
+  "tldr": "MimicNow trains a humanoid controller in 15 minutes on one consumer GPU that tracks all 129,514 clips of a motion library in simulation without a failure.",
+  "primary_tag": "Robotics",
+  "tags": [
+   "Robotics",
+   "World Models",
+   "Reinforcement Learning"
+  ],
+  "byline": "Yen-Jen Wang, Shuying Deng, Haozhe Jiang et al. · University of California, Berkeley, University of Chicago",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.41421",
+  "date": "2026-12-26",
+  "type": "paper",
+  "title": "Learning to Trade Efficiently with Financial World Models",
+  "tldr": "In a ten-year stock trading backtest, learning to predict the market first and then training a small trading policy beat optimizing trading profit directly, using less compute.",
+  "primary_tag": "World Models",
+  "tags": [
+   "World Models",
+   "Pre-training & Data",
+   "Theory"
+  ],
+  "byline": "Humzah Merchant, Bradford Levy, Randall Balestriero · Brown University, University of Chicago",
+  "hf": null,
+  "venue": null
+ },
+ {
   "id": "2026-12-25-n1",
   "date": "2026-12-25",
   "type": "news",
