@@ -1,0 +1,325 @@
+{
+ "date": "2026-12-26",
+ "edition": "weekend",
+ "generated_at": "2026-12-26T13:20:48+00:00",
+ "summary": "A building-by-building estimate of Venezuela's earthquake deaths, proteins designed to shape minerals, and hardware for NASA's hopping Moon drones, plus papers on red mud, missing aftershocks and Earth's ice.",
+ "news": [
+  {
+   "id": "2026-12-26-n1",
+   "story_key": "venezuela-twin-quakes-anova-death-estimate",
+   "title": "Venezuela's June earthquakes may have killed about 34,800 people, over five times the official toll, a damage-based model suggests",
+   "category": "Climate & Earth",
+   "published": "2026-12-23T12:00:00-05:00",
+   "tldr": "Consulting firm Anova surveyed 1,000 buildings and ran 5,000 simulations to estimate 34,800 deaths in coastal La Guaira, against an official national count of 6,509.",
+   "why_selected": "A transparent, damage-based estimate suggests that Venezuela's worst disaster in decades was far deadlier than officially recorded.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "On June 24, two earthquakes of magnitude 7.2 and 7.5 struck Venezuela 39 seconds apart, reducing hundreds of buildings in the coastal state of La Guaira to rubble. The government's last count, in August, was 6,509 deaths nationwide. No public register lists victims by district and building, so that number cannot be checked against the damage on the ground.\n\nWhen bodies cannot all be counted, researchers can work backwards from the damage: how many people were probably inside each kind of building, and how likely was a collapse to kill them?"
+    },
+    {
+     "heading": "What happened",
+     "body": "Six months after the disaster, the Venezuelan firm Anova Policy Research published such an estimate for seven coastal parishes. It combined a population model of 310,592 residents with an August survey of 1,000 buildings, of which 11.2% were destroyed and 22.6% severely damaged. It assumed that 55% of people were at home when the shaking began at 6:04 p.m.\n\nThe central estimate is 34,800 deaths. Across 5,000 simulations, the central range ran from 27,400 to 40,400, and setting every assumption to its minimum still gave 21,100. About two in three deaths were attributed to collapsed residential buildings of seven or more stories. The report blames a common design: concrete frames with masonry infill and an open ground floor, which can fail one story onto the next."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "If the estimate is close, tens of thousands of deaths remain unacknowledged, and families lack the records they need for legal claims. The building-by-building pattern also shows which structures were most lethal, which matters for rebuilding.\n\nThis is a model from a consulting firm, not a body count, and none of the coverage describes peer review. The authors say that the result is sensitive to occupancy, building height and assumed lethality, and that seasonal apartments may have held fewer people than the model assumes."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Anova wants the authorities to publish a list of missing people by building. Such a list would allow the first direct test of the estimate. The firm also warns that rubble is being cleared without evidence of mandatory structural audits."
+    }
+   ],
+   "sources": [
+    {
+     "name": "La Patilla",
+     "url": "https://lapatilla.com/2026/12/23/anova-estima-34800-muertos-terremotos-la-guaira/"
+    },
+    {
+     "name": "El Diario",
+     "url": "https://eldiario.com/2026/12/24/estudio-anova-estima-34-800-fallecidos-la-guaira-terremotos/"
+    },
+    {
+     "name": "Phys.org (AFP)",
+     "url": "https://phys.org/news/2026-12-expert-venezuela-twin-quakes.html"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-26-n2",
+   "story_key": "ipd-designed-proteins-program-mineralization",
+   "title": "Scientists design proteins that tell minerals where to grow, from bone-like crystals to semiconductor oxides",
+   "category": "Chemistry & Materials",
+   "published": "2026-12-24T14:00:00-05:00",
+   "tldr": "Two Science papers describe custom-built proteins that confine bone-like mineral to chosen cavities and trigger growth of zinc oxide and hematite where control proteins fail.",
+   "why_selected": "It extends protein design from biology to inorganic materials, with peer-reviewed evidence for minerals that living things do not template.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Bone gets its strength from a partnership between protein and mineral. Tiny crystals grow inside a scaffold of collagen, the body's most abundant structural protein, which sets their shape, size and orientation. Materials scientists have long wanted similar control, but dictating where a crystal forms and how large it becomes has proved difficult.\n\nResearchers can now design proteins from scratch, choosing a shape that does not exist in nature. The question was whether such a protein could act as a mold and a starting point for a mineral."
+    },
+    {
+     "heading": "What happened",
+     "body": "Teams at the University of Washington's Institute for Protein Design reported two studies in Science on December 24. In one, they built scaffolds shaped as rings, tubes and flat sheets to guide hydroxyapatite, a bone-like mineral. It formed only in the intended cavities and took the shape of the space available.\n\nThe other study targeted metal oxides, which are used in semiconductors, sensors and catalysts. The team found three protein surfaces that started zinc oxide growth in conditions where traditional zinc oxide-binding peptides and control proteins were ineffective. Two more favored hematite, an iron oxide, in conditions that typically yield a different one, magnetite. Placing the zinc oxide surfaces inside a self-assembling protein cage left density next to them that was probably growing mineral, according to electron microscopy of frozen samples."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The results suggest that a protein's architecture can be used to program a mineral's position and size, including for materials that biology does not make. The authors think the surfaces work partly by ordering ions and water molecules, not only by electrical attraction.\n\nThe researchers speak of growing electronic components in bacterial factories at lower cost. That remains a hope: the coverage and abstract describe controlled mineral growth, not working devices."
+    },
+    {
+     "heading": "What to watch",
+     "body": "The next tests are whether the method extends to other minerals, whether crystal quality is good enough for electronics, and whether it can be scaled up."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Phys.org (University of Washington School of Medicine)",
+     "url": "https://phys.org/news/2026-12-custom-protein-scaffolds-crystal-growth.html"
+    },
+    {
+     "name": "Science",
+     "url": "https://www.science.org/doi/10.1126/science.aef4193"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-26-n3",
+   "story_key": "nasa-moonfall-drones-jpl-hardware-progress",
+   "title": "NASA's MoonFall drones move from design toward hardware, ahead of a 2028 flight to hop across the lunar south pole",
+   "category": "Space & Astronomy",
+   "published": "2026-12-23T12:00:09-05:00",
+   "tldr": "NASA's Jet Propulsion Laboratory is about to start cutting metal for MoonFall, three rocket-powered drones meant to survey hard-to-reach lunar terrain by the end of 2028.",
+   "why_selected": "A detailed primary-source look at an unusual mission that would carry ice-hunting and seismic instruments to several south pole sites.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "NASA wants to build an outpost, called Moon Base, near the Moon's south pole. Before sending people, it needs to know the ground, including places that astronauts and rovers cannot reach. MoonFall, announced in March 2026, is part of the program's first phase.\n\nThe craft are called drones because they will scout like drones on Earth. Unlike NASA's Ingenuity helicopter on Mars, however, they will fly on rocket engines. The deputy project manager describes them as small spacecraft in their own right."
+    },
+    {
+     "heading": "What happened",
+     "body": "In an update on December 23, NASA said that about 140 engineers and specialists at its Jet Propulsion Laboratory have gone from a bare concept in February to preliminary design and prototypes. They are testing flight software on a commercial drone and are preparing to cut metal. The first MoonFall drone should be complete in about a year.\n\nThree drones, each 250 kilograms and about 2 meters across, are due to fly by the end of 2028 on a Blue Origin New Glenn rocket. A Firefly Aerospace spacecraft will release them about 35 kilometers above the surface. Each will land by itself, then make up to four hops during one lunar day, covering about 5 kilometers in total."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Each drone will carry a neutron instrument that looks for hydrogen, a sign of buried ice, along with a radiation monitor and ten cameras. A self-contained package with a seismometer is designed to survive the cold lunar night and run for about 18 months, long after the drones themselves stop. Three separate landing sites could therefore become lasting measurement stations.\n\nThis is NASA's own progress report, so the schedule is a plan and not an achievement."
+    },
+    {
+     "heading": "What to watch",
+     "body": "The first completed drone will face environmental tests that mimic the stress of launch and landing. Those tests, about a year away, will show whether a 2028 flight is realistic."
+    }
+   ],
+   "sources": [
+    {
+     "name": "NASA",
+     "url": "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "doi-10-1126-science-aeh3926",
+   "title": "Bayer process redistribution of rare earths in red mud unlocks selective mineral extraction",
+   "authors": [
+    "Xiaoxu Li",
+    "Ping Chen",
+    "Yuan Jiang",
+    "Yifu Feng",
+    "Xiaodong Zhao",
+    "Juejing Liu",
+    "Ravi Kukkadapu",
+    "Nikita Basilyan",
+    "Dawn Raja Somu",
+    "Liming Huang",
+    "Daniel E. Perea",
+    "Mark G. Wirth",
+    "Hsin-Mei Kao",
+    "Zihua Zhu",
+    "Chris B. Young",
+    "Xiang Wang",
+    "Marie L. Mortensen",
+    "Lili Liu",
+    "Wei Wang",
+    "Ajith Pattammattel",
+    "Hanfei Yan",
+    "Evan J. Musterman",
+    "Andrew M. Kiss",
+    "Yang Yang",
+    "Lu Ma",
+    "Dali Yang",
+    "Luxi Li",
+    "Tianyi Li",
+    "Xingzhi Wang",
+    "Qian Chen"
+   ],
+   "affiliations": [
+    "Pacific Northwest National Laboratory; Washington State University"
+   ],
+   "announced": "2026-12-24T00:00:00-05:00",
+   "primary_tag": "Chemistry",
+   "tags": [
+    "Chemistry",
+    "Condensed matter & materials"
+   ],
+   "tldr": "By mapping which minerals in aluminum-refining waste hold rare earths, researchers recovered over 70% of them, plus about 68% of the scandium, in a bench-scale process.",
+   "why_selected": "It turns a poorly understood waste into a mapped resource, with concrete recovery and purity figures.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Refining bauxite ore into alumina, the raw material for aluminum, leaves a slurry called red mud. It contains rare earth elements, scandium and gallium, which are in growing demand. But they are present at low concentrations, and it has been unclear which minerals in the mud hold them."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Interest in recovering critical minerals from industrial waste has grown, and red mud is an obvious candidate because millions of tons have accumulated. Extracting the elements efficiently and economically has remained hard, however. Without knowing where each one sits, it is difficult to choose a chemical treatment that frees it without dissolving everything else."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The team treated the problem like searching a building before moving anything out: first find which room holds what. They studied red mud from Jamaican bauxite processed at Louisiana's Atalco refinery, the only active alumina producer in the US. X-ray diffraction and electron microscopy revealed the mud's minerals from the millimeter scale down to the nanometer scale.\n\nThey found that the refining step, known as the Bayer process, does not simply leave the valuable elements behind. It redistributes them into three distinct reservoirs: carbonate-bearing minerals, iron oxides and perovskite, a titanium-rich mineral. The heavier rare earths are held in the perovskite, where they substitute into the crystal structure together with iron and sodium. The researchers then designed an extraction sequence that targets the reservoirs one after another."
+    },
+    {
+     "heading": "Results",
+     "body": "The bench-scale sequence produced three rare earth oxide streams, each more than 96% pure, that together recovered over 70% of the residue's rare earths. It also recovered about 68% of the scandium as 99%-pure oxide, along with gallium, iron and titanium products. In the authors' economic model, a plant processing 1 million tons of mud a year could offset more than 30% of current US rare earth oxide imports."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "A waste stream could become a domestic source of strategic materials. The main caveat is scale: the process has been shown on a laboratory bench, and the import figure comes from a model. The authors also say that other residues would need their own validation. This account relies on the abstract and the journal's news release."
+    }
+   ],
+   "links": {
+    "paper": "https://www.science.org/doi/abs/10.1126/science.aeh3926",
+    "doi": "https://doi.org/10.1126/science.aeh3926"
+   },
+   "signals": {
+    "venue": "Science",
+    "tier": "flagship"
+   }
+  },
+  {
+   "id": "doi-10-1126-science-aeh5191",
+   "title": "Whispers of aftershocks in the seismically prolific San Jacinto Fault Zone, California",
+   "authors": [
+    "Valeria Villa",
+    "Zachary E. Ross",
+    "Nadia Lapusta"
+   ],
+   "affiliations": [
+    "California Institute of Technology"
+   ],
+   "announced": "2026-12-24T00:00:00-05:00",
+   "primary_tag": "Earth science",
+   "tags": [
+    "Earth science"
+   ],
+   "tldr": "A 15-year catalog shows that deep earthquakes on California's San Jacinto Fault Zone trigger virtually no aftershocks, which points to a change in fault friction with depth.",
+   "why_selected": "It finds a sharp exception to one of the most familiar patterns in seismology and links it to the physics of faults.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Earthquakes usually come in families: a mainshock is followed by aftershocks. California's San Jacinto Fault Zone, known for large earthquakes, also produces many small ones at depths where the fault is thought to slide slowly instead of sticking. What drives those deep events, and whether they follow the usual rules, matters for understanding the fault."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Scientists commonly divide a fault into two layers. Near the surface it is locked, storing strain until it breaks in an earthquake. Below a certain depth it is expected to creep, slipping steadily without large shocks. Abundant seismicity below that transition, as seen here, does not fit neatly into the simple picture."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The researchers built a new 15-year earthquake catalog for the zone and asked how events behave relative to one another, not just where they occur. Do they set each other off, like falling dominoes, or do they pop off separately, like kernels of corn in a pan?\n\nThey then ran computer simulations of earthquakes and slow slip on faults whose friction varies from place to place. The key property is how friction responds to speed. If it drops as the fault slips faster, called velocity weakening, slip can run away into an earthquake. If friction barely changes with speed, called velocity neutral, a slip has much less tendency to accelerate. Comparing simulations with the catalog shows which kinds of friction could produce the observed pattern."
+    },
+    {
+     "heading": "Results",
+     "body": "The behavior changes markedly at the transition depth. Shallower earthquakes occur mainly as classic mainshock-aftershock sequences. Below it, seismic activity occurs with virtually no aftershocks and no repeating earthquake sequences. The simulations support a shift from more velocity-weakening friction at shallow depths to more velocity-neutral friction deeper down."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The way small earthquakes cluster could serve as a probe of friction at depths that cannot be sampled easily. The authors see major implications for earthquake activity in this zone and beyond. The study does not amount to a forecast, and because only the abstract was available for this summary, details such as the catalog's size and uncertainties are not covered here."
+    }
+   ],
+   "links": {
+    "paper": "https://www.science.org/doi/abs/10.1126/science.aeh5191",
+    "doi": "https://doi.org/10.1126/science.aeh5191"
+   },
+   "signals": {
+    "venue": "Science",
+    "tier": "flagship"
+   }
+  },
+  {
+   "id": "doi-10-1126-science-aef5636",
+   "title": "The cryosphere beyond a planetary safe operating space",
+   "authors": [
+    "Bo Su",
+    "Johan Rockström",
+    "Deliang Chen",
+    "Ingo Fetzer",
+    "Haipeng Feng",
+    "Gustaf Hugelius",
+    "Ricarda Winkelmann",
+    "Albert V. Norström",
+    "Cunde Xiao",
+    "Edward Hanna",
+    "Keith Alverson",
+    "Jason E. Box",
+    "Dahe Qin",
+    "Martin Sommerkorn",
+    "Liss M. Andreassen",
+    "Petra Heil",
+    "Tandong Yao",
+    "Katherine Richardson",
+    "Steven J. Lade",
+    "Xuemei Bai",
+    "Joyeeta Gupta",
+    "Ben Stewart-Koster",
+    "Zhihan Zheng",
+    "John Pomeroy",
+    "Andrew Mackintosh",
+    "Taikan Oki",
+    "Aditi Mukherji",
+    "Miriam Jackson",
+    "Juan C. Rocha",
+    "Jonathan F. Donges"
+   ],
+   "affiliations": [
+    "Stockholm Resilience Centre",
+    "Stockholm University; Beijing Normal University; Potsdam Institute for Climate Impact Research; Tsinghua University"
+   ],
+   "announced": "2026-11-12T00:00:00-05:00",
+   "primary_tag": "Climate science",
+   "tags": [
+    "Climate science",
+    "Earth science"
+   ],
+   "tldr": "Researchers set safe limits for land ice, sea ice, snow and permafrost, and find three already crossed and the fourth committed to being crossed by past emissions.",
+   "why_selected": "It gives the planet's frozen regions measurable limits in one framework, with clear numbers to track.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Ice sheets, glaciers, sea ice, snow and frozen ground, together called the cryosphere, help to regulate Earth's climate, water supply and carbon cycle. All are being lost as the planet warms. Policymakers have lacked agreed boundaries that say how much loss is too much for the system as a whole."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "In 2009, Johan Rockström and colleagues introduced planetary boundaries: environmental limits within which Earth stays stable enough for societies to thrive. The new paper, which includes Rockström among its authors, applies that idea to the frozen parts of the planet, which the lead author says science came to understand systematically only in recent decades."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The approach resembles a medical checkup. Pick a few vital signs, establish the healthy range, then compare today's readings. The team chose four: the volume of land ice, the area of sea ice, the area of snow cover and the temperature of permafrost, which is long-frozen ground.\n\nThe healthy range comes from the Holocene, the past 11,700 years, when relatively stable conditions allowed civilizations to develop. The limits are precautionary. Crossing one does not mean instant collapse, but it does mean leaving the conditions that human societies are known to have coped with. The method also counts committed change, meaning losses that past emissions will still cause even though they have not happened yet."
+    },
+    {
+     "heading": "Results",
+     "body": "Average yearly sea ice covered 16.5 million square kilometers in 2024, below the limit of 19.8 million. Snow covered 35.9 million, against 38.8 million. Permafrost was between -6.0 and -5.3°C in 2000-2014, warmer than the -6.6°C limit. Land ice was still just within its limit in 2018, but losses already set in motion would take it past."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The authors call for urgent cuts in greenhouse gases and black carbon, or soot, and describe the loss as partly irreversible. Two cautions apply. Where to draw a safe limit involves judgment, and the readings come from different years and methods, with the permafrost figure based on modeling. This account draws on news coverage and institutional releases, not the full paper."
+    }
+   ],
+   "links": {
+    "paper": "https://www.science.org/doi/abs/10.1126/science.aef5636",
+    "doi": "https://doi.org/10.1126/science.aef5636"
+   },
+   "signals": {
+    "venue": "Science",
+    "tier": "flagship"
+   }
+  }
+ ]
+}
