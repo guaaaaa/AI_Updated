@@ -65,7 +65,8 @@ def build():
     lines = tracker()
     hn, ind = _load("hn.json"), _load("indeed.json", {"series": {}})
     expo = _load("exposure.json", {})
-    bls = (_load("bls.json", {}) or {}).get("soc", {})
+    bls_file = _load("bls.json", {}) or {}
+    bls, bls_status = bls_file.get("soc", {}), bls_file.get("status", {})
     jb = (_load("jobbank.json", {}) or {}).get("noc", {})
 
     def official(r):
@@ -75,8 +76,22 @@ def build():
         emp = sum(x["employment"] for x in socs) or None
         wage = round(sum(x["employment"] * x["median_wage"] for x in socs if x.get("median_wage")) /
                      sum(x["employment"] for x in socs if x.get("median_wage"))) if any(x.get("median_wage") for x in socs) else None
+        # every code without figures gets its reason, also when the role's other codes have some
+        gaps = {}
+        for c in r.get("soc", []):
+            st = bls_status.get(c, {})
+            if bls.get(c, {}).get("employment") and bls[c].get("median_wage"):
+                continue
+            if st.get("no_data") or c in bls:
+                part = "" if c not in bls else "median wage " if bls[c].get("employment") else "employment "
+                why = f"BLS publishes no {part or 'national '}figure" + (f" ({st['note'].rstrip('.')})" if st.get("note") else "")
+            else:
+                why = "not fetched yet" + (f" ({st['error']})" if st.get("error") else "")
+            gaps.setdefault(why, []).append(c)
+        gap = "; ".join(f"{', '.join(cs)}: {why}" for why, cs in gaps.items()) or None
         nocs = [jb[c] for c in r.get("noc", []) if c in jb and jb[c].get("avg") is not None]
-        return {"bls_emp": emp, "bls_wage": wage, "bls_year": socs[0]["year"] if socs else None,
+        return {"bls_emp": emp, "bls_wage": wage, "bls_year": max(x["year"] for x in socs) if socs else None,
+                "bls_gap": gap,
                 "ca_outlook": round(sum(x["avg"] for x in nocs) / len(nocs), 2) if nocs else None,
                 "ca_good": round(sum(x["good_share"] for x in nocs) / len(nocs), 3) if nocs else None}
     T = json.loads((DATA / "trends.json").read_text()) if (DATA / "trends.json").exists() else {"directions": []}

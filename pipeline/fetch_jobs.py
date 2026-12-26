@@ -247,13 +247,15 @@ def main():
     a = ap.parse_args()
     day = dt.date.fromisoformat(a.date)
     snapshot(day, a.workers)
+    import jobs_history
+    steps = [jobs_history.bls]   # US wages: resumes where the last run stopped, no request when nothing is due
     if day.weekday() == 0 or day.day <= 3:   # history: Hacker News threads (monthly) and Indeed (refreshed weekly)
-        import jobs_history
-        for step in (jobs_history.hn_update, jobs_history.indeed):
-            try:
-                step()
-            except Exception as e:
-                log(f"  WARNING jobs history {step.__name__} failed: {e}")
+        steps += [jobs_history.hn_update, jobs_history.indeed]
+    for step in steps:
+        try:
+            step()
+        except Exception as e:
+            log(f"  WARNING jobs history {step.__name__} failed: {e}")
 
 
 if __name__ == "__main__":

@@ -98,8 +98,11 @@ enters through a labelled heuristic. No AI usage: everything is fetched and coun
   openings are chain-linked over boards that answered both days, so outages and newly added employers never look
   like hiring swings. Snapshots started on Nov 4, 2026 and cannot be backfilled.
 - **Official statistics** (`pipeline/jobs_history.py --official`): BLS occupational employment and median wages
-  (US; set `BLS_API_KEY` for more than the keyless daily allowance) and Job Bank 3-year employment outlooks
-  (Canada, by economic region).
+  (US) and Job Bank 3-year employment outlooks (Canada, by economic region). The BLS part also runs in every daily
+  snapshot: it asks only for codes that are missing or were last answered 30 days ago, saves after each request (6 a
+  day at most) and goes on the next day after a refusal. `data/state/jobs/bls.json` keeps a status per code, and the
+  role page gives the reason for a code without figures. No key is needed (all 21 codes take two keyless requests, and
+  BLS allows 25 a day); `BLS_API_KEY` is used when it is set. The run's network must allow `api.bls.gov`.
 - **History** (`pipeline/jobs_history.py`): Hacker News "Who is hiring?" ads since Dec 2012 and "Who wants to be
   hired?" posts since 2014 (role shares and seekers per ad), Indeed Hiring Lab's postings index by category since
   Feb 2020 (CC BY 4.0), and the Anthropic Economic Index's AI and robot exposure by occupation.
