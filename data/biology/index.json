@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T13:53:58+00:00",
+ "updated": "2026-12-26T20:51:02+00:00",
  "domain": "biology",
  "days": [
   {
@@ -85,6 +85,13 @@
    "news": 2,
    "papers": 3,
    "backfill": false
+  },
+  {
+   "date": "2026-12-12",
+   "edition": "weekend",
+   "news": 2,
+   "papers": 3,
+   "backfill": true
   },
   {
    "date": "2026-12-11",
@@ -269,6 +276,13 @@
    "backfill": false
   },
   {
+   "date": "2026-11-11",
+   "edition": "weekday",
+   "news": 3,
+   "papers": 3,
+   "backfill": true
+  },
+  {
    "date": "2026-11-10",
    "edition": "weekday",
    "news": 2,
@@ -314,11 +328,11 @@
  "item_months": [
   {
    "month": "2026-12",
-   "n": 115
+   "n": 120
   },
   {
    "month": "2026-11",
-   "n": 103
+   "n": 109
   }
  ],
  "tag_groups": {
@@ -353,24 +367,24 @@
  },
  "tag_counts": {
   "Evolution & ecology": 26,
-  "Oncology": 11,
+  "Oncology": 13,
   "Drug development": 17,
   "Immunology": 11,
-  "Neuroscience": 24,
-  "Infectious disease": 11,
-  "Microbiology": 13,
-  "Development & aging": 12,
+  "Neuroscience": 25,
+  "Infectious disease": 12,
+  "Microbiology": 14,
+  "Development & aging": 13,
   "Genetics & genomics": 29,
   "Cardiovascular": 14,
-  "Molecular & cell biology": 22,
+  "Molecular & cell biology": 24,
   "Devices & diagnostics": 5,
-  "Neurology & mental health": 11,
+  "Neurology & mental health": 12,
   "Epidemiology": 11,
   "Gene & cell therapy": 7,
   "Vaccines": 1,
-  "Plant biology": 3,
-  "Maternal & child health": 4,
-  "AI in biology & medicine": 2,
+  "Plant biology": 4,
+  "Maternal & child health": 5,
+  "AI in biology & medicine": 3,
   "Metabolic & endocrine": 6
  },
  "news_categories": [
@@ -393,9 +407,9 @@
   "Evolution & Ecology": 12,
   "Public Health": 16,
   "Drugs & Approvals": 30,
-  "Clinical Research": 15,
+  "Clinical Research": 19,
   "Devices & Diagnostics": 4,
-  "Neuroscience & Mental Health": 3,
+  "Neuroscience & Mental Health": 4,
   "Global Health": 1
  },
  "summaries": [],
