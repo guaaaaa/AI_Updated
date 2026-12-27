@@ -17,7 +17,8 @@ BeautifulSoup = ensure_bs4()
 
 
 
-def readable(page, max_words):
+def parts(page):
+    """(the parsed page without its menus and scripts, its title, its meta tags)"""
     soup = BeautifulSoup(page, "html.parser")
     meta = {}
     for key in ("og:title", "article:published_time", "og:site_name", "description", "og:description"):
@@ -27,6 +28,11 @@ def readable(page, max_words):
     title = meta.get("og:title") or (soup.title.get_text(strip=True) if soup.title else "")
     for junk in soup(["script", "style", "noscript", "nav", "header", "footer", "aside", "form", "svg", "iframe"]):
         junk.decompose()
+    return soup, title, meta
+
+
+def readable(page, max_words):
+    soup, title, meta = parts(page)
     root = soup.find("article") or soup.find("main") or soup.body or soup
     paras = [" ".join(p.get_text(" ").split()) for p in root.find_all(["h1", "h2", "h3", "p", "li"])]
     paras = [p for p in paras if len(p.split()) > 3]
@@ -44,7 +50,41 @@ def readable(page, max_words):
     return "\n".join(head) + "\n\n" + text
 
 
-def pdf_text(url, max_words):
+BLOCKS = ["address", "article", "blockquote", "dd", "div", "dl", "dt", "figcaption", "figure", "h1", "h2", "h3", "h4", "h5", "h6",
+          "hr", "li", "main", "ol", "p", "pre", "section", "table", "td", "th", "tr", "ul"]
+
+
+def whole(page):
+    """All the text of a page, one line a block, for texts that are read to the end (transcripts, essays). Unlike `readable`
+    it keeps text that is in no paragraph (many transcripts are <div>s and <span>s) and short lines (the speakers' names)."""
+    soup, title, meta = parts(page)
+    for t in soup.select("[role=navigation], [role=complementary]"):   # a menu or a side column that is a <div>
+        t.decompose()
+    size = lambda t: len(t.get_text(" ").split())
+    body = soup.body or soup
+    # the smallest part that holds most of the page: the first <article> is often only a card that links to another page
+    root = min((t for t in [body, *soup.find_all(["article", "main"])] if size(t) >= size(body) / 2), key=size)
+    for t in root.find_all([*BLOCKS, "br"]):
+        t.insert_before("\0")
+        t.insert_after("\0")
+    lines = [" ".join(line.split()) for line in root.get_text().split("\0")]
+    head = [f"TITLE: {title}"] + [f"{name}: {meta[key]}" for name, key in (("PUBLISHED", "article:published_time"), ("SITE", "og:site_name")) if meta.get(key)]
+    return "\n".join(head) + "\n\n" + "\n".join(line for line in lines if line)
+
+
+def captions(text):
+    """A transcript in a subtitle file (WebVTT, SRT), one line a cue with its start time."""
+    lines = []
+    for cue in re.split(r"\n\s*\n", text.replace("\r", "")):
+        m = re.search(r"((?:\d+:)?\d+:\d+)[.,]\d+ --> [^\n]*\n(.+)", cue, re.S)
+        if m:
+            words = re.sub(r"<[^>]+>", "", re.sub(r"<v(?:\.\S+)? ([^>]+)>", r"\1: ", m[2]))
+            lines.append(f"[{m[1]}] {' '.join(words.split())}")
+    return "\n".join(lines)
+
+
+def pdf_text(url, max_words, paragraphs=False):
+    """The PDF's words as one line; with `paragraphs`, all of them in reading order, one line a paragraph."""
     import subprocess
     import tempfile
     import urllib.request
@@ -55,7 +95,9 @@ def pdf_text(url, max_words):
     with tempfile.NamedTemporaryFile(suffix=".pdf") as f:
         f.write(data)
         f.flush()
-        txt = subprocess.run(["pdftotext", "-layout", f.name, "-"], capture_output=True, text=True).stdout
+        txt = subprocess.run(["pdftotext", *([] if paragraphs else ["-layout"]), f.name, "-"], capture_output=True, text=True).stdout
+    if paragraphs:
+        return "TITLE: (PDF document)\n\n" + "\n".join(" ".join(x.split()) for x in re.split(r"\n\s*\n|\f", txt) if x.strip())
     w = " ".join(txt.split()).split(" ")
     return "TITLE: (PDF document)\n\n" + " ".join(w[:max_words]) + (" [...]" if len(w) > max_words else "")
 

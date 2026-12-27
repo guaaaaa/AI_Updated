@@ -6,7 +6,8 @@
 
 `list` reads every feed in config/vision.json and, for the best-known people, Google News headlines about interviews,
 talks and essays. It prints one dated line an item, marks what the pool already has, and names what must be opened by
-hand (sources without a feed, feeds that failed). `read` never cuts a page: read the files it writes in parts.
+hand (sources without a feed, feeds that failed). `read` never cuts a page (and adds the subtitle file that a page links
+to as its transcript): read the files it writes in parts.
 `x` is for the people already picked, never for finding: X charges $0.005 for every post it returns, but only $0.01 for a
 count of any size. So it first counts the person's own posts of the last 30 days, then those on the topics, and only
 then reads the X_READ most relevant ones and the rest of the best one's thread: about $0.15 a person at most, $0.01 for
@@ -16,6 +17,7 @@ D is the edition's Sunday; the days before it count, D itself does not.
 """
 import argparse
 import datetime as dt
+import html
 import json
 import re
 import sys
@@ -24,19 +26,24 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import DATA, ROOT, config, http_get, load_json, parse_date  # noqa: E402
+from common import DATA, ET, ROOT, config, http_get, load_json, parse_date  # noqa: E402
 from fetch_news import parse_feed  # noqa: E402
-from fetch_page import pdf_text, readable  # noqa: E402
+from fetch_page import captions, pdf_text, whole  # noqa: E402
 
 C = config("vision")
 TEXT = ROOT / "work" / "vision" / "text"
 KNOWN = 8                    # position + fame from which a person is looked up by name
 X_READ, X_THREAD = 15, 10    # posts read per person and edition, and more of the best one's thread
-WHOLE = 10 ** 9              # (words: no cut)
+TALK = re.compile(r"\b(interview|podcast|keynote|lecture|essay|talks?|speech|transcript|conversation|fireside|q&a|sits down|in depth)\b", re.I)
 
 
 def feed(url):
-    return parse_feed(http_get(url, timeout=30, retries=2))
+    return parse_feed(http_get(url, timeout=30, retries=3))
+
+
+def reason(e):
+    """Why a request failed, without the address (http_get puts it first)."""
+    return re.sub(r"^GET failed \S+ ", "", str(e))[:160]
 
 
 def attempt(job):
@@ -45,26 +52,39 @@ def attempt(job):
     try:
         return name, feed(url), None
     except Exception as e:  # noqa: BLE001  (one dead feed must never stop the others)
-        return name, None, str(e)[-120:]
+        return name, None, reason(e)
 
 
 def clean(url):
     return re.sub(r"[?&]utm_[^#]*", "", url or "")
 
 
+def same(url):
+    """What two addresses of one page share: www., a slash at the end and Lex Fridman's -transcript do not count."""
+    return re.sub(r"^https?://(www\.)?|(-transcript)?/?$", "", clean(url).lower())
+
+
+def day(t):
+    """The date that the page shows: New York's, unless the feed gives a date without a time (midnight)."""
+    return t.date() if (t.hour, t.minute, t.second) == (0, 0, 0) else t.astimezone(ET).date()
+
+
 def listing(d, days):
     first, last = d - dt.timedelta(days=days), d - dt.timedelta(days=1)
-    inside = lambda it: it["time"] and first <= it["time"].date() <= last
-    pool = {clean(i["url"]) for i in (load_json(DATA / "vision" / "pool.json") or {"items": []})["items"]}
-    feeds = [(s["name"], u) for s in C["sources"] for u in ([s["feed"]] if isinstance(s.get("feed"), str) else s.get("feed", []))]
+    inside = lambda it: it["time"] and first <= day(it["time"]) <= last
+    pool = {same(i["url"]) for i in (load_json(DATA / "vision" / "pool.json") or {"items": []})["items"]}
+    urls = lambda s: [s["feed"]] if isinstance(s.get("feed"), str) else s.get("feed", [])
+    # a source's second page is asked for after everybody's first: The Singju Post cuts connections that come together
+    feeds = [(s["name"], u) for k in range(max(len(urls(s)) for s in C["sources"])) for s in C["sources"] for u in urls(s)[k:k + 1]]
     who = {p["name"]: p for p in C["people"].values() if p["position"] + p["fame"] >= KNOWN}
     ask = lambda n: urllib.parse.quote(f'"{n}" (interview OR podcast OR keynote OR lecture OR essay) after:{first - dt.timedelta(days=1)} before:{d}')
     news = [(n, f"https://news.google.com/rss/search?q={ask(n)}&hl=en-US&gl=US&ceid=US:en") for n in who]
-    with ThreadPoolExecutor(12) as ex:
-        got, heads = list(ex.map(attempt, feeds)), list(ex.map(attempt, news))
+    with ThreadPoolExecutor(16) as ex:
+        done = list(ex.map(attempt, feeds + news))
+    got, heads = [(n, items or None, why or "no entries") for n, items, why in done[:len(feeds)]], done[len(feeds):]
 
     print(f"PUBLISHED {first} to {last}")
-    failed = [f"{n} ({why})" for n, items, why in got if items is None]
+    failed = [f"{n} | {u} | {why}" for (n, items, why), (_, u) in zip(got, feeds) if items is None]
     for s in C["sources"]:
         seen = set()
         for n, items, _ in got:
@@ -73,12 +93,14 @@ def listing(d, days):
                 if n != s["name"] or not inside(it) or it["title"] in seen or "/shorts/" in url:
                     continue
                 seen.add(it["title"])
-                print(f"{it['time'].date()} | {n.split(' (')[0]} | {it['title']} | {url or 'no page: search the title'}{' | IN THE POOL' if url in pool else ''}")
+                print(f"{day(it['time'])} | {n.split(' (')[0]} | {it['title']} | {url or 'no page: search the title'}{' | IN THE POOL' if url and same(url) in pool else ''}")
     print("\nHEADLINES ABOUT PEOPLE (find the original talk, interview or essay)")
     for n, items, _ in heads:
         rows = [it for it in items or [] if inside(it) and re.search(rf"\b{re.escape(n.split()[-1])}\b", it["title"], re.I)]
-        for it in sorted(rows, key=lambda x: x["time"])[:5]:
-            print(f"{it['time'].date()} | {n} | {it['title']}")
+        # five a person: those that name a talk and the whole name first, then in Google's order (the most relevant first)
+        rows.sort(key=lambda it: -bool(TALK.search(it["title"])) - (n.lower() in it["title"].lower()))
+        for it in sorted(rows[:5], key=lambda x: x["time"]):
+            print(f"{day(it['time'])} | {n} | {' '.join(it['title'].split())[:200]}")
     lost = [n for n, items, _ in heads if items is None]
     print("\nOPEN BY HAND (no feed)")
     for s in C["sources"]:
@@ -91,21 +113,40 @@ def listing(d, days):
     return 1 if len(failed) > len(feeds) / 2 else 0
 
 
+def page_text(url):
+    """The whole text of a web page (with the subtitle file that it links to as its transcript), a PDF or a subtitle file."""
+    page = "%PDF" if url.lower().split("?")[0].endswith(".pdf") else http_get(url, headers={"Accept": "text/html"}, timeout=60, retries=2)
+    if page.startswith("%PDF"):
+        text = pdf_text(url, 0, paragraphs=True)
+        if not text:
+            raise ValueError("not a PDF")
+        return text
+    if page.lstrip("\ufeff").startswith("WEBVTT") or re.search(r"\.(vtt|srt)(\?|$)", url):
+        return captions(page)
+    text, linked = whole(page), re.search(r'href="(https?://[^"]+\.(?:vtt|srt)(?:\?[^"]*)?)"', page)
+    if linked:
+        file = html.unescape(linked[1])
+        text += f"\n\nTRANSCRIPT {file}\n{captions(http_get(file, timeout=60, retries=2))}"
+    return text
+
+
 def read(urls):
     TEXT.mkdir(parents=True, exist_ok=True)
     bad = 0
     for url in urls:
         try:
-            text = pdf_text(url, WHOLE) if url.lower().split("?")[0].endswith(".pdf") else None
-            text = text or readable(http_get(url, headers={"Accept": "text/html"}, timeout=60, retries=2), WHOLE)
+            text = page_text(url)
         except Exception as e:  # noqa: BLE001
             bad += 1
-            print(f"UNAVAILABLE {url}: {str(e)[-160:]}")
+            print(f"UNAVAILABLE {url}: {reason(e)}")
             continue
-        f = TEXT / (re.sub(r"[^a-z0-9]+", "-", re.sub(r"^https?://(www\.)?", "", url.lower())).strip("-")[:80] + ".txt")
+        f = TEXT / (re.sub(r"[^a-z0-9]+", "-", re.sub(r"^https?://(www\.)?", "", url.lower())).strip("-")[:150] + ".txt")
         f.write_text(f"{url}\n{text}\n", encoding="utf-8")
-        lines = text.split("\n")
-        print(f"{f.relative_to(ROOT)}: {len(text.split())} words, {len(lines) + 1} lines\n  starts: {lines[0][:160]}\n  ends:   {lines[-1][-160:]}")
+        lines = [url] + text.split("\n")
+        # the last whole sentences: what follows them is links to other pages
+        ends = [k for k, line in enumerate(lines) if re.search(r"[.!…][\"'”’)\]]*$", line)][-3:] or [len(lines) - 1]
+        print(f"{f.relative_to(ROOT)}: {len(text.split())} words, {len(lines)} lines\n  starts: {lines[1][:160]}\n"
+              f"  ends:   (line {ends[-1] + 1}) {' / '.join(lines[k] for k in ends)[-400:]}")
     return 1 if bad else 0
 
 
@@ -156,7 +197,7 @@ def x(handles, d, topics):
                 f.write_text(x_posts(handle, d, topics), encoding="utf-8")
             except Exception as e:  # noqa: BLE001
                 bad += 1
-                why = str(e)[-160:]
+                why = reason(e)
                 print(f"UNAVAILABLE @{handle}: {why}\n  " + ("no working X token in this environment" if re.search(r"HTTP Error 40[123]|Tunnel", why) else "X did not answer as expected")
                       + ": use write-ups that quote the posts and set read to reported")
                 continue
