@@ -5,7 +5,7 @@
   "end": "2026-12-26"
  },
  "headline": "Anthropic's engineers redesign software so AI can change more without human review",
- "generated_at": "2026-12-27T19:10:24+00:00",
+ "generated_at": "2026-12-27T20:10:23+00:00",
  "backfill": true,
  "picks": [
   {
@@ -29,113 +29,101 @@
     "agent teams",
     "managing agents"
    ],
-   "title": "AI can own a whole job if other checks catch its mistakes",
-   "gist": "Models run unattended for longer with goals that have no end date, checks tested on past failures, software where one mistake cannot break everything, and fewer waits for people.",
+   "title": "AI can own a whole job if its mistakes are caught and contained",
+   "gist": "AI can work much longer unwatched if people prepare the ground: duties that never end, judgment tested on past failures and software that keeps mistakes small.",
    "evidence": [
     {
-     "label": "Where nobody can tell whether a change is safe, engineers redesign the software",
+     "label": "When a change is too risky to skip human review, engineers redesign the software",
      "kind": "practice",
-     "what": "When Anthropic's team could not judge whether a kind of change was safe with less human review, this usually exposed a design problem. Claude Code loaded most parts at startup, so an error almost anywhere could crash it at launch. The team began shrinking it. [4]",
-     "implies": "Design now also decides how much an agent can ship unattended, so a small team that keeps mistakes contained could release more often than a large one that cannot."
+     "what": "The team behind Claude Code, Anthropic's program in which Claude writes code, makes changes too fast for people to read them all, so it lets low-risk ones through unread. When it could not tell whether a change was safe to pass that way, the design was usually the cause. Most parts loaded at launch, for example, so an error almost anywhere could crash the program before it could fetch a fix. The team therefore began loading only the essentials at launch, so that an error elsewhere can no longer stop the program from starting. [4]",
+     "implies": "A change elsewhere is then easier to let through unread. How much AI may release alone thus depends on the software's design. I infer that a small team that contains mistakes could release more often than a large one that cannot, since fewer changes would wait."
     },
     {
-     "label": "Engineers hand agents standing responsibilities, not only tasks that end",
+     "label": "Engineers give agents ongoing duties, not only tasks that end",
      "kind": "practice",
-     "what": "Instead of asking for one test fix, Cherny tells Claude to keep the code healthy, forever. As reported, weekly runs remove unused code, feed the program random data to make it crash and repair tests that fail at random. [1, 2, 3]",
-     "implies": "Upkeep teams postpone for years can now run all the time, even on a one-person project. The hard part becomes describing a healthy state well enough for an agent to notice drift."
+     "what": "Cherny used to hand Claude one job at a time, such as fixing a test. Now he gives agents, meaning AI that works through tasks on its own, duties with no end, like keeping code healthy forever. As reported from Cherny's post on X, every week Claude removes unused code, feeds the program random input to crash it and repairs tests that only sometimes fail. [1, 2, 3]",
+     "implies": "The hard part then becomes saying what the duty is. An agent can check whether a test still fails now and then, but a vague wish for good code gives it nothing to check."
     },
     {
      "label": "Teams let software approve changes after testing it on past failures",
      "kind": "practice",
-     "what": "Anthropic's team tuned its AI reviewer on a year of failures that had hurt users; it came to catch close to 80 percent of the incidents in that set. Rules say who approves each kind of change, using AI ratings of risk, and keep people on billing, user data and security. By early November about a third of changes to Claude Code and the Claude apps had no human review, and reversed changes per thousand fell by two thirds from June to October. [4]",
-     "implies": "Any checker, human or model, can be scored on what really broke before it decides anything, and a newer model can earn more authority by passing the same test."
+     "what": "Anthropic's team needed to know how far to trust an AI that reviews code. It traced a year of problems, such as incidents that hurt users, to the changes behind them, and tuned the reviewer on these cases until it caught close to 80 percent of the incidents. Written rules now say who approves what: billing still needs people, but about a third of changes to Claude Code and the Claude apps had no human review by early November. From June to October, the share of changes that were undone fell by about two thirds. [4]",
+     "implies": "Past failures work as an exam with known answers, which the AI takes before it gets any say. A newer model that does better could be trusted with more, on evidence rather than impressions."
     },
     {
      "label": "Instructions and tools built around a model should often be deleted",
      "kind": "practice",
-     "what": "For Opus 5, Cherny's team deleted about 80 percent of Claude Code's system prompt, its standing instructions. It also adds tools: when agents seemed to want to talk, writing text files, the team built them a message tool. [1]",
-     "implies": "At each new model, anyone can remove parts, keep what still changes results and turn the agents' workarounds into tools. A product that is mostly such support can lose its purpose with one release."
+     "what": "Claude Code gives its model standing instructions and extra features to cover what the model cannot yet do well. These age quickly. When the model Opus 5 came out, for example, the team deleted about 80 percent of the instructions. Cherny can even imagine deleting the whole product in a few years, so that people talk to the model almost directly. [1]",
+     "implies": "Each new model is therefore a reason to check which help is still needed. A product that is mostly such help could lose its purpose when a much better model arrives."
     },
     {
      "label": "People give one agent a whole area and wait for its questions",
      "kind": "practice",
-     "what": "Cherny could tend about six sessions before attention broke up. Now one Claude per area of work directs others and raises only what needs Cherny. Lesse often answers agents, including colleagues' agents, that are blocked without an answer or approval. [1]",
-     "implies": "A person can own areas instead of watching sessions. A colleague's agent can reach you without the colleague, so ask-and-answer meetings could disappear. Teams must decide who may interrupt whom."
+     "what": "Each conversation in Claude Code used to need its own window. About six was Cherny's limit, and jumping between them scattered his attention. Now he talks to one Claude per area of work, such as an app. It hands tasks to other Claudes and asks when it needs help. Lesse describes agents, often a colleague's, that come to Lesse when stuck without an answer or approval. [1]",
+     "implies": "One person can then look after much more. But since a colleague's agent can come straight to you, teams will have to decide whose agents may interrupt whom."
     },
     {
-     "label": "Talking to the agent wherever you are replaces planning up front",
+     "label": "Talking with an agent while it builds replaces detailed planning up front",
      "kind": "practice",
-     "what": "Cherny says detailed specifications are gone: goals are stated broadly, mostly by voice. On a long drive Cherny talked through ideas while Claude queried data, read code, and built and tested prototypes. The host records thoughts offline for Claude to sort later. [1]",
-     "implies": "Planning and trying now happen together, so a prototype can settle what a document used to argue. Walks and drives become time for saying what to build, the desk a place for judging results."
+     "what": "Weaker models often misunderstood even very detailed plans. Now Cherny just says broadly what is wanted. On a three-hour drive, for instance, Cherny talked ideas over with Claude, which meanwhile looked up data, read existing code and built and tested rough versions. [1]",
+     "implies": "Because building starts during the discussion, people can judge a working version where they once argued over a written plan. A drive becomes working time."
     },
     {
      "label": "People with a problem can now change the software themselves",
      "kind": "practice",
-     "what": "Cherny's wife enters feature requests in a form, and thirty minutes later the light bulb app on her phone is updated. A friend at a nonprofit, not an engineer, now changes an engineering team's code, which Cherny thinks is reviewed automatically. [1]",
-     "implies": "No ticket, developer or release date need stand between a wish and the software, so problems too small to pay programmers for become worth solving."
+     "what": "Many software wishes are not worth a programmer's time. Yet Claude built Cherny an app for the couple's light bulbs, and then a form where his wife enters the features she wants; thirty minutes later they are on her phone. A friend at a nonprofit, who is not an engineer, now changes the engineering team's code himself, and Cherny thinks an automated review checks it. [1]",
+     "implies": "Neither has to persuade a programmer that a wish is worth the trouble. With reliable automated checks, users could improve even software that many others depend on."
     },
     {
      "label": "As agents do more, people find more work and must aim higher",
      "kind": "fact",
-     "what": "Cherny says an Anthropic engineer does the work of maybe ten or a hundred engineers two years ago, yet more work appears. Cherny ran out of coding problems for Claude and wonders whether to try harder ones. Lesse says gradual rollouts still take real time. [1]",
-     "implies": "What runs short is ideas for problems big enough. A small team can keep a list of jobs once judged too hard, retry it with each new model, and take on work that needed a large company."
-    },
-    {
-     "label": "Some agents should grade or advise instead of doing the task",
-     "kind": "practice",
-     "what": "Lesse says tokens, the units of model use, should have jobs: one agent grades the worker, a stronger model advises it, another reviews past sessions to save better memories. Lesse reports experiments with much better results on the same budget. Cherny says most problems need only one agent, and extra ones mostly buy speed; Lesse says very broad problems also gain when agents hold different knowledge. [1]",
-     "implies": "Better answers need more than identical copies. One developer can buy something like a reviewer and a mentor on the same budget, choosing which jobs a problem needs."
-    },
-    {
-     "label": "People stop reading code and ask the agent to explain the system",
-     "kind": "practice",
-     "what": "Cherny stopped reading code about six months ago, with some exceptions. As reported, Claude now makes interactive pages and explainer videos, and Cherny asks about design choices. [1, 2, 3]",
-     "implies": "Understanding now has to be asked for. Newcomers could learn a large system without a busy colleague, but the explainer may share the author's blind spots."
+     "what": "Cherny says one Anthropic engineer now does the work of maybe ten or a hundred engineers a couple of years ago. Yet the work has not run out. When a model called Mythos arrived inside the company, people thought for a few days that coding was over, then took on bigger problems and got even busier. For a big job that fails, Cherny advises retrying a month or two later. [1, 3]",
+     "implies": "A small team could therefore keep a list of projects that look too big and retry them as models improve. It might end up doing work that once needed a large company."
     },
     {
      "label": "Cherny expects programming to spread as reading and writing once did",
      "kind": "opinion",
-     "what": "Cherny traces programming from wiring through punch cards to short prompts. Next comes software made mostly by non-programmers, as printing carried reading beyond scribes. Cherny can imagine Claude Code itself being deleted, and calls the long-run effects unknown. [1]",
-     "implies": "Programming would turn from a separate trade into a common ability with some specialists. Tools built around reading code would give way to tools for saying what you want and checking that it works."
+     "what": "People once programmed by rewiring machines, later by punching cards or typing code, and now by asking in a few sentences. Cherny compares today with Europe around 1400, before printing helped literacy spread over centuries. He expects non-engineers to write most software very soon, and he himself stopped reading code about six months ago, with exceptions. [1]",
+     "implies": "Programming would then be a common ability with some specialists, much as writing is. I would expect tools for reading code to give way to tools for saying what you want and checking the result."
     }
    ],
    "vision": [
     {
      "title": "Teams will keep lists of required behavior and let agents replace code",
-     "text": "Cherny calls moving code to another language essentially free. My inference is that what lasts is neither code nor agent instructions, but a list of what a product must do, what must never happen and what once broke it.\n\nPicture a small company whose agents propose each month to rebuild some slow or fragile part. People compare measurements, not code, and accept the version that keeps everything on the list true."
+     "text": "Cherny says translating code into another programming language now costs essentially nothing. If rewriting is that cheap, I suspect what a team really keeps is its list of what a product must do, what must never happen and what has broken it before.\n\nAn agent might rebuild a slow part, which people would accept unread if it met the list and ran faster."
     },
     {
      "title": "Users will change products directly, within limits that engineers design",
-     "text": "A light bulb app can take any request because little can go wrong, and the nonprofit case shows an outsider working in shared code. My inference is that rules sorting changes by risk could open much larger products this way.\n\nA receptionist at a clinic asks for a new column on the booking screen and has it that afternoon. A change to patient records waits for an engineer, whose main work is enlarging the area where others can safely make changes."
+     "text": "A light bulb app can take new requests freely, I suspect partly because little can go wrong. Larger products could open up too if mistakes stay contained and risky changes get more checking.\n\nA receptionist might ask for a new column on the booking screen and have it that afternoon, while changes to patient records would still wait for an engineer."
     },
     {
      "title": "Teams will train experts on purpose, because daily work no longer will",
-     "text": "Lesse says hard problems still need people who have met many strange failures, and advises learning one layer below where you work. Experts learned by fixing code, now mostly agents' work, and neither speaker says how newcomers will get that practice.\n\nOne answer is practice on past failures. A new engineer takes an old incident, predicts its cause and a fix, then sees what happened."
+     "text": "Lesse says hard problems at the limit of what models can do still need people who understand systems deeply, and advises learning the layer beneath the one you work in. I suspect much of that understanding came from fixing code by hand, which agents now largely do.\n\nOne answer is practice on old failures, where a beginner guesses the cause and then checks what happened."
     }
    ],
    "why": [
     {
      "title": "Saying what must stay true",
-     "text": "Cherny describes engineers now defining what properties a system should have. Tools change, but someone must still decide what correct, safe and good enough mean for real users."
+     "text": "Cherny says engineers now think about which properties a system should have while agents build it. Someone must still decide what safe means, such as never charging a customer twice."
     },
     {
      "title": "Asking expert questions",
-     "text": "Cherny finds that the best engineers now stand out by asking the right questions, some of which Cherny could not ask. Lesse adds that this rests on expertise in the field, which today's models do not yet supply."
+     "text": "Cherny says the best engineers' value now lies almost wholly in asking the right questions. In specialist fields, that takes knowing what could be tried."
     }
    ],
-   "doubt": "This is one company describing its own product, and it gains if others believe it. Fewer reversed changes, its own count, do not prove happier users. Rising failures at other teams that merge this way would count against it.",
+   "doubt": "This is one company describing its own product, and it gains if others believe it. Its own count of undone changes does not show that users are better off.",
    "start": [
     {
-     "title": "Test your checker on old bugs",
-     "text": "Collect twenty past bugs and the changes that caused them. This week, run your AI reviewer on each original change and count what it flags. That number decides what it may approve alone."
+     "title": "Test your AI reviewer on old bugs",
+     "text": "Take twenty past bugs and the changes that caused them. Decide how many an AI reviewer must catch before it may approve anything. This week, test it on each change without mentioning the bug."
     },
     {
      "title": "Give one chore away for good",
-     "text": "Pick upkeep you keep postponing and give it a numeric goal. Schedule an agent to pursue it daily and verify its own fixes. After a week, check whether the number held without you."
+     "text": "Turn a postponed chore into a measurable goal, such as tests that finish within five minutes. Ask a coding agent to work on it daily (in Claude Code, asking is enough). After a week, check whether the goal holds."
     },
     {
      "title": "Redesign one thing you fear changing",
-     "text": "Choose a part where you would never merge unread. Ask an agent why a mistake there spreads so far, and make one change that contains it. It worked if you can now name a kind of change there that automated checks alone can clear."
+     "text": "Pick code where you would never accept an AI's change unread. Ask an agent what else breaks when it fails, and how to contain that. Make that redesign. It worked if you would now let automated checks alone approve some changes there."
     }
    ],
    "sources": [
