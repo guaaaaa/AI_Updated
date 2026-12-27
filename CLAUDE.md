@@ -144,7 +144,8 @@ Live: https://guaaaaa.github.io/AI_Updated/ (`#/ai`, `#/business`, `#/science`, 
 - `.claude/settings.json` keeps the scheduled runs lean: it turns off Claude Code features and tools the runs never
   use (about 18k fewer tokens in every request) and keeps large command output inline. Keep `Bash`, `Read`, `Write`,
   `Edit`, `WebSearch` and `ToolSearch` available.
-- **Vision (weekly, Sunday) → follow `RUNBOOK_VISION.md` exactly.** `config/vision.json` holds the source pool, the
+- **Vision (weekly, Sunday) → follow `RUNBOOK_VISION.md` exactly** (a second reader gets `RUNBOOK_VISION_READER.md`).
+  No runbook may hold hints about one source or person: Sonnet must find the ideas itself. `config/vision.json` holds the source pool, the
   people with their position and fame, the weights and the 30-day window; `pipeline/fetch_vision.py` lists
   and reads the sources (and X, for the picked person only: it costs money); `pipeline/vision.py` (`add`, `select`,
   `count`, `build`, `validate`) keeps `data/vision/pool.json` and picks by importance first, diversity second; the model only

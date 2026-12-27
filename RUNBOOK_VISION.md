@@ -154,8 +154,9 @@ time than the writing.
    what caused it): a reason reaches further than the fact it explains.
 3. **Judge.** Give each candidate 0 to 3 for: *new* (would this surprise somebody who uses the best public tools daily?),
    *large* (if everyone in the field did this in five years, how much else would have to change?), *lasting* (is it still
-   true when today's products are gone?), *personal* (does it change what one person should do or be good at?). Rank by the sum. How good the story is, how long they talked about it and how
-   quotable it is do not count. If an everyday story carries a large idea, keep the idea and give the story one clause.
+   true when today's products are gone?), *personal* (does it change what one person should do or be good at?). Rank by the sum. How good the story is, how long they talked about it, how
+   quotable it is and how easy it is to cite (a written source with figures) do not count: the picked source leads, the
+   others support it, and an idea its speakers only talk through can still be the largest. If an everyday story carries a large idea, keep the idea and give the story one clause.
 4. **Follow** each of the best ten. Write the reason it works, what it replaces and what becomes the hard or scarce part.
    Then write **three** different consequences and strike out the first, which is nearly always the one everybody would
    think of. To get past it, ask: where else would the same reason lead to the same change? What could a person or a small
@@ -170,7 +171,7 @@ time than the writing.
    the basics"; it may go into `why`), and a second point with a similar consequence. Do not choose a thesis first and then
    the points that suit it: the headline comes last. A change in how people work is not to be left out because it sounds like a
    small habit: ask first what it does to the order, the time or the place of the work. Never fold one idea into another's
-   sentence. Room, with label, `what` and `implies` counted: about 100 words for the two largest, 65 to 80 for the others,
+   sentence: it would lose its label and its consequence. Keep a speaker's hedge ("not yet", "almost makes me think"). Room, with label, `what` and `implies` counted: about 100 words for the two largest, 65 to 80 for the others,
    at most 950 in all. List what you leave out and why.
 7. **Put it together.** Suppose the largest ideas are all true at once, in one team or one life. What does an ordinary week
    look like in five years? Which new problem appears that none of the speakers solves? Which question do they leave open,
