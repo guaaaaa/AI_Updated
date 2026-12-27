@@ -229,6 +229,8 @@ time than the writing.
     failure that is likely and that nobody has thought of."
   - In at least half of the points `implies` says what becomes **possible** (what could be built, tried or done by whom), not
     what people must now define, guard or watch.
+  - Do not make up depth by moving the practice to another profession ("a school could do this too"). Say what changes in
+    the mechanism: which step falls away, what can now happen at the same time, who no longer has to be asked.
   - Two points with the same implication are one point. In a real disagreement, with a host too, state the two positions
     and their reasons side by side, and what follows if the one or the other is right.
 - **Vision: 3 or 4 ideas that go beyond the source.** Each joins several points of evidence into one claim about how
@@ -249,7 +251,8 @@ time than the writing.
   source you really read, in order, `more_sources` included.
 - **People.** Call them by name, and use a pronoun only if a source uses it for them. If a source shows that the `role`
   in `config/vision.json` is out of date, correct it there before you build.
-- **Headline.** Name what is new in this edition. Look at the last headlines in `data/vision/index.json` and do not
+- **Headline.** Written last: the largest idea of the ranking, as a plain sentence in the same style as the labels. Name
+  what is new in this edition. Look at the last headlines in `data/vision/index.json` and do not
   repeat their idea or their form.
 - **Style.** Write as you would explain it to a clever friend across a table: common words, whole sentences, one idea in each,
   the subject first. If a sentence sounds clever, replace it with what it means. No images, no aphorisms ("X was the price
@@ -277,7 +280,8 @@ part if the largest ideas have changed, and set `views` and `stages` again.
 
 Now check. Go through the text sentence by sentence: is each number, quote and habit in the source, and said by this person?
 Remove or soften what is not. Then three more readings, each with its answers written at the end of the notes file:
-1. **The cold reader.** Copy out only the headline, labels and titles. Beside each write what somebody who has never heard
+1. **The cold reader.** Copy out only the headline, labels and titles (those of the vision part have gone wrong most often:
+   comparisons, sayings, abstract nouns as subjects). Beside each write what somebody who has never heard
    of the source would take it to mean. If that is vague, or is not the idea, rewrite it. Then do the same for the first
    sentence of each `what`, and rewrite every sentence that has to be read twice.
 2. **The impatient reader.** For each point: "So what? Don't I do that already?" If `implies` does not answer in its first
