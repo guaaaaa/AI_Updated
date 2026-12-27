@@ -1,9 +1,9 @@
 {
-  "note": "The Vision page (RUNBOOK_VISION.md, pipeline/vision.py): long-term views from people at the frontier, one edition a week, up to 3 picks. Position and fame are scored once per person here; vision, evidence and skill once per item in the pool. All scores are 0-5.",
+  "note": "The Vision page (RUNBOOK_VISION.md, pipeline/vision.py, pipeline/fetch_vision.py): long-term views from people at the frontier, one edition a week on one person. Position and fame are scored once per person here; vision, evidence and skill once per item in the pool. All scores are 0-5.",
   "window_days": 30,
-  "picks": 3,
-  "max_words": 499,
-  "min_words": 250,
+  "picks": 1,
+  "max_words": 1500,
+  "min_words": 1000,
   "bar": 60,
   "person_floor": 6,
   "weights": {
@@ -18,13 +18,15 @@
     "max": 4
   },
   "diversity": {
-    "same_domain": 8,
-    "same_theme": 6,
-    "domain_last_edition": 4,
-    "person_recent": 8,
-    "person_recent_editions": 2,
-    "cap": 12,
-    "one_per_org": true
+    "field_recent": 4,
+    "field_recent_editions": 2,
+    "theme_recent": 4,
+    "theme_recent_editions": 3,
+    "org_recent": 4,
+    "org_recent_editions": 1,
+    "person_recent": 12,
+    "person_recent_editions": 6,
+    "cap": 12
   },
   "rubric": {
     "position": "5 leads a frontier lab, a major company or a field-defining product, or holds a top prize; 4 founder or CEO of a notable company, or a leading professor; 3 respected professor or senior practitioner; 2 specialist commentator; 1 little public record",
@@ -49,20 +51,23 @@
       "name": "The Singju Post, technology (transcripts of talks, TV and podcasts)",
       "type": "interview",
       "tier": 1,
+      "feed": ["https://singjupost.com/category/technology/feed/", "https://singjupost.com/category/technology/feed/?paged=2"],
       "find": "https://singjupost.com/category/technology/",
-      "read": "the post is the transcript; 10 posts a page (about two weeks), older ones on /page/2/"
+      "read": "the post is the transcript; the listing's older pages are /page/2 (no slash at the end)"
     },
     {
       "name": "Lex Fridman Podcast",
       "type": "interview",
       "tier": 1,
+      "feed": "https://lexfridman.com/feed/podcast/",
       "find": "https://lexfridman.com/podcast/",
-      "read": "the -transcript link; the date is on podcastrex.com/shows/lex-fridman-podcast"
+      "read": "the page's address with -transcript at the end"
     },
     {
       "name": "Dwarkesh Podcast",
       "type": "interview",
       "tier": 1,
+      "feed": "https://www.dwarkesh.com/feed",
       "find": "https://www.dwarkesh.com/archive",
       "read": "the episode page holds the transcript"
     },
@@ -70,7 +75,163 @@
       "name": "The Peterman Pod (engineers and scientists)",
       "type": "interview",
       "tier": 1,
+      "feed": "https://www.developing.dev/feed",
       "find": "https://www.developing.dev/archive",
+      "read": "the episode page holds the transcript"
+    },
+    {
+      "name": "No Priors",
+      "type": "interview",
+      "tier": 1,
+      "feed": "https://feeds.megaphone.fm/nopriors",
+      "find": "https://podwise.ai/podcasts/43",
+      "read": "search The Singju Post for the transcript"
+    },
+    {
+      "name": "Latent Space",
+      "type": "interview",
+      "tier": 1,
+      "feed": "https://podcast.latent.space/firehose.xml",
+      "find": "https://podcastrex.com/shows/latent-space-the-ai-engineer-podcast/episodes",
+      "read": "the episode page on latent.space"
+    },
+    {
+      "name": "Conversations with Tyler",
+      "type": "interview",
+      "tier": 1,
+      "find": "https://conversationswithtyler.com/episodes/",
+      "read": "the list has no dates: open its newest two or three episodes; the page holds the date and the transcript"
+    },
+    {
+      "name": "Big Technology",
+      "type": "interview",
+      "tier": 1,
+      "feed": "https://www.bigtechnology.com/feed",
+      "find": "https://www.bigtechnology.com/archive"
+    },
+    {
+      "name": "Stratechery (interviews with chief executives)",
+      "type": "interview",
+      "tier": 1,
+      "feed": "https://stratechery.com/feed/",
+      "find": "https://stratechery.com/category/interviews/",
+      "read": "often behind a paywall: then only what is open"
+    },
+    {
+      "name": "The Pragmatic Engineer",
+      "type": "interview",
+      "tier": 1,
+      "feed": "https://api.substack.com/feed/podcast/458709.rss",
+      "find": "https://newsletter.pragmaticengineer.com/podcast",
+      "read": "the episode page"
+    },
+    {
+      "name": "The a16z Show",
+      "type": "interview",
+      "tier": 2,
+      "feed": "https://feeds.simplecast.com/JGE3yC0V",
+      "find": "https://a16z.simplecast.com",
+      "read": "search for a transcript"
+    },
+    {
+      "name": "20VC",
+      "type": "interview",
+      "tier": 2,
+      "feed": "https://feeds.libsyn.com/61840/rss",
+      "find": "https://thetwentyminutevc.libsyn.com/",
+      "read": "search for a transcript"
+    },
+    {
+      "name": "Training Data (Sequoia)",
+      "type": "interview",
+      "tier": 2,
+      "feed": "https://feeds.megaphone.fm/trainingdata",
+      "find": "http://podcastdex.com/podcast/training-data"
+    },
+    {
+      "name": "The Cognitive Revolution",
+      "type": "interview",
+      "tier": 2,
+      "feed": "https://feeds.megaphone.fm/RINTP3108857801",
+      "find": "https://www.cognitiverevolution.ai/",
+      "read": "the episode page holds the transcript"
+    },
+    {
+      "name": "Machine Learning Street Talk",
+      "type": "interview",
+      "tier": 2,
+      "feed": "https://anchor.fm/s/1e4a0eac/podcast/rss",
+      "find": "https://mlst.ai/"
+    },
+    {
+      "name": "Lenny's Podcast",
+      "type": "interview",
+      "tier": 2,
+      "feed": "https://api.substack.com/feed/podcast/10845.rss",
+      "find": "https://www.lennysnewsletter.com/podcast"
+    },
+    {
+      "name": "Hard Fork",
+      "type": "interview",
+      "tier": 2,
+      "feed": "https://feeds.simplecast.com/l2i9YnTd",
+      "find": "https://podcastrex.com/shows/hard-fork/episodes"
+    },
+    {
+      "name": "Moonshots with Peter Diamandis",
+      "type": "interview",
+      "tier": 2,
+      "feed": "https://feeds.megaphone.fm/DVVTS2890392624",
+      "find": "https://podcastrex.com/shows/moonshots-with-peter-diamandis/episodes"
+    },
+    {
+      "name": "Cheeky Pint (founders)",
+      "type": "interview",
+      "tier": 2,
+      "find": "https://podwise.ai/podcasts/17400"
+    },
+    {
+      "name": "The Builders",
+      "type": "interview",
+      "tier": 2,
+      "find": "https://podcastrex.com/shows/the-builders/episodes"
+    },
+    {
+      "name": "Y Combinator (video)",
+      "type": "talk",
+      "tier": 2,
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCcefcZRL2oaA_uBNeo5UOWg",
+      "find": "https://www.youtube.com/@ycombinator"
+    },
+    {
+      "name": "AI Engineer (conference talks, video)",
+      "type": "talk",
+      "tier": 2,
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLKPca3kwwd-B59HNr-_lvA",
+      "find": "https://www.youtube.com/@aiDotEngineer"
+    },
+    {
+      "name": "Automated with Brian Heater (robotics)",
+      "type": "interview",
+      "tier": 1,
+      "feed": "https://feeds.buzzsprout.com/2630998.rss",
+      "find": "https://automate.org/automated-podcast",
+      "read": "the episode page holds the transcript"
+    },
+    {
+      "name": "Audrow Nash (robotics)",
+      "type": "interview",
+      "tier": 2,
+      "feed": "https://audrownashpodcast.com/feed.xml",
+      "find": "https://audrownashpodcast.com/",
+      "read": "the episode page holds the transcript"
+    },
+    {
+      "name": "Ground Truths, Eric Topol (medicine and biology)",
+      "type": "interview",
+      "tier": 1,
+      "feed": "https://erictopol.substack.com/feed",
+      "find": "https://erictopol.substack.com/archive",
       "read": "the episode page holds the transcript"
     },
     {
@@ -80,21 +241,31 @@
       "find": "https://www.anthropic.com/research"
     },
     {
+      "name": "OpenAI",
+      "type": "report",
+      "tier": 2,
+      "feed": "https://openai.com/news/rss.xml",
+      "find": "https://openai.com/news/"
+    },
+    {
+      "name": "Google DeepMind",
+      "type": "report",
+      "tier": 2,
+      "feed": "https://deepmind.google/blog/rss.xml",
+      "find": "https://deepmind.google/discover/blog/"
+    },
+    {
       "name": "One Useful Thing (Ethan Mollick)",
       "type": "essay",
       "tier": 1,
+      "feed": "https://www.oneusefulthing.org/feed",
       "find": "https://www.oneusefulthing.org/archive"
-    },
-    {
-      "name": "fast.ai",
-      "type": "essay",
-      "tier": 1,
-      "find": "https://www.fast.ai"
     },
     {
       "name": "Terence Tao's blog (his posts list his talks and interviews)",
       "type": "essay",
       "tier": 1,
+      "feed": "https://terrytao.wordpress.com/feed/",
       "find": "https://terrytao.wordpress.com"
     },
     {
@@ -105,43 +276,96 @@
       "read": "the list has no dates: open the first post under 'Short posts' and under 'Essays' if the pool lacks it"
     },
     {
-      "name": "Latent Space",
-      "type": "interview",
-      "tier": 2,
-      "find": "https://podcastrex.com/shows/latent-space-the-ai-engineer-podcast/episodes",
-      "read": "the episode page on latent.space"
+      "name": "fast.ai",
+      "type": "essay",
+      "tier": 1,
+      "feed": "https://www.fast.ai/index.xml",
+      "find": "https://www.fast.ai"
     },
     {
-      "name": "Conversations with Tyler",
-      "type": "interview",
+      "name": "Patrick Collison",
+      "type": "essay",
       "tier": 2,
-      "find": "https://conversationswithtyler.com/episodes/",
-      "read": "the episode page holds the transcript and the date"
+      "find": "https://patrickcollison.com/dispatches"
     },
     {
-      "name": "OpenAI",
-      "type": "report",
+      "name": "Interconnects (Nathan Lambert)",
+      "type": "essay",
       "tier": 2,
-      "find": "https://openai.com/news/"
+      "feed": "https://www.interconnects.ai/feed",
+      "find": "https://www.interconnects.ai/archive"
     },
     {
-      "name": "Google DeepMind",
-      "type": "report",
+      "name": "Import AI (Jack Clark)",
+      "type": "essay",
       "tier": 2,
-      "find": "https://deepmind.google/discover/blog/"
+      "feed": "https://importai.substack.com/feed",
+      "find": "https://importai.substack.com/archive"
+    },
+    {
+      "name": "Simon Willison",
+      "type": "essay",
+      "tier": 2,
+      "feed": "https://simonwillison.net/atom/entries/",
+      "find": "https://simonwillison.net"
     },
     {
       "name": "Andrej Karpathy's blog",
       "type": "essay",
       "tier": 2,
+      "feed": "https://karpathy.bearblog.dev/feed/",
       "find": "https://karpathy.bearblog.dev/blog/"
     },
     {
-      "name": "X posts by the people below",
-      "type": "post",
+      "name": "The Ezra Klein Show",
+      "type": "interview",
       "tier": 2,
-      "find": "WebSearch with allowed_domains [\"x.com\"]: <person> <month> <year>",
-      "read": "x.com cannot be opened: take the text from search results and write-ups that quote it, link the post, set read to reported"
+      "feed": "https://feeds.simplecast.com/82FI35Px",
+      "find": "https://www.nytimes.com/column/ezra-klein-podcast",
+      "read": "search for the transcript"
+    },
+    {
+      "name": "Decoder (chief executives)",
+      "type": "interview",
+      "tier": 2,
+      "feed": "https://feeds.megaphone.fm/recodedecode",
+      "find": "https://www.theverge.com/decoder-podcast-with-nilay-patel",
+      "read": "the page on theverge.com holds the transcript"
+    },
+    {
+      "name": "Sources (Alex Heath)",
+      "type": "interview",
+      "tier": 2,
+      "feed": "https://www.sources.news/feed",
+      "find": "https://sources.news/archive"
+    },
+    {
+      "name": "Invest Like the Best",
+      "type": "interview",
+      "tier": 2,
+      "feed": "https://feeds.megaphone.fm/investlikethebest",
+      "find": "https://colossus.com/series/invest-like-the-best/",
+      "read": "the episode page holds the transcript"
+    },
+    {
+      "name": "Anthropic (video)",
+      "type": "talk",
+      "tier": 2,
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCrDwWp7EBBv4NwvScIpBDOA",
+      "find": "https://www.youtube.com/@anthropic-ai"
+    },
+    {
+      "name": "Fei-Fei Li",
+      "type": "essay",
+      "tier": 2,
+      "feed": "https://drfeifei.substack.com/feed",
+      "find": "https://drfeifei.substack.com/archive"
+    },
+    {
+      "name": "Satya Nadella",
+      "type": "essay",
+      "tier": 2,
+      "find": "https://snscratchpad.com"
     }
   ],
   "people": {
@@ -157,42 +381,48 @@
       "role": "CEO of Anthropic",
       "org": "Anthropic",
       "position": 5,
-      "fame": 5
+      "fame": 5,
+      "x": "DarioAmodei"
     },
     "ethan-mollick": {
       "name": "Ethan Mollick",
       "role": "Wharton professor who studies AI at work",
       "org": "Wharton",
       "position": 3,
-      "fame": 4
+      "fame": 4,
+      "x": "emollick"
     },
     "yann-lecun": {
       "name": "Yann LeCun",
       "role": "Turing Award winner, founder of AMI Labs",
       "org": "AMI Labs",
       "position": 5,
-      "fame": 5
+      "fame": 5,
+      "x": "ylecun"
     },
     "brett-adcock": {
       "name": "Brett Adcock",
       "role": "Founder and CEO of Figure",
       "org": "Figure",
       "position": 4,
-      "fame": 4
+      "fame": 4,
+      "x": "adcock_brett"
     },
     "sam-altman": {
       "name": "Sam Altman",
       "role": "CEO of OpenAI",
       "org": "OpenAI",
       "position": 5,
-      "fame": 5
+      "fame": 5,
+      "x": "sama"
     },
     "greg-brockman": {
       "name": "Greg Brockman",
       "role": "Co-founder of OpenAI",
       "org": "OpenAI",
       "position": 5,
-      "fame": 5
+      "fame": 5,
+      "x": "gdb"
     },
     "daniel-kokotajlo": {
       "name": "Daniel Kokotajlo",
@@ -213,14 +443,16 @@
       "role": "Host of the Dwarkesh Podcast",
       "org": "Independent",
       "position": 2,
-      "fame": 4
+      "fame": 4,
+      "x": "dwarkesh_sp"
     },
     "demis-hassabis": {
       "name": "Demis Hassabis",
       "role": "Chair of Google DeepMind, CEO of Isomorphic Labs, Nobel laureate",
       "org": "Google DeepMind",
       "position": 5,
-      "fame": 5
+      "fame": 5,
+      "x": "demishassabis"
     },
     "rachel-thomas": {
       "name": "Rachel Thomas",
@@ -241,7 +473,8 @@
       "role": "Co-founder of HashiCorp, creator of Ghostty",
       "org": "Ghostty",
       "position": 4,
-      "fame": 4
+      "fame": 4,
+      "x": "mitchellh"
     },
     "mike-cannon-brookes": {
       "name": "Mike Cannon-Brookes",
@@ -255,7 +488,8 @@
       "role": "Creator and lead of Claude Code",
       "org": "Anthropic",
       "position": 5,
-      "fame": 4
+      "fame": 4,
+      "x": "bcherny"
     },
     "katelyn-lesse": {
       "name": "Katelyn Lesse",
@@ -269,7 +503,8 @@
       "role": "Co-founder of Physical Intelligence, UC Berkeley professor",
       "org": "Physical Intelligence",
       "position": 5,
-      "fame": 4
+      "fame": 4,
+      "x": "svlevine"
     },
     "jensen-huang": {
       "name": "Jensen Huang",
@@ -304,14 +539,16 @@
       "role": "AI researcher and educator",
       "org": "Independent",
       "position": 5,
-      "fame": 5
+      "fame": 5,
+      "x": "karpathy"
     },
     "fei-fei-li": {
       "name": "Fei-Fei Li",
       "role": "Co-founder of World Labs, Stanford professor",
       "org": "World Labs",
       "position": 5,
-      "fame": 5
+      "fame": 5,
+      "x": "drfeifei"
     },
     "ilya-sutskever": {
       "name": "Ilya Sutskever",
@@ -325,28 +562,32 @@
       "role": "Nobel laureate, University of Toronto",
       "org": "University of Toronto",
       "position": 5,
-      "fame": 5
+      "fame": 5,
+      "x": "geoffreyhinton"
     },
     "satya-nadella": {
       "name": "Satya Nadella",
       "role": "CEO of Microsoft",
       "org": "Microsoft",
       "position": 5,
-      "fame": 5
+      "fame": 5,
+      "x": "satyanadella"
     },
     "tobi-lutke": {
       "name": "Tobi Lütke",
       "role": "Founder and CEO of Shopify",
       "org": "Shopify",
       "position": 4,
-      "fame": 4
+      "fame": 4,
+      "x": "tobi"
     },
     "chelsea-finn": {
       "name": "Chelsea Finn",
       "role": "Co-founder of Physical Intelligence, Stanford professor",
       "org": "Physical Intelligence",
       "position": 5,
-      "fame": 4
+      "fame": 4,
+      "x": "chelseabfinn"
     },
     "jennifer-doudna": {
       "name": "Jennifer Doudna",
@@ -374,14 +615,16 @@
       "role": "Creator of Datasette, writes on coding with AI",
       "org": "Independent",
       "position": 3,
-      "fame": 4
+      "fame": 4,
+      "x": "simonw"
     },
     "andrew-ng": {
       "name": "Andrew Ng",
       "role": "Founder of DeepLearning.AI",
       "org": "DeepLearning.AI",
       "position": 4,
-      "fame": 5
+      "fame": 5,
+      "x": "AndrewYNg"
     },
     "paul-christiano": {
       "name": "Paul Christiano",
@@ -508,6 +751,291 @@
       "org": "Dyno Therapeutics",
       "position": 3,
       "fame": 1
+    },
+    "sundar-pichai": {
+      "name": "Sundar Pichai",
+      "role": "CEO of Google and Alphabet",
+      "org": "Google",
+      "position": 5,
+      "fame": 5,
+      "x": "sundarpichai"
+    },
+    "elon-musk": {
+      "name": "Elon Musk",
+      "role": "CEO of Tesla and SpaceX",
+      "org": "Tesla",
+      "position": 5,
+      "fame": 5,
+      "x": "elonmusk"
+    },
+    "arvind-krishna": {
+      "name": "Arvind Krishna",
+      "role": "CEO of IBM",
+      "org": "IBM",
+      "position": 5,
+      "fame": 4
+    },
+    "peter-thiel": {
+      "name": "Peter Thiel",
+      "role": "Co-founder of Palantir and Founders Fund",
+      "org": "Founders Fund",
+      "position": 4,
+      "fame": 5
+    },
+    "george-kurtz": {
+      "name": "George Kurtz",
+      "role": "Co-founder and CEO of CrowdStrike",
+      "org": "CrowdStrike",
+      "position": 4,
+      "fame": 3
+    },
+    "azalia-mirhoseini": {
+      "name": "Azalia Mirhoseini",
+      "role": "Co-founder of Ricursive Intelligence, Stanford professor",
+      "org": "Ricursive Intelligence",
+      "position": 4,
+      "fame": 3
+    },
+    "anna-goldie": {
+      "name": "Anna Goldie",
+      "role": "Co-founder of Ricursive Intelligence",
+      "org": "Ricursive Intelligence",
+      "position": 4,
+      "fame": 3
+    },
+    "paul-mockapetris": {
+      "name": "Paul Mockapetris",
+      "role": "Inventor of the Domain Name System",
+      "org": "Independent",
+      "position": 4,
+      "fame": 3
+    },
+    "russ-tedrake": {
+      "name": "Russ Tedrake",
+      "role": "Roboticist, MIT professor",
+      "org": "MIT",
+      "position": 4,
+      "fame": 3
+    },
+    "lisa-su": {
+      "name": "Lisa Su",
+      "role": "Chair and CEO of AMD",
+      "org": "AMD",
+      "position": 5,
+      "fame": 5,
+      "x": "LisaSu"
+    },
+    "walden-yan": {
+      "name": "Walden Yan",
+      "role": "Co-founder of Cognition",
+      "org": "Cognition",
+      "position": 4,
+      "fame": 3
+    },
+    "scott-wu": {
+      "name": "Scott Wu",
+      "role": "Co-founder and CEO of Cognition",
+      "org": "Cognition",
+      "position": 4,
+      "fame": 3
+    },
+    "max-jaderberg": {
+      "name": "Max Jaderberg",
+      "role": "President of Isomorphic Labs",
+      "org": "Isomorphic Labs",
+      "position": 4,
+      "fame": 3
+    },
+    "patrick-collison": {
+      "name": "Patrick Collison",
+      "role": "Co-founder and CEO of Stripe",
+      "org": "Stripe",
+      "position": 5,
+      "fame": 4,
+      "x": "patrickc"
+    },
+    "mustafa-suleyman": {
+      "name": "Mustafa Suleyman",
+      "role": "CEO of Microsoft AI",
+      "org": "Microsoft",
+      "position": 5,
+      "fame": 4
+    },
+    "daniela-amodei": {
+      "name": "Daniela Amodei",
+      "role": "Co-founder and President of Anthropic",
+      "org": "Anthropic",
+      "position": 5,
+      "fame": 4
+    },
+    "francesco-mosconi": {
+      "name": "Francesco Mosconi",
+      "role": "Anthropic researcher, co-lead of its report on AI in AI research",
+      "org": "Anthropic",
+      "position": 3,
+      "fame": 1
+    },
+    "jack-clark": {
+      "name": "Jack Clark",
+      "role": "Co-founder of Anthropic, head of the Anthropic Institute",
+      "org": "Anthropic",
+      "position": 5,
+      "fame": 4
+    },
+    "shing-tung-yau": {
+      "name": "Shing-Tung Yau",
+      "role": "Fields Medalist, chair professor at Tsinghua University",
+      "org": "Tsinghua University",
+      "position": 5,
+      "fame": 4
+    },
+    "jesse-wolfson": {
+      "name": "Jesse Wolfson",
+      "role": "Professor of mathematics at UC Irvine",
+      "org": "UC Irvine",
+      "position": 3,
+      "fame": 1
+    },
+    "jeffrey-streets": {
+      "name": "Jeffrey Streets",
+      "role": "Professor of mathematics at UC Irvine",
+      "org": "UC Irvine",
+      "position": 3,
+      "fame": 1
+    },
+    "melvin-johnson": {
+      "name": "Melvin Johnson",
+      "role": "Vice President for Gemini post-training, Google DeepMind",
+      "org": "Google DeepMind",
+      "position": 4,
+      "fame": 2
+    },
+    "logan-kilpatrick": {
+      "name": "Logan Kilpatrick",
+      "role": "Lead of the Gemini API at Google DeepMind",
+      "org": "Google DeepMind",
+      "position": 3,
+      "fame": 3
+    },
+    "michael-jordan": {
+      "name": "Michael I. Jordan",
+      "role": "Professor, machine learning and statistics",
+      "org": "UC Berkeley / Inria",
+      "position": 4,
+      "fame": 3
+    },
+    "michal-valko": {
+      "name": "Michal Valko",
+      "role": "AI researcher and founder",
+      "org": "Independent",
+      "position": 3,
+      "fame": 2
+    },
+    "kai-chen": {
+      "name": "Kai Chen",
+      "role": "Head of Alignment at OpenAI",
+      "org": "OpenAI",
+      "position": 4,
+      "fame": 2
+    },
+    "anthropic-science": {
+      "name": "Anthropic Science",
+      "role": "Anthropic's molecular biology team (no lead author named)",
+      "org": "Anthropic",
+      "position": 4,
+      "fame": 4
+    },
+    "nathan-lambert": {
+      "name": "Nathan Lambert",
+      "role": "AI researcher, writes Interconnects",
+      "org": "Independent",
+      "position": 3,
+      "fame": 3
+    },
+    "karri-saarinen": {
+      "name": "Karri Saarinen",
+      "role": "Co-founder and CEO of Linear",
+      "org": "Linear",
+      "position": 4,
+      "fame": 3
+    },
+    "alex-kontorovich": {
+      "name": "Alex Kontorovich",
+      "role": "Mathematics professor and department chair",
+      "org": "Rutgers University",
+      "position": 3,
+      "fame": 2
+    },
+    "alex-lebedev": {
+      "name": "Alex Lebedev",
+      "role": "Engineer at PostHog",
+      "org": "PostHog",
+      "position": 3,
+      "fame": 1
+    },
+    "andy-fang": {
+      "name": "Andy Fang",
+      "role": "Co-founder of DoorDash",
+      "org": "DoorDash",
+      "position": 4,
+      "fame": 3
+    },
+    "elad-gil": {
+      "name": "Elad Gil",
+      "role": "Investor and author",
+      "org": "Independent",
+      "position": 3,
+      "fame": 3
+    },
+    "sarah-guo": {
+      "name": "Sarah Guo",
+      "role": "Founder of Conviction",
+      "org": "Conviction",
+      "position": 3,
+      "fame": 3
+    },
+    "bill-gates": {
+      "name": "Bill Gates",
+      "role": "Co-founder of Microsoft, chair of the Gates Foundation",
+      "org": "Gates Foundation",
+      "position": 4,
+      "fame": 5
+    },
+    "luke-alvoeiro": {
+      "name": "Luke Alvoeiro",
+      "role": "Engineer at Factory",
+      "org": "Factory",
+      "position": 3,
+      "fame": 1
+    },
+    "jakub-pachocki": {
+      "name": "Jakub Pachocki",
+      "role": "Chief Scientist of OpenAI",
+      "org": "OpenAI",
+      "position": 5,
+      "fame": 3
+    },
+    "jared-kaplan": {
+      "name": "Jared Kaplan",
+      "role": "Co-founder and Chief Science Officer of Anthropic",
+      "org": "Anthropic",
+      "position": 5,
+      "fame": 3
+    },
+    "yossi-matias": {
+      "name": "Yossi Matias",
+      "role": "VP of Google Research",
+      "org": "Google",
+      "position": 4,
+      "fame": 2
+    },
+    "bob-mcgrew": {
+      "name": "Bob McGrew",
+      "role": "Co-founder and CEO of Arda, formerly OpenAI's chief research officer",
+      "org": "Arda",
+      "position": 4,
+      "fame": 2
     }
-  }
+  },
+  "max_sources": 3
 }

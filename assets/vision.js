@@ -1,5 +1,6 @@
-/* Updated — the Vision page (#/vision[/<date>[/<pick>]]): one edition a week, on Sunday, with up to three people at the
-   frontier: what they say and do, where it leads and how to start (made by RUNBOOK_VISION.md).
+/* Updated — the Vision page (#/vision[/<date>[/<pick>]]): one edition a week, on Sunday, on one person at the
+   frontier (or a few who spoke together): what they say and do and what it implies, where it leads and how to start
+   (made by RUNBOOK_VISION.md).
    Data: data/vision/editions/<date>.json. app.js loads the list of editions (data/vision/index.json: the calendar and
    Today need it too) and scrolls to the pick an address names. All text goes in with textContent. */
 (() => {
@@ -31,47 +32,28 @@
     return [...out, text.slice(last)];
   }
 
-  function overview(e) {
-    return H.el("nav", { class: "card v-toc", "aria-label": "In this edition" }, H.el("ol", {}, e.picks.map((p) =>
-      H.el("li", { dataset: { g: p.domain } }, H.el("a", { href: href(e.date, p.id) },
-        H.el("span", { class: "v-who" }, H.el("strong", { text: names(p.people.map((x) => x.name)) }), " ", H.el("span", { text: p.people.map((x) => x.role).join("; ") })),
-        H.el("span", { class: "v-claim", text: p.title }), H.ico("caret-right"))))));
-  }
-
   function pick(p) {
     const paras = (text) => text.split(/\n\s*\n/).map((t) => H.el("p", {}, cited(t.trim(), p.sources)));
+    const titled = (list) => list.map((x) => [H.el("h4", { text: x.title }), paras(x.text)]);
     return H.el("article", { class: "card v-pick", id: `item-${p.id}`, dataset: { g: p.domain } },
       H.el("div", { class: "card-top" }, H.el("span", { class: "kind", text: p.field })),
       p.people.map((x) => H.el("p", { class: "v-who" }, H.el("strong", { text: x.name }), " ", H.el("span", { text: x.role }))),
       H.el("h2", { dataset: { mark: p.people[0].name }, text: p.title }),       // (its name in the sidebar's art)
       H.el("p", { class: "v-gist", text: p.gist }),
       H.el("h3", { text: "Evidence" }),
-      H.el("ul", { class: "v-evidence" }, p.evidence.map((x) => H.el("li", {}, H.el("span", { class: "v-kind", text: KIND[x.kind] }), " ", paras(x.text)))),
-      H.el("h3", { text: "What to take from it" }), paras(p.lesson),
-      H.el("h3", { text: "Vision" }), paras(p.vision),
-      H.el("h3", { text: "Why it matters" }), paras(p.why),
+      H.el("ol", { class: "v-evidence" }, p.evidence.map((x) => H.el("li", {},
+        H.el("h4", { text: x.label }), H.el("p", {}, H.el("span", { class: "v-kind", text: KIND[x.kind] }), " ", cited(x.what, p.sources)),
+        H.el("p", { class: "v-implies" }, H.el("span", { class: "v-kind", text: "What it implies" }), " ", cited(x.implies, p.sources))))),
+      H.el("h3", { text: "Vision" }), titled(p.vision),
+      H.el("h3", { text: "Why it matters" }), titled(p.why),
+      H.el("h3", { text: "Reasons for doubt" }), paras(p.doubt),
       H.el("h3", { text: "Get started" }),
-      H.el("ol", { class: "v-start" }, p.start.map((s) => H.el("li", {}, H.el("strong", { text: s.title }), H.el("p", {}, cited(s.text, p.sources))))),
-      H.el("div", { class: "v-sources" }, H.el("h3", { text: "Sources" }), H.el("ol", {}, p.sources.map((s) => {
-        const u = H.safeUrl(s.url);
-        return H.el("li", {}, u ? H.el("a", { href: u, target: "_blank", rel: "noopener", text: s.title }) : s.title,
-          H.el("span", { class: "v-meta", text: [s.outlet, H.fmtDay(s.published, "numeric"), READ[s.read]].filter(Boolean).join(" · ") }));
+      H.el("ol", { class: "v-start" }, p.start.map((x) => H.el("li", {}, H.el("h4", { text: x.title }), paras(x.text)))),
+      H.el("div", { class: "v-sources" }, H.el("h3", { text: "Sources" }), H.el("ol", {}, p.sources.map((x) => {
+        const u = H.safeUrl(x.url);
+        return H.el("li", {}, u ? H.el("a", { href: u, target: "_blank", rel: "noopener", text: x.title }) : x.title,
+          H.el("span", { class: "v-meta", text: [x.outlet, H.fmtDay(x.published, "numeric"), READ[x.read]].filter(Boolean).join(" · ") }));
       }))));
-  }
-
-  // The ranking behind the picks: every candidate with its points and what kept it out. A table on every width: on a
-  // phone each row folds (style.css), so the roles say again what it is.
-  function ranking(e) {
-    const cell = (tag, role, cls, text) => H.el(tag, { role, class: cls }, text);
-    return H.el("details", { class: "card v-how" },
-      H.el("summary", {}, H.el("h2", { dataset: { mark: "The ranking" }, text: "How these were picked" }), H.ico("caret-right")),
-      H.el("p", { text: "Each candidate gets up to 100 points: fame and position count for 40%, the strength of the vision 25%, lasting skill 20% and evidence 15%. A field or a person that repeats costs up to 12 points." }),
-      H.el("table", { role: "table" },
-        H.el("caption", { text: `Candidates published ${H.fmtRange(e.window.start, e.window.end)}` }),
-        H.el("thead", { role: "rowgroup" }, H.el("tr", { role: "row" }, [["v-cand", "Candidate"], ["v-num", "Points"], ["v-num", "Minus"], ["v-out", "Outcome"]].map(([c, t]) => cell("th", "columnheader", c, t)))),
-        H.el("tbody", { role: "rowgroup" }, e.ranking.map((r) => H.el("tr", { role: "row", class: r.outcome === "Picked" ? "on" : null },
-          H.el("th", { role: "rowheader", class: "v-cand" }, H.el("strong", { text: r.name }), H.el("span", { class: "v-meta", text: r.title })),
-          cell("td", "cell", "v-num", String(r.importance)), cell("td", "cell", "v-num", r.cost ? `−${r.cost}` : "–"), cell("td", "cell", "v-out", r.outcome))))));
   }
 
   function archive(eds, date) {
@@ -96,7 +78,7 @@
       H.el("h1", { text: e.headline }),
       e.backfill ? H.el("div", { class: "day-meta", text: "Made later, from what had been published by that date." }) : null,
       H.pager("edition", at(i + 1), at(i - 1), href));
-    main.replaceChildren(shown, overview(e), ...e.picks.map(pick), ranking(e), archive(eds, date));
+    main.replaceChildren(shown, ...e.picks.map(pick), archive(eds, date));
   }
 
   // Today's card for the newest edition.

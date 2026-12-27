@@ -3,7 +3,7 @@
 Static site (GitHub Pages, branch `master`, root) with one tab per **domain** (`config/domains.json`): AI (≤2 news
 + ≤5 papers), Business (≤5 news + ≤1 research), Science (≤3 news + ≤3 papers), Biology (≤3 news + ≤3 papers),
 Tech beyond AI (≤4 news + ≤1 research), each item 250–350 words, Mon–Sat.
-Above the tabs: Vision (`#/vision`), a weekly long-view edition on up to 3 people at the frontier.
+Above the tabs: Vision (`#/vision`), a weekly long-view edition on one person at the frontier.
 Live: https://guaaaaa.github.io/AI_Updated/ (`#/ai`, `#/business`, `#/science`, `#/biology`, `#/tech`)
 
 - **Daily AI run (Mon–Sat) → follow `RUNBOOK.md` exactly.** Saturday is "best of the week"; Sundays have no digest.
@@ -122,7 +122,7 @@ Live: https://guaaaaa.github.io/AI_Updated/ (`#/ai`, `#/business`, `#/science`, 
   outside the rim) and a background (`.cardart.in`, behind the text) from the theme's kit: Spring garden "garden",
   Sakura "sakura", Night sky "mix" (11 borders, 13 backgrounds). Pairs come from the kit's deck, so neighbours
   differ; placement, colours and arrangement vary per card. A card that holds a chart, a sparkline, a table or a
-  canvas gets none (`skip`: data stays clean). Vision's picks and overview get a border
+  canvas gets none (`skip`: data stays clean). Vision's article gets a border
   but no background. Reading comes first, in code: outside art never covers
   a line of text, a control or a data bar (the piece moves to a free place, is tried smaller, or is left out). Borders
   are made easy to see before that guard reads them (`bolder`: by day a third more colour and a firmer shadow, and the
@@ -145,9 +145,11 @@ Live: https://guaaaaa.github.io/AI_Updated/ (`#/ai`, `#/business`, `#/science`, 
   use (about 18k fewer tokens in every request) and keeps large command output inline. Keep `Bash`, `Read`, `Write`,
   `Edit`, `WebSearch` and `ToolSearch` available.
 - **Vision (weekly, Sunday) → follow `RUNBOOK_VISION.md` exactly.** `config/vision.json` holds the source pool, the
-  people with their position and fame, the weights and the 30-day window; `pipeline/vision.py` (`add`, `select`,
-  `build`, `validate`) keeps `data/vision/pool.json` and picks by importance first, diversity second; the model only
-  finds, scores and writes. Never force a pick: correct a score by the rubric. Under 500 words a pick. The page is
+  people with their position and fame, the weights and the 30-day window; `pipeline/fetch_vision.py` lists
+  and reads the sources (and X, for the picked person only: it costs money); `pipeline/vision.py` (`add`, `select`,
+  `count`, `build`, `validate`) keeps `data/vision/pool.json` and picks by importance first, diversity second; the model only
+  finds, scores and writes. Never force a pick: correct a score by the rubric. One pick, up to 1,500 words; the scores never
+  show on the page. The page is
   `assets/vision.js`. It replaced Trends (monthly summaries, field model), which was removed: do not bring it back.
 - Domains: `pipeline/common.py` reads `--domain` (or `AIU_DOMAIN`, exported to child scripts). AI keeps the original
   paths (`data/days/`, `config/*.json`, `work/`); another domain uses `data/<id>/`, `config/domains/<id>/` (its
