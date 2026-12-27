@@ -9,6 +9,7 @@
     domains: [], dom: null, D: null, byDom: new Map(),
     index: null, dayFiles: new Map(), groupOf: {}, dates: [], dateSet: new Set(),
     calMonth: null, calMode: "day", rangeStart: null, sumByDate: {}, weekOf: {},
+    others: {}, place: null,
     f: { type: "all", tags: new Set(), cats: new Set(), q: "", from: null, to: null },
   };
 
@@ -56,11 +57,16 @@
   const paperNoun = (n) => (paperWord() === "Research" ? "research paper" : "paper") + (n === 1 ? "" : "s");
   const weekHref = (id) => (S.dom === "ai" ? `#/trends/week/${id}` : `#/${S.dom}/week/${id}`);   // AI's lives in Trends
   // items live in monthly files (index.item_months); only browsing, search and AI's Trends need them
-  async function loadItems() {
-    if (S.index.items) return S.index.items;
-    const base = S.D.index.replace(/index\.json$/, "");
-    const parts = await Promise.all((S.index.item_months || []).map((m) => getJSON(`${base}items/${m.month}.json`).catch(() => [])));
-    return (S.index.items = parts.flat());
+  async function loadItems(D = S.D, index = S.index) {
+    if (index.items) return index.items;
+    const base = D.index.replace(/index\.json$/, "");
+    const parts = await Promise.all((index.item_months || []).map((m) => getJSON(`${base}items/${m.month}.json`).catch(() => [])));
+    return (index.items = parts.flat());
+  }
+  // A search matches when every word is there, in any order; "words in quotes" must stand together.
+  function matcher(q) {
+    const words = [...q.toLowerCase().replace(/[“”]/g, '"').matchAll(/"([^"]+)"|[^\s"]+/g)].map((m) => (m[1] || m[0]).trim()).filter(Boolean);
+    return (it) => { const t = `${it.title} ${it.tldr} ${it.byline}`.toLowerCase(); return words.every((w) => t.includes(w)); };
   }
 
   async function getDay(date, dom = S.dom) {
@@ -91,6 +97,7 @@
     const st = S.byDom.get(dom);
     Object.assign(S, { dom, D: st.D, index: st.index, dates: st.dates, dateSet: st.dateSet, groupOf: st.groupOf, sumByDate: st.sumByDate, weekOf: st.weekOf });
     S.f = blankFilters(); S.rangeStart = null;
+    $("#search").placeholder = `Search ${st.D.name}`;            // (a search covers one topic; its results link to the others)
     const latest = S.dates[0] ? dObj(S.dates[0]) : new Date();
     S.calMonth = new Date(latest.getFullYear(), latest.getMonth(), 1);
     $("#typeSeg").children[1].textContent = paperWord();
@@ -114,7 +121,15 @@
     if (f.to) p.set("to", f.to);
     return `#/${S.dom}/browse` + (p.toString() ? "?" + p : "");
   }
-  function applyFilters() { location.hash = filtersActive() ? browseHash() : home(); }
+  // typing: the searches made while one query is typed share a Back step.
+  function applyFilters({ typing = false } = {}) {
+    const to = filtersActive() ? browseHash() : home();
+    if (to === location.hash) { syncSidebar(S.current); return; }
+    S.filtering = true;                                          // (read by onRoute)
+    const now = Date.now(), going = typing && S.lastTyped && now - S.lastTyped < 4000 && S.current && S.current.view === "browse";
+    S.lastTyped = typing ? now : 0;
+    if (going) location.replace(to); else location.hash = to;
+  }
 
   function parseRoute() {
     const full = location.hash.replace(/^#/, "").replace(/^\/health(?=\/|$)/, "/biology");   // Health became Biology
@@ -146,22 +161,83 @@
 
   async function renderWeek(id) {   // other tabs' Week in review (AI's is part of its Trends view)
     const card = await window.AIUTrends.weekCard(S.index.weeks || [], id,
-      { base: S.D.index.replace(/index\.json$/, ""), link: (date, item) => dayHref(date, item), paperWord: paperWord() });
-    $("#main").replaceChildren(card || el("div", { class: "empty", text: `No ${S.D.name} Week in review yet.` }));
+      { base: S.D.index.replace(/index\.json$/, ""), link: (date, item) => dayHref(date, item), week: weekHref, paperWord: paperWord() });
+    $("#main").replaceChildren(
+      el("div", { class: "day-head" }, el("div", {}, el("p", { class: "eyebrow", text: S.D.name }), el("h1", { text: "Week in Review" }))),
+      card || el("div", { class: "empty", text: `No ${S.D.name} Week in review yet.` }));
+  }
+
+  // Each history entry keeps where the reader was (scroll, opened stories and lists, shelf positions, the focused link),
+  // so Back, Forward and a reload return there. The entry's key lives in history.state, the places in sessionStorage.
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  const places = (() => { try { return new Map(JSON.parse(sessionStorage.getItem("places") || "[]")); } catch (e) { return new Map(); } })();
+  function leavePlace() {
+    if (!S.place) return;
+    const main = $("#main"), a = document.activeElement;
+    places.delete(S.place);
+    places.set(S.place, {
+      y: window.scrollY,
+      open: [...main.querySelectorAll(".card.expanded")].map((c) => c.id),
+      lists: [...main.querySelectorAll("details")].map((d) => d.open),
+      shelves: [...main.querySelectorAll(".today-grid")].map((g) => g.scrollLeft),
+      link: a && main.contains(a) ? a.getAttribute("href") : null,
+    });
+    while (places.size > 60) places.delete(places.keys().next().value);
+  }
+  function storePlaces() {
+    leavePlace();
+    try { sessionStorage.setItem("places", JSON.stringify([...places])); } catch (e) { /* storage unavailable */ }
+  }
+  async function returnToPlace(p) {
+    const main = $("#main");
+    await Promise.all(p.open.map((id) => {
+      const card = document.getElementById(id);
+      return card && !card.classList.contains("expanded") && card.openStory ? card.openStory() : null;
+    }));
+    [...main.querySelectorAll("details")].forEach((d, i) => { if (p.lists[i] != null) d.open = p.lists[i]; });
+    [...main.querySelectorAll(".today-grid")].forEach((g, i) => { g.scrollLeft = p.shelves[i] || 0; });
+    if (S.also) await Promise.race([S.also, new Promise((done) => setTimeout(done, 600))]);   // (the line above the results that comes late)
+    window.scrollTo({ top: p.y });
+    return p.link && [...main.querySelectorAll("a[href]")].find((x) => x.getAttribute("href") === p.link);
+  }
+
+  // One route at a time: a change that arrives while a page is loading is drawn right after it.
+  let routing = false, routeAgain = false;
+  async function onRoute() {
+    S.byFilter = S.filtering; S.filtering = false;               // the filters asked for this page: they keep the focus and stay open
+    if (!S.byFilter) { S.dropSearch(); S.lastTyped = 0; }                             // going elsewhere ends a search still being typed
+    if (routing) { routeAgain = true; return; }
+    routing = true;
+    try { do { routeAgain = false; await route(); } while (routeAgain); } finally { routing = false; }
   }
 
   async function route() {
+    const main = $("#main"), had = document.activeElement, byFilter = S.byFilter;
+    const keep = had && had.dataset ? had.dataset.keep : null, first = !S.current;
+    leavePlace();
+    S.place = null;
+    let key = (history.state || {}).place;
+    S.also = null;
     let r = parseRoute();
+    const back = key ? places.get(key) : null;
+    if (!key) { key = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`; history.replaceState({ place: key }, ""); }
+    // the page stays until the next one is ready; only a slow load shows a notice
+    const slow = setTimeout(() => main.replaceChildren(el("div", { class: "loading", text: "Loading…" })), first ? 0 : 250);
     if (r.view !== "today" && r.dom !== S.dom) {
-      const keep = r.view === "browse" ? { ...S.f } : null;
+      const filters = r.view === "browse" ? { ...S.f } : null;
       await useDomain(r.dom);
-      if (keep) r = parseRoute();   // browse filters were parsed before the switch reset them
+      if (filters) r = parseRoute();   // browse filters were parsed before the switch reset them
     }
+    if (r.view !== "browse") { S.f = blankFilters(); S.rangeStart = null; }
     if (r.view === "day") {
-      S.f = blankFilters();
       r.date = r.date || S.dates[0];
       if (r.date) S.calMonth = new Date(dObj(r.date).getFullYear(), dObj(r.date).getMonth(), 1);
     }
+    if (S.f.from) {                                               // a date range (also from a link): shown as one in the calendar
+      const range = `${S.dom} ${S.f.from} ${S.f.to}`;
+      if (S.rangeShown !== range) S.calMonth = new Date(dObj(S.f.to).getFullYear(), dObj(S.f.to).getMonth(), 1);
+      S.rangeShown = range; setCalMode("range");
+    } else { S.rangeShown = null; if (r.view !== "browse") setCalMode("day"); }
     const tab = r.view === "today" ? "today" : r.dom, tabD = S.domains.find((d) => d.id === tab);
     document.documentElement.dataset.tab = tab;
     document.documentElement.style.setProperty("--tab-hue", String((tabD && tabD.hue) || 172));   // style.css derives --th from it
@@ -181,10 +257,8 @@
       a.querySelector("svg").replaceWith(ico(a.dataset.icon, on));
       if (a.dataset.tab === "topics") a.href = `#/${S.lastTopic || "ai"}`;
     }
-    document.title = r.view === "today" ? "Today · Updated" : `${S.D.name} · Updated`;
-    if (!wide) syncSidebar(r); else S.current = r;
-    const main = $("#main");
-    main.replaceChildren(el("div", { class: "loading", text: "Loading…" }));
+    if (!byFilter) S.typing = false;                              // (not a search under way)
+    syncSidebar(r);
     try {
       if (r.view === "browse" || r.view === "trends") await loadItems();
       if (r.view === "today") await renderToday();
@@ -195,16 +269,46 @@
       if (r.view !== "today" && !main.querySelector("a.back")) {
         const head = main.querySelector(".day-head");
         if (S.D.trends) { const sn = subNav(r.view === "trends" ? "trends" : "digest"); if (head) head.after(sn); else main.prepend(sn); }
-        main.prepend(topicSeg(r.dom));
+        main.prepend(topicSeg(r));
       }
       for (const b of main.querySelectorAll("a.back")) { b.textContent = b.textContent.replace(/^←\s*/, ""); b.prepend(ico("caret-left")); }
     } catch (e) {
       main.replaceChildren(el("div", { class: "empty", text: `Could not load this view (${e.message}).` }));
     }
+    clearTimeout(slow);
+    const name = pageName(r);
+    document.title = `${name} · Updated`;
+    main.setAttribute("aria-label", name);
+    for (const g of main.querySelectorAll(".seg")) {             // a row that scrolls shows its chosen button
+      const on = g.querySelector(".on"), a = on && on.getBoundingClientRect(), b = g.getBoundingClientRect();
+      if (on && (a.left < b.left || a.right > b.right)) g.scrollLeft += a.left - b.left - (b.width - a.width) / 2;
+    }
     paintBackdrop(r);
-    if (S.wantSearch && !wide) { S.wantSearch = false; S.setFilters(true, false); $("#search").focus({ preventScroll: true }); }
-    else if (window.innerWidth < 900) S.setFilters(false, false);
+    if (S.wantSearch && !wide) { S.setFilters(true, false); $("#search").focus({ preventScroll: true }); }
+    else if (window.innerWidth < 900 && !(byFilter && r.view !== "today")) S.setFilters(false, false);
+    S.wantSearch = false;
     $("#filtersToggle").classList.toggle("active", Boolean(filtersActive()));
+    // where the reader lands: back where they were, else the linked story or week, else the top
+    const target = (r.item && document.getElementById(`item-${r.item}`)) || (r.kind === "weekly" && document.getElementById("week-review"));
+    let land = null;
+    if (back) land = await returnToPlace(back);
+    else if (target) { target.scrollIntoView({ block: "start" }); target.tabIndex = -1; land = target; }
+    else window.scrollTo({ top: 0 });
+    if (keep && !back) land = main.querySelector(`[data-keep="${keep}"]`) || land;
+    const sheetOpen = window.innerWidth < 900 && $("#sidebar").classList.contains("open");
+    const now = document.activeElement, elsewhere = now && now !== document.body && !main.contains(now);
+    if (!first && !sheetOpen && !(byFilter && elsewhere)) (land || main).focus({ preventScroll: true });
+    S.place = key;
+  }
+
+  // The page's name, for the window title and for screen readers.
+  function pageName(r) {
+    if (r.view === "today") return "Today";
+    const h1 = $("#main h1"), h = h1 ? h1.textContent : "", story = r.item && $(`#item-${CSS.escape(r.item)} h3`);
+    if (story) return `${story.textContent} · ${S.D.name}`;
+    if (r.view === "day") return location.hash.includes("/day/") && r.date ? `${S.D.name}, ${fmtShort(r.date)}` : S.D.name;
+    if (r.view === "browse") return S.f.q ? `Search “${S.f.q}” · ${S.D.name}` : `Browse ${S.D.name}`;
+    return h && h !== S.D.name ? `${h} · ${S.D.name}` : S.D.name;
   }
 
   // A segmented row that scrolls fades at the edge that hides more.
@@ -217,9 +321,9 @@
   const queueFx = () => { if (!fxQueued) { fxQueued = true; requestAnimationFrame(controlFx); } };
 
   // Topic switcher for narrow windows (the sidebar lists the topics on wide ones).
-  function topicSeg(curDom) {
+  function topicSeg(r) {                                        // (on search results it takes the search along)
     return el("nav", { class: "seg topic-seg", "aria-label": "Topics" }, S.domains.map((d) =>
-      el("a", { href: `#/${d.id}`, class: d.id === curDom ? "on" : null, "aria-current": d.id === curDom ? "page" : null, text: d.name })));
+      el("a", { href: r.view === "browse" && S.f.q ? searchHref(d.id) : `#/${d.id}`, class: d.id === r.dom ? "on" : null, "aria-current": d.id === r.dom ? "page" : null, text: d.name })));
   }
 
   // Digest / Trends switch for domains with a trends view.
@@ -232,10 +336,23 @@
   // ---------- sidebar
   function syncSidebar(r) {
     S.current = r;
-    $("#search").value = S.f.q;
-    for (const b of $("#typeSeg").children) b.classList.toggle("on", b.dataset.type === S.f.type);
+    const box = $("#search");
+    if (!(S.typing && document.activeElement === box)) box.value = S.f.q;   // never under the reader's typing
+    for (const b of $("#typeSeg").children) setOn(b, b.dataset.type === S.f.type);
     renderCalendar();
     renderTags();
+  }
+
+  const setOn = (b, on) => { b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); };
+  function setCalMode(mode) { S.calMode = mode; for (const b of document.querySelectorAll("[data-mode]")) setOn(b, b.dataset.mode === mode); }
+  // Redraws a control's contents and gives the focus back to the button that had it (found again by its name).
+  function redraw(box, ...kids) {
+    const a = document.activeElement, name = (b) => b.getAttribute("aria-label") || (b.firstChild && b.firstChild.textContent);
+    const had = a && box.contains(a) ? name(a) : null;
+    box.replaceChildren(...kids);
+    if (!had) return;
+    const all = [...box.querySelectorAll("button:not(:disabled)")], same = all.find((b) => name(b) === had) || all[0];
+    if (same) same.focus({ preventScroll: true });
   }
 
   function renderCalendar() {
@@ -261,7 +378,8 @@
         (iso === sel || iso === from || iso === to) && "sel",
         from && to && iso > from && iso < to && "inrange"].filter(Boolean).join(" ");
       grid.append(el("button", {
-        class: cls, text: String(d), disabled: !has && !sum && !ranged,
+        class: cls, text: String(d), disabled: !has && !sum && !ranged, "aria-current": iso === sel ? "date" : null,
+        "aria-pressed": ranged && from ? String(iso >= from && iso <= (to || from)) : null,
         "aria-label": fmtLong(iso) + (has ? " (digest available)" : sum ? (sum.kind === "weekly" ? " (week in review)" : " (monthly summary)") : ""),
         title: sum ? (sum.kind === "weekly" ? "Week in review" : `Monthly summary: ${sum.headline}`) : null,
         onclick: () => (sum && !ranged ? (location.hash = sum.kind === "weekly" ? weekHref(sum.id) : `#/trends/month/${sum.id}`) : pickDate(iso)),
@@ -271,7 +389,7 @@
       el("button", { class: "cal-nav", "aria-label": "Previous month", disabled: !prevOk, onclick: () => shiftMonth(-1), text: "‹" }),
       el("strong", { text: m.toLocaleDateString("en-US", { month: "long", year: "numeric" }) }),
       el("button", { class: "cal-nav", "aria-label": "Next month", disabled: !nextOk, onclick: () => shiftMonth(1), text: "›" }));
-    box.replaceChildren(head, grid);
+    redraw(box, head, grid);
     $("#calHint").textContent = S.calMode === "range"
       ? (S.rangeStart ? "Now pick the end date." : (S.f.from ? `Showing ${fmtShort(S.f.from)} – ${fmtShort(S.f.to)}` : "Pick a start date."))
       : (S.index.weeks || []).length ? "Dots mark days with a digest; ringed Sundays open the Week in review." : "Dots mark days with a digest.";
@@ -291,8 +409,8 @@
     const groups = Object.entries(ix.tag_groups).map(([g, tags]) =>
       el("div", { class: "tag-group" }, el("p", { class: "tag-group-name", text: g }),
         el("div", { class: "chips" }, tags.map((t) => chip(t, ix.tag_counts[t] || 0, S.f.tags, g)))));
-    $("#tags").replaceChildren(...groups);
-    $("#cats").replaceChildren(...ix.news_categories.map((c) => chip(c, ix.category_counts[c] || 0, S.f.cats, "news")));
+    redraw($("#tags"), ...groups);
+    redraw($("#cats"), ...ix.news_categories.map((c) => chip(c, ix.category_counts[c] || 0, S.f.cats, "news")));
   }
   function chip(label, n, set, group) {
     return el("button", {
@@ -305,11 +423,17 @@
   // ---------- cards
   function tagChips(item, isNews) {
     if (isNews) return el("div", { class: "chips" }, el("button", { class: "chip", dataset: { g: "news" },
-      onclick: () => { S.f = blankFilters(); S.f.cats.add(item.category); applyFilters(); } }, item.category));
+      onclick: () => only("cats", item.category) }, item.category));
     return el("div", { class: "chips" }, (item.tags || []).map((t) => el("button", {
       class: "chip" + (t === item.primary_tag ? " on" : ""), dataset: { g: S.groupOf[t] || "" },
-      onclick: () => { S.f = blankFilters(); S.f.tags.add(t); applyFilters(); },
+      onclick: () => only("tags", t),
     }, t)));
+  }
+  // A label on a story: everything under that label; on search results, within that search and date range.
+  function only(set, label) {
+    const f = S.f; S.f = blankFilters();
+    if (S.current.view === "browse") Object.assign(S.f, { q: f.q, from: f.from, to: f.to });
+    S.f[set].add(label); applyFilters();
   }
   const blankFilters = () => ({ type: "all", tags: new Set(), cats: new Set(), q: "", from: null, to: null });
 
@@ -322,7 +446,19 @@
   }
 
   // Cards open collapsed: label, title and the one-sentence summary. "Read summary" reveals the rest.
-  function cardLinks(item, isNews) {
+  const say = (text) => { $("#status").textContent = text; };
+  async function copyLink(btn, href) {
+    const url = location.href.split("#")[0] + href;
+    let ok = true;
+    try { await navigator.clipboard.writeText(url); } catch (e) {         // (no clipboard access: the older way)
+      const t = el("textarea", { class: "sr-only", readonly: true }); t.value = url;
+      btn.after(t); t.select(); ok = document.execCommand("copy"); t.remove(); btn.focus({ preventScroll: true });
+    }
+    btn.textContent = ok ? "Link Copied" : "Could Not Copy";
+    say(btn.textContent);
+    setTimeout(() => { btn.textContent = "Copy Link"; say(""); }, 2000);
+  }
+  function cardLinks(item, isNews, date) {
     const box = el("div", { class: "card-links" });
     if (isNews) {
       for (const s of item.sources || []) { const u = safeUrl(s.url); if (u) box.append(el("a", { href: u, target: "_blank", rel: "noopener", text: s.name })); }
@@ -331,6 +467,7 @@
       for (const [n, u] of [["arXiv", L.arxiv], ["PDF", L.arxiv && L.arxiv.replace("/abs/", "/pdf/")], ["Paper", L.paper], ["DOI", L.doi], ["Code", L.code]])
         if (safeUrl(u)) box.append(el("a", { href: u, target: "_blank", rel: "noopener", text: n }));
     }
+    box.append(el("button", { class: "copy-link", type: "button", onclick: (e) => copyLink(e.currentTarget, dayHref(date, item.id)), text: "Copy Link" }));
     return box;
   }
 
@@ -341,7 +478,7 @@
       : (!isNews && item.announced ? `${venue || "arXiv"} ${fmtShort(item.announced.slice(0, 10))}` : fmtShort(date));
     const L = item.links || {};
     const more = isNews ? [] : [["alphaXiv", L.alphaxiv], ["Project", L.project]].filter(([, u]) => safeUrl(u));
-    const body = el("div", { class: "body" },
+    const body = el("div", { class: "body", tabindex: "-1" },
       el("p", { class: "byline", text: byline(item, isNews) }),
       tagChips(item, isNews),
       (item.sections || []).map((s) => [
@@ -352,35 +489,47 @@
         more.map(([n, u]) => el("a", { href: u, target: "_blank", rel: "noopener", text: n }))) : null);
     body.hidden = !open;
     const toggle = el("button", { class: "toggle", "aria-expanded": String(open), text: open ? "Show Less" : "Read Summary" });
-    toggle.addEventListener("click", () => {
+    const flip = () => {
       const hidden = body.hidden = !body.hidden;
       toggle.textContent = hidden ? "Read Summary" : "Show Less";
       toggle.setAttribute("aria-expanded", String(!hidden));
       toggle.closest(".card").classList.toggle("expanded", !hidden);   // (the opened story's pane is denser: style.css)
+    };
+    toggle.addEventListener("click", (e) => {
+      flip();
+      if (body.hidden) { if (card.getBoundingClientRect().top < 0) card.scrollIntoView({ block: "start" }); }   // closed from its foot: the story stays in view
+      else if (!e.detail) body.focus({ preventScroll: true });                                                  // opened from the keyboard: on to the text, which lies above the button
     });
-    return el("article", { class: `card ${isNews ? "news" : "paper"}${open ? " expanded" : ""}`, id: `item-${item.id}`, dataset: { g: isNews ? "news" : S.groupOf[item.primary_tag] || "" } },
+    const card = el("article", { class: `card ${isNews ? "news" : "paper"}${open ? " expanded" : ""}`, id: `item-${item.id}`, dataset: { g: isNews ? "news" : S.groupOf[item.primary_tag] || "" } },
       el("div", { class: "card-top" }, el("span", { class: "kind", text: isNews ? item.category : item.primary_tag }), el("span", { class: "card-date", text: when })),
       el("h3", {}, href ? el("a", { href, target: "_blank", rel: "noopener", text: item.title }) : item.title),
       el("p", { class: "tldr", text: item.tldr }),
       body,
-      el("div", { class: "card-foot" }, toggle, cardLinks(item, isNews)));
+      el("div", { class: "card-foot" }, toggle, cardLinks(item, isNews, date)));
+    card.openStory = () => { if (body.hidden) flip(); };
+    return card;
   }
 
   function compactCard(it) {
     const isNews = it.type === "news";
-    const card = el("article", { class: `card ${isNews ? "news" : "paper"}`, dataset: { g: isNews ? "news" : S.groupOf[it.primary_tag] || "" } });
-    const open = async () => {
+    const card = el("article", { class: `card ${isNews ? "news" : "paper"}`, id: `item-${it.id}`, dataset: { g: isNews ? "news" : S.groupOf[it.primary_tag] || "" } });
+    const open = async (e) => {
       try {
         const day = await getDay(it.date);
         const full = (isNews ? day.news : day.papers).find((x) => x.id === it.id);
-        if (full) card.replaceWith(fullCard(full, isNews, it.date, true));
+        if (!full) return;
+        const next = fullCard(full, isNews, it.date, true), had = card.contains(document.activeElement);
+        card.replaceWith(next);
+        if (had) next.querySelector(e && !e.detail ? ".body" : ".toggle").focus({ preventScroll: true });
       } catch (e) { btn.textContent = "Could not load"; }
     };
     const btn = el("button", { class: "toggle", text: "Read Summary", onclick: open });
+    card.openStory = open;
     card.append(
       el("div", { class: "card-top" }, el("span", { class: "kind", text: isNews ? it.category : it.primary_tag }),
         el("a", { class: "card-date", href: dayHref(it.date), text: fmtShort(it.date) })),
-      el("h3", {}, el("a", { href: "javascript:void 0", onclick: (e) => { e.preventDefault(); open(); }, text: it.title })),
+      el("h3", {}, el("a", { href: dayHref(it.date, it.id), text: it.title,
+        onclick: (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; e.preventDefault(); open(e); } })),
       el("p", { class: "tldr", text: it.tldr }),
       el("div", { class: "card-foot" }, btn));
     return card;
@@ -451,7 +600,6 @@
         el("div", { class: "day-meta" }, "The latest digest from every topic",
           el("a", { href: "data/feeds/all.xml", class: "rss" }, ico("rss"), "RSS")))),
       ...(sections.some(Boolean) ? sections.filter(Boolean) : [el("div", { class: "empty", text: "No digests yet." })]));
-    window.scrollTo({ top: 0 });
   }
 
   function glanceList(j, date) {
@@ -495,13 +643,21 @@
       else out.push(el("p", { class: "note", text: `No ${paperWord().toLowerCase()} this time.` }));
     }
     main.replaceChildren(...out);
-    main.focus({ preventScroll: true });
-    const target = itemId && document.getElementById(`item-${itemId}`);
-    if (target) target.scrollIntoView({ block: "start" }); else window.scrollTo({ top: 0 });
+  }
+
+  const searchHref = (dom) => `#/${dom}/browse?${new URLSearchParams({ q: S.f.q })}`;
+  // The same search in the other topics, with how many items each holds.
+  async function otherTopics() {
+    const q = S.f.q, match = matcher(q);
+    const rows = await Promise.all(S.domains.filter((d) => d.id !== S.dom).map(async (d) => {
+      const st = S.byDom.get(d.id), index = st ? st.index : (S.others[d.id] = S.others[d.id] || await getJSON(d.index));
+      return [d, (await loadItems(d, index)).filter(match).length];
+    }));
+    return rows.filter(([, n]) => n).map(([d, n]) => el("a", { href: `#/${d.id}/browse?${new URLSearchParams({ q })}` }, d.name, " ", el("span", { class: "n", text: String(n) })));
   }
 
   function renderBrowse() {
-    const f = S.f, q = f.q.toLowerCase();
+    const f = S.f, match = matcher(f.q);
     const items = S.index.items.filter((it) => {
       if (f.type !== "all" && it.type !== f.type) return false;
       if (f.from && (it.date < f.from || it.date > f.to)) return false;
@@ -510,26 +666,35 @@
         const okN = it.type === "news" && f.cats.size && f.cats.has(it.category);
         if (!okP && !okN) return false;
       }
-      if (q && !(`${it.title} ${it.tldr} ${it.byline}`.toLowerCase().includes(q))) return false;
-      return true;
+      return match(it);
     });
-    const desc = [];
-    if (f.type !== "all") desc.push(f.type === "paper" ? paperWord().toLowerCase() : "news");
-    if (f.tags.size) desc.push("tags: " + [...f.tags].join(", "));
-    if (f.cats.size) desc.push("categories: " + [...f.cats].join(", "));
-    if (f.from) desc.push(f.from === f.to ? fmtShort(f.from) : `${fmtShort(f.from)} – ${fmtShort(f.to)}`);
-    if (f.q) desc.push(`“${f.q}”`);
+    // what is being shown, one removable token per filter
+    const token = (label, drop) => el("button", { class: "chip", type: "button", "aria-label": `Remove ${label}`, onclick: () => { drop(); applyFilters(); } }, label, ico("x"));
+    const tokens = [
+      f.q ? token(`“${f.q}”`, () => { f.q = ""; }) : null,
+      f.type !== "all" ? token(f.type === "paper" ? paperWord() : "News", () => { f.type = "all"; }) : null,
+      ...[...f.tags].map((t) => token(t, () => f.tags.delete(t))), ...[...f.cats].map((c) => token(c, () => f.cats.delete(c))),
+      f.from ? token(f.from === f.to ? fmtShort(f.from) : `${fmtShort(f.from)} – ${fmtShort(f.to)}`, () => { f.from = f.to = null; }) : null].filter(Boolean);
+    const count = `${items.length} result${items.length === 1 ? "" : "s"}`;
+    const also = el("p", { class: "also-in" });
     const out = [el("div", { class: "day-head" }, el("div", {}, el("h1", { text: `Browse ${S.D.name}` }),
-      el("div", { class: "day-meta", text: desc.join(" · ") || "everything" })),
-      el("div", { class: "day-nav" }, el("a", { href: home(), text: "Latest digest" })))];
-    out.push(el("p", { class: "result-count", text: `${items.length} result${items.length === 1 ? "" : "s"}` }));
+      tokens.length ? el("div", { class: "chips tokens", role: "group", "aria-label": "Filters in use" }, tokens,
+        tokens.length > 1 ? el("button", { class: "link-btn", type: "button", onclick: () => { S.f = blankFilters(); applyFilters(); }, text: "Clear All" }) : null)
+        : el("div", { class: "day-meta", text: "Everything so far" })),
+      el("a", { class: "to-latest", href: home() }, "Latest Digest", ico("caret-right")))];
+    out.push(el("p", { class: "result-count", text: count + (f.tags.size + f.cats.size > 1 ? ", each with at least one of these labels" : "") }), also);
     let cur = null;
     for (const it of items) {
       if (it.date !== cur) { cur = it.date; out.push(el("p", { class: "group-date" }, el("a", { href: dayHref(it.date), text: fmtLong(it.date) }))); }
       out.push(compactCard(it));
     }
-    if (!items.length) out.push(el("p", { class: "note", text: "Nothing matches these filters." }));
+    const clash = f.type === "paper" && f.cats.size && !f.tags.size ? "News categories only apply to news, and these results are limited to papers."
+      : f.type === "news" && f.tags.size && !f.cats.size ? "Tags only apply to papers, and these results are limited to news." : "";
+    if (!items.length) out.push(el("p", { class: "note", text: clash || (f.q ? `Nothing in ${S.D.name} matches this search. Try fewer words, or remove a filter above.` : "Nothing matches these filters. Remove one above.") }));
     $("#main").replaceChildren(...out);
+    say(count);
+    $("#sheetDone").textContent = items.length ? `Show ${items.length}` : "Done";
+    if (f.q) S.also = otherTopics().then((links) => { if (links.length && also.isConnected) also.replaceChildren(`“${f.q}” in other topics: `, ...links); }).catch(() => {});
   }
 
   // ---------- the theme menu: Spring garden and Sakura (both light), Night sky (dark), or the device's setting.
@@ -593,47 +758,78 @@
   // ---------- wiring
   function wire() {
     let t;
-    $("#search").addEventListener("input", (e) => { clearTimeout(t); t = setTimeout(() => { S.f.q = e.target.value.trim(); applyFilters(); }, 250); });
+    const search = (typing) => { clearTimeout(t); const q = $("#search").value.trim(); if (q !== S.f.q) { S.f.q = q; applyFilters({ typing }); } };
+    S.dropSearch = () => clearTimeout(t);
+    $("#search").addEventListener("input", () => { S.typing = true; clearTimeout(t); t = setTimeout(() => search(true), 250); });
+    $("#search").addEventListener("blur", () => { S.typing = false; });
+    $("#search").addEventListener("keydown", (e) => {              // Return: search now, and show the results
+      if (e.key !== "Enter") return;
+      e.preventDefault();                                          // (else the button that gets the focus back is pressed too)
+      search(true);
+      if (window.innerWidth < 900) { S.filtering = false; setFilters(false, false); }
+    });
     for (const b of $("#typeSeg").children) b.addEventListener("click", () => { S.f.type = b.dataset.type; applyFilters(); });
     for (const b of document.querySelectorAll("[data-mode]")) b.addEventListener("click", () => {
-      S.calMode = b.dataset.mode; S.rangeStart = null;
-      document.querySelectorAll("[data-mode]").forEach((x) => x.classList.toggle("on", x === b));
+      setCalMode(b.dataset.mode); S.rangeStart = null;
       if (S.calMode === "day" && S.f.from) { S.f.from = S.f.to = null; applyFilters(); } else renderCalendar();
     });
-    $("#clearAll").addEventListener("click", () => { S.f = blankFilters(); S.rangeStart = null; location.hash = home(); });
+    $("#clearAll").addEventListener("click", () => { S.f = blankFilters(); S.rangeStart = null; applyFilters(); });
+    // On narrow windows the filters are a sheet over the page: a dialog that takes the focus, keeps it, and gives it back.
+    const behind = [".nav-sidebar", ".toolbar", "#tabBar", "#tabSearch", "#main", ".footer"].map((x) => $(x));
+    let opener = null;
     const setFilters = (open, remember) => {
+      const side = $("#sidebar"), was = side.classList.contains("open"), modal = open && window.innerWidth < 900;
+      if (modal && !was) opener = document.activeElement;
+      for (const n of behind) n.inert = modal;
+      if (modal) { side.setAttribute("role", "dialog"); side.setAttribute("aria-modal", "true"); } else { side.removeAttribute("role"); side.removeAttribute("aria-modal"); }
+      if (!S.current || S.current.view !== "browse") $("#sheetDone").textContent = "Done";
       $("#sidebar").classList.toggle("open", open);
       $(".layout").classList.toggle("filters-open", open);
       $("#filtersToggle").setAttribute("aria-expanded", String(open));
+      if (modal && !was) $("#sheetDone").focus({ preventScroll: true });
+      else if (!open && was && window.innerWidth < 900) {
+        const to = opener && opener.isConnected && opener !== document.body ? opener : $("#filtersToggle");
+        to.focus({ preventScroll: true }); opener = null;
+      }
       if (remember) try { localStorage.setItem("filters", open ? "open" : "closed"); } catch (e) { /* storage unavailable */ }
     };
     S.setFilters = setFilters;
     new MutationObserver(queueFx).observe($("#main"), { childList: true, subtree: true });
     addEventListener("resize", queueFx);
+    document.addEventListener("focusin", (e) => {                 // a shelf brings the card with the keyboard's focus into view
+      const card = e.target.closest(".today-grid .card");
+      if (card && e.target.matches(":focus-visible")) card.scrollIntoView({ block: "nearest", inline: "start" });
+    });
+    $(".skip-link").addEventListener("click", (e) => { e.preventDefault(); $("#main").focus(); });
     document.addEventListener("scroll", (e) => { const g = e.target; if (g.classList && (g.classList.contains("seg") || g.classList.contains("sub-nav"))) segEdge(g); }, true);
     $("#filtersToggle").addEventListener("click", () => setFilters(!$("#sidebar").classList.contains("open"), window.innerWidth >= 900));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && window.innerWidth < 900 && $("#sidebar").classList.contains("open")) { e.preventDefault(); setFilters(false, false); }
+    });
     $("#sheetDone").addEventListener("click", () => setFilters(false, false));
     document.querySelector(".scrim").addEventListener("click", () => setFilters(false, false));
     $("#tabSearch").addEventListener("click", () => {
-      S.wantSearch = true;
       const r = S.current || {};
-      if (r.view === "today") location.hash = `#/${S.lastTopic || "ai"}/browse`;
-      else { S.wantSearch = false; setFilters(true, false); $("#search").focus({ preventScroll: true }); }
+      if (r.view === "today" || r.view === "trends") { S.wantSearch = true; location.hash = `#/${S.lastTopic || "ai"}/browse`; }
+      else { setFilters(true, false); $("#search").focus({ preventScroll: true }); }
     });
     const wideMQ = matchMedia("(min-width: 900px)"), box = $("#searchBox");
     const placeSearch = () => (wideMQ.matches ? $("#sideSearchSlot").append(box) : $("#sheetSearchSlot").after(box));
-    wideMQ.addEventListener("change", placeSearch); placeSearch();
+    wideMQ.addEventListener("change", () => { placeSearch(); setFilters($("#sidebar").classList.contains("open") && wideMQ.matches, false); }); placeSearch();
     let remembered = null;
     try { remembered = localStorage.getItem("filters"); } catch (e) { /* storage unavailable */ }
     if (remembered === "open" && window.innerWidth >= 900) setFilters(true, false);
     wireTheme();
     document.addEventListener("keydown", (e) => {
-      if (e.target.matches("input, textarea, select") || !S.current || S.current.view !== "day") return;
+      if (!S.current || S.current.view !== "day" || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (e.target.closest("input, textarea, select, [role=menu], .seg, #sidebar") || !$("#themeMenu").hidden) return;
       const i = S.dates.indexOf(S.current.date);
+      if (i < 0) return;
       if (e.key === "ArrowLeft" && S.dates[i + 1]) location.hash = dayHref(S.dates[i + 1]);
       if (e.key === "ArrowRight" && i > 0) location.hash = dayHref(S.dates[i - 1]);
     });
-    window.addEventListener("hashchange", route);
+    window.addEventListener("hashchange", onRoute);
+    window.addEventListener("pagehide", storePlaces);
   }
 
   async function init() {
@@ -661,7 +857,7 @@
     await useDomain("ai");
     if (window.__sky) setInterval(window.__sky, 10 * 60 * 1000);   // the sky follows the clock
     wire();
-    route();
+    onRoute();
   }
   init();
 })();
