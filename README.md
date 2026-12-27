@@ -11,8 +11,8 @@ Daily digests of the most important news and research, curated and explained by 
 | **Biology** | ≤3 news + ≤3 papers | FDA, WHO, NIH, STAT, medical and science press, NEJM, The Lancet, JAMA, Cell, Nature Medicine/Neuroscience/Genetics/Ecology & Evolution, and the biology papers of Nature, Science, PNAS and Science Advances | [`RUNBOOK_BIOLOGY.md`](RUNBOOK_BIOLOGY.md) |
 | **Tech** (beyond AI) | ≤4 news + ≤1 research | Apple/Microsoft/Google newsrooms, The Verge, Ars Technica, The Register, IEEE Spectrum, security press, SpaceNews, press-covered arXiv systems/security papers | [`RUNBOOK_TECH.md`](RUNBOOK_TECH.md) |
 
-Above the tabs, the weekly **Vision** page (`#/vision`) takes the long view: up to three people at the frontier, what
-they say and do, where they think things are going, and how to start practising it (see below).
+Above the tabs, the weekly **Vision** page (`#/vision`) takes the long view: one person at the frontier, what they say
+and do and what it implies, where things are going, and how to start practising it (see below).
 Domains are listed in `config/domains.json`; each has its own sources and taxonomy in `config/domains/<id>/`
 (AI keeps `config/*.json`) and its own data in `data/<id>/` (AI keeps `data/days/`). Every pipeline script takes
 `--domain <id>` (default `ai`).
@@ -58,19 +58,20 @@ from about 40k to 22k tokens.
 
 ## Vision
 
-One edition a week, dated on a Sunday, with up to **3 picks** of under 500 words each: *Evidence* (what they say and do),
-*Vision* (where it leads and why it matters) and *Get started* (three concrete steps). Runbook:
-[`RUNBOOK_VISION.md`](RUNBOOK_VISION.md), written for a Claude Sonnet run.
+One edition a week, dated on a Sunday, on **one person** (or a few who spoke together), in up to 1,500 words: *Evidence*
+(each point: what happened, then what it implies), *Vision* (where it leads), *Why it matters*, *Reasons for doubt* and
+*Get started* (three concrete steps). Runbook: [`RUNBOOK_VISION.md`](RUNBOOK_VISION.md), written for a Claude Sonnet run.
 
-- **Source pool** (`config/vision.json`): podcasts and talk transcripts, essays, blogs, company research and X posts, with
-  the pages that list them by date. New finds go into `data/vision/pool.json`; an item leaves it after 30 days and is
-  used once.
+- **Sources** (`config/vision.json`): podcasts, talks, transcripts, essays, blogs and company research. `python3
+  pipeline/fetch_vision.py list --date D` prints everything their feeds published in the week, `read URL` saves whole
+  pages. New finds go into `data/vision/pool.json`; an item leaves it after 30 days and is used once.
 - **Selection** (`pipeline/vision.py`, no AI usage): importance out of 100 = fame and position 40, strength of the vision
   25, lasting skill 20, evidence 15. People need a combined fame and position of at least 6 of 10. Diversity only breaks
-  near ties: repeating a field, a theme or a person costs up to 12 points. Works by the same people on the same subject
-  are merged into one pick.
-- **Editions** are in `data/vision/editions/DATE.json`, each with the full ranking behind its picks. The four editions of
-  December 2026 were back-filled on December 27.
+  near ties: repeating a recent person, field, theme or organisation costs up to 12 points. Several works by one person
+  become one candidate. The scores stay out of the page: `select` prints them.
+- **X** is read for the picked people only, after the pick (`fetch_vision.py x HANDLE --date D`, at most 100 posts a
+  person). It needs a read-only token as a network secret for `api.x.com`; without one, write-ups are used.
+- **Editions** are in `data/vision/editions/DATE.json`. The four of December 2026 were back-filled on December 27.
 
 The automatic **Week in review** (`pipeline/week_review.py`, no AI usage) is a separate page in every tab
 (`#/<tab>/week/<id>`).

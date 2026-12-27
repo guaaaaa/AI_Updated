@@ -4,8 +4,8 @@
   "start": "2026-11-27",
   "end": "2026-12-26"
  },
- "headline": "Agents and robots take on wider jobs while people set the goals and the checks",
- "generated_at": "2026-12-27T12:29:45+00:00",
+ "headline": "Stop handing agents tasks: give them standing jobs and decide what must stay true",
+ "generated_at": "2026-12-27T14:42:50+00:00",
  "backfill": true,
  "picks": [
   {
@@ -22,58 +22,122 @@
      "role": "Lead of Claude Platform Engineering"
     }
    ],
+   "org": "Anthropic",
    "domain": "agents",
    "field": "Working with agents",
-   "importance": 98,
-   "title": "Give agents broad goals and spend your effort on proving results",
-   "gist": "Cherny and Lesse describe work where the scarce skill is saying what must be true and checking it, more than writing each line.",
+   "themes": [
+    "agent teams",
+    "managing agents"
+   ],
+   "title": "When agents hold standing jobs, people move up a level",
+   "gist": "Boris Cherny and Katelyn Lesse of Anthropic describe work where agents keep going and come to people for help. The hard part shifts from doing the steps to saying what must stay true and trusting the checks.",
    "evidence": [
     {
-     "kind": "opinion",
-     "text": "Cherny, who leads Claude Code at Anthropic, expects that \"the people that will write the most software very soon are not gonna be engineers,\" while engineers still design the systems. [1]"
+     "label": "Thinking and testing stop taking turns",
+     "kind": "practice",
+     "what": "On a three-hour drive to Yosemite, Cherny, who leads Claude Code, talked ideas over with Claude by voice while it queried data, read code, and built and tested prototypes. The host, Lex Fridman, keeps an offline recorder in a motorcycle helmet: thoughts spoken on the road reach Claude once it syncs. [1]",
+     "implies": "An idea used to wait for a desk to learn whether it held. When evidence arrives mid-sentence, weak ideas die in minutes and time away from a screen becomes working time. The new limit, Cherny says, is how many ideas one has."
     },
     {
+     "label": "A long ramble replaces the written spec",
+     "kind": "practice",
+     "what": "Fridman records prompts hours long, \"where you're just rambling\", and Claude works out whether each continues a project or starts one. Cherny mostly speaks too, at home \"mumbling into my phone all the time\", and no longer writes detailed specifications. One loose prompt had Claude find the interview's messages and invite, then book flight and hotel. [1]",
+     "implies": "A specification was the price of being understood: its author sorted the thoughts first. If the listener sorts, the speaker can keep the doubts and side thoughts a tidy document cuts. The risk moves to a selection nobody wrote down."
+    },
+    {
+     "label": "A request becomes a job that never ends",
+     "kind": "practice",
+     "what": "Cherny's prompts once read \"Fix this test\" and now read \"Keep the code base healthy\" and \"Keep doing it forever.\" Cherny used to launch agents before bed; now \"hundreds, thousands of agents\" are out at any moment. Weekly routines delete dead code and fix unreliable tests, The Decoder reports. [1][2][3]",
+     "implies": "A task ends, so somebody had to notice the next one. A job does not. The person owes a description of \"healthy\" sharp enough that an agent notices, unasked, when it has slipped."
+    },
+    {
+     "label": "Agents now talk to other people and other agents",
+     "kind": "practice",
+     "what": "Lesse, who leads platform engineering, says perhaps more of the time with Claude now goes to answering agents: \"Boris' Claude\" may be blocked on Lesse's approval. In Projects, a Claude Code feature, Claudes talk to each other and surface only when they need Cherny. The two differ on many agents: Cherny says they mostly buy speed, with a \"quite slight\" gain in intelligence; Lesse says broad problems can gain when agents hold different expertise. [1]",
+     "implies": "A clear human answer at the right moment becomes scarce, and someone must design which agent may call which. If Cherny is right, extra agents only buy time; if Lesse is, the layout itself adds intelligence."
+    },
+    {
+     "label": "Claude writes, reviews and merges, within limits",
      "kind": "fact",
-     "text": "He reports that Claude has written all of Claude Code's code for about a year, and that code volume inside Anthropic is up about tenfold since January while incidents are way down. These are the company's own figures. [1]"
+     "what": "Cherny praised a new feature, and a colleague replied, \"I think it was you.\" Cherny had mumbled the idea to a bot the night before; Claudes wrote, reviewed and approved it. Cherny calls review and the merge decision \"fully automated\". The company's December account is narrower: by early November about a third of changes went in with no human review, and billing, user data and security changes still counted as risky. [1][5]",
+     "implies": "The author can forget having asked. A reviewer's signature gives way to a policy on which changes may pass alone, and the same account says trust lagged: people kept requesting reviews they no longer needed."
     },
     {
+     "label": "Work nobody reads has to prove itself",
      "kind": "practice",
-     "text": "His prompts have grown from \"Fix this test\" to \"Keep the code base healthy\". He stopped reading the code about six months ago; other Claude instances review it. [1]"
+     "what": "Cherny stopped reading code about six months ago. Checks that learned from every past bug take over once they beat a human engineer, and Claude writes proofs that a program keeps a stated property. Lesse says engineers rarely read lines if the system keeps its required rules and they can verify it works. [1]",
+     "implies": "When agents hand work to agents, no person sees most of it, so each piece must carry its own evidence. A check holds expertise that acts on every later change. The dangerous gap is whatever nobody thought to state."
     },
     {
+     "label": "The user's request can rebuild the app",
      "kind": "practice",
-     "text": "His thread of habits, as write-ups report it: about 95% of his work runs in Projects, mostly in the cloud with written instructions for Claude to test its own work and weekly jobs for chores such as fixing unreliable tests. [2][3][4]"
+     "what": "Claude built Cherny an app for smart light bulbs. Cherny's wife now asks for features in a form, and a new version reaches her phone about 30 minutes later. [1]",
+     "implies": "The distance between the person with the problem and the change shrinks to a form, so software for two people becomes worth making."
     },
     {
-     "kind": "practice",
-     "text": "Lesse, who leads Claude Platform engineering, says her team now focuses on invariants (properties that must always hold) and checks the system against them; line-by-line review is rare. [1]"
+     "label": "What you build around the model expires",
+     "kind": "fact",
+     "what": "With the Opus 5 model the team deleted about 80% of Claude Code's instructions to the model, Cherny says. In a separate post, Cherny said colleagues postpone some features a month or two until a better model arrives. [1][4]",
+     "implies": "A workaround now has a shelf life, which raises a new question: build now or wait? Cherny tries today's model first."
+    },
+    {
+     "label": "Each step up moves people further from the machine",
+     "kind": "opinion",
+     "what": "Cherny sets agents in a row: programs wired into circuits, punch cards, machine code and assembly, languages a compiler translates, and now prompts, five to ten times shorter. Each step was called inefficient, rightly, yet let far more people program. Cherny names the next: \"the properties of the system the agent should build\". Lesse's team half-jokes that it may go down to assembly no person reads. [1]",
+     "implies": "Each step turned the layer below into something few people read. If properties are the new source code, code becomes today's assembly, readable only if someone pays for that, and the craft to learn is stating exactly what a system must do."
     }
    ],
-   "lesson": "Delegation widened together with checking. Before handing an agent a larger goal, give it a way to test the result and write down what must never break.",
-   "vision": "They see agents running longer and interrupting people only when they need an answer. Lesse wants spare computing to have assigned roles, such as one agent grading or advising another, and expects Claude to design such teams itself. Cherny adds that one agent is often enough; parallel ones help mainly on large, divisible tasks.\n\nThe inference for you: the unit of work moves from a task you do to a standing responsibility you define. Your day shifts toward choosing what is worth building, which Cherny says is not yet automated, and answering the agents that are stuck.",
-   "why": "Writing a clear goal, a measurable target and a test that can fail will stay useful whichever model runs the work. Both speakers build the product they describe and gain if you adopt it from unusually favorable conditions. Rising incidents elsewhere as review disappears would count against them.",
+   "vision": [
+    {
+     "title": "Jobs will be written as things that must stay true",
+     "text": "Cherny asks for a healthy codebase; Lesse's engineers care that required rules hold. Taken further, a role is a list of conditions someone owns, not of activities.\n\nPicture a person running a small clinic's bookings who writes: no patient is double-booked, every cancellation is offered to the waiting list within an hour, the system decides nothing medical. Agents do the rest and call when a condition breaks or two collide. The valuable moment is noticing the condition nobody wrote."
+    },
+    {
+     "title": "Teams will design who is allowed to interrupt them",
+     "text": "If other people's agents can reach you, your attention is a shared resource. Taken further, teams will budget it: an agent must bring a proposed answer, say what happens if nobody replies, and wait for a set hour unless delay would do harm.\n\nA morning could start with one page: twelve decisions, nine with safe defaults already running, three needing judgment. Whoever writes those rules shapes what the whole team notices."
+    },
+    {
+     "title": "Cheap undo will buy more freedom than smarter agents",
+     "text": "The December account says a change too risky to merge unattended usually pointed to the system's design, so the team began reworking how its command-line tool starts.\n\nTaken further, organisations will redesign work so mistakes stay small and reversible, because that lets agents act alone. A publisher might let agents change any page that can be restored in a minute, and keep people on actions that cannot be recalled, such as emailing every subscriber."
+    }
+   ],
+   "why": [
+    {
+     "title": "Stating what good looks like",
+     "text": "A goal such as \"keep this healthy\" only works if someone can tell healthy from broken. Writing that down, with a way to test it, survives any change of tool."
+    },
+    {
+     "title": "Knowing one layer below",
+     "text": "Lesse advises understanding at least one level of abstraction under the one you work at. When an agent gets stuck or a check passes something wrong, that knowledge is what lets you see why."
+    },
+    {
+     "title": "Asking the question nobody asked",
+     "text": "Cherny says the best engineers now stand out by the questions they put to Claude. Answers keep getting cheaper, while knowing which question matters comes from long contact with a field."
+    }
+   ],
+   "doubt": "These are two leaders at the company that sells Claude, describing their own teams. Cherny's estimate that one engineer now does the work of ten or a hundred comes with no measurement. Teams elsewhere copying this and seeing more failures, or costs outrunning value, would count against it.",
    "start": [
     {
-     "title": "Write five invariants",
-     "text": "Pick one project and list five things that must always be true, then turn two into automated tests this week. It worked if a deliberately broken change makes a test fail."
+     "title": "Turn one chore into a standing job",
+     "text": "Pick something that decays, such as stale documentation or a flaky test. Write the healthy state, how to check it and what the agent must not touch, then schedule it weekly. After three runs, count the results you accepted unchanged and tighten the description where you did not."
     },
     {
-     "title": "Make the agent verify",
-     "text": "Write a short instruction file that says how to run your program and confirm a change works. Use it on three tasks and count how many errors it catches before you look."
+     "title": "Write a check that tries to break it",
+     "text": "For one project, give your agent a written verify routine: how to run the thing, which odd inputs to try, and a report of what it actually ran and saw. Use it on this week's changes. Note which problems it finds that reading the diff missed, and which slip through."
     },
     {
-     "title": "Hand over one standing goal",
-     "text": "Schedule a weekly job with a single goal, such as removing the causes of unreliable tests, using your test logs. After two runs, count the changes you accept."
+     "title": "Think aloud, then let it file",
+     "text": "Record 15 minutes of rough talk on a walk, including half-formed ideas. Hand the transcript to an agent that can see your project notes and ask it to sort each thought into an existing project or a new one, then prototype only one. Check what it misfiled and what you would never have typed."
     }
    ],
    "sources": [
     {
      "title": "Anthropic, Claude, Claude Code, AI Agents & the Future of Programming",
-     "outlet": "Lex Fridman Podcast",
+     "outlet": "Lex Fridman Podcast #507",
      "url": "https://lexfridman.com/boris-cherny-katelyn-lesse-transcript",
      "published": "2026-12-20",
      "kind": "interview",
-     "read": "partial"
+     "read": "full"
     },
     {
      "title": "How I use Claude Code, a year later",
@@ -84,552 +148,30 @@
      "read": "reported"
     },
     {
-     "title": "My take on Boris Cherny's new Claude Code workflow",
-     "outlet": "Flavio Copes",
-     "url": "https://flaviocopes.com/boris-cherny-claude-code-2026/",
-     "published": "2026-12-25",
-     "kind": "post",
+     "title": "How Claude Code's creator Boris Cherny changed the way he works with his own tool",
+     "outlet": "The Decoder",
+     "url": "https://the-decoder.com/how-claude-codes-creator-boris-cherny-changed-the-way-he-works-with-his-own-tool",
+     "published": "2026-12-24",
+     "kind": "report",
      "read": "full"
     },
     {
-     "title": "Claude Code's Creator Spills 12 Private Workflows",
-     "outlet": "x-cmd blog",
-     "url": "https://www.x-cmd.com/blog/261225-claude-code-12-workflows/",
-     "published": "2026-12-25",
-     "kind": "post",
-     "read": "partial"
-    }
-   ]
-  },
-  {
-   "id": "levine-dwarkesh-robotics",
-   "people": [
-    {
-     "id": "sergey-levine",
-     "name": "Sergey Levine",
-     "role": "Co-founder of Physical Intelligence, UC Berkeley professor"
-    }
-   ],
-   "domain": "robotics",
-   "field": "Robotics",
-   "importance": 73,
-   "title": "Robots will improve fastest once many of them are out working",
-   "gist": "Levine argues that the turning point for robotics is deployment, because working robots produce the experience that trains better ones.",
-   "evidence": [
-    {
-     "kind": "opinion",
-     "text": "Levine, a co-founder of Physical Intelligence and a UC Berkeley professor, says progress is if anything faster than he expected when he guessed single-digit years until robots are practically usable. [1]"
+     "title": "Стоит ли ждать следующую модель (on Cherny's \"Tech Credit\" post of 17 December)",
+     "outlet": "Moscow Coding School",
+     "url": "https://moscoding.ru/blog/tech-credit",
+     "published": "2026-12-17",
+     "kind": "essay",
+     "read": "full"
     },
     {
-     "kind": "opinion",
-     "text": "He calls large-scale deployment a likely inflection: progress may look slow until enough robots are in the world, then take off as their experience feeds back into training. [1]"
-    },
-    {
-     "kind": "practice",
-     "text": "To measure how general a robot is, his team looks at how long a multi-step task it can carry out, since longer realistic tasks give more chances to fail. He says recent model changes made this rise quickly. [1]"
-    },
-    {
-     "kind": "opinion",
-     "text": "He expects robots to assemble IKEA furniture much sooner than they clean a rental home between guests on their own, because the furniture is predictable and the home is not. [1]"
-    },
-    {
-     "kind": "opinion",
-     "text": "On what happens in one year or five, he says \"I honestly don't know the answer\", and he offers no median date for robots matching what a remote human operator could make them do. [1]"
-    }
-   ],
-   "lesson": "Judge a system by how long it keeps working on a realistic job, not by its best short demo. Predictable settings will be automated well before messy ones.",
-   "vision": "Levine expects many kinds of robots rather than one humanoid design, much as computers ended up inside all sorts of devices; he imagines a single arm in a refrigerator sorting food. He thinks automation will mostly support existing work and add new abilities, while saying openly that some jobs will be displaced.\n\nThe inference for you: the early advantage goes to whoever owns a narrow, repeatable physical job where a robot can fail safely, record what happened and improve.",
-   "why": "Breaking work into steps, measuring how long it runs without help and logging each failure are skills that carry over from software agents to machines. Levine runs a robotics company, so he benefits if deployment looks near. If fleets grow and reliability on long tasks stays flat, the feedback argument is wrong.",
-   "start": [
-    {
-     "title": "Time the unaided run",
-     "text": "Take one automated task you rely on and record how long, or how many steps, it runs before you must step in. Measure five runs now and five after one fix."
-    },
-    {
-     "title": "Sort jobs by surprise",
-     "text": "List ten physical chores at home or work and rate each from 1 to 5 for how often something unexpected happens. The low scorers are your candidates for early automation; check them again in six months."
-    },
-    {
-     "title": "Keep a failure log",
-     "text": "For one week, write down every failure of one agent or script with the state just before it. It worked if one repeated cause appears and you remove it."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Sergey Levine: Will we unlock general-purpose robotics in 2027?",
-     "outlet": "Dwarkesh Podcast",
-     "url": "https://www.dwarkesh.com/p/sergey-levine-2",
-     "published": "2026-12-22",
-     "kind": "interview",
+     "title": "Our PRs doubled every 45 days. Here's how code review kept up.",
+     "outlet": "claude.dev",
+     "url": "https://claude.dev/blog/our-prs-doubled-every-45-days/",
+     "published": "2026-12-08",
+     "kind": "report",
      "read": "full"
     }
    ]
-  },
-  {
-   "id": "huang-no-priors",
-   "people": [
-    {
-     "id": "jensen-huang",
-     "name": "Jensen Huang",
-     "role": "Founder and CEO of NVIDIA"
-    }
-   ],
-   "domain": "hardware",
-   "field": "Chips and hardware",
-   "importance": 72,
-   "title": "AI is an industrial build-out, with many specialized models on top",
-   "gist": "Huang frames AI as a whole stack of industries to build, where narrow models adapted to particular jobs matter alongside the general ones.",
-   "evidence": [
-    {
-     "kind": "opinion",
-     "text": "NVIDIA's chief executive calls AI \"a complete industrial revolution\", describes it as a layered cake of industries, and wants the United States to win at every layer. [1]"
-    },
-    {
-     "kind": "opinion",
-     "text": "He expects the build-out to create millions of jobs, many in small communities, and to bring heavy investment in sustainable energy. [1]"
-    },
-    {
-     "kind": "opinion",
-     "text": "Alongside general models from labs such as OpenAI and Anthropic, he expects highly specialized intelligence, made by further training models for particular work. [1]"
-    },
-    {
-     "kind": "opinion",
-     "text": "For security, he argues that 99% of the work companies need should be done with open and free models, many of them defending together against one attacker, with frontier models taking the hardest parts. [1]"
-    },
-    {
-     "kind": "practice",
-     "text": "He runs NVIDIA through a management team of about 60 who decide most things themselves and hear information together, so that no one needs permission to work across teams. He steps in on problems that a few groups cannot solve. [1]"
-    }
-   ],
-   "lesson": "Shared information lets people act without asking. Huang pairs that openness with wide autonomy and saves his own attention for the hardest problems.",
-   "vision": "In his picture, AI is more than a model: it is the model plus the software around it and the tools it can use. Value then spreads across energy, chips, data centers, models and applications of many kinds, with physical building again a large source of work.\n\nThe inference for you: there is room between the big general models and a real job, in choosing a smaller model, giving it tools and proving it does that job well.",
-   "why": "Matching a model to a narrow task and measuring the result should stay useful as models change, and so should writing things down where a whole team can act on them. NVIDIA sells the hardware for this build-out, so it gains if the forecast is believed. If general models do every narrow job more cheaply, the case for specialized ones weakens.",
-   "start": [
-    {
-     "title": "Trial an open model",
-     "text": "Pick one routine job, collect 30 real examples with correct answers, and run a free open model on them. Compare its score with the model you use now."
-    },
-    {
-     "title": "Publish your context",
-     "text": "For two weeks, post one weekly note where your whole team can read it: goals, decisions, open problems. Count how often someone acts without asking you first."
-    },
-    {
-     "title": "Name your hard problem",
-     "text": "List this week's open tasks and mark the ones only you can solve. Delegate two of the others, and check after a week that they moved without you."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Jensen Huang interview on No Priors",
-     "outlet": "No Priors (transcript: The Singju Post)",
-     "url": "https://singjupost.com/full-transcript-of-jensen-huang-interview-on-no-priors-podcast-dec-22-2026/",
-     "published": "2026-12-22",
-     "kind": "interview",
-     "read": "full"
-    }
-   ]
-  }
- ],
- "ranking": [
-  {
-   "id": "cherny-lesse-lex",
-   "name": "Boris Cherny and Katelyn Lesse",
-   "title": "Anthropic, Claude, Claude Code, AI Agents & the Future of Programming",
-   "domain": "agents",
-   "importance": 98,
-   "scores": {
-    "position": 5,
-    "fame": 4,
-    "vision": 5,
-    "evidence": 5,
-    "skill": 5
-   },
-   "cost": 0,
-   "outcome": "Picked"
-  },
-  {
-   "id": "levine-dwarkesh-robotics",
-   "name": "Sergey Levine",
-   "title": "Sergey Levine: Will we unlock general-purpose robotics in 2027?",
-   "domain": "robotics",
-   "importance": 73,
-   "scores": {
-    "position": 5,
-    "fame": 4,
-    "vision": 4,
-    "evidence": 3,
-    "skill": 2
-   },
-   "cost": 0,
-   "outcome": "Picked"
-  },
-  {
-   "id": "huang-no-priors",
-   "name": "Jensen Huang",
-   "title": "Jensen Huang interview on No Priors",
-   "domain": "hardware",
-   "importance": 72,
-   "scores": {
-    "position": 5,
-    "fame": 5,
-    "vision": 3,
-    "evidence": 3,
-    "skill": 2
-   },
-   "cost": 0,
-   "outcome": "Picked"
-  },
-  {
-   "id": "hashimoto-engineer",
-   "name": "Mitchell Hashimoto",
-   "title": "How To Be A Great Engineer In The AI Era",
-   "domain": "agents",
-   "importance": 82,
-   "scores": {
-    "position": 4,
-    "fame": 4,
-    "vision": 3,
-    "evidence": 5,
-    "skill": 5
-   },
-   "cost": 12,
-   "outcome": "Ranked lower: same field as another pick, same theme as another pick, field shown last week"
-  },
-  {
-   "id": "altman-control",
-   "name": "Sam Altman and Greg Brockman",
-   "title": "People must remain in control of the future",
-   "domain": "safety",
-   "importance": 79,
-   "scores": {
-    "position": 5,
-    "fame": 5,
-    "vision": 4,
-    "evidence": 3,
-    "skill": 2
-   },
-   "cost": 8,
-   "outcome": "Ranked lower: person shown recently"
-  },
-  {
-   "id": "mollick-machines-sleep",
-   "name": "Ethan Mollick",
-   "title": "Machines I Built in My Sleep",
-   "domain": "work",
-   "importance": 76,
-   "scores": {
-    "position": 3,
-    "fame": 4,
-    "vision": 4,
-    "evidence": 4,
-    "skill": 4
-   },
-   "cost": 12,
-   "outcome": "Ranked lower: same theme as another pick, field shown last week, person shown recently"
-  },
-  {
-   "id": "cerf-peterman-agents",
-   "name": "Vint Cerf",
-   "title": "Internet Co-Creator: What He'd Change, Agent Swarms, Interplanetary Networks",
-   "domain": "agents",
-   "importance": 74,
-   "scores": {
-    "position": 5,
-    "fame": 4,
-    "vision": 4,
-    "evidence": 2,
-    "skill": 3
-   },
-   "cost": 12,
-   "outcome": "Ranked lower: same field as another pick, field shown last week"
-  },
-  {
-   "id": "amodei-60-minutes",
-   "name": "Dario Amodei",
-   "title": "Dario Amodei Interview with Ross Douthat on 60 Minutes",
-   "domain": "safety",
-   "importance": 72,
-   "scores": {
-    "position": 5,
-    "fame": 5,
-    "vision": 3,
-    "evidence": 3,
-    "skill": 2
-   },
-   "cost": 0,
-   "outcome": "One pick per organisation (Anthropic)"
-  },
-  {
-   "id": "anthropic-ai-changing-research",
-   "name": "Jun Shern Chan",
-   "title": "How AI is changing AI research",
-   "domain": "research",
-   "importance": 71,
-   "scores": {
-    "position": 4,
-    "fame": 2,
-    "vision": 4,
-    "evidence": 5,
-    "skill": 3
-   },
-   "cost": 0,
-   "outcome": "One pick per organisation (Anthropic)"
-  },
-  {
-   "id": "kaifu-lee-skills",
-   "name": "Kai-Fu Lee",
-   "title": "Kai-Fu Lee: The Skills That Will Make You Indispensable in an AI World",
-   "domain": "work",
-   "importance": 70,
-   "scores": {
-    "position": 4,
-    "fame": 4,
-    "vision": 4,
-    "evidence": 2,
-    "skill": 3
-   },
-   "cost": 4,
-   "outcome": "Ranked lower: field shown last week"
-  },
-  {
-   "id": "kokotajlo-erdil-debate",
-   "name": "Daniel Kokotajlo and Ege Erdil",
-   "title": "AI researchers debate what we should do next",
-   "domain": "safety",
-   "importance": 67,
-   "scores": {
-    "position": 3,
-    "fame": 4,
-    "vision": 4,
-    "evidence": 3,
-    "skill": 2
-   },
-   "cost": 0,
-   "outcome": "Ranked lower"
-  },
-  {
-   "id": "safdi-dark-matter",
-   "name": "Ben Safdi",
-   "title": "Will Claude discover dark matter? No, but it can help (a lot)",
-   "domain": "science",
-   "importance": 66,
-   "scores": {
-    "position": 3,
-    "fame": 2,
-    "vision": 3,
-    "evidence": 5,
-    "skill": 4
-   },
-   "cost": 0,
-   "outcome": "Below the bar for fame and position"
-  },
-  {
-   "id": "jassy-all-in",
-   "name": "Andy Jassy",
-   "title": "All-In Interview w/ Andy Jassy on Amazon's AI Buildout",
-   "domain": "business",
-   "importance": 64,
-   "scores": {
-    "position": 5,
-    "fame": 4,
-    "vision": 3,
-    "evidence": 3,
-    "skill": 1
-   },
-   "cost": 0,
-   "outcome": "Ranked lower"
-  },
-  {
-   "id": "cannon-brookes-latent",
-   "name": "Mike Cannon-Brookes",
-   "title": "Dark Factories Are Total Bullshit",
-   "domain": "agents",
-   "importance": 64,
-   "scores": {
-    "position": 4,
-    "fame": 3,
-    "vision": 3,
-    "evidence": 3,
-    "skill": 3
-   },
-   "cost": 12,
-   "outcome": "Ranked lower: same field as another pick, field shown last week"
-  },
-  {
-   "id": "anthropic-capability-acceleration",
-   "name": "Charles I. Jones",
-   "title": "Understanding the acceleration in AI capabilities",
-   "domain": "research",
-   "importance": 60,
-   "scores": {
-    "position": 4,
-    "fame": 2,
-    "vision": 4,
-    "evidence": 4,
-    "skill": 1
-   },
-   "cost": 0,
-   "outcome": "One pick per organisation (Anthropic)"
-  },
-  {
-   "id": "jordan-golden-library",
-   "name": "David Jordan",
-   "title": "Tools for building a golden library for all of mathematics",
-   "domain": "science",
-   "importance": 60,
-   "scores": {
-    "position": 3,
-    "fame": 1,
-    "vision": 4,
-    "evidence": 4,
-    "skill": 3
-   },
-   "cost": 0,
-   "outcome": "Below the bar for fame and position"
-  },
-  {
-   "id": "parietti-one-patient-factory",
-   "name": "Fred Parietti",
-   "title": "How to Build a Factory for One Patient",
-   "domain": "robotics",
-   "importance": 56,
-   "scores": {
-    "position": 4,
-    "fame": 2,
-    "vision": 3,
-    "evidence": 3,
-    "skill": 2
-   },
-   "cost": 0,
-   "outcome": "Below the bar for importance"
-  },
-  {
-   "id": "hedin-lovable-agents",
-   "name": "Fabian Hedin",
-   "title": "Inside Lovable: Engineering the $13B Vibe Coding Machine",
-   "domain": "agents",
-   "importance": 55,
-   "scores": {
-    "position": 4,
-    "fame": 3,
-    "vision": 2,
-    "evidence": 3,
-    "skill": 2
-   },
-   "cost": 0,
-   "outcome": "Below the bar for importance"
-  },
-  {
-   "id": "anthropic-econ-undercurrents",
-   "name": "Russell Legate-Yang",
-   "title": "Anthropic Economic Index report: Undercurrents",
-   "domain": "work",
-   "importance": 54,
-   "scores": {
-    "position": 3,
-    "fame": 1,
-    "vision": 3,
-    "evidence": 5,
-    "skill": 2
-   },
-   "cost": 0,
-   "outcome": "Below the bar for fame and position"
-  },
-  {
-   "id": "kosuri-llm-biology",
-   "name": "Sri Kosuri",
-   "title": "Why LLMs May Get the Scientific Method Before They Get Biology",
-   "domain": "biology",
-   "importance": 53,
-   "scores": {
-    "position": 4,
-    "fame": 2,
-    "vision": 3,
-    "evidence": 2,
-    "skill": 2
-   },
-   "cost": 0,
-   "outcome": "Below the bar for importance"
-  },
-  {
-   "id": "gupta-code-review",
-   "name": "Daksh Gupta",
-   "title": "The Death of Human Code Review?",
-   "domain": "agents",
-   "importance": 52,
-   "scores": {
-    "position": 3,
-    "fame": 2,
-    "vision": 3,
-    "evidence": 3,
-    "skill": 2
-   },
-   "cost": 0,
-   "outcome": "Below the bar for fame and position"
-  },
-  {
-   "id": "oneill-model-training",
-   "name": "Charlie O'Neill",
-   "title": "Head of Model Training: A Primer On Key Concepts In AI Research",
-   "domain": "research",
-   "importance": 47,
-   "scores": {
-    "position": 3,
-    "fame": 1,
-    "vision": 2,
-    "evidence": 3,
-    "skill": 3
-   },
-   "cost": 0,
-   "outcome": "Below the bar for fame and position"
-  },
-  {
-   "id": "fitzgerald-ai-biotech",
-   "name": "Nicole Fitzgerald",
-   "title": "Why AI Labs Could Become Drug Companies",
-   "domain": "biology",
-   "importance": 45,
-   "scores": {
-    "position": 3,
-    "fame": 1,
-    "vision": 3,
-    "evidence": 2,
-    "skill": 2
-   },
-   "cost": 0,
-   "outcome": "Below the bar for fame and position"
-  },
-  {
-   "id": "larios-infinite-beach",
-   "name": "Adam Larios",
-   "title": "AI and the Infinite Beach of Mathematics",
-   "domain": "science",
-   "importance": 45,
-   "scores": {
-    "position": 2,
-    "fame": 1,
-    "vision": 3,
-    "evidence": 2,
-    "skill": 3
-   },
-   "cost": 0,
-   "outcome": "Below the bar for fame and position"
-  },
-  {
-   "id": "dyno-gpu-for-biology",
-   "name": "Adrian Veres and Sam Sinai",
-   "title": "A GPU for Biology",
-   "domain": "biology",
-   "importance": 43,
-   "scores": {
-    "position": 3,
-    "fame": 1,
-    "vision": 2,
-    "evidence": 3,
-    "skill": 2
-   },
-   "cost": 0,
-   "outcome": "Below the bar for fame and position"
   }
  ]
 }

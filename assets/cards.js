@@ -606,7 +606,7 @@
         const [bn, gn] = kit.deck[(i + salt) % kit.deck.length];
         // (a Vision pick, or the overview above it, is there to read: it has its border, but no background, which would lie behind 450 words and
         // over their length thin out to specks between the lines)
-        const bId = FORCE_B ? (FORCE_B === "none" ? null : FORCE_B) : bn, gId = card.matches(".v-pick, .v-toc") ? null : FORCE_G ? (FORCE_G === "none" ? null : FORCE_G) : gn;
+        const bId = FORCE_B ? (FORCE_B === "none" ? null : FORCE_B) : bn, gId = card.matches(".v-pick") ? null : FORCE_G ? (FORCE_G === "none" ? null : FORCE_G) : gn;
         const B = bId && kit.borders[bId], G = gId && kit.bgs[gId];
         const pick = (n, s = 0) => hash(i, salt, s) % n;
         let place = [], tries = [];

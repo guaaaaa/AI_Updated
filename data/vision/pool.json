@@ -13,40 +13,61 @@
     "ege-erdil"
    ],
    "domain": "safety",
-   "theme": "intelligence explosion",
+   "theme": "recursive self-improvement",
    "scores": {
     "vision": 4,
     "evidence": 2,
     "skill": 2
    },
-   "gist": "Two forecasters disagree sharply on when AI research becomes fully automated, with Kokotajlo pointing to 2027 and Erdil to a median of 2040.",
+   "gist": "Two forecasters disagree on how soon full automation comes and whether to pause now.",
+   "read": "full",
+   "added": "2026-12-06"
+  },
+  {
+   "id": "willison-lenny",
+   "published": "2026-11-29",
+   "outlet": "Lenny's Podcast",
+   "title": "Coding is solved: now what do we do?",
+   "url": "https://simonwillison.net/2026/Nov/29/lennys-podcast/",
+   "kind": "interview",
+   "people": [
+    "simon-willison"
+   ],
+   "domain": "agents",
+   "theme": "coding with agents",
+   "scores": {
+    "vision": 3,
+    "evidence": 4,
+    "skill": 4
+   },
+   "gist": "The job has become management of agents, and engineering skill is what makes that fast.",
    "read": "partial",
    "added": "2026-12-06"
   },
   {
-   "id": "altman-control",
+   "id": "altman-brockman-control",
    "published": "2026-11-30",
    "outlet": "OpenAI",
    "title": "People must remain in control of the future",
-   "url": "https://openai.com/index/people-must-remain-in-control-of-the-future/",
+   "url": "https://openai.com/index/people-must-remain-in-control-of-the-future",
    "kind": "essay",
    "people": [
     "sam-altman",
     "greg-brockman"
    ],
    "domain": "safety",
-   "theme": "pacing AI",
+   "theme": "pacing the frontier",
    "scores": {
-    "vision": 4,
+    "vision": 3,
     "evidence": 2,
     "skill": 1
    },
-   "gist": "Limits on how far AI may surpass people.",
+   "gist": "Proposes evolving limits on how far superintelligence may exceed people, with safeguards shown before each step.",
    "read": "full",
    "added": "2026-12-06"
   },
   {
-   "id": "amodei-pace",
+   "id": "amodei-pace-part-2",
    "published": "2026-11-30",
    "outlet": "darioamodei.com",
    "title": "We Must Pace the Frontier, Part 2",
@@ -56,16 +77,37 @@
     "dario-amodei"
    ],
    "domain": "safety",
-   "theme": "pacing AI",
+   "theme": "pacing the frontier",
    "scores": {
-    "vision": 5,
+    "vision": 4,
     "evidence": 4,
     "skill": 2
    },
-   "gist": "The case for slowing the frontier, and what Anthropic has slowed.",
+   "gist": "Proposes five legal principles including limits on recursive self-improvement, and reports Anthropic's own delays and staff moves.",
    "read": "full",
    "added": "2026-12-06",
-   "used": "2026-12-06"
+   "used": "2026-12-20"
+  },
+  {
+   "id": "matias-bovell",
+   "published": "2026-11-30",
+   "outlet": "I've Got Questions (transcript: The Singju Post)",
+   "title": "The Kind of Thinker Who Will Thrive in the AI Era",
+   "url": "https://singjupost.com/yossi-matias-interview-the-kind-of-thinker-who-will-thrive-in-the-ai-era-transcript/",
+   "kind": "interview",
+   "people": [
+    "yossi-matias"
+   ],
+   "domain": "science",
+   "theme": "asking the question",
+   "scores": {
+    "vision": 3,
+    "evidence": 2,
+    "skill": 3
+   },
+   "gist": "Each researcher gets a virtual lab, so asking the right question and linking fields matter most.",
+   "read": "full",
+   "added": "2026-12-06"
   },
   {
    "id": "mollick-organizational-gap",
@@ -78,56 +120,55 @@
     "ethan-mollick"
    ],
    "domain": "work",
-   "theme": "work redesign",
+   "theme": "organisations and agents",
    "scores": {
     "vision": 4,
     "evidence": 3,
     "skill": 4
    },
-   "gist": "Agents are improving at working alone faster than at working with teams, so organisations have to deliberately design roles, skills and ownership around them.",
+   "gist": "AI is still single-player; organisations must redesign how groups work with agents or default to automation.",
    "read": "full",
-   "added": "2026-12-06",
-   "used": "2026-12-13"
+   "added": "2026-12-06"
   },
   {
    "id": "kokotajlo-lex",
    "published": "2026-12-01",
    "outlet": "Lex Fridman Podcast",
    "title": "Threat of Superintelligent AI and the Future of Human Civilization",
-   "url": "https://podcastrex.com/shows/lex-fridman-podcast/506-threat-of-superintelligent-ai-and-the-future-of-human-civilization",
+   "url": "https://lexfridman.com/daniel-kokotajlo-transcript",
    "kind": "interview",
    "people": [
     "daniel-kokotajlo"
    ],
    "domain": "safety",
-   "theme": "intelligence explosion",
+   "theme": "control of superintelligence",
    "scores": {
     "vision": 4,
-    "evidence": 3,
-    "skill": 1
+    "evidence": 2,
+    "skill": 2
    },
-   "gist": "Kokotajlo gives dated forecasts for automated research and argues a US-China compute transparency deal would sharply cut takeover risk.",
-   "read": "partial",
+   "gist": "Lays out the path from automated coder to superintelligence and why the current race is likely to end badly.",
+   "read": "full",
    "added": "2026-12-06"
   },
   {
-   "id": "tao-testimony",
+   "id": "tao-testimony-house",
    "published": "2026-12-01",
    "outlet": "US House Science Committee",
-   "title": "Written testimony on AI and research (Innovation at Work hearing)",
+   "title": "Written testimony: AI Is Improving American Lives and Advancing Discovery",
    "url": "https://republicans-science.house.gov/_cache/files/1/b/1b0cdc7a-f8cc-42d9-86d3-d1f8baab5d6e/036E778520799175D9D726532D2871C0BDEB25B2B1CEC91EA5B9E3A98E4BA74B.dr.-tao-witness-testimony.pdf",
    "kind": "talk",
    "people": [
     "terence-tao"
    ],
    "domain": "science",
-   "theme": "understanding",
+   "theme": "understanding and verification",
    "scores": {
     "vision": 4,
     "evidence": 3,
     "skill": 4
    },
-   "gist": "Answers now arrive before anyone understands where they came from, so more people must be trained to check, explain and audit AI systems.",
+   "gist": "Answers now arrive before understanding, so the scarce work is interpreting, checking and supervising what AI produces.",
    "read": "full",
    "added": "2026-12-06",
    "used": "2026-12-06"
@@ -154,48 +195,110 @@
    "added": "2026-12-06"
   },
   {
-   "id": "altman-a16z-forecasting",
+   "id": "kaplan-pacing-metrics",
+   "published": "2026-12-04",
+   "outlet": "Anthropic",
+   "title": "Measuring model capabilities for pacing the frontier",
+   "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+   "kind": "report",
+   "people": [
+    "jared-kaplan"
+   ],
+   "domain": "research",
+   "theme": "pacing the frontier",
+   "scores": {
+    "vision": 3,
+    "evidence": 4,
+    "skill": 1
+   },
+   "gist": "Publishes Anthropic's loss curve and explains why loss alone is a poor speed limit.",
+   "read": "full",
+   "added": "2026-12-06"
+  },
+  {
+   "id": "altman-a16z-singularity",
    "published": "2026-12-06",
-   "outlet": "a16z Podcast",
-   "title": "OpenAI CEO on Where AI Takes Us Next",
+   "outlet": "a16z",
+   "title": "Sam Altman on What AI Could Make Possible Next",
    "url": "https://singjupost.com/transcript-openais-sam-altman-on-why-the-future-is-getting-harder-to-predict/",
    "kind": "interview",
    "people": [
     "sam-altman"
    ],
    "domain": "research",
-   "theme": "hard-to-predict future",
+   "theme": "pacing self-improvement",
+   "scores": {
+    "vision": 4,
+    "evidence": 3,
+    "skill": 2
+   },
+   "gist": "Progress is now too fast to forecast a few years out, agent swarms are a new way to scale, and humans must keep control.",
+   "read": "full",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "kai-fu-lee-hello-monday",
+   "published": "2026-12-06",
+   "outlet": "LinkedIn Hello Monday",
+   "title": "The Skills That Will Make You Indispensable in an AI World",
+   "url": "https://www.youtube.com/watch?v=5Eg_znWK36Q",
+   "kind": "interview",
+   "people": [
+    "kai-fu-lee"
+   ],
+   "domain": "work",
+   "theme": "skills for agent work",
    "scores": {
     "vision": 4,
     "evidence": 2,
-    "skill": 2
+    "skill": 3
    },
-   "gist": "Altman says forecasting has become harder, expects math models to break cryptography and wants common limits on model capability for now.",
-   "read": "full",
-   "added": "2026-12-13",
-   "used": "2026-12-20"
+   "gist": "In three to five years the ratio of people to AI workers in firms could flip from 9:1 to 1:9.",
+   "read": "partial",
+   "added": "2026-12-13"
   },
   {
-   "id": "hassabis-mit-news",
-   "published": "2026-12-07",
-   "outlet": "MIT News",
-   "title": "What does it mean to be a scientist in a world with AI?",
-   "url": "https://news.mit.edu/2026/demis-hassabis-what-does-it-mean-be-scientist-world-ai-1207",
-   "kind": "talk",
+   "id": "nadella-two-frontiers",
+   "published": "2026-12-06",
+   "outlet": "sn scratchpad",
+   "title": "The Two Frontiers of Intelligence",
+   "url": "https://snscratchpad.com/posts/two-frontiers-of-intelligence",
+   "kind": "essay",
    "people": [
-    "demis-hassabis"
+    "satya-nadella"
    ],
-   "domain": "science",
-   "theme": "asking the right question",
+   "domain": "business",
+   "theme": "cost to outcome",
    "scores": {
-    "vision": 5,
-    "evidence": 3,
-    "skill": 5
+    "vision": 3,
+    "evidence": 2,
+    "skill": 4
    },
-   "gist": "Finding the hypothesis is harder than solving it.",
+   "gist": "The question is how much intelligence a task is worth, measured by evals on real outcomes.",
    "read": "full",
    "added": "2026-12-13",
    "used": "2026-12-13"
+  },
+  {
+   "id": "musk-tim-pool",
+   "published": "2026-12-07",
+   "outlet": "The Tim Pool Show (Singju Post transcript)",
+   "title": "Superintelligence, AI Safety, Bitcoin Encryption and the Future of Work",
+   "url": "https://singjupost.com/elon-musk-interview-with-tim-pool-on-ai-singularity-transcript/",
+   "kind": "interview",
+   "people": [
+    "elon-musk"
+   ],
+   "domain": "work",
+   "theme": "superintelligence arrival",
+   "scores": {
+    "vision": 3,
+    "evidence": 1,
+    "skill": 1
+   },
+   "gist": "Musk calls superintelligence a supersonic tsunami that will outdo white-collar expertise.",
+   "read": "full",
+   "added": "2026-12-13"
   },
   {
    "id": "oneill-model-training",
@@ -240,48 +343,130 @@
    "added": "2026-12-13"
   },
   {
-   "id": "hassabis-mit-scientist",
+   "id": "suleyman-swisher-slowing",
+   "published": "2026-12-07",
+   "outlet": "On with Kara Swisher",
+   "title": "Microsoft's AI CEO on the Case for Slowing Down",
+   "url": "https://youtube.com/watch?v=253B4CVtxys",
+   "kind": "interview",
+   "people": [
+    "mustafa-suleyman"
+   ],
+   "domain": "safety",
+   "theme": "pacing self-improvement",
+   "scores": {
+    "vision": 4,
+    "evidence": 3,
+    "skill": 2
+   },
+   "gist": "Self-improvement is close, so the next year or two of checks and containment will decide a lot.",
+   "read": "full",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "brockman-brainstorm-ai",
    "published": "2026-12-08",
-   "outlet": "MIT McGovern Institute",
-   "title": "Demis Hassabis in conversation with MIT President Sally Kornbluth",
+   "outlet": "Fortune Brainstorm AI",
+   "title": "Greg Brockman with Alyson Shontell",
+   "url": "https://www.youtube.com/watch?v=HFaKk0fdeX8",
+   "kind": "interview",
+   "people": [
+    "greg-brockman"
+   ],
+   "domain": "safety",
+   "theme": "cyber defence",
+   "scores": {
+    "vision": 2,
+    "evidence": 3,
+    "skill": 3
+   },
+   "gist": "Old security debt needs AI defenders and leadership priority, and whoever merges AI code owns it.",
+   "read": "partial",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "hassabis-mit-kornbluth",
+   "published": "2026-12-08",
+   "outlet": "MIT McGovern Institute (Singju Post transcript)",
+   "title": "Demis Hassabis in Conversation with MIT President Sally Kornbluth",
    "url": "https://singjupost.com/transcript-demis-hassabis-in-conversation-with-mit-president-sally-kornbluth/",
    "kind": "talk",
    "people": [
     "demis-hassabis"
    ],
    "domain": "science",
-   "theme": "asking the right question",
+   "theme": "ai for science",
    "scores": {
-    "vision": 5,
+    "vision": 4,
     "evidence": 3,
-    "skill": 4
+    "skill": 3
    },
-   "gist": "Hassabis expects AGI within a few years and says people still supply taste and novel hypotheses.",
+   "gist": "AI moves fastest where answers can be checked, while the experimental sciences still need labs in the loop.",
    "read": "full",
-   "added": "2026-12-13",
-   "used": "2026-12-13"
+   "added": "2026-12-13"
   },
   {
-   "id": "fastai-problem-finding",
+   "id": "daniela-amodei-atlantic",
+   "published": "2026-12-09",
+   "outlet": "The Most Interesting Thing in AI",
+   "title": "Daniela Amodei on Encryption Fears and Where She Differs From Dario",
+   "url": "https://podcasts.apple.com/us/podcast/daniela-amodei-on-encryption-fears-jacob-coxons-warning/id1783154139?i=1000806536042",
+   "kind": "interview",
+   "people": [
+    "daniela-amodei"
+   ],
+   "domain": "safety",
+   "theme": "risk and optimism",
+   "scores": {
+    "vision": 3,
+    "evidence": 2,
+    "skill": 2
+   },
+   "gist": "Anthropic's president explains optimism alongside real risks, entry-level jobs and self-improvement inside the company.",
+   "read": "partial",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "tao-daily-show",
+   "published": "2026-12-09",
+   "outlet": "The Daily Show",
+   "title": "The Michael Jordan of Math Terence Tao on AI, Encryption & Letting Kids Fail",
+   "url": "https://www.youtube.com/watch?v=-txeHOqo4_Y",
+   "kind": "interview",
+   "people": [
+    "terence-tao"
+   ],
+   "domain": "science",
+   "theme": "verification and understanding",
+   "scores": {
+    "vision": 3,
+    "evidence": 2,
+    "skill": 3
+   },
+   "gist": "AI can give answers but cannot do your understanding for you.",
+   "read": "partial",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "thomas-problem-finding",
    "published": "2026-12-09",
    "outlet": "fast.ai",
    "title": "AI Undermines Decades of Research on Effective Problem Solving",
-   "url": "https://www.fast.ai/posts/2026-12-09-problem-finding/index.html",
+   "url": "https://www.fast.ai/posts/2026-12-09-problem-finding/",
    "kind": "essay",
    "people": [
     "rachel-thomas"
    ],
    "domain": "work",
-   "theme": "asking the right question",
+   "theme": "problem finding",
    "scores": {
     "vision": 4,
     "evidence": 3,
-    "skill": 5
+    "skill": 4
    },
-   "gist": "Thomas argues that finding and reframing problems matters most and that automation-first AI cuts it short.",
+   "gist": "The hard part of hard problems is finding the right one, which delegating to AI tends to skip.",
    "read": "full",
-   "added": "2026-12-13",
-   "used": "2026-12-20"
+   "added": "2026-12-13"
   },
   {
    "id": "anthropic-capability-acceleration",
@@ -301,6 +486,48 @@
     "skill": 1
    },
    "gist": "Scenario modelling suggests AI may already be doubling Anthropic's rate of capability progress and could far exceed experts by the end of 2028.",
+   "read": "full",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "fitzgerald-zero-person-biotech",
+   "published": "2026-12-10",
+   "outlet": "The a16z Show",
+   "title": "The Zero-Person Biotech",
+   "url": "https://youtube.com/watch?v=MlasZDbo5YQ",
+   "kind": "interview",
+   "people": [
+    "nicole-fitzgerald"
+   ],
+   "domain": "biology",
+   "theme": "process data",
+   "scores": {
+    "vision": 4,
+    "evidence": 3,
+    "skill": 3
+   },
+   "gist": "What models lack for drug development is data on how scientists decide, not just biology data.",
+   "read": "partial",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "gates-economist-risks",
+   "published": "2026-12-10",
+   "outlet": "The Economist (Singju Post transcript)",
+   "title": "Bill Gates interview: the AI risks no government is ready for",
+   "url": "https://singjupost.com/bill-gates-interview-the-ai-risks-no-government-is-ready-for-transcript/",
+   "kind": "interview",
+   "people": [
+    "bill-gates"
+   ],
+   "domain": "safety",
+   "theme": "unprepared governments",
+   "scores": {
+    "vision": 4,
+    "evidence": 3,
+    "skill": 2
+   },
+   "gist": "Cyber, bio and job shocks arrive within a few years and governments have done far too little.",
    "read": "full",
    "added": "2026-12-13"
   },
@@ -326,49 +553,155 @@
    "added": "2026-12-13"
   },
   {
-   "id": "fitzgerald-ai-biotech",
+   "id": "hinton-fli-race",
    "published": "2026-12-11",
-   "outlet": "a16z (transcript on The Singju Post)",
-   "title": "Why AI Labs Could Become Drug Companies",
-   "url": "https://singjupost.com/why-ai-labs-could-become-drug-companies-w-nicole-fitzgerald-transcript/",
+   "outlet": "Future of Life Institute Podcast",
+   "title": "Racing to Superintelligence Is Nuclear Madness",
+   "url": "https://youtube.com/watch?v=B-HMzJ-ixyg",
    "kind": "interview",
    "people": [
-    "nicole-fitzgerald"
+    "geoffrey-hinton"
    ],
-   "domain": "biology",
-   "theme": "AI-run science",
+   "domain": "safety",
+   "theme": "race risk",
    "scores": {
     "vision": 3,
-    "evidence": 2,
-    "skill": 2
+    "evidence": 1,
+    "skill": 1
    },
-   "gist": "Fitzgerald expects AI reasoning to multiply experiments and make many more small biotech programmes viable.",
+   "gist": "Without strong regulation soon, Hinton expects major catastrophes within a few years.",
+   "read": "partial",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "lambert-new-in-ml",
+   "published": "2026-12-11",
+   "outlet": "Interconnects",
+   "title": "Advice for new people in ML",
+   "url": "https://www.interconnects.ai/p/advice-for-new-people-in-ml",
+   "kind": "essay",
+   "people": [
+    "nathan-lambert"
+   ],
+   "domain": "research",
+   "theme": "building in public",
+   "scores": {
+    "vision": 3,
+    "evidence": 3,
+    "skill": 5
+   },
+   "gist": "As output gets cheap, getting noticed depends on understanding, explaining and building in public in a narrow niche.",
    "read": "full",
    "added": "2026-12-13"
   },
   {
-   "id": "amodei-60-minutes",
-   "published": "2026-12-14",
-   "outlet": "60 Minutes (Singju Post transcript)",
-   "title": "Dario Amodei Interview with Ross Douthat on 60 Minutes",
-   "url": "https://singjupost.com/transcript-dario-amodei-interview-with-ross-douthat-on-60-minutes/",
+   "id": "tao-world-science-festival",
+   "published": "2026-12-11",
+   "outlet": "World Science Festival",
+   "title": "Is the Human Mind Ceding Center Stage? (with Brian Greene, recorded 15 Nov)",
+   "url": "https://www.youtube.com/watch?v=yANot0ZsjvQ",
    "kind": "interview",
    "people": [
-    "dario-amodei"
+    "terence-tao"
    ],
-   "domain": "safety",
-   "theme": "pacing AI",
+   "domain": "science",
+   "theme": "verification and understanding",
+   "scores": {
+    "vision": 4,
+    "evidence": 4,
+    "skill": 4
+   },
+   "gist": "AI is wiping out the old mathematical frontier, so checking proofs formally and understanding them matter more than being first.",
+   "read": "partial",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "alvoeiro-workstreams",
+   "published": "2026-12-12",
+   "outlet": "AI Engineer",
+   "title": "Earning Autonomy: From Missions to Workstreams",
+   "url": "https://youtube.com/watch?v=PEkRWqhBbl4",
+   "kind": "talk",
+   "people": [
+    "luke-alvoeiro"
+   ],
+   "domain": "agents",
+   "theme": "earned autonomy",
+   "scores": {
+    "vision": 3,
+    "evidence": 5,
+    "skill": 4
+   },
+   "gist": "Factory raises agent autonomy one checkpoint at a time, only as measured quality supports it.",
+   "read": "partial",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "lecun-mbzuai-agi",
+   "published": "2026-12-12",
+   "outlet": "MBZUAI AI Frontiers Summit",
+   "title": "AI pioneers dismiss industry's race for AGI",
+   "url": "https://youtu.be/ZtYVXLhw778",
+   "kind": "talk",
+   "people": [
+    "yann-lecun"
+   ],
+   "domain": "research",
+   "theme": "world models",
    "scores": {
     "vision": 3,
     "evidence": 3,
     "skill": 2
    },
-   "gist": "Dario Amodei expects AI to speed medicine and argues for gated, step-by-step releases, saying the outcome depends on choices.",
+   "gist": "LeCun argues AGI is the wrong goal and world models, not generative models, lead further.",
+   "read": "partial",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "amodei-60-minutes",
+   "published": "2026-12-13",
+   "outlet": "CBS 60 Minutes (extended interview, video)",
+   "title": "Dario Amodei Interview with Ross Douthat on 60 Minutes",
+   "url": "https://www.youtube.com/watch?v=drOg1MMECHI",
+   "kind": "interview",
+   "people": [
+    "dario-amodei"
+   ],
+   "domain": "safety",
+   "theme": "pace and control",
+   "scores": {
+    "vision": 4,
+    "evidence": 3,
+    "skill": 2
+   },
+   "gist": "Amodei argues AI could cure diseases but is closer to grown than designed, and calls for guardrails and a slower pace.",
    "read": "full",
+   "added": "2026-12-20",
+   "used": "2026-12-20"
+  },
+  {
+   "id": "saarinen-foundry",
+   "published": "2026-12-13",
+   "outlet": "Peter Yang (interview)",
+   "title": "Linear CEO on Why Software Factories Miss the Point",
+   "url": "https://www.youtube.com/watch?v=i2dEwBIu6-E",
+   "kind": "interview",
+   "people": [
+    "karri-saarinen"
+   ],
+   "domain": "agents",
+   "theme": "reviewable agent work",
+   "scores": {
+    "vision": 3,
+    "evidence": 3,
+    "skill": 4
+   },
+   "gist": "Saarinen advises automating recurring upkeep first and keeping people shaping the rest, with direction set before agents start.",
+   "read": "partial",
    "added": "2026-12-20"
   },
   {
-   "id": "hashimoto-engineer",
+   "id": "hashimoto-peterman",
    "published": "2026-12-14",
    "outlet": "The Peterman Pod",
    "title": "How To Be A Great Engineer In The AI Era",
@@ -378,13 +711,13 @@
     "mitchell-hashimoto"
    ],
    "domain": "agents",
-   "theme": "managing agents",
+   "theme": "reviewable agent work",
    "scores": {
     "vision": 3,
-    "evidence": 5,
+    "evidence": 4,
     "skill": 5
    },
-   "gist": "Mitchell Hashimoto says engineers should know first principles and learn to run many agents, reviewing their work selectively.",
+   "gist": "Hashimoto describes sizing agent tasks so a person can review each commit, which skills stay valuable, and doubts that teams yet move faster.",
    "read": "full",
    "added": "2026-12-20"
   },
@@ -410,6 +743,50 @@
    "added": "2026-12-20"
   },
   {
+   "id": "lecun-jordan-mbzuai",
+   "published": "2026-12-14",
+   "outlet": "MBZUAI AI Frontiers Summit (transcript: The Singju Post)",
+   "title": "Rethinking AGI: What Kind of Intelligence Are We Building?",
+   "url": "https://singjupost.com/ai-frontiers-summit-2026-rethinking-agi-what-kind-of-intelligence-are-we-building/",
+   "kind": "talk",
+   "people": [
+    "yann-lecun",
+    "michael-jordan",
+    "michal-valko"
+   ],
+   "domain": "research",
+   "theme": "beyond AGI",
+   "scores": {
+    "vision": 4,
+    "evidence": 2,
+    "skill": 2
+   },
+   "gist": "LeCun, Michael Jordan and Michal Valko argue that AGI is a misleading goal and discuss what kind of intelligence to build instead.",
+   "read": "full",
+   "added": "2026-12-20"
+  },
+  {
+   "id": "openai-human-understanding",
+   "published": "2026-12-14",
+   "outlet": "OpenAI",
+   "title": "Preserving human understanding in the age of superintelligence",
+   "url": "https://openai.com/index/preserving-human-understanding/",
+   "kind": "report",
+   "people": [
+    "kai-chen"
+   ],
+   "domain": "safety",
+   "theme": "human understanding",
+   "scores": {
+    "vision": 4,
+    "evidence": 3,
+    "skill": 3
+   },
+   "gist": "OpenAI's head of alignment describes keeping named people accountable for understanding what automated research runs do.",
+   "read": "full",
+   "added": "2026-12-20"
+  },
+  {
    "id": "anthropic-econ-undercurrents",
    "published": "2026-12-15",
    "outlet": "Anthropic Economic Index",
@@ -417,23 +794,24 @@
    "url": "https://www.anthropic.com/research/economic-index-december-2026-report",
    "kind": "report",
    "people": [
-    "russell-legate-yang"
+    "russell-legate-yang",
+    "peter-mccrory"
    ],
    "domain": "work",
-   "theme": "labor effects",
+   "theme": "AI and jobs",
    "scores": {
     "vision": 3,
     "evidence": 5,
     "skill": 2
    },
-   "gist": "Productivity grows faster in AI-exposed industries while unemployment and wages show no visible effect yet.",
+   "gist": "Workers say AI could do 44% of their tasks alone, up from 36% in April, while unemployment and pay gaps by exposure have not moved.",
    "read": "full",
    "added": "2026-12-20"
   },
   {
    "id": "anthropic-scaling-agents",
    "published": "2026-12-15",
-   "outlet": "Anthropic Institute",
+   "outlet": "The Anthropic Institute",
    "title": "Evidence from scaling agents at Anthropic",
    "url": "https://www.anthropic.com/institute/scaling-agents",
    "kind": "report",
@@ -441,38 +819,163 @@
     "anthropic-institute"
    ],
    "domain": "agents",
-   "theme": "managing agents",
+   "theme": "agent teams",
    "scores": {
     "vision": 4,
     "evidence": 5,
     "skill": 4
    },
-   "gist": "Anthropic reports about 43,000 agents running at once in October and expects researchers to direct many agent teams across more fields.",
+   "gist": "About 43,000 agents ran at once beside some 5,300 staff, and the report measures how larger agent teams work, disagree and get overseen.",
    "read": "full",
-   "added": "2026-12-20",
-   "used": "2026-12-20"
+   "added": "2026-12-20"
   },
   {
-   "id": "thomas-human-needs",
+   "id": "fang-doordash-yc",
+   "published": "2026-12-15",
+   "outlet": "Y Combinator",
+   "title": "How DoorDash Is Building For The Agentic Era",
+   "url": "https://www.youtube.com/watch?v=cg-hhrSNXtg",
+   "kind": "interview",
+   "people": [
+    "andy-fang"
+   ],
+   "domain": "business",
+   "theme": "agentic commerce",
+   "scores": {
+    "vision": 2,
+    "evidence": 3,
+    "skill": 3
+   },
+   "gist": "DoorDash's co-founder says single engineers now finish in two weeks migrations that once took a team a quarter.",
+   "read": "full",
+   "added": "2026-12-20"
+  },
+  {
+   "id": "fei-fei-li-patent-sun",
+   "published": "2026-12-15",
+   "outlet": "Dr. Fei-Fei Li (Substack)",
+   "title": "Could You Patent the Sun? Why AI Must Remain an Open Science, Especially Now",
+   "url": "https://drfeifei.substack.com/p/could-you-patent-the-sun-why-ai-must",
+   "kind": "essay",
+   "people": [
+    "fei-fei-li"
+   ],
+   "domain": "research",
+   "theme": "open science",
+   "scores": {
+    "vision": 4,
+    "evidence": 2,
+    "skill": 2
+   },
+   "gist": "Li argues frontier AI must not rest with a few companies and proposes tiered openness so outside researchers can study and build on models.",
+   "read": "full",
+   "added": "2026-12-20"
+  },
+  {
+   "id": "jack-clark-sky",
+   "published": "2026-12-15",
+   "outlet": "Sky News",
+   "title": "'Get some sleep': Anthropic co-founder on what's coming next in AI",
+   "url": "https://www.youtube.com/watch?v=4JYEDaWYfY0",
+   "kind": "interview",
+   "people": [
+    "jack-clark"
+   ],
+   "domain": "safety",
+   "theme": "pace and control",
+   "scores": {
+    "vision": 3,
+    "evidence": 2,
+    "skill": 1
+   },
+   "gist": "Clark expects 2027 to feel like ten times 2026, with science and robotics changing as coding did, and says humans must stay in control.",
+   "read": "full",
+   "added": "2026-12-20"
+  },
+  {
+   "id": "posthog-agents",
+   "published": "2026-12-15",
+   "outlet": "AI Engineer",
+   "title": "Our Agents Shipped 6,000 PRs. Now They Build Features",
+   "url": "https://www.youtube.com/watch?v=bQp756z71R0",
+   "kind": "talk",
+   "people": [
+    "alex-lebedev"
+   ],
+   "domain": "agents",
+   "theme": "agents from signals",
+   "scores": {
+    "vision": 2,
+    "evidence": 4,
+    "skill": 4
+   },
+   "gist": "PostHog runs scheduled agents that turn product data into prioritised reports and pull requests, and found they need long-term memory.",
+   "read": "full",
+   "added": "2026-12-20"
+  },
+  {
+   "id": "thomas-ai-happiness",
    "published": "2026-12-15",
    "outlet": "fast.ai",
    "title": "AI Undermines Decades of Research on Human Happiness",
-   "url": "https://www.fast.ai/posts/2026-12-15-ai-miserable/index.html",
+   "url": "https://www.fast.ai/posts/2026-12-15-ai-miserable/",
    "kind": "essay",
    "people": [
     "rachel-thomas"
    ],
    "domain": "work",
-   "theme": "keeping mastery",
+   "theme": "mastery and autonomy",
    "scores": {
-    "vision": 4,
+    "vision": 3,
     "evidence": 2,
     "skill": 4
    },
-   "gist": "Rachel Thomas argues that current AI design erodes mastery, autonomy and connection, and advises keeping the hard thinking yourself.",
+   "gist": "Thomas uses research on mastery, autonomy and connection to explain why current AI habits wear people down.",
+   "read": "full",
+   "added": "2026-12-20"
+  },
+  {
+   "id": "amodei-cleo-abram",
+   "published": "2026-12-17",
+   "outlet": "Cleo Abram, Huge Conversations",
+   "title": "Anthropic's Big New Announcement, with CEO Dario Amodei",
+   "url": "https://www.youtube.com/watch?v=GZ5yON9Bhpk",
+   "kind": "interview",
+   "people": [
+    "dario-amodei"
+   ],
+   "domain": "science",
+   "theme": "AI-made discoveries",
+   "scores": {
+    "vision": 4,
+    "evidence": 3,
+    "skill": 2
+   },
+   "gist": "Amodei explains machine-found biology candidates and how AI risk and benefit depend on choices made now.",
    "read": "full",
    "added": "2026-12-20",
    "used": "2026-12-20"
+  },
+  {
+   "id": "claude-conjectures",
+   "published": "2026-12-17",
+   "outlet": "Anthropic",
+   "title": "Introducing Claude Conjectures",
+   "url": "https://www.anthropic.com/conjectures",
+   "kind": "report",
+   "people": [
+    "anthropic-science"
+   ],
+   "domain": "biology",
+   "theme": "AI-made discoveries",
+   "scores": {
+    "vision": 3,
+    "evidence": 4,
+    "skill": 2
+   },
+   "gist": "Agents produced tens of thousands of untested biology findings from public data, and labs are offered grants to check the best ones.",
+   "read": "full",
+   "added": "2026-12-20"
   },
   {
    "id": "dyno-gpu-for-biology",
@@ -497,24 +1000,67 @@
    "added": "2026-12-20"
   },
   {
+   "id": "gil-guo-2027",
+   "published": "2026-12-17",
+   "outlet": "No Priors",
+   "title": "What's Next in AI for 2027? RSI, Biology, Robotics & Cybersecurity",
+   "url": "https://www.youtube.com/watch?v=mWmSEsssR9Y",
+   "kind": "interview",
+   "people": [
+    "elad-gil",
+    "sarah-guo"
+   ],
+   "domain": "biology",
+   "theme": "regulation bottleneck",
+   "scores": {
+    "vision": 3,
+    "evidence": 1,
+    "skill": 2
+   },
+   "gist": "Gil and Guo argue regulation rather than science may limit AI-made drugs, and that deep and shallow AI users are drifting apart.",
+   "read": "partial",
+   "added": "2026-12-20"
+  },
+  {
    "id": "jassy-all-in",
    "published": "2026-12-17",
-   "outlet": "All-In (Singju Post transcript)",
-   "title": "All-In Interview w/ Andy Jassy on Amazon's AI Buildout",
+   "outlet": "All-In (transcript: The Singju Post)",
+   "title": "All-In Interview with Andy Jassy on Amazon's AI Buildout",
    "url": "https://singjupost.com/all-in-interview-w-andy-jassy-on-amazons-ai-buildout-transcript/",
    "kind": "interview",
    "people": [
     "andy-jassy"
    ],
    "domain": "business",
-   "theme": "ai buildout",
+   "theme": "small teams, rebuilding",
+   "scores": {
+    "vision": 4,
+    "evidence": 4,
+    "skill": 2
+   },
+   "gist": "Jassy expects every application to be reinvented within three to five years and engineering teams to get smaller and more cross-functional.",
+   "read": "full",
+   "added": "2026-12-20"
+  },
+  {
+   "id": "jassy-stratechery",
+   "published": "2026-12-17",
+   "outlet": "Stratechery",
+   "title": "An Interview With Amazon CEO Andy Jassy About AI Investment and Agentic Commerce",
+   "url": "https://stratechery.com/2026/an-interview-with-amazon-ceo-andy-jassy-about-ai-investment-and-agentic-commerce/",
+   "kind": "interview",
+   "people": [
+    "andy-jassy"
+   ],
+   "domain": "business",
+   "theme": "agentic commerce",
    "scores": {
     "vision": 3,
     "evidence": 3,
-    "skill": 1
+    "skill": 2
    },
-   "gist": "Andy Jassy expects many applications to be rebuilt as AI-native within 3 to 5 years and teams to get smaller.",
-   "read": "full",
+   "gist": "Jassy discusses Amazon's AI investment and how agents could change shopping.",
+   "read": "partial",
    "added": "2026-12-20"
   },
   {
@@ -539,9 +1085,72 @@
    "added": "2026-12-20"
   },
   {
+   "id": "hinton-channel4",
+   "published": "2026-12-18",
+   "outlet": "Channel 4 News",
+   "title": "How AI could destroy jobs, destabilise society and threaten humanity",
+   "url": "https://www.youtube.com/watch?v=wG8EX33ue9g",
+   "kind": "interview",
+   "people": [
+    "geoffrey-hinton"
+   ],
+   "domain": "safety",
+   "theme": "jobs and superintelligence",
+   "scores": {
+    "vision": 3,
+    "evidence": 1,
+    "skill": 1
+   },
+   "gist": "Hinton sorts AI risk into misuse, side effects on jobs and society, and superintelligence, and says regulation lags far behind.",
+   "read": "partial",
+   "added": "2026-12-20"
+  },
+  {
+   "id": "kontorovich-3b1b",
+   "published": "2026-12-18",
+   "outlet": "The 3b1b Podcast",
+   "title": "Alex Kontorovich on the proof of the Riemann hypothesis",
+   "url": "https://www.youtube.com/watch?v=n4iX1vKXza8",
+   "kind": "interview",
+   "people": [
+    "alex-kontorovich"
+   ],
+   "domain": "science",
+   "theme": "proof and understanding",
+   "scores": {
+    "vision": 3,
+    "evidence": 3,
+    "skill": 4
+   },
+   "gist": "A proof now exists that people do not yet understand, and Kontorovich says understanding it is the next work.",
+   "read": "partial",
+   "added": "2026-12-20"
+  },
+  {
+   "id": "lambert-open-guardrails",
+   "published": "2026-12-19",
+   "outlet": "Interconnects",
+   "title": "Anthropic's guardrails against open science will rapidly increase AI risk",
+   "url": "https://www.interconnects.ai/p/anthropics-guardrails-against-open",
+   "kind": "essay",
+   "people": [
+    "nathan-lambert"
+   ],
+   "domain": "research",
+   "theme": "open science",
+   "scores": {
+    "vision": 4,
+    "evidence": 2,
+    "skill": 2
+   },
+   "gist": "Lambert argues that blocking AI research help concentrates power and slows shared safety work.",
+   "read": "full",
+   "added": "2026-12-20"
+  },
+  {
    "id": "cherny-lesse-lex",
    "published": "2026-12-20",
-   "outlet": "Lex Fridman Podcast",
+   "outlet": "Lex Fridman Podcast #507",
    "title": "Anthropic, Claude, Claude Code, AI Agents & the Future of Programming",
    "url": "https://lexfridman.com/boris-cherny-katelyn-lesse-transcript",
    "kind": "interview",
@@ -550,16 +1159,37 @@
     "katelyn-lesse"
    ],
    "domain": "agents",
-   "theme": "managing agents",
+   "theme": "agent teams",
    "scores": {
-    "vision": 5,
+    "vision": 4,
     "evidence": 5,
     "skill": 5
    },
-   "gist": "Cherny expects non-engineers to soon write most software, and both describe delegating broad goals to agents.",
-   "read": "partial",
+   "gist": "Two leads at Anthropic describe how engineers work when Claude writes the code and agents are given separate jobs.",
+   "read": "full",
    "added": "2026-12-27",
    "used": "2026-12-27"
+  },
+  {
+   "id": "clark-gdiy",
+   "published": "2026-12-20",
+   "outlet": "Génération Do It Yourself #586",
+   "title": "Should we be afraid of AI? Jack Clark",
+   "url": "https://spoken.md/episode/586-vo-jack-clark-cofounder-anthropic-should-we-be-1000808464113",
+   "kind": "interview",
+   "people": [
+    "jack-clark"
+   ],
+   "domain": "safety",
+   "theme": "recursive self-improvement",
+   "scores": {
+    "vision": 4,
+    "evidence": 3,
+    "skill": 4
+   },
+   "gist": "Clark calls it a coin flip that an AI builds its successor next year and says schooling and tax should change.",
+   "read": "partial",
+   "added": "2026-12-27"
   },
   {
    "id": "larios-infinite-beach",
@@ -572,34 +1202,56 @@
     "adam-larios"
    ],
    "domain": "science",
-   "theme": "understanding",
+   "theme": "why humans learn",
    "scores": {
     "vision": 3,
-    "evidence": 2,
+    "evidence": 1,
     "skill": 3
    },
-   "gist": "Larios expects mathematicians to remain necessary and advises protected AI-free zones for learning.",
-   "read": "partial",
+   "gist": "Larios argues mathematics stays worth doing because the goal is human understanding and the supply of problems is endless.",
+   "read": "full",
    "added": "2026-12-27"
   },
   {
-   "id": "anthropic-ai-changing-research",
+   "id": "nadella-asymmetry-fire",
+   "published": "2026-12-20",
+   "outlet": "sn scratchpad",
+   "title": "The asymmetry of fire and new physics of cyber",
+   "url": "https://snscratchpad.com/posts/the-asymmetry-of-fire/",
+   "kind": "essay",
+   "people": [
+    "satya-nadella"
+   ],
+   "domain": "safety",
+   "theme": "cyber defence",
+   "scores": {
+    "vision": 3,
+    "evidence": 1,
+    "skill": 2
+   },
+   "gist": "Nadella argues that AI breaks software faster than it is fixed and that defenders need early access, cheaper defence and new architecture.",
+   "read": "full",
+   "added": "2026-12-27"
+  },
+  {
+   "id": "anthropic-ai-research-change",
    "published": "2026-12-21",
    "outlet": "Anthropic",
    "title": "How AI is changing AI research",
    "url": "https://www.anthropic.com/research/ai-changing-ai-research",
    "kind": "report",
    "people": [
-    "jun-shern-chan"
+    "jun-shern-chan",
+    "francesco-mosconi"
    ],
    "domain": "research",
-   "theme": "managing agents",
+   "theme": "automating research",
    "scores": {
-    "vision": 4,
+    "vision": 3,
     "evidence": 5,
     "skill": 3
    },
-   "gist": "Anthropic measures its researchers increasingly working as managers of several AI agents.",
+   "gist": "By late November about half of Anthropic's AI R&D work was led by agents under human supervision, while choosing what to do stayed mostly human.",
    "read": "full",
    "added": "2026-12-27"
   },
@@ -625,7 +1277,7 @@
    "added": "2026-12-27"
   },
   {
-   "id": "mollick-machines-sleep",
+   "id": "mollick-machines",
    "published": "2026-12-21",
    "outlet": "One Useful Thing",
    "title": "Machines I Built in My Sleep",
@@ -635,13 +1287,77 @@
     "ethan-mollick"
    ],
    "domain": "work",
-   "theme": "managing agents",
+   "theme": "ambitious delegation",
    "scores": {
-    "vision": 4,
-    "evidence": 4,
+    "vision": 3,
+    "evidence": 5,
     "skill": 4
    },
-   "gist": "Mollick's overnight projects suggest jobs will turn on which decisions we want a person to make.",
+   "gist": "Mollick had Opus 5.6 run large projects overnight, including a study finding 52% of its work on ordinary tasks ready to use.",
+   "read": "full",
+   "added": "2026-12-27"
+  },
+  {
+   "id": "yau-crossroads",
+   "published": "2026-12-21",
+   "outlet": "Xinhua",
+   "title": "丘成桐：2026，数学站在AI时代的十字路口 (2026: mathematics at the crossroads of the AI era)",
+   "url": "https://www.news.cn/tech/20261221/c91a8271d987405fadf412ec396a6353/c.html",
+   "kind": "essay",
+   "people": [
+    "shing-tung-yau"
+   ],
+   "domain": "science",
+   "theme": "what stays human",
+   "scores": {
+    "vision": 4,
+    "evidence": 2,
+    "skill": 3
+   },
+   "gist": "Yau says AI can prove but cannot choose the direction, so students still need fundamentals, good questions and time to think slowly.",
+   "read": "full",
+   "added": "2026-12-27"
+  },
+  {
+   "id": "gemini-a16z",
+   "published": "2026-12-22",
+   "outlet": "The a16z Show (transcript: The Singju Post)",
+   "title": "Gemini Is at the Frontier. Now Comes the Product Race.",
+   "url": "https://singjupost.com/geminis-post-training-vp-and-api-lead-on-how-google-accelerated-its-ai-breakthroughs-transcript/",
+   "kind": "interview",
+   "people": [
+    "melvin-johnson",
+    "logan-kilpatrick"
+   ],
+   "domain": "agents",
+   "theme": "faster model cycles",
+   "scores": {
+    "vision": 2,
+    "evidence": 4,
+    "skill": 2
+   },
+   "gist": "Google DeepMind's Johnson and Kilpatrick describe how the gap between model releases fell from over 200 days to weeks.",
+   "read": "full",
+   "added": "2026-12-27"
+  },
+  {
+   "id": "hinton-variety",
+   "published": "2026-12-22",
+   "outlet": "Variety (via Yahoo News)",
+   "title": "Geoffrey Hinton on 'Artificial' and why AI must stop being a competition between sociopaths",
+   "url": "https://malaysia.news.yahoo.com/godfather-ai-geoffrey-hinton-artificial-170000165.html",
+   "kind": "interview",
+   "people": [
+    "geoffrey-hinton"
+   ],
+   "domain": "safety",
+   "theme": "open weights risk",
+   "scores": {
+    "vision": 3,
+    "evidence": 1,
+    "skill": 1
+   },
+   "gist": "Hinton, mostly asked about a film, warns of engineered viruses and says the best models should never be open-weight.",
    "read": "full",
    "added": "2026-12-27"
   },
@@ -656,19 +1372,18 @@
     "jensen-huang"
    ],
    "domain": "hardware",
-   "theme": "AI industry",
+   "theme": "chip control",
    "scores": {
     "vision": 3,
     "evidence": 3,
     "skill": 2
    },
-   "gist": "Huang sees AI as an industrial revolution that will create jobs, and describes how he runs NVIDIA.",
+   "gist": "Huang says Nvidia will keep ownership of chips where end use is in question and explains how its 60-person management team decides.",
    "read": "full",
-   "added": "2026-12-27",
-   "used": "2026-12-27"
+   "added": "2026-12-27"
   },
   {
-   "id": "levine-dwarkesh-robotics",
+   "id": "levine-dwarkesh",
    "published": "2026-12-22",
    "outlet": "Dwarkesh Podcast",
    "title": "Sergey Levine: Will we unlock general-purpose robotics in 2027?",
@@ -678,16 +1393,15 @@
     "sergey-levine"
    ],
    "domain": "robotics",
-   "theme": "general robots",
+   "theme": "learning from deployment",
    "scores": {
-    "vision": 4,
+    "vision": 5,
     "evidence": 3,
     "skill": 2
    },
-   "gist": "Levine says robotics is moving faster than he expected and sees wide deployment as the likely inflection.",
+   "gist": "Levine expects deployed robots to supply the data that improves them and says automating physical work will cost most people their jobs.",
    "read": "full",
-   "added": "2026-12-27",
-   "used": "2026-12-27"
+   "added": "2026-12-27"
   },
   {
    "id": "safdi-dark-matter",
@@ -708,6 +1422,27 @@
    },
    "gist": "A physicist reports that AI moved the team's effort to choosing what to build and testing whether it is right.",
    "read": "full",
+   "added": "2026-12-27"
+  },
+  {
+   "id": "altman-federal-agency",
+   "published": "2026-12-23",
+   "outlet": "X (quoted by TechCrunch)",
+   "title": "Sam Altman proposes a new federal agency for AI safety",
+   "url": "https://x.com/sama/status/2135841878721589325",
+   "kind": "post",
+   "people": [
+    "sam-altman"
+   ],
+   "domain": "safety",
+   "theme": "AI regulation",
+   "scores": {
+    "vision": 3,
+    "evidence": 1,
+    "skill": 1
+   },
+   "gist": "Altman says models are now smarter than people in important ways and asks for a federal agency to protect the public.",
+   "read": "reported",
    "added": "2026-12-27"
   },
   {
@@ -757,42 +1492,64 @@
    "id": "gupta-code-review",
    "published": "2026-12-24",
    "outlet": "Latent Space",
-   "title": "The Death of Human Code Review?",
-   "url": "https://podcastrex.com/shows/latent-space-the-ai-engineer-podcast/the-death-of-human-code-review-greptile-ceo-daksh-gupta",
+   "title": "The Death of Human Code Review? Greptile CEO Daksh Gupta",
+   "url": "https://www.latent.space/p/greptile",
    "kind": "interview",
    "people": [
     "daksh-gupta"
    ],
    "domain": "agents",
-   "theme": "checking AI work",
+   "theme": "verifying agent work",
    "scores": {
     "vision": 3,
-    "evidence": 3,
-    "skill": 2
+    "evidence": 4,
+    "skill": 4
    },
-   "gist": "Gupta says automated validation is the gate of agent-built software.",
+   "gist": "Gupta discusses which code changes can merge without a human reader and how automated review is measured.",
+   "read": "partial",
+   "added": "2026-12-27"
+  },
+  {
+   "id": "wolfson-streets-science",
+   "published": "2026-12-24",
+   "outlet": "Science (editorial)",
+   "title": "More AI requires more mathematicians",
+   "url": "https://www.science.org/doi/10.1126/science.aen5026",
+   "kind": "essay",
+   "people": [
+    "jesse-wolfson",
+    "jeffrey-streets"
+   ],
+   "domain": "science",
+   "theme": "demand for mathematicians",
+   "scores": {
+    "vision": 3,
+    "evidence": 2,
+    "skill": 3
+   },
+   "gist": "Two UC Irvine professors argue that cheaper mathematics will raise demand for people who can develop and apply it.",
    "read": "partial",
    "added": "2026-12-27"
   },
   {
    "id": "brockman-fortune",
    "published": "2026-12-26",
-   "outlet": "Fortune",
-   "title": "OpenAI's Greg Brockman on the road to an IPO",
-   "url": "https://fortune.com/2026/12/26/openai-chatgpt-greg-brockman-ipo-encryption",
+   "outlet": "Fortune: Titans and Disruptors of Industry",
+   "title": "OpenAI's Greg Brockman on the road to an IPO and keeping humans in control of AI",
+   "url": "https://www.fortune.com/2026/12/26/openai-chatgpt-greg-brockman-ipo-encryption",
    "kind": "interview",
    "people": [
     "greg-brockman"
    ],
    "domain": "safety",
-   "theme": "pacing AI",
+   "theme": "human control",
    "scores": {
     "vision": 3,
-    "evidence": 3,
+    "evidence": 2,
     "skill": 2
    },
-   "gist": "Keeping people in control while going public.",
-   "read": "full",
+   "gist": "Brockman says current ways of monitoring model reasoning will not last and developers stay accountable for AI-written code.",
+   "read": "partial",
    "added": "2026-12-27"
   }
  ]

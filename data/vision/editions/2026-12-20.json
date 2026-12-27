@@ -4,531 +4,186 @@
   "start": "2026-11-20",
   "end": "2026-12-19"
  },
- "headline": "Directing many agents, planning for surprises, and protecting the skill of asking",
- "generated_at": "2026-12-27T12:29:45+00:00",
+ "headline": "Amodei's lab has more biology ideas than it can test, and paces its models",
+ "generated_at": "2026-12-27T14:42:50+00:00",
  "backfill": true,
  "picks": [
   {
-   "id": "anthropic-scaling-agents",
+   "id": "amodei-pace-part-2",
    "people": [
     {
-     "id": "anthropic-institute",
-     "name": "The Anthropic Institute",
-     "role": "Zhengdong Wang, with Marina Favaro and Jack Clark"
+     "id": "dario-amodei",
+     "name": "Dario Amodei",
+     "role": "CEO of Anthropic"
     }
    ],
-   "domain": "agents",
-   "field": "Working with agents",
-   "importance": 83,
-   "title": "Research is becoming the work of directing many agent teams",
-   "gist": "The Anthropic Institute sees agents working less like single assistants and more like organisations, which people steer and must be able to check.",
+   "org": "Anthropic",
+   "domain": "safety",
+   "field": "AI safety and policy",
+   "themes": [
+    "AI-made discoveries",
+    "pace and control",
+    "pacing the frontier"
+   ],
+   "title": "What AI brings depends on the choices made before each next step",
+   "gist": "Dario Amodei sees two streams speeding up at once: candidate discoveries and AI's help in building AI. People set the value of the first by what they test, and the safety of the second by what they are willing to delay.",
    "evidence": [
     {
-     "kind": "fact",
-     "text": "By October 2026, the company's most used internal platform had about 43,000 agents running at once, beside about 5,300 employees. About three quarters of them worked in teams of ten or more. [1]"
-    },
-    {
+     "label": "A broad brief replaces a designed search",
      "kind": "practice",
-     "text": "Staff often talk to one coordinating agent, and the busiest steer many agents \"with short questions and approvals\". The median research employee peaked at about 10 agents at once in a day. [1]"
+     "what": "Anthropic pointed thousands of agents running Claude, its AI model, at public DNA and protein data, usually asked only for anything novel that would change our understanding of biology or suggest a new tool. The agents organized themselves, attacked and tried to reproduce one another's leads, and posted the best for scientists to challenge. [4]",
+     "implies": "A pipeline finds what its builder chose to look for. Here search and first review happen before a person arrives, so the craft moves to defining what counts as surprising and arguing with what comes back."
     },
     {
+     "label": "Human attention is now the narrow neck",
      "kind": "fact",
-     "text": "In internal tests, a team of 100 agents reached half of its final score about four times faster than a team of 10. Gains shrank as teams grew, and slow physical equipment capped some lab tasks. [1]"
+     "what": "Anthropic's paper counts about 2.3 million leads. Agents reviewed about 331,000 and posted about 60,000 for people. Scientists engaged with about 2,000 and kept 270. [7] The company says its scientists would normally be lucky to have a handful of comparably strong ideas in a year. [4]",
+     "implies": "When most posted leads are never taken up, the filter decides what science sees. Ranking rules become research policy."
     },
     {
+     "label": "Precise predictions can skip the exploratory rounds",
      "kind": "fact",
-     "text": "About a third of agent output went to checking work. The authors caution that message and code volume \"almost certainly overstates how much more productive agents are.\" [1]"
+     "what": "Claude agents found a new family of RNA-guided enzymes that cut DNA, named FRIDGE. The paper says they worked out its parts and targeting rules before any pilot, and the very first experiment confirmed the mechanism. [7] Amodei posted that validation took two weeks and that its usefulness as a tool is still unknown. [5]",
+     "implies": "The bench can move from looking for an effect to checking a stated one. That favors labs with fast, cheap assays, and makes a vague hypothesis far less worth anyone's time."
     },
     {
+     "label": "A public queue of claims awaiting proof",
+     "kind": "practice",
+     "what": "Amodei calls them conjectures, not discoveries, and says that when tested, those from the latest Claude versions hold about 75 to 80% of the time. [2] Anthropic offers up to $100 million to outside labs, which own their results and are asked to publish even null ones within six months. [4] He says it wants no scientific credit. [2]",
+     "implies": "The money goes to proving, not proposing. Credit could shift towards whoever settles a claim, and published failures would show which machine guesses to trust."
+    },
+    {
+     "label": "Self-improvement is a speed to set",
+     "kind": "practice",
+     "what": "Amodei sketched the trend: AI sped up building the next model by perhaps 5% two years ago, 10% a year ago and 20 or 30% six months ago. [3] As an experiment, Anthropic now waits 14 days before a new frontier model may work on making future models stronger, and he proposes perhaps 60 to 90 days in law. [1] He rejects a ban, which would outlaw writing code with AI. [3]",
+     "implies": "The question becomes how fast AI may build AI, not whether. The scarce thing becomes time in which people can study a system before its work is baked into the next one."
+    },
+    {
+     "label": "Capability waits until the safeguards are ready",
+     "kind": "practice",
+     "what": "Anthropic delayed the main training of its next model by at least six weeks to guard it against theft and improve how reliably it behaves, with no incident behind it. It is moving over 100 capability staff to safety and security work and paused general release of new frontier models until misuse filters improve. [1] Amodei says if a model cannot be made safe, delays will lengthen until the company stops and sells what it has. [2]",
+     "implies": "A gate is real when failing it moves dates and people. The last stop is named: sell what exists. The bar a model must clear is not."
+    },
+    {
+     "label": "Old code is less safe than assumed",
+     "kind": "fact",
+     "what": "Anthropic reports fixing over 18,000 security issues in its internal systems and is replacing outside software dependencies with code built with Claude's help. [1] Its models also found weaknesses in some cryptography. Expecting others to find the same within months, it told the NSA and pushed for public warnings. [3] One break Amodei confirmed is not yet practical. [2]",
+     "implies": "A dependency or an encryption scheme now has a shelf life. Being able to rebuild or swap it quickly matters more than having chosen well once."
+    },
+    {
+     "label": "Inspectors inside, instead of the company's word",
      "kind": "opinion",
-     "text": "They expect researchers to direct many more agent teams across a much wider range of fields, and argue that safety and security must grow with what agents can do. [1]"
+     "what": "Amodei wants law requiring outside evaluators with roughly employee-like access, much like bank supervision, and says self-regulation cannot be trusted as a complete answer. [1] On X he called a global, verifiable pause including China worth doing but very unlikely; a looser slowdown could buy at least a year or two. [6] Anthropic has begun asking what AI's weapons inspectors would be. [3]",
+     "implies": "Every restraint he proposes leans on someone being able to check. The scarce person is an inspector both sides trust, who knows these systems as well as their builders."
+    },
+    {
+     "label": "Advice from the model, decisions from people",
+     "kind": "practice",
+     "what": "Amodei asks Claude about company decisions and says it almost always lays out pros and cons, which helps him see past his biases. He says democracy's deepest point is deciding together, not the best result. Interviewer Ross Douthat doubted people will keep deciding when delegating works far better. Amodei replied that AI which takes away free will should not be built. [3]",
+     "implies": "His answer rests on design and resolve, Douthat's worry on incentives. A practical test is whether you still overrule good-looking advice, and how often."
     }
    ],
-   "lesson": "Delegation now has layers: you brief a coordinator, answer questions and approve results. What you can check limits how large a team is useful.",
-   "vision": "The authors see a shift from one person using one assistant to people steering groups that divide tasks, debate approaches and check each other. A researcher's reach would then depend more on posing good questions to several teams, including outside their own field.\n\nThe inference for you: ordinary management skills become technical skills. A vague goal, an unclear permission or a missing test is multiplied by every agent that inherits it. The report says agents' judgment does not replace clear policy; one team made 61,435 permission requests in a day.",
-   "why": "Writing briefs that a team can act on, and designing checks that do not require reading everything, will stay useful as models change. The evidence is one company measuring its own tools, mostly in controlled tests, so it would be undercut if other organisations saw teams add volume without better results.",
+   "vision": [
+    {
+     "title": "A researcher's reputation rests on what they refuse",
+     "text": "Put the pieces together: machine ideas by the thousand, few read by people, fewer tested. Taken further, a scientist is judged by the hit rate of their choices. A doctoral student's Monday is forty ranked claims with evidence attached. The work is to pick one, write down the result that would kill it, and say why the rest can wait.\n\nIf so, students must learn triage and experiment design early, and funders may start to ask what was rejected, and why."
+    },
+    {
+     "title": "Every old archive becomes a place to prospect",
+     "text": "Amodei notes that the bacterial defense behind CRISPR was known long before anyone joined it to gene editing. [2] Taken further, the same broad brief suits any record too large to read: maintenance logs, support tickets, court files, a company's failed projects. The product is a ledger of conjectures, each with evidence, cheapest test and status.\n\nA factory engineer might open theirs each week to find that two unrelated faults share a supplier batch, then spend a day checking before believing it."
+    },
+    {
+     "title": "Teams will write speed limits for their own loops",
+     "text": "A 14-day wait is crude, but the idea travels. Taken further, any team whose agents improve their own prompts, tools or tests will need a rule for when a change may build on the last one. Picture an assistant that rewrites its code-review checklist overnight. The new version runs beside the old until a person has read the differences and seen it catch a planted bug. The team that understands changes fastest can then safely move fastest."
+    }
+   ],
+   "why": [
+    {
+     "title": "Designing the decisive test",
+     "text": "When claims are cheap, the scarce act is finding the one observation that would settle them. The habit works on a gene, a bug or a market hunch, whatever produced the claim."
+    },
+    {
+     "title": "Choosing the next step",
+     "text": "Amodei dislikes odds on catastrophe because they hide the decisions that move them. [2] Asking what the next step can do, how it can go wrong and what guards against that turns worry into a list someone can act on."
+    },
+    {
+     "title": "Naming the stop condition early",
+     "text": "A delay is easiest to argue away once a date is close. People who write down beforehand what would make them wait, and who can call it, keep that choice open under pressure."
+    }
+   ],
+   "doubt": "The 75 to 80% is Amodei's figure; Anthropic's own paper says larger-scale testing is needed to learn how often conjectures hold, and it reports only four checked. [7] The company sells the models and helps shape the proposed rules. It also replaced preset safeguards with risk reports, though Amodei now wants such gates industry-wide. [2] Mostly failed outside tests, or delays that end without a stated bar, would undercut the case.",
    "start": [
     {
-     "title": "Write the brief first",
-     "text": "Before your next three agent tasks, write the goal, what the agent may change, when it must ask you and the test for done. Afterwards, count how often you had to correct it for something the brief left out."
+     "title": "Prospect one archive with a broad brief",
+     "text": "Take data you know well, such as a year of bug reports. Ask one agent for anything that would change how you think about it, and a second to attack each lead. Check the top three and one from the bottom. It worked if one is true and new to you."
     },
     {
-     "title": "Race one against three",
-     "text": "Take one task with a clear score, such as making a slow test suite faster. Give it once to a single agent and once to three working on separate ideas, then compare results, cost and your review time."
+     "title": "Write the killing result first",
+     "text": "Before investigating any AI-proposed explanation this week, write what observation would prove it wrong and the cheapest way to get it. Skip claims with no answer. Count how many you settled, and how long each took compared with your usual digging."
     },
     {
-     "title": "Build a cheap check",
-     "text": "Pick one kind of agent output you read line by line and write a script or a second-agent review that flags failures. For a week, read a random fifth yourself and record what the check missed."
+     "title": "Put a cooling period on self-changes",
+     "text": "Choose one place where an agent edits its own instructions, tools or tests. New versions wait a day, run on saved past tasks beside the old one, and ship only after you read the difference. After a month, note what the wait caught. If nothing, shorten it."
     }
    ],
    "sources": [
     {
-     "title": "Evidence from scaling agents at Anthropic",
-     "outlet": "Anthropic Institute",
-     "url": "https://www.anthropic.com/institute/scaling-agents",
-     "published": "2026-12-15",
-     "kind": "report",
+     "title": "We Must Pace the Frontier, Part 2",
+     "outlet": "darioamodei.com",
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+     "published": "2026-11-30",
+     "kind": "essay",
      "read": "full"
-    }
-   ]
-  },
-  {
-   "id": "altman-a16z-forecasting",
-   "people": [
-    {
-     "id": "sam-altman",
-     "name": "Sam Altman",
-     "role": "CEO of OpenAI"
-    }
-   ],
-   "domain": "research",
-   "field": "AI research",
-   "importance": 74,
-   "title": "The future is getting harder to predict, even from inside OpenAI",
-   "gist": "Altman says the horizon for confident forecasts has shrunk sharply, which makes preparing for surprises and keeping people in control more urgent.",
-   "evidence": [
-    {
-     "kind": "opinion",
-     "text": "He says that in 2000 one could foresee 2020 well, but now he cannot \"make a super confident prediction about 2029.\" [1]"
     },
     {
-     "kind": "fact",
-     "text": "He says intuitions about what models can do have been wrong: a year ago he would have said no computer could prove that something cannot be cracked, and now he is agnostic. [1]"
-    },
-    {
-     "kind": "opinion",
-     "text": "He expects models that are very good at maths to find serious flaws in today's encryption systems. He knows of no immediate crisis, but supports starting now on the move to post-quantum cryptography, codes built to resist quantum computers. [1]"
-    },
-    {
-     "kind": "opinion",
-     "text": "He thinks society may want common limits, for now, on how capable models can be relative to people, to avoid handing over control by accident or design. He calls this a regretful conclusion for a natural tech enthusiast. [1]"
-    },
-    {
-     "kind": "opinion",
-     "text": "He is most excited by fitting a century or more of science into a year, which he expects to need huge compute, and says agent swarms let more of it go into one problem. [1]"
-    }
-   ],
-   "lesson": "When a lab chief who tries internal models says intuitions have been wrong, treat your own list of what AI cannot do as a set of dated guesses to retest.",
-   "vision": "Altman describes a world where the pace of change outruns long plans: science could move far faster, while some things that protect daily life, such as encryption, may need replacing. His answer is partly technical and partly social, with people keeping the final say even if that means restraining how far ahead the models get.\n\nThe inference for you: plan in shorter steps, and build things that survive a wrong forecast. In software that means knowing which parts depend on an assumption about what machines or attackers cannot do.",
-   "why": "The lasting habit is updating: writing down what you believe, saying what would change your mind and checking on a date. It holds whether progress speeds up or stalls. Note that Altman runs a company that gains if people believe capabilities will keep rising quickly, and this interview gives opinions more than measurements.",
-   "start": [
-    {
-     "title": "Keep a cannot-do list",
-     "text": "Write five tasks from your work that you believe AI cannot do, each with a pass mark. Try them all this week, save the outputs and rerun the same list in three months."
-    },
-    {
-     "title": "Inventory your encryption",
-     "text": "Spend an hour listing where one project uses public-key cryptography (certificates, logins, signatures). Mark which a library setting can swap, then file a ticket for the hardest one."
-    },
-    {
-     "title": "Write dated forecasts",
-     "text": "Write three claims about your field for June 2027, each with a probability and the observation that would settle it. Put a calendar reminder in place and score yourself then."
-    }
-   ],
-   "sources": [
-    {
-     "title": "OpenAI CEO on Where AI Takes Us Next",
-     "outlet": "a16z Podcast",
-     "url": "https://singjupost.com/transcript-openais-sam-altman-on-why-the-future-is-getting-harder-to-predict/",
-     "published": "2026-12-06",
+     "title": "Anthropic's Big New Announcement, with CEO Dario Amodei",
+     "outlet": "Cleo Abram, Huge Conversations",
+     "url": "https://www.youtube.com/watch?v=GZ5yON9Bhpk",
+     "published": "2026-12-17",
      "kind": "interview",
      "read": "full"
-    }
-   ]
-  },
-  {
-   "id": "fastai-problem-finding",
-   "people": [
-    {
-     "id": "rachel-thomas",
-     "name": "Rachel Thomas",
-     "role": "Co-founder of fast.ai"
-    }
-   ],
-   "domain": "work",
-   "field": "AI and work",
-   "importance": 75,
-   "title": "The hard part is finding the right problem and keeping your skill",
-   "gist": "Rachel Thomas argues that AI built to jump from a stated problem to a finished answer skips the work where insight and satisfaction come from.",
-   "evidence": [
-    {
-     "kind": "fact",
-     "text": "In a 1960s study she cites, art students who spent far longer exploring objects before sketching got higher originality ratings and had more successful art careers. [1]"
     },
     {
-     "kind": "fact",
-     "text": "In a molecular biology study, people who asked which gene switched an enzyme on got stuck, while those who asked what explained the odd result found that something was blocking it. [1]"
-    },
-    {
-     "kind": "opinion",
-     "text": "She holds that the industry concentrates almost entirely on automation and neglects collaboration, although problem and solution are worked out together. [1]"
-    },
-    {
-     "kind": "opinion",
-     "text": "Drawing on self-determination theory, a psychology account of well-being, she argues that current AI design undermines mastery, autonomy and connection, and that this is a choice rather than a necessity. [2]"
-    },
-    {
-     "kind": "practice",
-     "text": "She does not hand off writing, \"because the writing process is part of how I make my own thoughts more precise.\" [2]"
-    }
-   ],
-   "lesson": "Spend effort on the question before the answer, and decide in advance which parts of a task you want to stay good at. Ask for a hint when learning matters.",
-   "vision": "Thomas wants tools that work with people in small steps, so that each partial result can change the question. She points to SolveIt, from Answer.AI and fast.ai, as an attempt, so she has a stake in that route. Her wider claim is that faster is not the only thing to ask of AI: we should question which direction it takes, and involve people with different values in choosing it.\n\nThe inference for you: a one-shot prompt fixes your first framing in place. Her second essay also notes that unsolicited suggestions can narrow what designers think of next, so the order matters: think first, then ask.",
-   "why": "Reframing a problem and doing hard thinking yourself are skills that grow with practice and fade without it, and they decide what any tool gets asked to do. Her studies mostly predate today's AI and the essays give no effect sizes, so direct tests showing that heavy users keep or gain these skills would weaken her case.",
-   "start": [
-    {
-     "title": "Reframe three times",
-     "text": "On your next stubborn bug or research question, write three different versions of the question before asking any model. Note which version led to the fix."
-    },
-    {
-     "title": "Ask for hints only",
-     "text": "For two 30-minute sessions this week, learn something new with a model told to give one hint at a time and no solutions. A day later, redo the exercise unaided to see what stayed."
-    },
-    {
-     "title": "Draft before prompting",
-     "text": "For one design note this week, write your own half page before showing it to AI. Then list which of its suggestions changed your decision and which only changed the wording."
-    }
-   ],
-   "sources": [
-    {
-     "title": "AI Undermines Decades of Research on Effective Problem Solving",
-     "outlet": "fast.ai",
-     "url": "https://www.fast.ai/posts/2026-12-09-problem-finding/index.html",
-     "published": "2026-12-09",
-     "kind": "essay",
+     "title": "Dario Amodei Interview with Ross Douthat on 60 Minutes",
+     "outlet": "CBS 60 Minutes (extended interview, video)",
+     "url": "https://www.youtube.com/watch?v=drOg1MMECHI",
+     "published": "2026-12-13",
+     "kind": "interview",
      "read": "full"
     },
     {
-     "title": "AI Undermines Decades of Research on Human Happiness",
-     "outlet": "fast.ai",
-     "url": "https://www.fast.ai/posts/2026-12-15-ai-miserable/index.html",
-     "published": "2026-12-15",
-     "kind": "essay",
+     "title": "Introducing Claude Conjectures",
+     "outlet": "Anthropic",
+     "url": "https://www.anthropic.com/conjectures",
+     "published": "2026-12-17",
+     "kind": "report",
      "read": "full"
+    },
+    {
+     "title": "Anthropic says Claude came up with tens of thousands of biology ideas (quotes Amodei's X post)",
+     "outlet": "AI Headline Hub",
+     "url": "https://aiheadlinehub.com/2026/12/18/anthropic-claude-conjectures-molecular-biology-catalog-100-million-grants-fridge-enzyme-amodei",
+     "published": "2026-12-18",
+     "kind": "report",
+     "read": "full"
+    },
+    {
+     "title": "Anthropic's Dario Amodei backs a global AI pause, but only if China joins (quotes his X post)",
+     "outlet": "The Next Web",
+     "url": "https://thenextweb.com/news/amodei-global-ai-pause-only-if-china-joins",
+     "published": "2026-12-07",
+     "kind": "report",
+     "read": "full"
+    },
+    {
+     "title": "Scaling agentic discovery reveals anomalous biological phenomena (preprint)",
+     "outlet": "Anthropic",
+     "url": "https://anthropic.com/document/scaling-agentic-discovery-reveals-anomalous-biological-phenomena",
+     "published": "2026-12-17",
+     "kind": "report",
+     "read": "partial"
     }
    ]
-  }
- ],
- "ranking": [
-  {
-   "id": "anthropic-scaling-agents",
-   "name": "The Anthropic Institute",
-   "title": "Evidence from scaling agents at Anthropic",
-   "domain": "agents",
-   "importance": 83,
-   "scores": {
-    "position": 4,
-    "fame": 4,
-    "vision": 4,
-    "evidence": 5,
-    "skill": 4
-   },
-   "cost": 0,
-   "outcome": "Picked"
-  },
-  {
-   "id": "altman-a16z-forecasting",
-   "name": "Sam Altman",
-   "title": "OpenAI CEO on Where AI Takes Us Next",
-   "domain": "research",
-   "importance": 74,
-   "scores": {
-    "position": 5,
-    "fame": 5,
-    "vision": 4,
-    "evidence": 2,
-    "skill": 2
-   },
-   "cost": 0,
-   "outcome": "Picked"
-  },
-  {
-   "id": "fastai-problem-finding",
-   "name": "Rachel Thomas",
-   "title": "AI Undermines Decades of Research on Effective Problem Solving",
-   "domain": "work",
-   "importance": 75,
-   "scores": {
-    "position": 3,
-    "fame": 3,
-    "vision": 4,
-    "evidence": 3,
-    "skill": 5
-   },
-   "cost": 4,
-   "outcome": "Picked"
-  },
-  {
-   "id": "hashimoto-engineer",
-   "name": "Mitchell Hashimoto",
-   "title": "How To Be A Great Engineer In The AI Era",
-   "domain": "agents",
-   "importance": 82,
-   "scores": {
-    "position": 4,
-    "fame": 4,
-    "vision": 3,
-    "evidence": 5,
-    "skill": 5
-   },
-   "cost": 12,
-   "outcome": "Ranked lower: same field as another pick, same theme as another pick"
-  },
-  {
-   "id": "amodei-60-minutes",
-   "name": "Dario Amodei",
-   "title": "Dario Amodei Interview with Ross Douthat on 60 Minutes",
-   "domain": "safety",
-   "importance": 72,
-   "scores": {
-    "position": 5,
-    "fame": 5,
-    "vision": 3,
-    "evidence": 3,
-    "skill": 2
-   },
-   "cost": 0,
-   "outcome": "One pick per organisation (Anthropic)"
-  },
-  {
-   "id": "altman-control",
-   "name": "Sam Altman and Greg Brockman",
-   "title": "People must remain in control of the future",
-   "domain": "safety",
-   "importance": 70,
-   "scores": {
-    "position": 5,
-    "fame": 5,
-    "vision": 4,
-    "evidence": 2,
-    "skill": 1
-   },
-   "cost": 0,
-   "outcome": "One pick per organisation (OpenAI)"
-  },
-  {
-   "id": "kaifu-lee-skills",
-   "name": "Kai-Fu Lee",
-   "title": "Kai-Fu Lee: The Skills That Will Make You Indispensable in an AI World",
-   "domain": "work",
-   "importance": 70,
-   "scores": {
-    "position": 4,
-    "fame": 4,
-    "vision": 4,
-    "evidence": 2,
-    "skill": 3
-   },
-   "cost": 4,
-   "outcome": "Ranked lower: field shown last week"
-  },
-  {
-   "id": "kokotajlo-erdil-debate",
-   "name": "Daniel Kokotajlo and Ege Erdil",
-   "title": "AI researchers debate what we should do next",
-   "domain": "safety",
-   "importance": 67,
-   "scores": {
-    "position": 3,
-    "fame": 4,
-    "vision": 4,
-    "evidence": 3,
-    "skill": 2
-   },
-   "cost": 0,
-   "outcome": "Ranked lower"
-  },
-  {
-   "id": "nadella-dealbook",
-   "name": "Satya Nadella",
-   "title": "Satya Nadella on New Algorithm",
-   "domain": "business",
-   "importance": 65,
-   "scores": {
-    "position": 5,
-    "fame": 5,
-    "vision": 3,
-    "evidence": 2,
-    "skill": 1
-   },
-   "cost": 0,
-   "outcome": "Ranked lower"
-  },
-  {
-   "id": "jassy-all-in",
-   "name": "Andy Jassy",
-   "title": "All-In Interview w/ Andy Jassy on Amazon's AI Buildout",
-   "domain": "business",
-   "importance": 64,
-   "scores": {
-    "position": 5,
-    "fame": 4,
-    "vision": 3,
-    "evidence": 3,
-    "skill": 1
-   },
-   "cost": 0,
-   "outcome": "Ranked lower"
-  },
-  {
-   "id": "cannon-brookes-latent",
-   "name": "Mike Cannon-Brookes",
-   "title": "Dark Factories Are Total Bullshit",
-   "domain": "agents",
-   "importance": 64,
-   "scores": {
-    "position": 4,
-    "fame": 3,
-    "vision": 3,
-    "evidence": 3,
-    "skill": 3
-   },
-   "cost": 8,
-   "outcome": "Ranked lower: same field as another pick"
-  },
-  {
-   "id": "anthropic-capability-acceleration",
-   "name": "Charles I. Jones",
-   "title": "Understanding the acceleration in AI capabilities",
-   "domain": "research",
-   "importance": 60,
-   "scores": {
-    "position": 4,
-    "fame": 2,
-    "vision": 4,
-    "evidence": 4,
-    "skill": 1
-   },
-   "cost": 0,
-   "outcome": "One pick per organisation (Anthropic)"
-  },
-  {
-   "id": "anthropic-working-with-ai",
-   "name": "Nathan Wilmers",
-   "title": "Working with AI",
-   "domain": "work",
-   "importance": 58,
-   "scores": {
-    "position": 3,
-    "fame": 1,
-    "vision": 3,
-    "evidence": 5,
-    "skill": 3
-   },
-   "cost": 0,
-   "outcome": "Below the bar for fame and position"
-  },
-  {
-   "id": "parietti-one-patient-factory",
-   "name": "Fred Parietti",
-   "title": "How to Build a Factory for One Patient",
-   "domain": "robotics",
-   "importance": 56,
-   "scores": {
-    "position": 4,
-    "fame": 2,
-    "vision": 3,
-    "evidence": 3,
-    "skill": 2
-   },
-   "cost": 0,
-   "outcome": "Below the bar for importance"
-  },
-  {
-   "id": "hedin-lovable-agents",
-   "name": "Fabian Hedin",
-   "title": "Inside Lovable: Engineering the $13B Vibe Coding Machine",
-   "domain": "agents",
-   "importance": 55,
-   "scores": {
-    "position": 4,
-    "fame": 3,
-    "vision": 2,
-    "evidence": 3,
-    "skill": 2
-   },
-   "cost": 0,
-   "outcome": "Below the bar for importance"
-  },
-  {
-   "id": "anthropic-econ-undercurrents",
-   "name": "Russell Legate-Yang",
-   "title": "Anthropic Economic Index report: Undercurrents",
-   "domain": "work",
-   "importance": 54,
-   "scores": {
-    "position": 3,
-    "fame": 1,
-    "vision": 3,
-    "evidence": 5,
-    "skill": 2
-   },
-   "cost": 0,
-   "outcome": "Below the bar for fame and position"
-  },
-  {
-   "id": "kosuri-llm-biology",
-   "name": "Sri Kosuri",
-   "title": "Why LLMs May Get the Scientific Method Before They Get Biology",
-   "domain": "biology",
-   "importance": 53,
-   "scores": {
-    "position": 4,
-    "fame": 2,
-    "vision": 3,
-    "evidence": 2,
-    "skill": 2
-   },
-   "cost": 0,
-   "outcome": "Below the bar for importance"
-  },
-  {
-   "id": "oneill-model-training",
-   "name": "Charlie O'Neill",
-   "title": "Head of Model Training: A Primer On Key Concepts In AI Research",
-   "domain": "research",
-   "importance": 47,
-   "scores": {
-    "position": 3,
-    "fame": 1,
-    "vision": 2,
-    "evidence": 3,
-    "skill": 3
-   },
-   "cost": 0,
-   "outcome": "Below the bar for fame and position"
-  },
-  {
-   "id": "fitzgerald-ai-biotech",
-   "name": "Nicole Fitzgerald",
-   "title": "Why AI Labs Could Become Drug Companies",
-   "domain": "biology",
-   "importance": 45,
-   "scores": {
-    "position": 3,
-    "fame": 1,
-    "vision": 3,
-    "evidence": 2,
-    "skill": 2
-   },
-   "cost": 0,
-   "outcome": "Below the bar for fame and position"
-  },
-  {
-   "id": "dyno-gpu-for-biology",
-   "name": "Adrian Veres and Sam Sinai",
-   "title": "A GPU for Biology",
-   "domain": "biology",
-   "importance": 43,
-   "scores": {
-    "position": 3,
-    "fame": 1,
-    "vision": 2,
-    "evidence": 3,
-    "skill": 2
-   },
-   "cost": 0,
-   "outcome": "Below the bar for fame and position"
   }
  ]
 }

@@ -764,20 +764,7 @@ body { overflow-x: hidden; overflow-x: clip; }
 .v-meta { font-size: 13px; line-height: 18px; color: var(--label-2); }
 .v-who strong { font-weight: 600; }
 .v-who span { color: var(--label-2); }
-:is(.v-toc, .v-pick, .v-all) :is(ol, ul) { list-style: none; margin: 0; padding: 0; }
-.v-toc, .v-how { --in: 22px; }          /* how far their rows, which reach the rim, set the text in */
-
-/* at a glance: one row a pick */
-.card.v-toc { padding: 6px 0; margin-bottom: 22px; }
-.v-toc a { position: relative; display: grid; gap: 1px; padding: 12px calc(var(--in) + 26px) 12px calc(var(--in) + 18px); color: var(--label); }
-.v-toc li + li a::after { content: ""; position: absolute; left: calc(var(--in) + 18px); right: var(--in); top: 0; height: 0.5px; background: var(--separator); }
-.v-toc a::before { content: ""; position: absolute; left: var(--in); top: 18px; width: 8px; height: 8px; border-radius: 50%; background: color-mix(in oklab, var(--c, var(--accent)) 50%, var(--ci, var(--accent))); }
-.v-toc a:hover { text-decoration: none; }
-.v-toc a:hover .v-claim { color: var(--ci); }
-.v-toc .v-who { font-size: 13px; line-height: 18px; }
-.v-toc strong { font-size: 15px; line-height: 20px; }
-.v-claim { font-size: 16px; line-height: 22px; }
-.v-toc .ico { position: absolute; right: calc(var(--in) - 2px); top: calc(50% - 8px); font-size: 16px; color: var(--label-2); }
+:is(.v-pick, .v-all) ol { list-style: none; margin: 0; padding: 0; }
 
 /* a pick: an open article, set for reading (about 70 characters a line) */
 .card.v-pick { --cg-plus: 0.14; padding: 28px 64px 32px; margin-bottom: 22px; }
@@ -787,14 +774,19 @@ body { overflow-x: hidden; overflow-x: clip; }
 .v-pick p { margin: 0 0 14px; font-size: 17px; line-height: 27px; }
 .v-pick .v-gist { font-size: 19px; line-height: 28px; color: var(--label-ink); }
 .v-pick h3 { margin: 30px 0 8px; font: 600 17px/22px var(--font-display); letter-spacing: -0.01em; color: var(--ci, var(--accent)); }
-.v-evidence li { display: grid; grid-template-columns: 76px minmax(0, 1fr); }
-.v-evidence p { margin-bottom: 10px; }
-.v-kind { font: 600 13px/27px var(--font); color: var(--label-2); }
+.v-pick h4 { margin: 0 0 4px; font: 600 18px/25px var(--font-display); letter-spacing: -0.012em; text-wrap: pretty; }
+.v-pick p + h4 { margin-top: 24px; }
+/* a point of evidence: what it shows, what happened, what that implies */
+.v-evidence li + li { margin-top: 26px; }
+.v-evidence p { margin-bottom: 8px; }
+.v-kind { display: block; font: 600 13px/20px var(--font); color: var(--label-2); }
+.v-implies { padding-left: 16px; border-left: 2px solid color-mix(in oklab, var(--c, var(--accent)) 60%, transparent); }
+.v-implies .v-kind { color: var(--ci, var(--accent)); }
 .v-start { counter-reset: step; }
 .v-start li { position: relative; counter-increment: step; padding-left: 42px; margin-bottom: 16px; }
 .v-start li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
   font: 600 14px/1 var(--font); color: var(--ci, var(--accent)); background: color-mix(in srgb, var(--c) var(--on-fill), var(--cell)); }
-.v-start strong { display: block; font: 600 17px/28px var(--font-display); }
+.v-start h4 { margin: 0; line-height: 28px; }
 .v-start p { margin: 0; }
 /* citations: small numbers that open their source */
 .refs { white-space: nowrap; }
@@ -808,25 +800,7 @@ body { overflow-x: hidden; overflow-x: clip; }
 .v-sources a { color: var(--ci, var(--accent)); }
 .v-sources .v-meta { display: block; }
 
-/* the rule and the ranking, folded away */
-.card.v-how { padding: 0; }
-.card.v-how[open] { padding-bottom: 10px; }
-.v-how summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px var(--in); border-radius: 22px; cursor: pointer; list-style: none; }
-.v-how summary::-webkit-details-marker { display: none; }
-.v-how h2, .v-all h2 { margin: 0; font: 600 17px/22px var(--font-display); letter-spacing: -0.01em; }
-.v-how summary .ico { font-size: 16px; color: var(--label-2); transition: rotate 0.2s var(--ease); }
-.v-how[open] summary .ico { rotate: 90deg; }
-.v-how > p { margin: 0 var(--in) 14px; font-size: 15px; line-height: 22px; color: var(--label-ink); }
-.v-how table { width: calc(100% - 2 * var(--in)); margin: 0 var(--in); border-collapse: collapse; font-size: 15px; line-height: 20px; font-variant-numeric: tabular-nums; }
-.v-how caption { padding-bottom: 6px; text-align: left; font-size: 13px; line-height: 18px; color: var(--label-2); }
-.v-how :is(th, td) { padding: 9px 0 9px 16px; border-top: 0.5px solid var(--separator); text-align: left; vertical-align: top; font-weight: 400; }
-.v-how thead th { font-size: 13px; font-weight: 600; color: var(--label-2); border: 0; padding-block: 4px; }
-.v-how .v-cand { padding-left: 0; }
-.v-how .v-num { text-align: right; }
-.v-how .v-out { width: 30%; font-size: 13px; }
-.v-how .on .v-out { font-weight: 600; color: var(--accent); }
-.v-how .v-cand .v-meta { display: block; }
-
+.v-all h2 { margin: 0; font: 600 17px/22px var(--font-display); letter-spacing: -0.01em; }
 .card.v-all { padding-bottom: 10px; }
 .v-all a { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 1px 0; padding: 10px 0; color: var(--label); border-top: 0.5px solid var(--separator); font-size: 15px; line-height: 20px; }
 .v-all a:hover { text-decoration: none; }
@@ -871,23 +845,12 @@ body { overflow-x: hidden; overflow-x: clip; }
   .day-head h1 { font-size: 34px; }
   .v-head h1 { font-size: 28px; line-height: 34px; }
   .card.v-pick { padding: 20px max(18px, (100% - 612px) / 2) 22px; }     /* (on a tablet the lines stay as long as on a desktop) */
-  .v-toc, .v-how { --in: 18px; }
   .v-teaser .tile-ico { grid-row: 1; }                           /* the icon beside the first line only: the headline takes the width */
   .v-teaser > :is(.tile-ico, .tile-ico + .v-meta) { margin-bottom: 6px; }
   .v-teaser > :is(strong, .v-names) { grid-column: 1 / 3; }
-  .v-who span { display: block; }                                /* the role under the name, the label above its text: not side by side */
-  .v-evidence li { display: block; }
-  .v-kind { display: block; line-height: 20px; }
-  .v-evidence p { margin-bottom: 14px; }
+  .v-who span { display: block; }                                /* the role under the name, not beside it */
   .v-all a { grid-template-columns: minmax(0, 1fr); }
   .v-all .v-meta { grid-column: 1; }
-  /* the ranking's rows fold: the candidate and the numbers on one line, the outcome under them */
-  .v-how table, .v-how :is(caption, thead, tbody) { display: block; }
-  .v-how tr { display: grid; grid-template-columns: minmax(0, 1fr) 54px 50px; padding: 9px 0; border-top: 0.5px solid var(--separator); }
-  .v-how :is(th, td), .v-how thead th { padding: 0; border: 0; }
-  .v-how thead tr { padding: 0 0 4px; border: 0; }
-  .v-how thead .v-out { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .v-how td.v-out { grid-column: 1 / -1; width: auto; margin-top: 3px; color: var(--label-2); }
   .day-head { margin-bottom: 18px; }
   .day-head .day-nav { order: 0; margin-bottom: 2px; }
   .day-nav a, .day-nav span { width: 40px; height: 40px; }   /* 44pt-class targets on touch layouts */

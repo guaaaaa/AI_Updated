@@ -1,9 +1,10 @@
-"""The Vision page's weekly edition: keep the pool of fresh talks, essays and posts, pick up to 3 people, publish.
+"""The Vision page's weekly edition: keep the pool of fresh talks, essays and posts, pick the person, publish.
 No AI usage here: the run (RUNBOOK_VISION.md) finds and scores the items and writes the text; this script applies the
 rules in config/vision.json, so the same scores always give the same picks.
 
     python3 pipeline/vision.py add FILE.json --date D     add this week's finds to the pool, drop the stale ones
     python3 pipeline/vision.py select --date D            rank the pool and pick -> work/vision/pick_D.json
+    python3 pipeline/vision.py count --date D             words in each part of work/vision/write_D.json, and its errors
     python3 pipeline/vision.py build --date D             work/vision/write_D.json + the picks -> the edition
     python3 pipeline/vision.py validate --date D          check a published edition
 
@@ -26,6 +27,7 @@ BASE = DATA / "vision"
 POOL, EDITIONS, WORK = BASE / "pool.json", BASE / "editions", ROOT / "work" / "vision"
 KINDS = {"interview", "talk", "essay", "report", "post"}
 READ = {"full", "partial", "reported"}          # reported: read only as others quote it (X posts)
+ITEM_SCORES = ("vision", "evidence", "skill")      # scored once an item; position and fame once a person
 EVIDENCE = {"opinion", "fact", "practice"}      # what they think, what they report, what they do
 
 
@@ -65,7 +67,7 @@ def problems_of(it, d):
     if it["domain"] not in C["domains"]:
         bad.append(f"domain {it['domain']} not in config/vision.json")
     bad += [f"person {p} not in config/vision.json (add them with position and fame)" for p in it["people"] if p not in C["people"]]
-    for k in ("vision", "evidence", "skill"):
+    for k in ITEM_SCORES:
         if not isinstance(it["scores"].get(k), int) or not 0 <= it["scores"][k] <= 5:
             bad.append(f"score {k} must be a whole number 0-5")
     return bad
@@ -100,74 +102,63 @@ def add(d, path):
 
 # ---------------------------------------------------------------- importance first, then diversity
 def groups_of(pool, d):
-    """Items by the same people become one candidate (a talk and the post that goes with it)."""
+    """Items by the same person become one candidate: the main item first, then those that add most to it."""
     out = []
     for it in sorted((x for x in pool if x["published"] <= window(d)[1] and not x.get("used")), key=lambda x: x["published"]):
-        g = next((g for g in out if set(g["people"]) & set(it["people"]) and g["domain"] == it["domain"]), None)
-        if g:
-            g["items"].append(it)
-            g["people"] += [p for p in it["people"] if p not in g["people"]]
-        else:
-            out.append({"people": list(it["people"]), "domain": it["domain"], "items": [it]})
+        mine = [g for g in out if set(g["people"]) & set(it["people"])]
+        g = {"people": sorted({p for x in [*mine, it] for p in x["people"]}), "items": [i for x in mine for i in x["items"]] + [it]}
+        out = [x for x in out if x not in mine] + [g]
     W, B = C["weights"], C["merge_bonus"]
+    known = lambda p: C["people"][p]["position"] + C["people"][p]["fame"]
+    own = lambda i: sum(W[k] * i["scores"][k] for k in ITEM_SCORES)
     for g in out:
-        lead = max(g["people"], key=lambda p: C["people"][p]["position"] + C["people"][p]["fame"])
-        who = C["people"][lead]
-        s = {"position": who["position"], "fame": who["fame"],
-             **{k: max(i["scores"][k] for i in g["items"]) for k in ("vision", "evidence", "skill")}}
-        g.update(id=g["items"][0]["id"], lead=lead, org=who["org"], themes=sorted({i["theme"] for i in g["items"]}), scores=s,
+        # the main item: the strongest one that can be read whole, by its own scores and its best-known speaker
+        g["items"].sort(key=lambda i: (i["read"] == "full", own(i) + 4 * max(map(known, i["people"])), i["published"]), reverse=True)
+        g["people"] = sorted(g["items"][0]["people"], key=known, reverse=True)
+        # what goes with it must be readable (a post may be known through quotes)
+        g["items"] = [i for n, i in enumerate(g["items"]) if not n or set(i["people"]) & set(g["people"]) and i["read"] != "partial"][:C["max_sources"]]
+        main, who = g["items"][0], C["people"][g["people"][0]]
+        s = {"position": who["position"], "fame": who["fame"], **{k: max(i["scores"][k] for i in g["items"]) for k in ITEM_SCORES}}
+        g.update(id=main["id"], domain=main["domain"], org=who["org"], themes=sorted({i["theme"] for i in g["items"]}), scores=s,
                  importance=min(100, sum(W[k] * s[k] for k in W) + min(B["max"], B["each"] * (len(g["items"]) - 1))))
     return out
 
 
 def choose(cands, before):
-    """The most important candidate always leads. Each further slot goes to the highest importance less a small cost for
-    repeating what the edition (or the last ones) already shows. The cost is capped, so a candidate that is more than
-    `cap` points more important always wins, whatever it repeats."""
+    """The highest importance wins, less a small cost for repeating what the last editions showed. The cost is capped, so
+    a candidate that is more than `cap` points more important always wins, whatever it repeats."""
     V = C["diversity"]
-    last = {p["domain"] for p in before[0]["picks"]} if before else set()
-    recent = {q["id"] for e in before[:V["person_recent_editions"]] for p in e["picks"] for q in p["people"]}
-    left, picks = [], []
+    recent = lambda what: [p for e in before[:V[f"{what}_recent_editions"]] for p in e["picks"]]
+    fields = {p["domain"] for p in recent("field")}
+    themes = {t for p in recent("theme") for t in p.get("themes", [])}
+    orgs = {p.get("org") for p in recent("org")} - {"Independent"}
+    people = {q["id"] for p in recent("person") for q in p["people"]}
+    left = []
     for g in cands:
         s = g["scores"]
+        cost = [(name, V[key]) for name, key, hit in (
+            ("field shown recently", "field_recent", g["domain"] in fields), ("theme shown recently", "theme_recent", set(g["themes"]) & themes),
+            ("organisation shown last week", "org_recent", g["org"] in orgs), ("person shown recently", "person_recent", set(g["people"]) & people)) if hit]
+        g["cost"], g["why_cost"] = min(V["cap"], sum(c for _, c in cost)), [t for t, _ in cost]
+        g["score"] = g["importance"] - g["cost"]
         if s["position"] + s["fame"] < C["person_floor"]:
             g["outcome"] = "Below the bar for fame and position"
         elif g["importance"] < C["bar"]:
             g["outcome"] = "Below the bar for importance"
         else:
+            g["outcome"] = "Ranked lower" + (f": {', '.join(g['why_cost'])}" if g["why_cost"] else "")
             left.append(g)
-    while left and len(picks) < C["picks"]:
-        for g in left:
-            cost = []
-            if picks:
-                if any(p["domain"] == g["domain"] for p in picks):
-                    cost.append(("same field as another pick", V["same_domain"]))
-                if any(set(p["themes"]) & set(g["themes"]) for p in picks):
-                    cost.append(("same theme as another pick", V["same_theme"]))
-                if g["domain"] in last:
-                    cost.append(("field shown last week", V["domain_last_edition"]))
-                if set(g["people"]) & recent:
-                    cost.append(("person shown recently", V["person_recent"]))
-            g["cost"], g["why_cost"] = min(V["cap"], sum(c for _, c in cost)), [t for t, _ in cost]
-            g["score"] = g["importance"] - g["cost"]
-        best = max(left, key=lambda g: (g["score"], g["importance"], g["items"][-1]["published"]))
-        best["outcome"] = "Picked"
-        picks.append(best)
-        left.remove(best)
-        if V["one_per_org"]:
-            for g in [g for g in left if g["org"] == best["org"] != "Independent"]:
-                g["outcome"] = f"One pick per organisation ({g['org']})"
-                left.remove(g)
-    for g in left:
-        g["outcome"] = "Ranked lower" + (f": {', '.join(g['why_cost'])}" if g["why_cost"] else "")
-    return picks
+    left.sort(key=lambda g: (g["score"], g["importance"], g["items"][0]["published"]), reverse=True)
+    for g in left[:C["picks"]]:
+        g["outcome"] = "Picked"
+    return left[:C["picks"]]
 
 
 def select(d):
     pool = load_json(POOL, {"items": []})["items"]
     cands = groups_of(pool, d)
     picks = choose(cands, editions_before(d))
-    order = picks + sorted((g for g in cands if g not in picks), key=lambda g: -g["importance"])
+    order = picks + sorted((g for g in cands if g not in picks), key=lambda g: -g["score"])
     rows = [{"id": g["id"], "name": " and ".join(C["people"][p]["name"] for p in g["people"][:2]), "title": g["items"][0]["title"],
              "domain": g["domain"], "importance": g["importance"], "scores": g["scores"], "cost": g.get("cost", 0),
              "outcome": g["outcome"]} for g in order]
@@ -184,10 +175,29 @@ def select(d):
 
 
 # ---------------------------------------------------------------- the edition
-def words(p):
-    text = " ".join([p["title"], p["gist"]] + [e["text"] for e in p["evidence"]] + [p["lesson"], p["vision"], p["why"]]
-                    + [f"{s['title']} {s['text']}" for s in p["start"]])
-    return len(re.sub(r"\[\d+(?:, ?\d+)*\]", "", text).split())
+CITE = r"\[(\d+(?:, ?\d+)*)\]"
+
+
+def parts(p):
+    """The reader's text, part by part."""
+    return {"opening": [p["title"], p["gist"]],
+            "evidence": [t for x in p["evidence"] for t in (x["label"], x["what"], x["implies"])],
+            "vision": [t for x in p["vision"] for t in (x["title"], x["text"])],
+            "why": [t for x in p["why"] for t in (x["title"], x["text"])],
+            "doubt": [p["doubt"]],
+            "start": [t for x in p["start"] for t in (x["title"], x["text"])]}
+
+
+def words(texts):
+    return len(re.sub(CITE, "", " ".join(texts)).split())
+
+
+def total(p):
+    return sum(words(t) for t in parts(p).values())
+
+
+def cites(texts):
+    return {int(r) for t in texts for m in re.findall(CITE, t) for r in m.split(",")}
 
 
 def check(e):
@@ -197,30 +207,29 @@ def check(e):
     if not 4 <= len(e.get("headline", "").split()) <= 24:
         bad.append("headline: 4-24 words")
     for p in e["picks"]:
-        w, n = p["id"], len(p["sources"])
-        if not C["min_words"] <= words(p) <= C["max_words"]:
-            bad.append(f"{w}: {words(p)} words ({C['min_words']}-{C['max_words']})")
-        if len(p["start"]) != 3:
-            bad.append(f"{w}: exactly 3 ways to start")
-        if not 3 <= len(p["evidence"]) <= 6:
-            bad.append(f"{w}: 3-6 evidence points")
-        if {x["kind"] for x in p["evidence"]} - EVIDENCE:
-            bad.append(f"{w}: evidence kinds are {sorted(EVIDENCE)}")
-        cited = set()
+        w, n, text = p["id"], len(p["sources"]), parts(p)
+        if not C["min_words"] <= total(p) <= C["max_words"]:
+            bad.append(f"{w}: {total(p)} words ({C['min_words']}-{C['max_words']})")
+        for key, low, high in (("evidence", 6, 9), ("vision", 3, 4), ("why", 2, 3), ("start", 3, 3)):
+            if not low <= len(p[key]) <= high:
+                bad.append(f"{w}: {len(p[key])} in {key} ({low}-{high})")
         for x in p["evidence"]:
-            refs = [int(r) for m in re.findall(r"\[([\d, ]+)\]", x["text"]) for r in m.split(",")]
-            cited |= set(refs)
-            if not refs:
-                bad.append(f"{w}: evidence without a source: {x['text'][:50]}")
-        cited |= {int(r) for m in re.findall(r"\[([\d, ]+)\]", p["vision"] + p["why"] + p["lesson"]) for r in m.split(",")}
-        if cited - set(range(1, n + 1)):
-            bad.append(f"{w}: cites a source that is not listed: {sorted(cited - set(range(1, n + 1)))}")
-        if set(range(1, n + 1)) - cited:
-            bad.append(f"{w}: never cites source {sorted(set(range(1, n + 1)) - cited)}")
-        text = json.dumps([p["evidence"], p["lesson"], p["vision"], p["why"], p["start"], p["title"]], ensure_ascii=False)
+            if x["kind"] not in EVIDENCE:
+                bad.append(f"{w}: evidence kinds are {sorted(EVIDENCE)}")
+            if not cites([x["what"]]):
+                bad.append(f"{w}: evidence without a source: {x['label']}")
+            if len(x["label"].split()) > 12:
+                bad.append(f"{w}: label over 12 words: {x['label']}")
+        every = [t for ts in text.values() for t in ts]
+        if any(not t.strip() for t in every):
+            bad.append(f"{w}: an empty text")
+        cited, listed = cites(every), set(range(1, n + 1))
+        if cited - listed:
+            bad.append(f"{w}: cites a source that is not listed: {sorted(cited - listed)}")
+        if listed - cited:
+            bad.append(f"{w}: never cites source {sorted(listed - cited)}")
         for rx, what in ((r"—", "em dash"), (r"\*\*|<[a-z/]", "markup")):
-            if re.search(rx, text):
-                bad.append(f"{w}: {what}")
+            bad += [f"{w}: {what}: {t[:60]}" for t in every if re.search(rx, t)]
         for s in p["sources"]:
             if s.get("read") not in READ:
                 bad.append(f"{w}: source {s['title'][:40]}: read must be one of {sorted(READ)}")
@@ -229,7 +238,8 @@ def check(e):
     return bad
 
 
-def build(d):
+def edition(d):
+    """The edition as the picks and the written text make it."""
     sel, text = load_json(WORK / f"pick_{d}.json"), load_json(WORK / f"write_{d}.json")
     if not sel or not text:
         raise SystemExit("run select, then write work/vision/write_<date>.json")
@@ -242,17 +252,24 @@ def build(d):
         for s, r in zip(srcs, t.get("read", [])):    # (how much was read can only be known once the text is written)
             s["read"] = r
         picks.append({"id": g["id"], "people": [{"id": p, "name": C["people"][p]["name"], "role": C["people"][p]["role"]} for p in g["people"]],
-                      "domain": g["domain"], "field": C["domains"][g["domain"]], "importance": g["importance"],
-                      **{k: t[k] for k in ("title", "gist", "evidence", "lesson", "vision", "why", "start")}, "sources": srcs})
+                      "org": g["org"], "domain": g["domain"], "field": C["domains"][g["domain"]], "themes": g["themes"],
+                      **{k: t[k] for k in ("title", "gist", "evidence", "vision", "why", "doubt", "start")}, "sources": srcs})
     first, last = window(d)
-    e = {"date": d.isoformat(), "window": {"start": first, "end": last}, "headline": text["headline"],
-         "generated_at": dt.datetime.now(UTC).isoformat(timespec="seconds"), "backfill": bool(text.get("backfill")),
-         "picks": picks, "ranking": sel["ranking"]}
+    return sel, {"date": d.isoformat(), "window": {"start": first, "end": last}, "headline": text["headline"],
+                 "generated_at": dt.datetime.now(UTC).isoformat(timespec="seconds"), "backfill": bool(text.get("backfill")), "picks": picks}
+
+
+def report(e):
+    for p in e["picks"]:
+        print(f"  {p['id']}: {total(p)} words ({', '.join(f'{k} {words(t)}' for k, t in parts(p).items())})")
     bad = check(e)
-    for p in picks:
-        print(f"  {p['id']}: {words(p)} words")
-    if bad:
-        print("\n".join(f"ERROR {b}" for b in bad))
+    print("\n".join(f"ERROR {b}" for b in bad) or "  no errors")
+    return 1 if bad else 0
+
+
+def build(d):
+    sel, e = edition(d)
+    if report(e):
         return 1
     save(EDITIONS / f"{d}.json", e)
     pool = load_json(POOL)
@@ -270,7 +287,7 @@ def index():
     out = []
     for f in sorted(EDITIONS.glob("*.json"), reverse=True):
         e = json.loads(f.read_text(encoding="utf-8"))
-        out.append({"date": e["date"], "headline": e["headline"], "people": [p["people"][0]["name"] for p in e["picks"]]})
+        out.append({"date": e["date"], "headline": e["headline"], "people": [q["name"] for p in e["picks"] for q in p["people"]]})
     save(BASE / "index.json", {"editions": out})
 
 
@@ -279,13 +296,13 @@ def validate(d):
     if not e:
         raise SystemExit(f"no edition {d}")
     bad = check(e)
-    print("\n".join(f"ERROR {b}" for b in bad) or f"OK: edition {d}, {len(e['picks'])} picks")
+    print("\n".join(f"ERROR {b}" for b in bad) or f"OK: edition {d}")
     return 1 if bad else 0
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("command", choices=("add", "select", "build", "validate"))
+    ap.add_argument("command", choices=("add", "select", "count", "build", "validate"))
     ap.add_argument("file", nargs="?")
     ap.add_argument("--date", required=True, type=parse_date)
     a = ap.parse_args()
@@ -295,7 +312,7 @@ def main():
         if not a.file:
             raise SystemExit("add needs a file of new items")
         sys.exit(add(a.date, a.file))
-    sys.exit({"select": select, "build": build, "validate": validate}[a.command](a.date))
+    sys.exit({"select": select, "count": lambda d: report(edition(d)[1]), "build": build, "validate": validate}[a.command](a.date))
 
 
 if __name__ == "__main__":
