@@ -405,22 +405,23 @@
   // keeps 4.5:1, large text 3:1, x 1.03, with the art at its strongest behind it), at most CAP. By day the paper is
   // laid on the sheet at k of its strength (each encoded channel: sheet + k (paper - sheet)), and the fade is solved
   // over the scene's darkest papers and sheets (PAPER). Printed lines need far less of it: behind a garden's headings
-  // and summaries the art keeps all of its strength, behind its grey and coloured small print 66-89% (plain: 15-35%);
-  // behind a cherry's lines 46-97% (plain: 7-88%). At night the stars add their light to a sky of up to 0.03, and a
+  // summaries and small print the art keeps all of its strength, behind a cherry's 97% or more: a fade that shows cuts a
+  // pale band across a bough, so open small print and links have deeper inks (--open-2, --open-accent) and the boughs
+  // are light enough to carry them. At night the stars add their light to a sky of up to 0.03, and a
   // bright star's glow over the part of a line's box that counts comes to 0.3; the planet's dawn rim is about three
   // times as bright and has a dimmer of its own, at a third.
   const CAP = { day: 1, night: 0.45 };
   const need = (ink) => (ink.big ? 3 : 4.5) * 1.03;
   // A printed line's ink also keeps SAFE as plain ink with the fade it gets: in a browser whose blend does not reach
-  // the backdrop (only Chromium's is checked) it still reads at 3:1. This costs little: a garden's grey small print
-  // keeps 74% of the art (printed alone: 77%), a cherry's 48% and its links 46-57% (50%, 54-61%).
+  // the backdrop (only Chromium's is checked) it still reads at 3:1. This costs little: a garden's
+  // and a cherry's --open-* inks keep the art to within 3%.
   const SAFE = 3;
   // By day: the art's darkest papers, and the darkest sheets they lie on (encoded sRGB, measured over every hour, tab
   // and width with the text and the fades hidden; re-measure if the art or the sky changes). The papers are the ones
   // that bind some ink: leaves, a lilac and a pink petal, a blue one in the garden; the cherry's boughs.
   const PAPER = {
     garden: { id: "g", sheets: [[250, 236, 218], [234, 238, 228], [221, 238, 225], [216, 238, 228], [232, 239, 239], [237, 238, 244], [241, 237, 242], [243, 237, 240]], papers: [[127, 173, 167], [126, 172, 140], [176, 150, 193], [208, 151, 172], [119, 177, 210]] },
-    sakura: { id: "s", sheets: [[251, 235, 223], [241, 240, 235], [240, 241, 239], [235, 243, 242], [236, 239, 243], [240, 237, 244], [244, 227, 240], [244, 225, 236]], papers: [[148, 121, 114], [138, 118, 115], [150, 114, 103], [136, 117, 118]] },
+    sakura: { id: "s", sheets: [[251, 235, 223], [241, 240, 235], [240, 241, 239], [235, 243, 242], [236, 239, 243], [240, 237, 244], [244, 227, 240], [244, 225, 236]], papers: [[146, 131, 134], [160, 137, 137], [178, 140, 130]] },
   };
   const lum = (r, g, b) => 0.2126 * linC(r) + 0.7152 * linC(g) + 0.0722 * linC(b);
   const keeps = new Map();
@@ -1211,12 +1212,12 @@
     const ang = o.ang ?? -Math.PI / 2, pale = o.pale || 0, deep = o.deep || 0, sh = o.sh || [3, 1.2, 0.14];
     const bx = cx - Math.cos(ang) * fr * 0.55, by = cy - Math.sin(ang) * fr * 0.55;
     for (const d of [0, -0.5, 0.5]) cutPiece(x, notchPts(bx, by, fr * (d ? 1.2 : 1.3), fr * 0.48, ang + d), [(d ? 0.925 : 0.95) + pale * 0.02 - deep * 0.035, (d ? 0.055 : 0.04) * (1 + deep * 0.6) * (1 - pale * 0.45), hue + (d ? 0 : 6)], r, sh, 14);
-    for (const d of [-0.5, 0.5]) cutPiece(x, leafPts(bx, by, ang + d, fr * 0.55, fr * 0.16, 0, 6), [0.68 + pale * 0.12, 0.075 * (1 - pale * 0.4), 28], r, [sh[0] * 0.7, sh[1] * 0.7, sh[2]]);
+    for (const d of [-0.5, 0.5]) cutPiece(x, leafPts(bx, by, ang + d, fr * 0.55, fr * 0.16, 0, 6), [0.77 + pale * 0.08, 0.075 * (1 - pale * 0.4), 28], r, [sh[0] * 0.7, sh[1] * 0.7, sh[2]]);
   }
   function cherryBud(x, bx, by, ang, s, hue, r, o = {}) {   // a round bud in a small red-brown calyx
     const c = Math.cos(ang), sn = Math.sin(ang), pale = o.pale || 0, sh = o.sh || [2.5, 1, 0.13];
     cutPiece(x, ovalPts(bx + c * s * 0.5, by + sn * s * 0.5, s * 0.44, s * 0.36, ang, 20, 0.3), [0.86 + pale * 0.05, 0.085 * (1 - pale * 0.4), hue], r, sh, 14);
-    for (const d of [-0.5, 0.5]) cutPiece(x, leafPts(bx, by, ang + d, s * 0.42, s * 0.13, 0, 6), [0.68 + pale * 0.12, 0.075 * (1 - pale * 0.4), 28], r, sh);
+    for (const d of [-0.5, 0.5]) cutPiece(x, leafPts(bx, by, ang + d, s * 0.42, s * 0.13, 0, 6), [0.77 + pale * 0.08, 0.075 * (1 - pale * 0.4), 28], r, sh);
   }
   function loosePetal(x, cx, cy, s, rot, hue, r, pale = 0) {
     cutPiece(x, notchPts(cx - Math.cos(rot) * s * 0.5, cy - Math.sin(rot) * s * 0.5, s * 1.25, s * 0.66, rot, 6), [0.94 + pale * 0.015, 0.045 * (1 - pale * 0.4), hue], r, [2.5, 1, 0.11], 14);
@@ -1253,9 +1254,9 @@
         const t = i / 10, u = 1 - t, bx = u * u * q.px + 2 * u * t * mx + t * t * q.ex, by = u * u * q.py + 2 * u * t * my + t * t * q.ey, w = w0 * (1 - 0.62 * t);
         one.push([bx - Math.sin(q.a) * w, by + Math.cos(q.a) * w]); two.push([bx + Math.sin(q.a) * w, by - Math.cos(q.a) * w]);
       }
-      cutPiece(g, [...one, ...two.reverse()], [0.66 + lift, 0.045 * fd, 36], r, [sh[0] * 0.6, sh[1] * 0.6, sh[2]]);
+      cutPiece(g, [...one, ...two.reverse()], [0.77 + lift, 0.045 * fd, 36], r, [sh[0] * 0.6, sh[1] * 0.6, sh[2]]);
     }
-    cutPiece(g, [...left, ...right.reverse()], [0.62 + lift, 0.045 * fd, 40], r, [sh[0] * 0.7, sh[1] * 0.7, sh[2]]);
+    cutPiece(g, [...left, ...right.reverse()], [0.74 + lift, 0.045 * fd, 40], r, [sh[0] * 0.7, sh[1] * 0.7, sh[2]]);
     const opt = { sh: [sh[0] * 0.7, sh[1] * 0.6, sh[2]], pale: depth ? 0 : 0.5 };
     nodes.forEach((q, i) => {
       const fr = U * (0.04 + r() * 0.012) * k;
@@ -1488,6 +1489,7 @@
   addEventListener("click", () => { clicked = performance.now(); setTimeout(() => { if (scene && openTextBoxes(false, true) !== boxes.where) plan(); }, 350); }, { passive: true });
   // sidebar.js paints the sidebar's window with the same cut-paper and colour helpers, and sets onFrame to follow the scroll
   const art = window.__bgxArt = { cutPiece, leafPts, ovalPts, wash, ellipsePts, rng, ok, rgbOf, rgba, blob, ss, safe, blossom, cherryBud, loosePetal, PINKS, isSakura, onFrame: null,
+    inks: () => boxes.map((b) => [b[4], scene.keep(b[4]), b[5].s, ...b.slice(0, 4)]),
     info: () => ({ scene: scene && scene.id, maxY, capY, endY, pace, docH, timeline: !!TL, range: RANGE, anims: anims.length, layers: [...pool.keys()], quick: { ...quick },
       halo: Object.assign({ ...halo }, { slots: [...halos.values()].reduce((n, d) => n + d.slots.length, 0), held: [...halos.values()].reduce((n, d) => n + d.slots.filter((sl) => sl.c).length, 0), clusters: [...halos.values()].reduce((n, d) => n + d.cs.length, 0) }) }) };
   build();

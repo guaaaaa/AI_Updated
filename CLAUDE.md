@@ -42,6 +42,10 @@ Live: https://guaaaaa.github.io/AI_Updated/ (`#/ai`, `#/business`, `#/science`, 
   painted pseudo-element: `holds`); never with `prefers-contrast: more`, forced colours (no backdrop art then) or
   print. New text is printed before its first paint (`printNew`, a MutationObserver on `#main` and the footer: it only
   reads styles); the debounced plan then fits the fades to it.
+  By day the art should not fade at all behind open text: a fade, however soft, shows as a pale band cut across a bough
+  or a leaf. So open small print and links use `--open-2` / `--open-accent` (deeper than `--label-2` / `--accent`; made
+  in make_themes.py `OPEN_INK`; give new open text these), and Sakura's boughs are light enough to carry them. Check:
+  `__bgxArt.inks()` lists each open line's ink and the share of the art it keeps (>= 0.97 by day).
   The art dims behind text that sits on the sky only as far as that line's ink needs (`keep`: `keepDay`/`keepNight`
   give the share kept so the ink holds 4.5:1, 3:1 if large, x 1.03; by day `keepOver` solves it over `PAPER`, the
   scene's darkest papers and sheets, measured over every hour, tab and width (re-measure if the art or the sky

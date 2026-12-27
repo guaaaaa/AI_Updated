@@ -113,6 +113,8 @@ TAB_GLOWS = {"light": [(0, .905, .075, .82, "6% -10%", "1000px 760px"), (45, .92
              "dark": [(0, .42, .14, .50, "96% -6%", "1000px 760px"), (40, .34, .12, .40, "0% 18%", "900px 700px")]}
 FINGERPRINT = {"light": (.915, .06, .60), "dark": (.44, .12, .30)}   # L, C, alpha of each story-group glow
 TAB_INK = {"light": (.47, .10), "dark": (.84, .09)}                    # per-tab link colour
+# by day, open text on the paper art: [small print, (L, C) of links]; Sakura's boughs are darker than the garden's leaves
+OPEN_INK = {"": ("#45454b", (.37, .09)), '[data-style="sakura"]': ("#3b3b41", (.33, .085))}
 
 
 def sky_value(mode, phase):
@@ -146,6 +148,10 @@ def backdrop_css():
         out.append(f':root[data-sky-light="{ph}"] {{ --sky-scene: {sky_value("light", ph)}; }}')
     li, lc = TAB_INK["light"]
     out.append(f':root[data-tab]:not([data-tab="today"]) {{ --accent: oklch({li} {lc} var(--th)); }}')
+    # text printed straight on the day's paper art (style.css, --open-*): inks dark enough to read over the art as it is
+    out.append("@media not (prefers-contrast: more) {" + nl + nl.join(
+        f'  :root[data-backdrop="collage"]{style} {{ --open-2: {grey}; --open-accent: oklch({oi} {oc} var(--th)); }}'
+        for style, (grey, (oi, oc)) in OPEN_INK.items()) + nl + "}")
     dark_root = (f"  --tab-scene: {tab_scene('dark')};" + nl + f"  --fp-l: {dl}; --fp-c: {dc}; --fp-a: {da};" + nl + f"  --edge: {edge_d};")
     di, dc_ = TAB_INK["dark"]
     dark_tab = f"--accent: oklch({di} {dc_} var(--th));"
