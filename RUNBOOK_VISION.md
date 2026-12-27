@@ -128,9 +128,12 @@ time than the writing.
    write "not said". The first stages are the ones most easily overlooked, since people hardly notice them. If the source argues rather
    than works, compare the usual reasoning with theirs, step by step. **Every difference between the rows is a
    candidate**, also one that no speaker points out: carry each stage where the rows differ over to 2 under its own name,
-   never folded into a neighbour.
-   Then write down the speakers' **own long view**: which stages came before the present one, what they expect to come
-   next or to disappear, and why, even if it took them one sentence. This page is about where
+   never folded into a neighbour. Then compare the rows as a whole: do stages that used to follow each other now happen at
+   the same time? Can a stage happen at a time or place where it could not before? Is one gone? Does the person come in at
+   other points than before? These are often the largest changes, and they are easy to miss because in the source they look
+   like a mere habit or feature.
+   Then write down the speakers' **own long view** as one row: what came before the present state, step by step, what this
+   step changes, what they expect to come next or to disappear, and why, even if each took them one sentence. This page is about where
    things lead, so that view is always in the text: as a point of evidence of its own (a kind `opinion`), and followed one
    step further in the vision part.
 2. **Collect.** Under each candidate list all notes that show it. Several stories that show one change are one idea. One
@@ -152,12 +155,12 @@ time than the writing.
 5. **Look for gaps.** Go through part 1 again with the ranking beside you. For each line that no idea covers: would a sharp
    colleague who knows the source say "you missed the point" if it is absent? Then it is a candidate: go back to 3.
    Check the last third of the source and every disagreement with special care.
-6. **Choose** 8 to 10 ideas for the evidence. First go by rank. Then check the spread: write the stages of 1 in a row and
-   under each the points that show how it changed. A stage with a real difference and no point gets one, in exchange for
-   the lower of two points that sit under the same stage or have a similar consequence. If something
-   must go, drop an improvement to one product or technique before a change in how people work. Never pack a second idea into a point as a clause: it gets its own
-   point, or it goes. Room, with label, `what` and `implies` counted: about 100 words for the three largest, 60 to 75 for
-   the others, 750 to 850 in all. List what you leave out and why.
+6. **Choose** 8 to 10 ideas for the evidence. Go by rank, then check the spread with the seven stages of 1: every stage
+   where the rows really differ has a point of its own, and no stage has more than three points. Make room by joining
+   points that sit under the same stage and by dropping improvements to one product or technique; never by leaving out a
+   change in how people work because it sounds like a small habit: ask first what it does to the order, the time or the
+   place of the work. Room, with label, `what` and `implies` counted: about 100 words for the two or three largest, 70 to 85
+   for the others, at most 900 in all. The result goes into `stages` in the text (step 4). List what you leave out and why.
 7. **Put it together.** Suppose the largest ideas are all true at once, in one team or one life. What does an ordinary week
    look like in five years? Which new problem appears that none of the speakers solves? Which question do they leave open,
    and what is a good first answer? This is the material for the vision part; it must hold something no single point says.
@@ -175,9 +178,15 @@ time than the writing.
    "why": [{"title": "2-6 words: a skill or habit", "text": "2-4 sentences: why it gains value, why it lasts."}],
    "doubt": "2-4 sentences: what is unproven, who gains if we believe it, what would show it is wrong",
    "start": [{"title": "Short command", "text": "2-5 sentences"}, {}, {}],
+   "stages": {"idea": [1], "asking": [2, 3], "finding": "same as elsewhere", "making": [4], "checking": [5],
+              "handing over": "not in the source", "learning": [6], "long view": [7]},
    "read": ["full", "reported"],
    "more_sources": [{"title": "", "outlet": "", "url": "https://...", "published": "2026-12-01", "kind": "report", "read": "full"}]}]}
 ```
+- **`stages`** is for the check, not for the page: for each stage of step 3 (having the idea, asking for what is wanted,
+  finding what is needed, making, checking, handing over, learning) and for the long view, the numbers of the evidence
+  points that show its change. In place of numbers only "same as elsewhere" or "not in the source" may stand, and only if
+  that is true of your notes. For a source that argues rather than works, use the stages of the work it argues about.
 - **Evidence: 8 to 10 points, more than half of the words, the largest idea first.** Each is the idea in one sentence, then
   *description, then implication*.
   - `label` is **the idea itself as a plain, complete sentence of 6 to 16 words**: who or what now does what differently. It

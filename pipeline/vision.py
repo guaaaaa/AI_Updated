@@ -28,6 +28,8 @@ POOL, EDITIONS, WORK = BASE / "pool.json", BASE / "editions", ROOT / "work" / "v
 KINDS = {"interview", "talk", "essay", "report", "post"}
 READ = {"full", "partial", "reported"}          # reported: read only as others quote it (X posts)
 ITEM_SCORES = ("vision", "evidence", "skill")      # scored once an item; position and fame once a person
+STAGES = ("idea", "asking", "finding", "making", "checking", "handing over", "learning", "long view")
+UNCHANGED = {"same as elsewhere", "not in the source"}
 EVIDENCE = {"opinion", "fact", "practice"}      # what they think, what they report, what they do
 
 
@@ -238,6 +240,19 @@ def check(e):
     return bad
 
 
+def spread(p):
+    """Does the evidence cover every stage of the work that changed? (`stages` in the written text; never published.)"""
+    st, n, bad = p.get("stages") or {}, len(p["evidence"]), []
+    for k in STAGES:
+        v = st.get(k)
+        if isinstance(v, list) and v and all(isinstance(i, int) and 1 <= i <= n for i in v):
+            if len(v) > 3:
+                bad.append(f"stages: more than three points on {k}: join or drop one")
+        elif v not in UNCHANGED or k == "long view":
+            bad.append(f"stages: {k} needs the numbers of its evidence points" + ("" if k == "long view" else f", or one of {sorted(UNCHANGED)}"))
+    return bad
+
+
 def edition(d):
     """The edition as the picks and the written text make it."""
     sel, text = load_json(WORK / f"pick_{d}.json"), load_json(WORK / f"write_{d}.json")
@@ -259,17 +274,22 @@ def edition(d):
                  "generated_at": dt.datetime.now(UTC).isoformat(timespec="seconds"), "backfill": bool(text.get("backfill")), "picks": picks}
 
 
-def report(e):
+def report(e, extra=()):
     for p in e["picks"]:
         print(f"  {p['id']}: {total(p)} words ({', '.join(f'{k} {words(t)}' for k, t in parts(p).items())})")
-    bad = check(e)
+    bad = check(e) + list(extra)
     print("\n".join(f"ERROR {b}" for b in bad) or "  no errors")
     return 1 if bad else 0
 
 
+def count(d):
+    e = edition(d)[1]
+    return report(e, [b for p in load_json(WORK / f"write_{d}.json")["picks"] for b in spread(p)])
+
+
 def build(d):
     sel, e = edition(d)
-    if report(e):
+    if count(d):
         return 1
     save(EDITIONS / f"{d}.json", e)
     pool = load_json(POOL)
@@ -312,7 +332,7 @@ def main():
         if not a.file:
             raise SystemExit("add needs a file of new items")
         sys.exit(add(a.date, a.file))
-    sys.exit({"select": select, "count": lambda d: report(edition(d)[1]), "build": build, "validate": validate}[a.command](a.date))
+    sys.exit({"select": select, "count": count, "build": build, "validate": validate}[a.command](a.date))
 
 
 if __name__ == "__main__":
