@@ -42,10 +42,12 @@ Live: https://guaaaaa.github.io/AI_Updated/ (`#/ai`, `#/business`, `#/science`, 
   painted pseudo-element: `holds`); never with `prefers-contrast: more`, forced colours (no backdrop art then) or
   print. New text is printed before its first paint (`printNew`, a MutationObserver on `#main` and the footer: it only
   reads styles); the debounced plan then fits the fades to it.
-  By day the art should not fade at all behind open text: a fade, however soft, shows as a pale band cut across a bough
-  or a leaf. So open small print and links use `--open-2` / `--open-accent` (deeper than `--label-2` / `--accent`; made
-  in make_themes.py `OPEN_INK`; give new open text these), and Sakura's boughs are light enough to carry them. Check:
-  `__bgxArt.inks()` lists each open line's ink and the share of the art it keeps (>= 0.97 by day).
+  By day the art pales behind open text in a "mist" (`MIST`, `mistAlpha`): one wide clearing round a whole block of text
+  (every line's box grown by 32 px, so lines and headings merge, then blurred), the same strength for all text (the art
+  keeps 30%). Never a fade per line: it cuts pale, square-looking bands across a bough; and never none: small print on a
+  bough is hard to read. Open small print and links use `--open-2` / `--open-accent` (deeper than `--label-2` /
+  `--accent`; made in make_themes.py `OPEN_INK`; give new open text these). `__bgxArt.inks()` lists each open line's
+  ink and the share of the art its contrast alone would allow. The letter-hugging halo below is the night's.
   The art dims behind text that sits on the sky only as far as that line's ink needs (`keep`: `keepDay`/`keepNight`
   give the share kept so the ink holds 4.5:1, 3:1 if large, x 1.03; by day `keepOver` solves it over `PAPER`, the
   scene's darkest papers and sheets, measured over every hour, tab and width (re-measure if the art or the sky
@@ -55,7 +57,7 @@ Live: https://guaaaaa.github.io/AI_Updated/ (`#/ai`, `#/business`, `#/science`, 
   the bright stars; no cap by day, at most 0.45 at night; an ink that is not opaque gets the strongest fade: 0.06 by
   day, 0.11 at night). The art is blended as a group (night: `.bgx-art` screen, and `.bgx-cut` screen for the dawn rim, which
   dims three times as much; day: `.bgx-cut` multiply + `.bgx-art` plus-lighter) and a "dimmer" slides with the page
-  inside each group. The fade hugs the letters, never a box: each open line's text is drawn in its own font
+  inside each group. At night the fade hugs the letters, never a box: each open line's text is drawn in its own font
   (stretched to the line's measured width, else its box; icons from their paths) on half-size canvases (`Q`, one per
   cluster of lines whose halos meet), and a distance field makes the fade whole within `HALO` (3.5 css px) of the
   letters, then a Gaussian shoulder (`TAIL` 2 px, cut at `REACH`); where two strengths meet the stronger holds. Letters
