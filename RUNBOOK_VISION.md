@@ -165,27 +165,28 @@ time than the writing.
 5. **Look for gaps.** Go through part 1 again with the ranking beside you. For each line that no idea covers: would a sharp
    colleague who knows the source say "you missed the point" if it is absent? Then it is a candidate: go back to 3.
    Check the last third of the source and every disagreement with special care.
-6. **Choose** 10 to 12 ideas for the evidence: at least three each for the person, the system and the direction, the best of
+6. **Choose** 9 or 10 ideas for the evidence: at least three each for the person, the system and the direction, the best of
    the three lists first. Check them with the seven stages of 1: a stage where the rows really differ has a point.
    Out go: improvements to one product or technique, news about the company, general advice ("ask good questions", "know
    the basics"; it may go into `why`), and a second point with a similar consequence. Do not choose a thesis first and then
    the points that suit it: the headline comes last. A change in how people work is not to be left out because it sounds like a
    small habit: ask first what it does to the order, the time or the place of the work. Never fold one idea into another's
-   sentence: it would lose its label and its consequence. Keep a speaker's hedge ("not yet", "almost makes me think"). Room, with label, `what` and `implies` counted: about 100 words for the two largest, 65 to 80 for the others,
-   at most 950 in all. List what you leave out and why.
+   sentence: it would lose its label and its consequence. Keep a speaker's hedge ("not yet", "almost makes me think"). Room, with label, `what` and `implies` counted: 100 to 130 words each, at most 1,080 in all. A point that cannot be
+   understood is worth nothing: if room is short, leave out a whole point, never the context of one. List what you leave
+   out and why.
 7. **Put it together.** Suppose the largest ideas are all true at once, in one team or one life. What does an ordinary week
    look like in five years? Which new problem appears that none of the speakers solves? Which question do they leave open,
    and what is a good first answer? This is the material for the vision part; it must hold something no single point says.
 
-## 4. Write `work/vision/write_$D.json` (one Write call, up to 1,500 words, usually 1,200 to 1,450)
+## 4. Write `work/vision/write_$D.json` (one Write call, up to 1,500 words, usually 1,400 to 1,480)
 ```json
 {"headline": "4-24 words: the edition's one idea",
  "picks": [{"id": "the pick's id from select",
    "title": "their central claim as a plain sentence (6-14 words)",
    "gist": "one or two sentences (up to 50 words): what this person sees that others miss",
    "evidence": [{"label": "6-16 words: the idea as a plain sentence", "kind": "practice|fact|opinion",
-                 "what": "What happened or was said, exactly and in context (1-3 sentences). [1]",
-                 "implies": "What it means: why it matters and what it changes (1-3 sentences)."}],
+                 "what": "The situation, what they do about it, why that works, the result (3-5 connected sentences). [1]",
+                 "implies": "What follows from that, step by step (2-4 connected sentences)."}],
    "vision": [{"title": "6-14 words: a claim about the future, as a plain sentence", "text": "One or two paragraphs (blank line between)."}],
    "why": [{"title": "2-6 words: a skill or habit", "text": "2-4 sentences: why it gains value, why it lasts."}],
    "doubt": "2-4 sentences: what is unproven, who gains if we believe it, what would show it is wrong",
@@ -201,33 +202,50 @@ time than the writing.
   finding what is needed, making, checking, handing over, learning) and for the long view, the numbers of the evidence
   points that show its change. In place of numbers only "same as elsewhere" or "not in the source" may stand, and only if
   that is true of your notes. For a source that argues rather than works, use the stages of the work it argues about.
-- **Evidence: 10 to 12 points, more than half of the words, the largest idea first.** Each is the idea in one sentence, then
+- **Evidence: 9 or 10 points, about 70% of the words, the largest idea first.** Each is the idea in one sentence, then
   *description, then implication*.
   - `label` is **the idea itself as a plain, complete sentence of 6 to 16 words**: who or what now does what differently. It
     must be fully clear to somebody who reads nothing else on the page. A reader who sees only the labels should be able
     to retell the main ideas of the source. No image, riddle, slogan or play on words, and no name of a product or person
     unless the idea is about it. Name the subject, and finish each comparison (better *than what*).
-  - `what` starts with the practice or the claim, not with a person or a scene, and says how it works: concretely enough
-    to copy it or to argue with it, with the result or number if there is one. Where a story is the proof, give it one
-    clause. Give the reason if they give one. Do not retell the conversation (who asked, who replied, who joked), do not
-    say who the speakers are (the page shows their roles), and leave out names, places and details that the idea does not
-    need. For an opinion, a surname is enough to say
-    whose it is ("In Lee's view, ..."); for a report by an organisation, use its name.
-  - `implies` first says in plain words why this matters. Then it goes at least one step further than the source: what
-    can be done that could not be done before, what is no longer needed, what becomes the hard part. It ends on that
-    consequence, not on advice (advice belongs in Get started) and not on a general remark: name who can do or must do what that they could not or need not before. It fails if it repeats `what`,
-    or if it could be written without having read the source.
+  - `what` is **a short explanation, not a set of notes**: 3 to 5 sentences, each taking up something from the one before.
+    The reader has not seen the source and does not program. Tell it in this order, in flowing sentences, without headings:
+    1. *The situation*: what is being worked on, and how it was done or what stood in the way. This first sentence also
+       introduces whatever the point needs (a product, a team, a term) in a few words.
+    2. *What they do*, concretely enough to copy it or to argue with it.
+    3. *The link*: how that deals with the situation. It is missing most often, because it is obvious to somebody who has
+       read the source. A cause, an example and a remedy that merely stand side by side are three puzzles: say what the
+       example is an example of, and why the remedy removes the cause.
+    4. *The result*, a number or what changed, if there is one.
+    For an opinion: what it is about, the claim, their reason, the best example.
+    Choose one thread per point. A second fact that needs an introduction of its own is left out, however good it is.
+    Do not retell the conversation (who asked, who joked) and do not say who the speakers are (the page shows their
+    roles); a story gets one clause. A surname is enough to say whose view it is ("In Lee's view, ..."); for a report by
+    an organisation, use its name.
+  - `implies` goes on from there. Its first sentence takes up the mechanism that `what` has just explained and says why it
+    matters; each further sentence follows from the one before, and no step of the reasoning is left for the reader to
+    supply. It goes at least one step further than the source: what can be done that could not be done before, what is no
+    longer needed, what becomes the hard part. It ends on that consequence, not on advice (advice belongs in Get started)
+    and not on a general remark: name who can do or must do what that they could not or need not before. One consequence,
+    fully explained, beats three that are only named. It fails if it repeats `what`, if it could be written without
+    having read the source, or if a reader has to ask "why would that follow?":
+    whatever it rests on (team size, cost, who decides) must have been mentioned in `what`.
   - An invented example (copy its form, never its content):
     *label*, weak: "Ships that sink on paper" (a riddle), "Safety comes first" (says nothing). Right: "Engineers write the
     accident report before they draw the ship".
-    *what*, weak: "Ann Lee, who has built ships in Oslo for thirty years, remembers a rainy Monday when a colleague ..."
-    Right: "Before any drawing, the team spends two weeks writing reports of accidents that have not happened, each with a
-    cause and a chain of events. A design is accepted only when it rules out every report; on the last ship this moved the
-    fuel line three times. [1]"
-    *implies*, weak: "This makes ships safer and shows how important planning is." Right: "Knowledge about safety used to
-    come from real accidents, so it came late, and only to yards that had had some. If imagined failures teach as much, a
-    new yard can start with the experience of an old one. The hard part is then no longer drawing but imagining a
-    failure that is likely and that nobody has thought of."
+    *what*, weak, a story: "Ann Lee, who has built ships in Oslo for thirty years, remembers a rainy Monday when ..."
+    *what*, weak, notes: "The yard could not say which designs were safe. Fuel lines ran past the engine. Reports are now
+    written first." (What have the fuel lines to do with the reports? Whose reports, about what?)
+    Right: "A shipyard normally learns that a design is dangerous only when a ship built from it has an accident. Lee's
+    team tries to learn it earlier: before anyone draws, they spend two weeks writing reports of accidents that have not
+    happened, each with a cause and a chain of events. The drawing then has to rule out every report, so a weakness shows
+    while it is still cheap to change. On the last ship, for example, a report about a fire beside the engine made
+    them move the fuel line, which had run right past it. [1]"
+    *implies*, weak: "This makes ships safer and shows how important planning is." Weak, a jump: "Small yards can now
+    compete." Right: "Knowledge about safety used to come from real accidents, so it came late, and only to yards that had
+    had some. If imagined accidents teach nearly as much, a yard that has never built a ship can start with the caution
+    of an old one. What sets yards apart is then no longer how long they have been building, but how well they can imagine
+    a failure that is likely and that nobody has thought of."
   - In at least half of the points `implies` says what becomes **possible** (what could be built, tried or done by whom), not
     what people must now define, guard or watch.
   - Do not make up depth by moving the practice to another profession ("a school could do this too"). Say what changes in
@@ -256,7 +274,11 @@ time than the writing.
   what is new in this edition. Look at the last headlines in `data/vision/index.json` and do not
   repeat their idea or their form.
 - **Style.** Write as you would explain it to a clever friend across a table: common words, whole sentences, one idea in each,
-  the subject first. If a sentence sounds clever, replace it with what it means. No images, no aphorisms ("X was the price
+  the subject first. It must read as natural, connected prose: say how a sentence belongs to the last one (because, so, for
+  example, but, that is why), let the length of sentences vary, and let "it", "this" and "they" point to one clear noun in
+  the sentence before. A row of short statements without links is notes; so is a sentence that packs in three facts,
+  and so is one that repeats a name where a pronoun a source uses, or another build of the sentence, would do.
+  This holds for the gist, the vision, `why`, the doubt and the steps too. If a sentence sounds clever, replace it with what it means. No images, no aphorisms ("X was the price
   of Y"), no objects that want, ask or prove things. Say who does what. Explain a technical term in a few words. No hype,
   no em dashes, no Markdown or HTML. Cut a sentence that would fit any article about AI.
 - **Accuracy.** Each fact and quote comes from a page you read. Keep the source's hedges ("can enable" is not "enables",
@@ -286,9 +308,19 @@ Remove or soften what is not. Then three more readings, each with its answers wr
    of the source would take it to mean. If that is vague, or is not the idea, rewrite it. Then do the same for the first
    sentence of each `what`, and rewrite every sentence that has to be read twice.
 2. **The impatient reader.** For each point: "So what? Don't I do that already?" If `implies` does not answer in its first
-   sentence, rewrite it. Cut each name, place and detail whose loss would change nothing.
+   sentence, rewrite it. Cut each name, place and detail whose loss would change nothing, but never the sentence that
+   says what the point is about, or how its parts belong together.
 3. **The colleague who knows the source.** Which of the largest ideas in your ranking is missing, or so short that its point
    is lost? Which point is there because its story is nice? Swap them. A disagreement between speakers may not be lost.
+
+**Then the newcomer.** You know the source, so you cannot see what is missing from your own text. Start one more agent (model
+`sonnet`, type `general-purpose`) with exactly this prompt: "Follow RUNBOOK_VISION_NEWCOMER.md in this repository.
+T = work/vision/write_$D.json, OUT = work/vision/newcomer_$D.md". (No Agent tool: follow that file yourself.) For every
+"had to guess", every jump and every point that is not **clear**, go back to that place in the source, find what the
+reader lacked, and write the whole paragraph again from the situation on; a word put in here and there does not repair a
+paragraph. Room comes from dropping a side fact or a whole point, never from shorter, denser sentences. Do not make a
+paragraph clear by making it flat: keep the furthest consequence you had, and supply the step that leads to it. If more than two
+points were not clear, run the newcomer once more on the new text and repair again.
 
 Last: each `implies` that the source itself says moves to `what` with its citation, and `implies` goes one step further. The
 order of turns in an exchange is kept. Product names and terms of art are explained in three to six words at first use.
