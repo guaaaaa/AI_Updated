@@ -431,7 +431,7 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .shell { margin-left: 272px; }
 .layout { max-width: 1080px; margin: 0 auto; padding: 66px 24px 56px; display: grid; grid-template-columns: minmax(0, 740px); justify-content: center; gap: 24px; }
 .layout.wide { grid-template-columns: minmax(0, 900px); }
-.layout.filters-open:not(.wide) { grid-template-columns: minmax(0, 720px) 288px; }
+@media (min-width: 900px) { .layout.filters-open:not(.wide) { grid-template-columns: minmax(0, 720px) 288px; } }
 /* the filters: an inspector column (wide), a sheet (narrow). The column's scroll area is as tall as the window
    (it starts in the layout's top padding), so its panels slide under the toolbar and soften at the scroll edge like
    the page's own content, and leave at the window's foot: no line cuts them off part-way */
@@ -1095,6 +1095,7 @@ body { overflow-x: hidden; overflow-x: clip; }
 /* the system's colours: what is selected, and the calendar's marks, keep a look of their own */
 @media (forced-colors: active) {
   .seg .on, .sub-nav .on, .chip.on, .cal-day.sel, .side-nav a.on, .tabbar a.on { forced-color-adjust: none; background: Highlight !important; color: HighlightText !important; }
+  .chip.on .n { color: HighlightText; }
   .cal-day.has::after { forced-color-adjust: none; background: LinkText; }
   .cal-day.sum { outline: 1px solid LinkText; outline-offset: -2px; }
 }

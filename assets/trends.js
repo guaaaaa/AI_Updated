@@ -14,7 +14,7 @@
   const signed = (x) => `${x >= 0 ? "+" : "−"}${Math.abs(x * 100).toFixed(0)}%`;
   let H = null;            // helpers from app.js
   let cache = { trends: null, sums: new Map(), files: new Map() };
-  let resizeT = null, lastArgs = null;
+  let resizeT = null, redraw = null;   // redraw: { node, draw } of the page's charts, for a new window width
   const kept = { chart: "board", show: "moving", sort: "momentum", part: "research" };   // the reader's choices, kept while moving between pages
 
   function svg(tag, attrs, ...kids) {
@@ -78,12 +78,10 @@
       n.addEventListener("blur", () => { hide(); armed = null; });
       n.addEventListener("click", (e) => {
         if (e.pointerType === "touch" && armed !== n) { e.preventDefault(); armed = n; m.show(e, true); return; }
-        if (m.open) m.open();
       });
       n.addEventListener("keydown", (e) => {
         const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
         if (step) { e.preventDefault(); const j = (i + step + marks.length) % marks.length; at(j); marks[j].node.focus(); }
-        else if (e.key === "Enter" && m.open) m.open();
       });
     });
     at(0);
@@ -168,7 +166,8 @@
       if ((n - 1 - i) % step) return;
       s.append(svg("text", { x: labelW + i * cw + cw / 2, y: 12, class: "axis", "text-anchor": "middle" }, l));
     });
-    const tip = tooltip(box), cells = rows.map(() => []);
+    const tip = tooltip(box), cells = rows.map(() => []), reading = new Map();
+    scrub(s, (e) => { const show = reading.get(e.target); if (show) show(e); else tip.hide(); }, () => tip.hide());
     rows.forEach((r, ri) => {
       const yy = padT + ri * ch;
       const mean = r.values.reduce((a, b) => a + b, 0) / Math.max(1, n);
@@ -186,9 +185,7 @@
             H.el("div", { class: "tip-head", text: `${r.label} · ${xLabels[i]}` }),
             tipRow(pct(v, 2), r.unit || "of new papers"), tipRow(signed(dev), `vs its ${n}-month average`)]);
         };
-        cell.addEventListener("pointermove", show);
-        cell.addEventListener("pointerdown", show);
-        cell.addEventListener("pointerleave", (e) => { if (e.pointerType !== "touch") tip.hide(); });
+        reading.set(cell, show);
         cells[ri].push({ cell, show });
         s.append(cell);
       });
@@ -431,8 +428,9 @@
     for (const d of order) {
       if (d.status === "steady" && d.share < 0.025) continue;
       const cx = X(Math.log10(d.share)), cy = Y(Math.log2(Math.max(1 / 8, Math.min(16, 1 + d.rel_year))));
-      const label = fit(short(d.name), 26), w = label.length * 6.1, right = cx + 8 + w < W - padR;
+      const label = fit(short(d.name), W < 520 ? 20 : 26), w = label.length * 6.1, right = cx + 8 + w < W - padR;
       const bx = right ? cx + 8 : cx - 8 - w, by = cy - 6;
+      if (bx < padL) continue;                                   // (never over the axis)
       if (placed.some((p) => bx < p.x + p.w && bx + w > p.x && by < p.y + 13 && by + 13 > p.y)) continue;
       placed.push({ x: bx, y: by, w });
       s.append(svg("text", { x: right ? cx + 8 : cx - 8, y: cy + 4, class: "map-label" + (d.status === "steady" ? "" : " hi"),
@@ -607,6 +605,7 @@
         segmented(RANGES.map((r) => [r.key, r.key]), view.range, (k) => { view.range = k; draw(); }, "Time range")),
       how);
     draw();
+    redraw = { node: plot, draw };
     return card;
   }
 
@@ -802,7 +801,7 @@
       const key = `${lane}|${it.date}`, k = (jitter[key] = (jitter[key] || 0) + 1) - 1;
       const yy = padT + li * lh + lh / 2 + ((k % 3) - 1) * 8, xx = x(it.date) + Math.floor(k / 3) * 7;
       const r = it.type === "news" ? 5 : Math.min(9, 4 + Math.sqrt(it.hf || 0) / 2.2);
-      const g = svg("g", { class: "dot", role: "link", "aria-label": `${it.title} (${it.date})` },
+      const g = svg("a", { href: `#/day/${it.date}/${it.id}`, class: "dot", "aria-label": `${it.title} (${it.date})` },
         svg("circle", { cx: xx, cy: yy, r: 12, class: "hit" }),
         svg("circle", { cx: xx, cy: yy, r, style: `fill: var(${lane === "News" ? "--viz-news" : GVAR[lane]})`, class: "mark" }));
       const show = (ev, tapped) => {
@@ -812,8 +811,7 @@
           H.el("div", { class: "tip-title", text: it.title }),
           H.el("div", { class: "tip-foot", text: it.tldr }), ...(tapped ? [tapHint()] : [])]);
       };
-      const open = () => { location.hash = `#/day/${it.date}/${it.id}`; };
-      marks.push({ node: g, show, open });
+      marks.push({ node: g, show });
       s.append(g);
     }
     if (marks.length) dots(box, marks, tip);
@@ -1018,6 +1016,7 @@
     };
     const pick = (k) => { kept.chart = k; views[k](); };
     pick(views[kept.chart] ? kept.chart : "board");
+    redraw = { node: body, draw: () => pick(kept.chart) };
     return H.el("section", { class: "card viz-card", id: "field-charts" },
       H.el("div", { class: "viz-head" }, H.el("h3", { text: "The field in numbers" }),
         segmented([["board", "Leaderboard"], ["growth", "Growth"], ["map", "Momentum map"], ["heat", "Heat map"], ["terms", "Terms"],
@@ -1026,7 +1025,6 @@
   }
 
   async function render(main, route, S) {
-    lastArgs = [main, route, S];
     const idx = S.index, sums = (idx.summaries || []).filter((x) => x.kind === "monthly"), weeks = idx.weeks || [];
     let T = null;
     try { T = cache.trends || (cache.trends = await H.getJSON("data/trends.json")); } catch (e) { T = null; }
@@ -1062,9 +1060,13 @@
     resizeT = setTimeout(() => {
       if (Math.abs(window.innerWidth - lastW) < 40) return;
       lastW = window.innerWidth;
-      if (lastArgs && lastArgs[2].current === lastArgs[1]) render(...lastArgs);
+      if (redraw && redraw.node.isConnected && !redraw.node.contains(document.activeElement)) redraw.draw();
     }, 250);
   });
+
+  // the choices also outlast a reload
+  try { const was = JSON.parse(sessionStorage.getItem("trends") || "{}"); Object.assign(kept, was.kept); Object.assign(view, was.view); } catch (e) { /* storage unavailable */ }
+  addEventListener("pagehide", () => { try { sessionStorage.setItem("trends", JSON.stringify({ kept, view })); } catch (e) { /* storage unavailable */ } });
 
   window.AIUTrends = { init(helpers) { H = helpers; }, render, weekCard };
 })();

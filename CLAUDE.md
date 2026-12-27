@@ -93,7 +93,7 @@ Live: https://guaaaaa.github.io/AI_Updated/ (`#/ai`, `#/business`, `#/science`, 
   lists, shelves, the focused link; sessionStorage), so Back, Forward and reload return there; page renderers never
   scroll or focus, `route` does. Routes run one at a time (`onRoute`). A search matches every word in any order
   (`matcher`; quotes for a phrase), covers one topic and links to the others. On narrow windows the filters are a modal
-  sheet that stays open while filters are set (`S.keepSheet`). Charts are read with `scrub` (hover, tap or drag) or
+  sheet that stays open while filters are set (`S.byFilter`). Charts are read with `scrub` (hover, tap or drag) or
   `dots` (one Tab stop with arrow keys; on touch the first tap names a dot, the second opens it) in trends.js; an
   address that is not a page opens Today.
 - UI follows Apple's design guidelines. CSS: `style.css` (everything but colours: glass sidebar + toolbar from 900px,

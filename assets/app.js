@@ -121,12 +121,14 @@
     if (f.to) p.set("to", f.to);
     return `#/${S.dom}/browse` + (p.toString() ? "?" + p : "");
   }
-  // sheet: the narrow layout's filter sheet stays open while filters are set. typing: a search under way keeps one Back step.
+  // typing: the searches made while one query is typed share a Back step.
   function applyFilters({ typing = false } = {}) {
     const to = filtersActive() ? browseHash() : home();
     if (to === location.hash) { syncSidebar(S.current); return; }
-    S.keepSheet = true;
-    if (typing && S.current && S.current.view === "browse") location.replace(to); else location.hash = to;
+    S.filtering = true;                                          // (read by onRoute)
+    const now = Date.now(), going = typing && S.lastTyped && now - S.lastTyped < 4000 && S.current && S.current.view === "browse";
+    S.lastTyped = typing ? now : 0;
+    if (going) location.replace(to); else location.hash = to;
   }
 
   function parseRoute() {
@@ -194,6 +196,7 @@
     }));
     [...main.querySelectorAll("details")].forEach((d, i) => { if (p.lists[i] != null) d.open = p.lists[i]; });
     [...main.querySelectorAll(".today-grid")].forEach((g, i) => { g.scrollLeft = p.shelves[i] || 0; });
+    if (S.also) await Promise.race([S.also, new Promise((done) => setTimeout(done, 600))]);   // (the line above the results that comes late)
     window.scrollTo({ top: p.y });
     return p.link && [...main.querySelectorAll("a[href]")].find((x) => x.getAttribute("href") === p.link);
   }
@@ -201,20 +204,25 @@
   // One route at a time: a change that arrives while a page is loading is drawn right after it.
   let routing = false, routeAgain = false;
   async function onRoute() {
+    S.byFilter = S.filtering; S.filtering = false;               // the filters asked for this page: they keep the focus and stay open
+    if (!S.byFilter) { S.dropSearch(); S.lastTyped = 0; }                             // going elsewhere ends a search still being typed
     if (routing) { routeAgain = true; return; }
     routing = true;
     try { do { routeAgain = false; await route(); } while (routeAgain); } finally { routing = false; }
   }
 
   async function route() {
-    const main = $("#main"), had = document.activeElement, inFilters = Boolean(had && $("#sidebar").contains(had)) || had === $("#search");
+    const main = $("#main"), had = document.activeElement, byFilter = S.byFilter;
     const keep = had && had.dataset ? had.dataset.keep : null, first = !S.current;
     leavePlace();
     S.place = null;
     let key = (history.state || {}).place;
+    S.also = null;
     let r = parseRoute();
     const back = key ? places.get(key) : null;
     if (!key) { key = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`; history.replaceState({ place: key }, ""); }
+    // the page stays until the next one is ready; only a slow load shows a notice
+    const slow = setTimeout(() => main.replaceChildren(el("div", { class: "loading", text: "Loading…" })), first ? 0 : 250);
     if (r.view !== "today" && r.dom !== S.dom) {
       const filters = r.view === "browse" ? { ...S.f } : null;
       await useDomain(r.dom);
@@ -249,10 +257,8 @@
       a.querySelector("svg").replaceWith(ico(a.dataset.icon, on));
       if (a.dataset.tab === "topics") a.href = `#/${S.lastTopic || "ai"}`;
     }
-    if (!S.keepSheet) S.typing = false;                           // (not a search under way)
+    if (!byFilter) S.typing = false;                              // (not a search under way)
     syncSidebar(r);
-    // the page stays until the next one is ready; only a slow load shows a notice
-    const slow = setTimeout(() => main.replaceChildren(el("div", { class: "loading", text: "Loading…" })), first ? 0 : 250);
     try {
       if (r.view === "browse" || r.view === "trends") await loadItems();
       if (r.view === "today") await renderToday();
@@ -273,10 +279,14 @@
     const name = pageName(r);
     document.title = `${name} · Updated`;
     main.setAttribute("aria-label", name);
+    for (const g of main.querySelectorAll(".seg")) {             // a row that scrolls shows its chosen button
+      const on = g.querySelector(".on"), a = on && on.getBoundingClientRect(), b = g.getBoundingClientRect();
+      if (on && (a.left < b.left || a.right > b.right)) g.scrollLeft += a.left - b.left - (b.width - a.width) / 2;
+    }
     paintBackdrop(r);
     if (S.wantSearch && !wide) { S.setFilters(true, false); $("#search").focus({ preventScroll: true }); }
-    else if (window.innerWidth < 900 && !(S.keepSheet && r.view !== "today")) S.setFilters(false, false);
-    S.wantSearch = S.keepSheet = false;
+    else if (window.innerWidth < 900 && !(byFilter && r.view !== "today")) S.setFilters(false, false);
+    S.wantSearch = false;
     $("#filtersToggle").classList.toggle("active", Boolean(filtersActive()));
     // where the reader lands: back where they were, else the linked story or week, else the top
     const target = (r.item && document.getElementById(`item-${r.item}`)) || (r.kind === "weekly" && document.getElementById("week-review"));
@@ -286,7 +296,8 @@
     else window.scrollTo({ top: 0 });
     if (keep && !back) land = main.querySelector(`[data-keep="${keep}"]`) || land;
     const sheetOpen = window.innerWidth < 900 && $("#sidebar").classList.contains("open");
-    if (!first && !sheetOpen && !(inFilters && r.view === "browse")) (land || main).focus({ preventScroll: true });
+    const now = document.activeElement, elsewhere = now && now !== document.body && !main.contains(now);
+    if (!first && !sheetOpen && !(byFilter && elsewhere)) (land || main).focus({ preventScroll: true });
     S.place = key;
   }
 
@@ -683,7 +694,7 @@
     $("#main").replaceChildren(...out);
     say(count);
     $("#sheetDone").textContent = items.length ? `Show ${items.length}` : "Done";
-    if (f.q) otherTopics().then((links) => { if (links.length && also.isConnected) also.replaceChildren(`“${f.q}” in other topics: `, ...links); }).catch(() => {});
+    if (f.q) S.also = otherTopics().then((links) => { if (links.length && also.isConnected) also.replaceChildren(`“${f.q}” in other topics: `, ...links); }).catch(() => {});
   }
 
   // ---------- the theme menu: Spring garden and Sakura (both light), Night sky (dark), or the device's setting.
@@ -748,13 +759,14 @@
   function wire() {
     let t;
     const search = (typing) => { clearTimeout(t); const q = $("#search").value.trim(); if (q !== S.f.q) { S.f.q = q; applyFilters({ typing }); } };
+    S.dropSearch = () => clearTimeout(t);
     $("#search").addEventListener("input", () => { S.typing = true; clearTimeout(t); t = setTimeout(() => search(true), 250); });
     $("#search").addEventListener("blur", () => { S.typing = false; });
     $("#search").addEventListener("keydown", (e) => {              // Return: search now, and show the results
       if (e.key !== "Enter") return;
       e.preventDefault();                                          // (else the button that gets the focus back is pressed too)
       search(true);
-      if (window.innerWidth < 900) { S.keepSheet = false; setFilters(false, false); }
+      if (window.innerWidth < 900) { S.filtering = false; setFilters(false, false); }
     });
     for (const b of $("#typeSeg").children) b.addEventListener("click", () => { S.f.type = b.dataset.type; applyFilters(); });
     for (const b of document.querySelectorAll("[data-mode]")) b.addEventListener("click", () => {
