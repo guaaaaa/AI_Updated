@@ -212,7 +212,7 @@ def main():
     dump = {"date": d.isoformat(), "window": [start.isoformat(), end.isoformat()], "hn": hn[:40],
             "headlines": [{**i, "time": i["time"].isoformat()} for i in heads]}
     (WORK / f"news_{d}.json").write_text(json.dumps(dump, indent=1))
-    snapshot_update(d, "news", {  # compact headline pool for weekly/monthly summaries (no Google News links)
+    snapshot_update(d, "news", {  # compact headline pool for the Week in review (no Google News links)
         "window": dump["window"],
         "headlines": [{"t": i["title"], "p": i["publisher"], "tier": i["tier"], "ts": i["time"].isoformat()[:16]}
                       for i in heads][-220:],

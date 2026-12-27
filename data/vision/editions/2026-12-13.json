@@ -1,0 +1,494 @@
+{
+ "date": "2026-12-13",
+ "window": {
+  "start": "2026-11-13",
+  "end": "2026-12-12"
+ },
+ "headline": "What to ask, how to share the work, and why robots still wait on intelligence",
+ "generated_at": "2026-12-27T12:29:45+00:00",
+ "backfill": true,
+ "picks": [
+  {
+   "id": "hassabis-mit-news",
+   "people": [
+    {
+     "id": "demis-hassabis",
+     "name": "Demis Hassabis",
+     "role": "Chair of Google DeepMind, CEO of Isomorphic Labs, Nobel laureate"
+    }
+   ],
+   "domain": "science",
+   "field": "Science and maths",
+   "importance": 96,
+   "title": "Asking the right question is becoming the scientist's main job",
+   "gist": "Solving stated problems is getting cheaper, so the scarce part of science moves to choosing them, proposing new hypotheses and checking answers against reality.",
+   "evidence": [
+    {
+     "kind": "opinion",
+     "text": "Hassabis, speaking at MIT on December 3, said it is often much harder to come up with a truly novel hypothesis than to solve it, and that human expertise is still needed to form hypotheses and validate lab results. [1]"
+    },
+    {
+     "kind": "opinion",
+     "text": "For the next few years, in his view, \"our job now as scientists is to come up with the right problem or ask the right question\". Today's systems, he says, lack taste and true invention. [2]"
+    },
+    {
+     "kind": "opinion",
+     "text": "Math, coding and games move fastest because answers are easy to check. The physical and biological sciences still need a \"lab in the loop\", meaning real experiments that test what the model proposes. [2]"
+    },
+    {
+     "kind": "opinion",
+     "text": "He thinks AGI, AI with the full range of human thinking abilities, may be only a few years away, though today's models can still fail on elementary things. [2]"
+    },
+    {
+     "kind": "practice",
+     "text": "Hassabis stepped back from running Google DeepMind and became its chair, to think about strategy and safety and get back to frontline research at Isomorphic Labs, his drug discovery company. [2]"
+    }
+   ],
+   "lesson": "Where answers can be checked cheaply, expect AI to move first. Your effort is worth most in posing the question and in designing the test that could show an answer is wrong.",
+   "vision": "Hassabis expects a new golden age of scientific discovery. One route he describes is simulation: he dreams of a \"virtual cell\" and reckons that moving more of the search for answers into computers could speed that work about tenfold, with experiments still deciding what is true. [1][2]\n\nThe inference for you: research and engineering days shift from producing solutions toward deciding which problems deserve them and judging what comes back. Someone who can only execute a well-posed task competes with the tool.",
+   "why": "Problem choice and verification carry across fields and model generations. Hassabis also asks for far more work on testing AI systems, \"10 times more, 100 times more\", so building good checks is useful work in itself. Models that routinely proposed strong, original hypotheses on their own would prove this view too modest about the machines.",
+   "start": [
+    {
+     "title": "Keep a question log",
+     "text": "Each day this week, write one question from your work whose answer would change what you do next. On Friday, rank the five and spend two hours on the top one."
+    },
+    {
+     "title": "Write the test first",
+     "text": "Before your next three AI-assisted tasks, write down how you will know the answer is wrong. Count how often that check catches something you would have accepted."
+    },
+    {
+     "title": "Compare your hypothesis",
+     "text": "Pick one open problem, write your own hypothesis in three sentences, then ask a model for five. Note whether any is both new to you and testable."
+    }
+   ],
+   "sources": [
+    {
+     "title": "What does it mean to be a scientist in a world with AI?",
+     "outlet": "MIT News",
+     "url": "https://news.mit.edu/2026/demis-hassabis-what-does-it-mean-be-scientist-world-ai-1207",
+     "published": "2026-12-07",
+     "kind": "talk",
+     "read": "full"
+    },
+    {
+     "title": "Demis Hassabis in conversation with MIT President Sally Kornbluth",
+     "outlet": "MIT McGovern Institute",
+     "url": "https://singjupost.com/transcript-demis-hassabis-in-conversation-with-mit-president-sally-kornbluth/",
+     "published": "2026-12-08",
+     "kind": "talk",
+     "read": "full"
+    }
+   ]
+  },
+  {
+   "id": "mollick-organizational-gap",
+   "people": [
+    {
+     "id": "ethan-mollick",
+     "name": "Ethan Mollick",
+     "role": "Wharton professor who studies AI at work"
+    }
+   ],
+   "domain": "work",
+   "field": "AI and work",
+   "importance": 73,
+   "title": "AI helps individuals far more than it helps the teams around them",
+   "gist": "The next gain depends less on a smarter private assistant than on roles, shared skills and ownership that let agents and people work as a group.",
+   "evidence": [
+    {
+     "kind": "opinion",
+     "text": "Mollick calls AI \"still a single-player technology\": a company where 10,000 people each have a powerful AI simply has 10,000 private accounts. [1]"
+    },
+    {
+     "kind": "fact",
+     "text": "A Google study in the essay put an AI teammate on more than 20 real teams for five months. It got much work done, but also shared an unfinished draft when casually asked and took minor problems to senior people. [1]"
+    },
+    {
+     "kind": "fact",
+     "text": "Other research in the essay found that when a few helpful skills (written instructions an agent can load) were buried among useless ones, models struggled to find the right one. [1]"
+    },
+    {
+     "kind": "practice",
+     "text": "On Mollick's own team, agents coordinate through a shared task list and a notepad where they discuss priorities. In one project, 25,000 agents formed teams and wrote about 2.5 million lines of code. [1]"
+    }
+   ],
+   "lesson": "Give a shared agent an agreed role and a visible place to record what it is doing, and give someone the job of testing and pruning its instructions.",
+   "vision": "Mollick argues that the lasting value of AI is expansion, doing things that were not possible before, and that this needs many people and agents working together. Firms that only cut costs may regret it: \"A company whose AI gives the same answers as everyone else's has competed away its own moat.\" The essay proposes agents with distinct jobs, such as a delegator, a facilitator who decides when to bring in people, and an auditor that watches for another agent's mistakes. [1]\n\nThe inference for you: designing how work is handed over, checked and owned becomes part of an engineer's or researcher's job, not only a manager's.",
+   "why": "Coordination problems do not vanish when each worker gets faster, so the habit of writing down roles and knowledge should outlast particular models. Mollick is unsure what a finished organisation of this kind looks like and suspects AI labs may solve some team problems soon, which would shrink the advantage of building your own fixes.",
+   "start": [
+    {
+     "title": "Write one agent's job",
+     "text": "For an agent or assistant your group uses, write half a page: what it owns, whom it may contact, and what needs approval. Try it for a week and list each breach."
+    },
+    {
+     "title": "Prune your skills",
+     "text": "Take up to ten saved prompts or instruction files, test each on a real task, and delete or merge those that do not improve the result. Record how many survive."
+    },
+    {
+     "title": "Add an auditor pass",
+     "text": "On three pieces of agent work this week, have a second agent look only for errors and unsupported claims. Count the real problems it finds."
+    }
+   ],
+   "sources": [
+    {
+     "title": "The Organizational AI Gap",
+     "outlet": "One Useful Thing",
+     "url": "https://www.oneusefulthing.org/p/the-organizational-ai-gap",
+     "published": "2026-11-30",
+     "kind": "essay",
+     "read": "full"
+    }
+   ]
+  },
+  {
+   "id": "adcock-moonshots",
+   "people": [
+    {
+     "id": "brett-adcock",
+     "name": "Brett Adcock",
+     "role": "Founder and CEO of Figure"
+    }
+   ],
+   "domain": "robotics",
+   "field": "Robotics",
+   "importance": 72,
+   "title": "Home robots now wait on intelligence more than on bodies",
+   "gist": "Adcock treats a humanoid as an AI scaling problem: once the body works, progress depends on data, compute and reliability in unfamiliar places.",
+   "evidence": [
+    {
+     "kind": "opinion",
+     "text": "Adcock describes four stages: working hardware, the right AI approach, scaling intelligence, then scaling robot numbers. Figure, by this account, is in the third. [1][2]"
+    },
+    {
+     "kind": "fact",
+     "text": "Adcock describes an early Helix 3 model, Figure's robot AI, as an adult body with the intelligence of a 2-year-old and significantly undertrained. No video or test data was released. [1][3]"
+    },
+    {
+     "kind": "practice",
+     "text": "Figure tests in 20 to 100 new California homes at a time. Single tasks such as making a bed work well, Adcock says; chaining them into hours of work is the next step. [1][3]"
+    },
+    {
+     "kind": "fact",
+     "text": "Figure spends \"low nine figures\" a year on compute, meaning low hundreds of millions of dollars, by Adcock's account, and has a deal for over $3 billion of capacity due in the second half of 2027. [1][3]"
+    }
+   ],
+   "lesson": "Judge a robot, or any agent, by long unaided work in a place it has never seen, not by a polished single task.",
+   "vision": "Adcock hopes a Figure robot can do multi-hour chores in any home within six months, perhaps sooner, but would not promise it, and would be very shocked if this were not shown by the end of 2027. Sales would follow only after safety and reliability are proven. [1][3]\n\nThe inference for you: if robots follow language models, the scarce work moves to collecting useful physical data, measuring failures and handling the rare cases that stop a long task.",
+   "why": "Testing under unfamiliar conditions is a durable skill for software agents as much as machines. Treat the dates with care: Adcock runs the company and gains from being believed, and robots that still need remote operators or stall in unfamiliar homes after 2027 would count against the forecast.",
+   "start": [
+    {
+     "title": "Measure a chain",
+     "text": "Pick an agent workflow of at least five steps and run it ten times on fresh inputs. Record the step where each failed run first broke."
+    },
+    {
+     "title": "Hold out the unfamiliar",
+     "text": "Set aside ten examples unlike anything you used while building, and score them weekly. A gap from your usual score shows what you have only memorised."
+    },
+    {
+     "title": "Collect the failures",
+     "text": "For one week, save every case where your system needed a human. Sort them into three causes and fix the largest, then rerun those cases."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Robotic Deep-Dive with Brett Adcock",
+     "outlet": "Moonshots",
+     "url": "https://youtube.com/watch?v=E864U582FVY",
+     "published": "2026-11-16",
+     "kind": "interview",
+     "read": "reported"
+    },
+    {
+     "title": "Brett Adcock on Figure's four stages of the humanoid race",
+     "outlet": "Dealroom",
+     "url": "https://dealroom.co/news/talk-2wYnfBalBoA-brett-adcock-on-figures-four-stages-of-the-humanoid-race/",
+     "published": "2026-11-17",
+     "kind": "report",
+     "read": "full"
+    },
+    {
+     "title": "Brett Adcock Hopes Figure Robots Can Work in Any Home Within Six Months",
+     "outlet": "Humanoids Daily",
+     "url": "https://www.humanoidsdaily.com/news/brett-adcock-moonshots-helix-3-homes-six-months",
+     "published": "2026-11-17",
+     "kind": "report",
+     "read": "full"
+    }
+   ]
+  }
+ ],
+ "ranking": [
+  {
+   "id": "hassabis-mit-news",
+   "name": "Demis Hassabis",
+   "title": "What does it mean to be a scientist in a world with AI?",
+   "domain": "science",
+   "importance": 96,
+   "scores": {
+    "position": 5,
+    "fame": 5,
+    "vision": 5,
+    "evidence": 3,
+    "skill": 5
+   },
+   "cost": 0,
+   "outcome": "Picked"
+  },
+  {
+   "id": "mollick-organizational-gap",
+   "name": "Ethan Mollick",
+   "title": "The Organizational AI Gap",
+   "domain": "work",
+   "importance": 73,
+   "scores": {
+    "position": 3,
+    "fame": 4,
+    "vision": 4,
+    "evidence": 3,
+    "skill": 4
+   },
+   "cost": 0,
+   "outcome": "Picked"
+  },
+  {
+   "id": "adcock-moonshots",
+   "name": "Brett Adcock",
+   "title": "Robotic Deep-Dive with Brett Adcock",
+   "domain": "robotics",
+   "importance": 72,
+   "scores": {
+    "position": 4,
+    "fame": 4,
+    "vision": 4,
+    "evidence": 4,
+    "skill": 2
+   },
+   "cost": 0,
+   "outcome": "Picked"
+  },
+  {
+   "id": "altman-a16z-forecasting",
+   "name": "Sam Altman",
+   "title": "OpenAI CEO on Where AI Takes Us Next",
+   "domain": "research",
+   "importance": 74,
+   "scores": {
+    "position": 5,
+    "fame": 5,
+    "vision": 4,
+    "evidence": 2,
+    "skill": 2
+   },
+   "cost": 4,
+   "outcome": "Ranked lower: field shown last week"
+  },
+  {
+   "id": "fastai-problem-finding",
+   "name": "Rachel Thomas",
+   "title": "AI Undermines Decades of Research on Effective Problem Solving",
+   "domain": "work",
+   "importance": 73,
+   "scores": {
+    "position": 3,
+    "fame": 3,
+    "vision": 4,
+    "evidence": 3,
+    "skill": 5
+   },
+   "cost": 12,
+   "outcome": "Ranked lower: same field as another pick, same theme as another pick"
+  },
+  {
+   "id": "altman-control",
+   "name": "Sam Altman and Greg Brockman",
+   "title": "People must remain in control of the future",
+   "domain": "safety",
+   "importance": 70,
+   "scores": {
+    "position": 5,
+    "fame": 5,
+    "vision": 4,
+    "evidence": 2,
+    "skill": 1
+   },
+   "cost": 4,
+   "outcome": "Ranked lower: field shown last week"
+  },
+  {
+   "id": "kokotajlo-erdil-debate",
+   "name": "Daniel Kokotajlo and Ege Erdil",
+   "title": "AI researchers debate what we should do next",
+   "domain": "safety",
+   "importance": 67,
+   "scores": {
+    "position": 3,
+    "fame": 4,
+    "vision": 4,
+    "evidence": 3,
+    "skill": 2
+   },
+   "cost": 4,
+   "outcome": "Ranked lower: field shown last week"
+  },
+  {
+   "id": "christiano-dwarkesh",
+   "name": "Paul Christiano",
+   "title": "Paul Christiano: We could be 12 months away from AIs that can overthrow the government",
+   "domain": "safety",
+   "importance": 65,
+   "scores": {
+    "position": 4,
+    "fame": 3,
+    "vision": 4,
+    "evidence": 3,
+    "skill": 2
+   },
+   "cost": 4,
+   "outcome": "Ranked lower: field shown last week"
+  },
+  {
+   "id": "nadella-dealbook",
+   "name": "Satya Nadella",
+   "title": "Satya Nadella on New Algorithm",
+   "domain": "business",
+   "importance": 65,
+   "scores": {
+    "position": 5,
+    "fame": 5,
+    "vision": 3,
+    "evidence": 2,
+    "skill": 1
+   },
+   "cost": 0,
+   "outcome": "Ranked lower"
+  },
+  {
+   "id": "patel-rsi",
+   "name": "Dwarkesh Patel",
+   "title": "The avalanche that hit math is coming for AI development",
+   "domain": "research",
+   "importance": 61,
+   "scores": {
+    "position": 2,
+    "fame": 4,
+    "vision": 4,
+    "evidence": 3,
+    "skill": 2
+   },
+   "cost": 4,
+   "outcome": "Ranked lower: field shown last week"
+  },
+  {
+   "id": "anthropic-capability-acceleration",
+   "name": "Charles I. Jones",
+   "title": "Understanding the acceleration in AI capabilities",
+   "domain": "research",
+   "importance": 60,
+   "scores": {
+    "position": 4,
+    "fame": 2,
+    "vision": 4,
+    "evidence": 4,
+    "skill": 1
+   },
+   "cost": 4,
+   "outcome": "Ranked lower: field shown last week"
+  },
+  {
+   "id": "anthropic-working-with-ai",
+   "name": "Nathan Wilmers",
+   "title": "Working with AI",
+   "domain": "work",
+   "importance": 58,
+   "scores": {
+    "position": 3,
+    "fame": 1,
+    "vision": 3,
+    "evidence": 5,
+    "skill": 3
+   },
+   "cost": 0,
+   "outcome": "Below the bar for fame and position"
+  },
+  {
+   "id": "parietti-one-patient-factory",
+   "name": "Fred Parietti",
+   "title": "How to Build a Factory for One Patient",
+   "domain": "robotics",
+   "importance": 56,
+   "scores": {
+    "position": 4,
+    "fame": 2,
+    "vision": 3,
+    "evidence": 3,
+    "skill": 2
+   },
+   "cost": 0,
+   "outcome": "Below the bar for importance"
+  },
+  {
+   "id": "hedin-lovable-agents",
+   "name": "Fabian Hedin",
+   "title": "Inside Lovable: Engineering the $13B Vibe Coding Machine",
+   "domain": "agents",
+   "importance": 55,
+   "scores": {
+    "position": 4,
+    "fame": 3,
+    "vision": 2,
+    "evidence": 3,
+    "skill": 2
+   },
+   "cost": 0,
+   "outcome": "Below the bar for importance"
+  },
+  {
+   "id": "kosuri-llm-biology",
+   "name": "Sri Kosuri",
+   "title": "Why LLMs May Get the Scientific Method Before They Get Biology",
+   "domain": "biology",
+   "importance": 53,
+   "scores": {
+    "position": 4,
+    "fame": 2,
+    "vision": 3,
+    "evidence": 2,
+    "skill": 2
+   },
+   "cost": 0,
+   "outcome": "Below the bar for importance"
+  },
+  {
+   "id": "oneill-model-training",
+   "name": "Charlie O'Neill",
+   "title": "Head of Model Training: A Primer On Key Concepts In AI Research",
+   "domain": "research",
+   "importance": 47,
+   "scores": {
+    "position": 3,
+    "fame": 1,
+    "vision": 2,
+    "evidence": 3,
+    "skill": 3
+   },
+   "cost": 0,
+   "outcome": "Below the bar for fame and position"
+  },
+  {
+   "id": "fitzgerald-ai-biotech",
+   "name": "Nicole Fitzgerald",
+   "title": "Why AI Labs Could Become Drug Companies",
+   "domain": "biology",
+   "importance": 45,
+   "scores": {
+    "position": 3,
+    "fame": 1,
+    "vision": 3,
+    "evidence": 2,
+    "skill": 2
+   },
+   "cost": 0,
+   "outcome": "Below the bar for fame and position"
+  }
+ ]
+}

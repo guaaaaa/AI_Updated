@@ -45,10 +45,10 @@ DOM = next(d for d in DOMAINS if d["id"] == DOMAIN)
 
 def domain_paths(did):
     if did == "ai":
-        return {"data": DATA, "days": DATA / "days", "summaries": DATA / "summaries", "state": STATE,
+        return {"data": DATA, "days": DATA / "days", "state": STATE,
                 "work": ROOT / "work", "config": CONFIG}
     base = DATA / did
-    return {"data": base, "days": base / "days", "summaries": base / "summaries", "state": base / "state",
+    return {"data": base, "days": base / "days", "state": base / "state",
             "work": ROOT / "work" / did, "config": CONFIG / "domains" / did}
 
 
@@ -120,17 +120,14 @@ def edition(d):
     return "weekend" if is_weekend(d) else "weekday"
 
 
-LEGACY_SUNDAY_DIGESTS = {"2026-11-01"}  # published before Sundays became weekly-summary days
+LEGACY_SUNDAY_DIGESTS = {"2026-11-01"}  # published before Sundays became digest-free
 
 
 def is_digest_day(d):
     return d.weekday() != 6 or d.isoformat() in LEGACY_SUNDAY_DIGESTS
 
 
-# ---------------------------------------------------------------- weeks and months (summaries)
-SUMMARIES = _P["summaries"]
-
-
+# ---------------------------------------------------------------- weeks
 def week_id(d):
     y, w, _ = d.isocalendar()
     return f"{y}-W{w:02d}"
@@ -143,16 +140,8 @@ def week_days(wid):
     return mon, mon + dt.timedelta(days=5), mon + dt.timedelta(days=6)
 
 
-def month_days(mid):
-    """'2026-10' -> (first, last) day of that month."""
-    y, m = map(int, mid.split("-"))
-    first = dt.date(y, m, 1)
-    nxt = dt.date(y + (m == 12), m % 12 + 1, 1)
-    return first, nxt - dt.timedelta(days=1)
-
-
 def snapshot_update(d, key, value):
-    """Persist part of a day's broader evidence (shortlist, headline pool) for weekly/monthly summaries."""
+    """Persist part of a day's broader evidence (shortlist, headline pool) for the Week in review."""
     path = DSTATE / "daily" / f"{d.isoformat()}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     j = load_json(path, {}) or {}

@@ -1,10 +1,10 @@
 """Validate -> rebuild index -> commit -> push to master -> wait for the GitHub Pages
-deploy of that commit -> confirm the live site serves the new digest or summary.
+deploy of that commit -> confirm the live site serves the new digest or Vision edition.
 
 Usage: python pipeline/publish.py --date 2026-11-02 [--message "..."] [--no-push]
-       python pipeline/publish.py --summary weekly/2026-W45      (or monthly/2026-11)
+       python pipeline/publish.py --vision 2026-12-27            (a Vision edition, after pipeline/vision.py build)
 Exit code 0 only when the content is verifiably live. Two tabs publishing the same morning is fine:
-a push conflict on the generated files (data/index.json, data/trends.json, data/weeks/) is resolved by regenerating them.
+a push conflict on the generated files (data/index.json, data/weeks/ ...) is resolved by regenerating them.
 """
 import argparse
 import json
@@ -16,11 +16,10 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import DAYS, DOM, DOMAIN, DOMAINS, ROOT, SUMMARIES, config  # noqa: E402
+from common import DAYS, DOM, DOMAIN, DOMAINS, ROOT, config  # noqa: E402
 
-GENERATED = {"data/index.json", "data/trends.json", "data/daily.json", "data/domains.json"}
-is_generated = lambda f: (f in GENERATED or f.startswith(("data/weeks/", "data/directions/", "data/fields/",
-                                                           "data/items/", "data/feeds/"))
+GENERATED = {"data/index.json", "data/domains.json"}
+is_generated = lambda f: (f in GENERATED or f.startswith(("data/weeks/", "data/items/", "data/feeds/"))
                           or bool(re.match(r"data/[a-z]+/(index\.json$|items/|weeks/)", f)))  # rebuilt by build_index.py
 
 
@@ -32,7 +31,7 @@ def sh(*cmd, check=True):
 
 
 def rebase_onto(branch):
-    """Rebase on the remote branch; regenerate index/trends if they are the only conflicts."""
+    """Rebase on the remote branch; regenerate the index files if they are the only conflicts."""
     sh("git", "fetch", "origin", branch, check=False)
     r = subprocess.run(["git", "rebase", f"origin/{branch}"], cwd=ROOT, capture_output=True, text=True)
     for _ in range(10):
@@ -46,7 +45,7 @@ def rebase_onto(branch):
         for f in conflicted:
             sh("git", "checkout", "--ours", f, check=False)
         sh(sys.executable, "pipeline/build_index.py")
-        sh("git", "add", *GENERATED, "data/weeks", "data/directions", "data/fields", "data/items", "data/feeds",
+        sh("git", "add", *GENERATED, "data/weeks", "data/items", "data/feeds",
            *[f"data/{d['id']}/{x}" for d in DOMAINS if d["id"] != "ai" for x in ("index.json", "items", "weeks")
              if (ROOT / "data" / d["id"] / x).exists()])
         r = subprocess.run(["git", "-c", "core.editor=true", "rebase", "--continue"], cwd=ROOT,
@@ -99,15 +98,15 @@ def wait_live(url, expect, timeout=900):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--date")
-    ap.add_argument("--summary", help="weekly/<YYYY-Www> or monthly/<YYYY-MM>")
+    ap.add_argument("--vision", help="the edition's Sunday, YYYY-MM-DD")
     ap.add_argument("--message")
     ap.add_argument("--no-push", action="store_true")
     a = ap.parse_args()
-    if bool(a.date) == bool(a.summary):
-        raise SystemExit("give exactly one of --date or --summary")
+    if bool(a.date) == bool(a.vision):
+        raise SystemExit("give exactly one of --date or --vision")
     site = config("site")
     py = sys.executable
-    check = [py, "pipeline/validate.py", a.date] if a.date else [py, "pipeline/validate_summary.py", a.summary]
+    check = [py, "pipeline/validate.py", a.date] if a.date else [py, "pipeline/vision.py", "validate", "--date", a.vision]
     v = subprocess.run(check, cwd=ROOT, capture_output=True, text=True)
     print(v.stdout)
     if v.returncode:
@@ -117,9 +116,8 @@ def main():
         return
     sh("git", "add", "data")
     if sh("git", "status", "--porcelain", "data", check=False):
-        kind, _, sid = (a.summary or "").partition("/")
         name = "Digest" if DOMAIN == "ai" else f"{DOM['name']} digest"
-        sh("git", "commit", "-m", a.message or (f"{name} {a.date}" if a.date else f"{kind.capitalize()} summary {sid}"))
+        sh("git", "commit", "-m", a.message or (f"{name} {a.date}" if a.date else f"Vision {a.vision}"))
     push(site["branch"])
     sha = sh("git", "rev-parse", "HEAD")
     print(f"pushed {sha[:8]} to {site['branch']}; waiting for GitHub Pages deploy...")
@@ -134,8 +132,7 @@ def main():
     if a.date:
         rel, page = f"{DAYS.relative_to(ROOT).as_posix()}/{a.date}.json", f"#/{DOMAIN}/day/{a.date}"
     else:
-        kind, _, sid = a.summary.partition("/")
-        rel, page = f"data/summaries/{kind}/{sid}.json", f"#/trends/{'week' if kind == 'weekly' else 'month'}/{sid}"
+        rel, page = f"data/vision/editions/{a.vision}.json", f"#/vision/{a.vision}"
     expect = json.loads((ROOT / rel).read_text())["generated_at"]
     if not wait_live(f"{site['url']}{rel}", expect):
         raise SystemExit(f"FAILED: {site['url']}{rel} does not serve the new content after 15 min")

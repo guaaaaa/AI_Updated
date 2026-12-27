@@ -1,14 +1,16 @@
 /* Updated — static front end. One tab per domain (data/domains.json): AI (data/index.json + data/days/) and the
-   other domains (data/<id>/index.json + data/<id>/days/). Trends view: assets/trends.js (AI).
-   Routes: #/<domain>[/day/<date>[/<item>] | /browse?... | /trends...]; old #/day, #/trends, #/browse links are AI.
+   other domains (data/<id>/index.json + data/<id>/days/). Two pages belong to no domain: Today, and the weekly Vision
+   edition (assets/vision.js).
+   Routes: #/ · #/vision[/<date>[/<pick>]] · #/<domain>[/day/<date>[/<item>] | /week/<id> | /browse?...]; old #/day and
+   #/browse links are AI's (parseRoute has the other old ones).
    All content is rendered with textContent (never innerHTML) so digest text can't inject markup. */
 (() => {
   "use strict";
   const $ = (s, r = document) => r.querySelector(s);
   const S = {
-    domains: [], dom: null, D: null, byDom: new Map(),
+    domains: [], dom: null, D: null, byDom: new Map(), editions: [],
     index: null, dayFiles: new Map(), groupOf: {}, dates: [], dateSet: new Set(),
-    calMonth: null, calMode: "day", rangeStart: null, sumByDate: {}, weekOf: {},
+    calMonth: null, calMode: "day", rangeStart: null, reviewOn: {}, weekOf: {},
     others: {}, place: null,
     f: { type: "all", tags: new Set(), cats: new Set(), q: "", from: null, to: null },
   };
@@ -30,6 +32,7 @@
   const dObj = (iso) => new Date(iso + "T12:00:00");
   const fmtLong = (iso) => dObj(iso).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
   const fmtShort = (iso) => dObj(iso).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+  const fmtDay = (iso, year) => dObj(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year });
   const isoOf = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   const safeUrl = (u) => (typeof u === "string" && /^https:\/\//.test(u) ? u : null);
   // Icons: Phosphor (MIT) path data from assets/icons.js, drawn as inline SVG (filled variant for selected tabs).
@@ -41,9 +44,14 @@
     for (const d of ds) { const p = document.createElementNS(SVGNS, "path"); p.setAttribute("d", d); s.append(p); }
     return s;
   }
-  const TOPIC_ICON = { ai: "sparkle", business: "chart-line-up", science: "atom", biology: "dna", tech: "cpu" };
+  const TOPIC_ICON = { vision: "compass", ai: "sparkle", business: "chart-line-up", science: "atom", biology: "dna", tech: "cpu" };
   const tile = (id, hue) => el("span", { class: "tile-ico", style: `--nh: ${hue}` }, ico(TOPIC_ICON[id] || "newspaper", true));
   const dayName = (iso) => dObj(iso).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+  function fmtRange(a, b) {
+    const A = dObj(a), B = dObj(b), m = (d) => d.toLocaleDateString("en-US", { month: "short" });
+    return A.getMonth() === B.getMonth() ? `${m(A)} ${A.getDate()}–${B.getDate()}, ${B.getFullYear()}`
+      : `${m(A)} ${A.getDate()} – ${m(B)} ${B.getDate()}, ${B.getFullYear()}`;
+  }
 
   async function getJSON(url) {
     const r = await fetch(url, { cache: "no-cache" });
@@ -55,8 +63,8 @@
   const dayHref = (date, item, dom = S.dom) => `#/${dom}/day/${date}${item ? "/" + item : ""}`;
   const paperWord = () => (S.D && S.D.paper_label) || "Papers";
   const paperNoun = (n) => (paperWord() === "Research" ? "research paper" : "paper") + (n === 1 ? "" : "s");
-  const weekHref = (id) => (S.dom === "ai" ? `#/trends/week/${id}` : `#/${S.dom}/week/${id}`);   // AI's lives in Trends
-  // items live in monthly files (index.item_months); only browsing, search and AI's Trends need them
+  const weekHref = (id) => `#/${S.dom}/week/${id}`;
+  // items live in monthly files (index.item_months); only browsing and search need them
   async function loadItems(D = S.D, index = S.index) {
     if (index.items) return index.items;
     const base = D.index.replace(/index\.json$/, "");
@@ -81,21 +89,20 @@
     if (!S.byDom.has(dom)) {
       const D = S.domains.find((d) => d.id === dom);
       let index;
-      try { index = await getJSON(D.index); } catch (e) { index = { days: [], items: [], tag_groups: {}, tag_counts: {}, news_categories: [], category_counts: {}, weeks: [], summaries: [] }; }
-      const st = { D, index, dates: index.days.map((d) => d.date), groupOf: {}, sumByDate: {}, weekOf: {} };
+      try { index = await getJSON(D.index); } catch (e) { index = { days: [], items: [], tag_groups: {}, tag_counts: {}, news_categories: [], category_counts: {}, weeks: [] }; }
+      const st = { D, index, dates: index.days.map((d) => d.date), groupOf: {}, reviewOn: {}, weekOf: {} };
       st.dateSet = new Set(st.dates);
       for (const [g, tags] of Object.entries(index.tag_groups)) for (const t of tags) st.groupOf[t] = g;
-      // Sundays (no digest) open that week's Week in review; the 1st opens the monthly summary if there is no digest.
+      // a week's review belongs to the Sunday after it, which has no digest
       for (const w of index.weeks || []) {
         const sun = dObj(w.end); sun.setDate(sun.getDate() + 1);
-        st.sumByDate[isoOf(sun)] = { kind: "weekly", id: w.id, headline: "Week in review" };
+        st.reviewOn[isoOf(sun)] = w.id;
         for (let d = dObj(w.start); isoOf(d) <= w.end; d.setDate(d.getDate() + 1)) st.weekOf[isoOf(d)] = w;
       }
-      for (const x of index.summaries || []) if (x.kind === "monthly" && !st.sumByDate[x.published]) st.sumByDate[x.published] = x;
       S.byDom.set(dom, st);
     }
     const st = S.byDom.get(dom);
-    Object.assign(S, { dom, D: st.D, index: st.index, dates: st.dates, dateSet: st.dateSet, groupOf: st.groupOf, sumByDate: st.sumByDate, weekOf: st.weekOf });
+    Object.assign(S, { dom, D: st.D, index: st.index, dates: st.dates, dateSet: st.dateSet, groupOf: st.groupOf, reviewOn: st.reviewOn, weekOf: st.weekOf });
     S.f = blankFilters(); S.rangeStart = null;
     $("#search").placeholder = `Search ${st.D.name}`;            // (a search covers one topic; its results link to the others)
     const latest = S.dates[0] ? dObj(S.dates[0]) : new Date();
@@ -131,22 +138,29 @@
     if (going) location.replace(to); else location.hash = to;
   }
 
+  // Today and Vision stand apart from the topics: no filters, no calendar, no topic switch.
+  const VISION = { id: "vision", name: "Vision", hue: 350 };
+  const apart = (r) => r.view === "today" || r.view === "vision";
+
   function parseRoute() {
-    const full = location.hash.replace(/^#/, "").replace(/^\/health(?=\/|$)/, "/biology");   // Health became Biology
+    let full = location.hash.replace(/^#/, "").replace(/^\/health(?=\/|$)/, "/biology");   // Health became Biology
+    // Trends was part of AI until Vision replaced it: only its Week in review lives on, in the AI tab
+    const old = full.match(/^(?:\/ai)?\/trends(?:\/week\/([\w-]+))?(?=[/?]|$)/);
+    if (old) { full = old[1] ? `/ai/week/${old[1]}` : "/vision"; history.replaceState(history.state, "", `#${full}`); }
     if (full === "" || full === "/" || full === "/today") return { view: "today", dom: S.dom || "ai" };
+    const v = full.match(/^\/vision(?=[/?]|$)(?:\/([\w-]+)(?:\/([\w.-]+))?)?/);
+    if (v) return { view: "vision", date: v[1] || null, item: v[2] || null, dom: S.dom || "ai" };
     const dm = full.match(/^\/([a-z]+)(\/.*)?$/);
     const known = dm && S.domains.some((d) => d.id === dm[1]);
     const dom = known ? dm[1] : "ai", h = known ? dm[2] || "" : full;   // old links without a domain are AI
-    if (!known && !/^\/(day|trends|browse)(?=[/?]|$)/.test(h)) {         // not a page (any more): show Today, at its own address
+    if (!known && !/^\/(day|browse)(?=[/?]|$)/.test(h)) {                // not a page (any more): show Today, at its own address
       history.replaceState(null, "", "#/");
       return { view: "today", dom: S.dom || "ai" };
     }
     const m = h.match(/^\/day\/(\d{4}-\d{2}-\d{2})(?:\/([\w.-]+))?/);
     if (m) return { view: "day", date: m[1], item: m[2] || null, dom };
-    const t = dom === "ai" && h.match(/^\/trends(?:\/(week|month|direction|field)\/([\w.-]+))?/);
-    const wk = dom !== "ai" && h.match(/^\/week\/([\w-]+)/);
+    const wk = h.match(/^\/week\/([\w-]+)/);
     if (wk) return { view: "week", id: wk[1], dom };
-    if (t) return { view: "trends", kind: t[1] ? { week: "weekly", month: "monthly", direction: "direction", field: "field" }[t[1]] : null, id: t[2] || null, dom };
     if (h.startsWith("/browse")) {
       const p = new URLSearchParams(h.split("?")[1] || "");
       S.f.type = ["paper", "news"].includes(p.get("type")) ? p.get("type") : "all";
@@ -157,14 +171,6 @@
       return { view: "browse", dom, keep: true };
     }
     return { view: "day", date: null, dom };
-  }
-
-  async function renderWeek(id) {   // other tabs' Week in review (AI's is part of its Trends view)
-    const card = await window.AIUTrends.weekCard(S.index.weeks || [], id,
-      { base: S.D.index.replace(/index\.json$/, ""), link: (date, item) => dayHref(date, item), week: weekHref, paperWord: paperWord() });
-    $("#main").replaceChildren(
-      el("div", { class: "day-head" }, el("div", {}, el("p", { class: "eyebrow", text: S.D.name }), el("h1", { text: "Week in Review" }))),
-      card || el("div", { class: "empty", text: `No ${S.D.name} Week in review yet.` }));
   }
 
   // Each history entry keeps where the reader was (scroll, opened stories and lists, shelf positions, the focused link),
@@ -223,7 +229,7 @@
     if (!key) { key = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`; history.replaceState({ place: key }, ""); }
     // the page stays until the next one is ready; only a slow load shows a notice
     const slow = setTimeout(() => main.replaceChildren(el("div", { class: "loading", text: "Loading…" })), first ? 0 : 250);
-    if (r.view !== "today" && r.dom !== S.dom) {
+    if (!apart(r) && r.dom !== S.dom) {
       const filters = r.view === "browse" ? { ...S.f } : null;
       await useDomain(r.dom);
       if (filters) r = parseRoute();   // browse filters were parsed before the switch reset them
@@ -233,22 +239,22 @@
       r.date = r.date || S.dates[0];
       if (r.date) S.calMonth = new Date(dObj(r.date).getFullYear(), dObj(r.date).getMonth(), 1);
     }
+    if (r.view === "vision" && S.editions.length) r.date = r.date || S.editions[0].date;
     if (S.f.from) {                                               // a date range (also from a link): shown as one in the calendar
       const range = `${S.dom} ${S.f.from} ${S.f.to}`;
       if (S.rangeShown !== range) S.calMonth = new Date(dObj(S.f.to).getFullYear(), dObj(S.f.to).getMonth(), 1);
       S.rangeShown = range; setCalMode("range");
     } else { S.rangeShown = null; if (r.view !== "browse") setCalMode("day"); }
-    const tab = r.view === "today" ? "today" : r.dom, tabD = S.domains.find((d) => d.id === tab);
+    const tab = apart(r) ? r.view : r.dom, tabD = [VISION, ...S.domains].find((d) => d.id === tab);
     document.documentElement.dataset.tab = tab;
     document.documentElement.style.setProperty("--tab-hue", String((tabD && tabD.hue) || 172));   // style.css derives --th from it
-    const wide = r.view === "trends" || r.view === "today";
-    $(".layout").classList.toggle("wide", wide);
+    $(".layout").classList.toggle("wide", apart(r));
     for (const a of document.querySelectorAll("#viewNav a")) {
-      const on = a.dataset.sub ? r.view === "trends" && a.dataset.sub === r.dom : a.dataset.view === tab && r.view !== "trends";
+      const on = a.dataset.view === tab;
       a.classList.toggle("on", on);
       if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     }
-    const tabKey = r.view === "today" ? "today" : "topics";
+    const tabKey = apart(r) ? r.view : "topics";
     if (tabKey === "topics") S.lastTopic = r.dom;
     for (const a of document.querySelectorAll("#tabBar a")) {
       const on = a.dataset.tab === tabKey;
@@ -260,18 +266,12 @@
     if (!byFilter) S.typing = false;                              // (not a search under way)
     syncSidebar(r);
     try {
-      if (r.view === "browse" || r.view === "trends") await loadItems();
       if (r.view === "today") await renderToday();
+      else if (r.view === "vision") await window.AIUVision.render(main, S.editions, r.date);
       else if (r.view === "day") await renderDay(r.date, r.item);
-      else if (r.view === "trends") await window.AIUTrends.render(main, r, S);
       else if (r.view === "week") await renderWeek(r.id);
-      else renderBrowse();
-      if (r.view !== "today" && !main.querySelector("a.back")) {
-        const head = main.querySelector(".day-head");
-        if (S.D.trends) { const sn = subNav(r.view === "trends" ? "trends" : "digest"); if (head) head.after(sn); else main.prepend(sn); }
-        main.prepend(topicSeg(r));
-      }
-      for (const b of main.querySelectorAll("a.back")) { b.textContent = b.textContent.replace(/^←\s*/, ""); b.prepend(ico("caret-left")); }
+      else { await loadItems(); renderBrowse(); }
+      if (!apart(r)) main.prepend(topicSeg(r));
     } catch (e) {
       main.replaceChildren(el("div", { class: "empty", text: `Could not load this view (${e.message}).` }));
     }
@@ -284,12 +284,12 @@
       if (on && (a.left < b.left || a.right > b.right)) g.scrollLeft += a.left - b.left - (b.width - a.width) / 2;
     }
     paintBackdrop(r);
-    if (S.wantSearch && !wide) { S.setFilters(true, false); $("#search").focus({ preventScroll: true }); }
+    if (S.wantSearch && !apart(r)) { S.setFilters(true, false); $("#search").focus({ preventScroll: true }); }
     else if (window.innerWidth < 900 && !(byFilter && r.view !== "today")) S.setFilters(false, false);
     S.wantSearch = false;
     $("#filtersToggle").classList.toggle("active", Boolean(filtersActive()));
-    // where the reader lands: back where they were, else the linked story or week, else the top
-    const target = (r.item && document.getElementById(`item-${r.item}`)) || (r.kind === "weekly" && document.getElementById("week-review"));
+    // where the reader lands: back where they were, else the linked story, else the top
+    const target = r.item && document.getElementById(`item-${r.item}`);
     let land = null;
     if (back) land = await returnToPlace(back);
     else if (target) { target.scrollIntoView({ block: "start" }); target.tabIndex = -1; land = target; }
@@ -304,11 +304,12 @@
   // The page's name, for the window title and for screen readers.
   function pageName(r) {
     if (r.view === "today") return "Today";
-    const h1 = $("#main h1"), h = h1 ? h1.textContent : "", story = r.item && $(`#item-${CSS.escape(r.item)} h3`);
-    if (story) return `${story.textContent} · ${S.D.name}`;
+    const h1 = $("#main h1"), h = h1 ? h1.textContent : "", story = r.item && $(`#item-${CSS.escape(r.item)} :is(h2, h3)`);
+    const part = r.view === "vision" ? VISION.name : S.D.name;
+    if (story) return `${story.textContent} · ${part}`;
     if (r.view === "day") return location.hash.includes("/day/") && r.date ? `${S.D.name}, ${fmtShort(r.date)}` : S.D.name;
     if (r.view === "browse") return S.f.q ? `Search “${S.f.q}” · ${S.D.name}` : `Browse ${S.D.name}`;
-    return h && h !== S.D.name ? `${h} · ${S.D.name}` : S.D.name;
+    return h && h !== part ? `${h} · ${part}` : part;
   }
 
   // A segmented row that scrolls fades at the edge that hides more.
@@ -316,7 +317,7 @@
   let fxQueued = false;
   function controlFx() {
     fxQueued = false;
-    for (const g of document.querySelectorAll("#main .seg, #main .sub-nav")) segEdge(g);
+    for (const g of document.querySelectorAll("#main .seg")) segEdge(g);
   }
   const queueFx = () => { if (!fxQueued) { fxQueued = true; requestAnimationFrame(controlFx); } };
 
@@ -324,13 +325,6 @@
   function topicSeg(r) {                                        // (on search results it takes the search along)
     return el("nav", { class: "seg topic-seg", "aria-label": "Topics" }, S.domains.map((d) =>
       el("a", { href: r.view === "browse" && S.f.q ? searchHref(d.id) : `#/${d.id}`, class: d.id === r.dom ? "on" : null, "aria-current": d.id === r.dom ? "page" : null, text: d.name })));
-  }
-
-  // Digest / Trends switch for domains with a trends view.
-  function subNav(on) {
-    return el("nav", { class: "sub-nav", "aria-label": `${S.D.name} views` },
-      el("a", { href: home(), class: on === "digest" ? "on" : null, text: "Digest" }),
-      el("a", { href: `#/${S.dom}/trends`, class: on === "trends" ? "on" : null, text: "Trends" }));
   }
 
   // ---------- sidebar
@@ -355,6 +349,14 @@
     if (same) same.focus({ preventScroll: true });
   }
 
+  // A Sunday has no digest: it opens the Vision edition of that day or, before there were any, the tab's Week in review
+  // (which every day of its week links to as well).
+  function sundayPage(iso) {
+    const e = S.editions.find((x) => x.date === iso), week = S.reviewOn[iso];
+    return e ? { href: `#/vision/${iso}`, name: "Vision edition", title: `Vision: ${e.headline}`, cls: "sum vision" }
+      : week ? { href: weekHref(week), name: "week in review", title: "Week in review", cls: "sum" } : null;
+  }
+
   function renderCalendar() {
     const box = $("#calendar");
     const m = S.calMonth;
@@ -372,17 +374,17 @@
     for (let d = 1; d <= nDays; d++) {
       const iso = isoOf(new Date(m.getFullYear(), m.getMonth(), d));
       const has = S.dateSet.has(iso);
-      const sum = !has && S.sumByDate[iso];
+      const sun = !has && sundayPage(iso);
       const ranged = S.calMode === "range";
-      const cls = ["cal-day", has && "has", sum && "sum", ranged && "pickable", iso === today && "today",
+      const cls = ["cal-day", has && "has", sun && sun.cls, ranged && "pickable", iso === today && "today",
         (iso === sel || iso === from || iso === to) && "sel",
         from && to && iso > from && iso < to && "inrange"].filter(Boolean).join(" ");
       grid.append(el("button", {
-        class: cls, text: String(d), disabled: !has && !sum && !ranged, "aria-current": iso === sel ? "date" : null,
+        class: cls, text: String(d), disabled: !has && !sun && !ranged, "aria-current": iso === sel ? "date" : null,
         "aria-pressed": ranged && from ? String(iso >= from && iso <= (to || from)) : null,
-        "aria-label": fmtLong(iso) + (has ? " (digest available)" : sum ? (sum.kind === "weekly" ? " (week in review)" : " (monthly summary)") : ""),
-        title: sum ? (sum.kind === "weekly" ? "Week in review" : `Monthly summary: ${sum.headline}`) : null,
-        onclick: () => (sum && !ranged ? (location.hash = sum.kind === "weekly" ? weekHref(sum.id) : `#/trends/month/${sum.id}`) : pickDate(iso)),
+        "aria-label": fmtLong(iso) + (has ? " (digest available)" : sun ? ` (${sun.name})` : ""),
+        title: sun ? sun.title : null,
+        onclick: () => (sun && !ranged ? (location.hash = sun.href) : pickDate(iso)),
       }));
     }
     const head = el("div", { class: "cal-head" },
@@ -390,9 +392,10 @@
       el("strong", { text: m.toLocaleDateString("en-US", { month: "long", year: "numeric" }) }),
       el("button", { class: "cal-nav", "aria-label": "Next month", disabled: !nextOk, onclick: () => shiftMonth(1), text: "›" }));
     redraw(box, head, grid);
+    const rings = [S.editions.length && "Vision", (S.index.weeks || []).length && "the Week in review"].filter(Boolean).join(" or ");
     $("#calHint").textContent = S.calMode === "range"
       ? (S.rangeStart ? "Now pick the end date." : (S.f.from ? `Showing ${fmtShort(S.f.from)} – ${fmtShort(S.f.to)}` : "Pick a start date."))
-      : (S.index.weeks || []).length ? "Dots mark days with a digest; ringed Sundays open the Week in review." : "Dots mark days with a digest.";
+      : `Dots mark days with a digest${rings && `; ringed Sundays open ${rings}`}.`;
   }
   function shiftMonth(k) { S.calMonth = new Date(S.calMonth.getFullYear(), S.calMonth.getMonth() + k, 1); renderCalendar(); }
 
@@ -541,7 +544,7 @@
     const R = document.documentElement;
     let rows = [];
     if (r.view === "today") rows = [...document.querySelectorAll(".today-tab")].map((s) => [+s.style.getPropertyValue("--sh") || 172, +s.dataset.n || 1]);
-    else if (r.view === "day" || r.view === "browse") {
+    else if (r.view === "day" || r.view === "browse" || r.view === "vision") {
       const m = new Map();
       for (const c of document.querySelectorAll("#main .card[data-g]")) {
         const h = parseFloat(getComputedStyle(c).getPropertyValue("--gh"));
@@ -599,16 +602,17 @@
         el("h1", { text: "Today" }),
         el("div", { class: "day-meta" }, "The latest digest from every topic",
           el("a", { href: "data/feeds/all.xml", class: "rss" }, ico("rss"), "RSS")))),
+      ...(S.editions.length ? [window.AIUVision.teaser(S.editions[0])] : []),
       ...(sections.some(Boolean) ? sections.filter(Boolean) : [el("div", { class: "empty", text: "No digests yet." })]));
   }
 
-  function glanceList(j, date) {
-    const rows = [...(j.news || []).map((n) => ({ it: n, news: true })), ...(j.papers || []).map((p) => ({ it: p, news: false }))];
-    return el("ol", { class: "glance" }, rows.map(({ it, news }) =>
-      el("li", { dataset: { g: news ? "news" : S.groupOf[it.primary_tag] || "" } },
-        el("span", { class: "g-dot", "aria-hidden": "true" }),
-        el("a", { href: dayHref(date, it.id), text: it.title }),
-        el("span", { class: "g-kind", text: news ? it.category : it.primary_tag }))));
+  // The pager beside a page's title: the day (or edition) before this one and the one after.
+  function pager(what, older, newer, href) {
+    const step = (date, name, icon, key) => (date
+      ? el("a", { href: href(date), title: `${fmtShort(date)} (${key})`, "aria-label": `${name} ${what}, ${fmtLong(date)}` }, ico(icon))
+      : el("span", { class: "off", "aria-hidden": "true" }, ico(icon)));
+    return el("div", { class: "day-nav", role: "group", "aria-label": `Other ${what}s` },
+      step(older, "Previous", "caret-left", "←"), step(newer, "Next", "caret-right", "→"));
   }
 
   async function renderDay(date, itemId) {
@@ -617,13 +621,7 @@
     if (!S.dateSet.has(date)) { main.replaceChildren(el("div", { class: "empty" }, `No ${S.D.name} digest for ${fmtLong(date)}. `, el("a", { href: home(), text: "Go to the latest." }))); return; }
     const j = await getDay(date);
     const i = S.dates.indexOf(date);
-    const newer = S.dates[i - 1], older = S.dates[i + 1];
     const weekend = j.edition === "weekend";
-    const nav = el("div", { class: "day-nav", role: "group", "aria-label": "Other days" },
-      older ? el("a", { href: dayHref(older), title: `${fmtShort(older)} (←)`, "aria-label": `Previous day, ${fmtLong(older)}` }, ico("caret-left"))
-        : el("span", { class: "off", "aria-hidden": "true" }, ico("caret-left")),
-      newer ? el("a", { href: dayHref(newer), title: `${fmtShort(newer)} (→)`, "aria-label": `Next day, ${fmtLong(newer)}` }, ico("caret-right"))
-        : el("span", { class: "off", "aria-hidden": "true" }, ico("caret-right")));
     const nN = (j.news || []).length, nP = (j.papers || []).length;
     const meta = [S.dom === "ai" && weekend ? "Weekend edition" : null, `${nN} news ${nN === 1 ? "story" : "stories"}`,
       S.D.papers ? `${nP} ${paperNoun(nP)}` : null, j.backfill ? "backfilled" : null].filter(Boolean).join(" · ");
@@ -631,7 +629,7 @@
       el("div", {}, el("p", { class: "eyebrow", text: fmtLong(date) }), el("h1", { text: S.D.name }),
         el("div", { class: "day-meta" }, meta,
           S.weekOf[date] ? el("a", { href: weekHref(S.weekOf[date].id) }, "Week in Review", ico("caret-right")) : null)),
-      nav);
+      pager("day", S.dates[i + 1], S.dates[i - 1], (d) => dayHref(d)));
     const out = [head];
     if (j.summary) out.push(el("p", { class: "day-summary", text: j.summary }));
     out.push(el("h2", { class: "section-title", text: "News" }));
@@ -645,15 +643,47 @@
     main.replaceChildren(...out);
   }
 
+  // Week in review: lists that pipeline/week_review.py makes from the week's digests and their candidate pools.
+  async function renderWeek(id) {
+    const main = $("#main"), weeks = S.index.weeks || [];
+    const head = el("div", { class: "day-head" }, el("div", {}, el("p", { class: "eyebrow", text: S.D.name }), el("h1", { text: "Week in Review" })));
+    if (!weeks.length) { main.replaceChildren(head, el("div", { class: "empty", text: `No ${S.D.name} Week in review yet.` })); return; }
+    const at = weeks.findIndex((w) => w.id === id), i = Math.max(0, at);
+    const j = await getJSON(`${dataBase(S.dom)}weeks/${weeks[i].id}.json`);
+    const step = (w, name, key, sign) => (w ? el("a", { class: "icon-btn small", href: weekHref(w.id), "aria-label": name, dataset: { keep: key }, text: sign })
+      : el("button", { class: "icon-btn small", "aria-label": name, disabled: true, text: sign }));
+    const row = (title, href, meta) => {
+      const out = safeUrl(href);
+      return el("li", {}, href ? el("a", { href, target: out && "_blank", rel: out && "noopener", text: title }) : el("span", { text: title }), el("span", { class: "rank-meta", text: meta }));
+    };
+    const list = (title, rows) => el("div", {}, el("h4", { text: title }), rows.length ? el("ol", { class: "rank" }, rows) : el("p", { class: "note", text: "Nothing this week." }));
+    const research = paperWord() === "Research", inDigest = (x) => (x ? " · in digest" : "");
+    main.replaceChildren(head, el("section", { class: "card week-card" },
+      el("div", { class: "card-top" }, el("span", { class: "kind", text: "Week in review" }),
+        el("div", { class: "week-nav" }, step(weeks[i + 1], "Previous week", "week-prev", "‹"),
+          el("span", { text: fmtRange(j.start, j.end) + (j.complete ? "" : " (so far)") }),
+          step(weeks[i - 1], "Next week", "week-next", "›"))),
+      at < 0 ? el("p", { class: "note", text: "There is no review for that week. Showing the latest." }) : null,
+      el("div", { class: "week-cols" },
+        j.items ? list("Featured this week", j.items.map((x) => row(x.title, dayHref(x.date, x.id), `${x.type === "news" ? "News" : research ? "Research" : "Paper"} · ${fmtShort(x.date)}`)))
+          : list("Most-upvoted papers", j.papers.map((p) => row(p.title, p.featured ? dayHref(p.featured, p.id) : `https://arxiv.org/abs/${p.id}`, `${p.hf} upvotes${inDigest(p.featured)}`))),
+        list("Most-covered stories", j.stories.map((x) => row(x.title, x.covered && dayHref(x.covered.slice(0, 10), x.covered), `${x.outlets} outlets${inDigest(x.covered)}`)))),
+      el("p", { class: "week-foot", text: `Automatic lists from the week's ${j.digests} digests and their candidate pools. ` +
+        `We featured ${j.featured.news} news stories and ${j.featured.papers} ${research ? "research items" : "papers"}.` })));
+  }
+
   const searchHref = (dom) => `#/${dom}/browse?${new URLSearchParams({ q: S.f.q })}`;
-  // The same search in the other topics, with how many items each holds.
-  async function otherTopics() {
+  // The same search elsewhere: the other topics, with how many items each holds, and the newest Vision editions whose
+  // headline or people match (the list of editions is at hand; their full text would take a file each).
+  async function elsewhere() {
     const q = S.f.q, match = matcher(q);
     const rows = await Promise.all(S.domains.filter((d) => d.id !== S.dom).map(async (d) => {
       const st = S.byDom.get(d.id), index = st ? st.index : (S.others[d.id] = S.others[d.id] || await getJSON(d.index));
       return [d, (await loadItems(d, index)).filter(match).length];
     }));
-    return rows.filter(([, n]) => n).map(([d, n]) => el("a", { href: `#/${d.id}/browse?${new URLSearchParams({ q })}` }, d.name, " ", el("span", { class: "n", text: String(n) })));
+    const eds = S.editions.filter((e) => match({ title: e.headline, tldr: "", byline: e.people.join(" ") })).slice(0, 3);
+    return [...rows.filter(([, n]) => n).map(([d, n]) => el("a", { href: `#/${d.id}/browse?${new URLSearchParams({ q })}` }, d.name, " ", el("span", { class: "n", text: String(n) }))),
+      ...eds.map((e) => el("a", { href: `#/vision/${e.date}` }, "Vision ", el("span", { class: "n", text: fmtDay(e.date) })))];
   }
 
   function renderBrowse() {
@@ -694,7 +724,7 @@
     $("#main").replaceChildren(...out);
     say(count);
     $("#sheetDone").textContent = items.length ? `Show ${items.length}` : "Done";
-    if (f.q) S.also = otherTopics().then((links) => { if (links.length && also.isConnected) also.replaceChildren(`“${f.q}” in other topics: `, ...links); }).catch(() => {});
+    if (f.q) S.also = elsewhere().then((links) => { if (links.length && also.isConnected) also.replaceChildren(`“${f.q}” elsewhere: `, ...links); }).catch(() => {});
   }
 
   // ---------- the theme menu: Spring garden and Sakura (both light), Night sky (dark), or the device's setting.
@@ -801,7 +831,7 @@
       if (card && e.target.matches(":focus-visible")) card.scrollIntoView({ block: "nearest", inline: "start" });
     });
     $(".skip-link").addEventListener("click", (e) => { e.preventDefault(); $("#main").focus(); });
-    document.addEventListener("scroll", (e) => { const g = e.target; if (g.classList && (g.classList.contains("seg") || g.classList.contains("sub-nav"))) segEdge(g); }, true);
+    document.addEventListener("scroll", (e) => { const g = e.target; if (g.classList && g.classList.contains("seg")) segEdge(g); }, true);
     $("#filtersToggle").addEventListener("click", () => setFilters(!$("#sidebar").classList.contains("open"), window.innerWidth >= 900));
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && window.innerWidth < 900 && $("#sidebar").classList.contains("open")) { e.preventDefault(); setFilters(false, false); }
@@ -809,8 +839,7 @@
     $("#sheetDone").addEventListener("click", () => setFilters(false, false));
     document.querySelector(".scrim").addEventListener("click", () => setFilters(false, false));
     $("#tabSearch").addEventListener("click", () => {
-      const r = S.current || {};
-      if (r.view === "today" || r.view === "trends") { S.wantSearch = true; location.hash = `#/${S.lastTopic || "ai"}/browse`; }
+      if (S.current && apart(S.current)) { S.wantSearch = true; location.hash = `#/${S.lastTopic || "ai"}/browse`; }
       else { setFilters(true, false); $("#search").focus({ preventScroll: true }); }
     });
     const wideMQ = matchMedia("(min-width: 900px)"), box = $("#searchBox");
@@ -821,30 +850,27 @@
     if (remembered === "open" && window.innerWidth >= 900) setFilters(true, false);
     wireTheme();
     document.addEventListener("keydown", (e) => {
-      if (!S.current || S.current.view !== "day" || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      const { view, date } = S.current || {}, dates = view === "day" ? S.dates : view === "vision" ? S.editions.map((x) => x.date) : [];
+      if (!dates.length || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
       if (e.target.closest("input, textarea, select, [role=menu], .seg, #sidebar") || !$("#themeMenu").hidden) return;
-      const i = S.dates.indexOf(S.current.date);
-      if (i < 0) return;
-      if (e.key === "ArrowLeft" && S.dates[i + 1]) location.hash = dayHref(S.dates[i + 1]);
-      if (e.key === "ArrowRight" && i > 0) location.hash = dayHref(S.dates[i - 1]);
+      const i = dates.indexOf(date), to = i >= 0 && dates[i + { ArrowLeft: 1, ArrowRight: -1 }[e.key]];
+      if (to) location.hash = view === "day" ? dayHref(to) : `#/vision/${to}`;
     });
     window.addEventListener("hashchange", onRoute);
     window.addEventListener("pagehide", storePlaces);
   }
 
   async function init() {
-    try {
-      S.domains = (await getJSON("data/domains.json")).domains;
-    } catch (e) {
-      S.domains = [{ id: "ai", name: "AI", index: "data/index.json", trends: true, paper_label: "Papers", papers: 5 }];
-    }
+    [S.domains, S.editions] = await Promise.all([
+      getJSON("data/domains.json").then((j) => j.domains, () => [{ id: "ai", name: "AI", index: "data/index.json", paper_label: "Papers", papers: 5 }]),
+      getJSON("data/vision/index.json").then((j) => j.editions, () => [])]);
+    const navItem = (d) => el("a", { href: `#/${d.id}`, dataset: { view: d.id } }, tile(d.id, d.hue || 172), el("span", { text: d.name }));
     $("#viewNav").replaceChildren(
       el("a", { href: "#/", dataset: { view: "today" } }, el("span", { class: "tile-ico today" }, ico("sun-horizon", true)), el("span", { text: "Today" })),
+      navItem(VISION),
       el("p", { class: "nav-group", text: "Topics" }),
-      ...S.domains.flatMap((d) => [
-        el("a", { href: `#/${d.id}`, dataset: { view: d.id } }, tile(d.id, d.hue || 172), el("span", { text: d.name })),
-        ...(d.trends ? [el("a", { href: `#/${d.id}/trends`, class: "nav-sub", dataset: { sub: d.id } }, ico("trend-up"), el("span", { text: "Trends" }))] : [])]));
-    $("#tabBar").replaceChildren(...[["today", "#/", "sun-horizon", "Today"], ["topics", "#/ai", "newspaper", "Topics"]]
+      ...S.domains.map(navItem));
+    $("#tabBar").replaceChildren(...[["today", "#/", "sun-horizon", "Today"], ["vision", "#/vision", "compass", "Vision"], ["topics", "#/ai", "newspaper", "Topics"]]
       .map(([k, href, icon, label]) => el("a", { href, dataset: { tab: k, icon } }, ico(icon), el("span", { text: label }))));
     $("#tabSearch").append(ico("magnifying-glass"));
     $("#filtersToggle").append(ico("sliders-horizontal"));
@@ -852,8 +878,7 @@
     const feeds = $("#feeds");
     if (feeds) feeds.replaceChildren("RSS: ", el("a", { href: "data/feeds/all.xml", text: "all tabs" }),
       ...S.domains.flatMap((d) => [" · ", el("a", { href: d.feed || `data/feeds/${d.id}.xml`, text: d.name })]));
-    const helpers = { el, getJSON, getDay, dObj, fmtShort, fmtLong, isoOf, safeUrl, glanceList };
-    if (window.AIUTrends) window.AIUTrends.init(helpers);
+    window.AIUVision.init({ el, ico, tile, getJSON, dObj, fmtDay, fmtLong, fmtRange, safeUrl, pager, hue: VISION.hue });
     await useDomain("ai");
     if (window.__sky) setInterval(window.__sky, 10 * 60 * 1000);   // the sky follows the clock
     wire();

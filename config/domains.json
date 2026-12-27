@@ -1,5 +1,5 @@
 {
- "note": "Each domain gets its own tab: digest (and trends where built). AI keeps the original paths. news/papers = daily caps; paper_window_h = how far back papers may come from (journals and working papers are weekly). hue = the tab's signature colour (OKLCH hue angle): the page leans toward it.",
+ "note": "Each domain gets its own tab: digest. AI keeps the original paths. news/papers = daily caps; paper_window_h = how far back papers may come from (journals and working papers are weekly). hue = the tab's signature colour (OKLCH hue angle): the page leans toward it.",
  "domains": [
   {
    "id": "ai",
@@ -8,7 +8,6 @@
    "news": 2,
    "papers": 5,
    "runbook": "RUNBOOK.md",
-   "trends": true,
    "paper_label": "Papers",
    "hue": 300
   },
@@ -19,7 +18,6 @@
    "news": 5,
    "papers": 1,
    "runbook": "RUNBOOK_BUSINESS.md",
-   "trends": false,
    "paper_window_h": 168,
    "paper_label": "Research",
    "hue": 55
@@ -31,7 +29,6 @@
    "news": 3,
    "papers": 3,
    "runbook": "RUNBOOK_SCIENCE.md",
-   "trends": false,
    "paper_window_h": 168,
    "paper_label": "Papers",
    "hue": 238
@@ -43,7 +40,6 @@
    "news": 3,
    "papers": 3,
    "runbook": "RUNBOOK_BIOLOGY.md",
-   "trends": false,
    "paper_window_h": 168,
    "paper_label": "Papers",
    "hue": 145
@@ -55,7 +51,6 @@
    "news": 4,
    "papers": 1,
    "runbook": "RUNBOOK_TECH.md",
-   "trends": false,
    "paper_window_h": 168,
    "paper_label": "Research",
    "hue": 195

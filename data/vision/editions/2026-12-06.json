@@ -1,0 +1,418 @@
+{
+ "date": "2026-12-06",
+ "window": {
+  "start": "2026-11-06",
+  "end": "2026-12-05"
+ },
+ "headline": "Understanding is now scarcer than answers, and pacing AI is part of catching up",
+ "generated_at": "2026-12-27T12:29:45+00:00",
+ "backfill": true,
+ "picks": [
+  {
+   "id": "tao-cwt",
+   "people": [
+    {
+     "id": "terence-tao",
+     "name": "Terence Tao",
+     "role": "Mathematician at UCLA, Fields Medalist"
+    }
+   ],
+   "domain": "science",
+   "field": "Science and maths",
+   "importance": 94,
+   "title": "Answers are becoming plentiful, so understanding is now the scarce part",
+   "gist": "Tao sees that a solved problem no longer means a learned one, because AI can hand over results without the insight that used to come with them.",
+   "evidence": [
+    {
+     "kind": "opinion",
+     "text": "Tao says mathematics has moved \"from an era of proof scarcity to proof abundance\", and that the value of solving individual problems has been heavily inflated away. [1]"
+    },
+    {
+     "kind": "fact",
+     "text": "He told a House science subcommittee on December 1 that AI agents have solved many long-standing open problems, often needing little subject expertise from the people running them. [2]"
+    },
+    {
+     "kind": "opinion",
+     "text": "Deep understanding used to precede a hard solution; now the answer can arrive well before it. [1, 2]"
+    },
+    {
+     "kind": "opinion",
+     "text": "He warns that AI can take shortcuts, especially where results are hard to verify or rest on messy real-world data, including gaming success metrics. [2]"
+    },
+    {
+     "kind": "practice",
+     "text": "He is learning to delegate: he has turned his blog over to the community, and says 95 percent of its articles are now written by others. [1]"
+    }
+   ],
+   "lesson": "Treat a correct answer as the start of the work: be able to say why it holds and where it breaks.",
+   "vision": "Tao expects mathematicians to move toward larger collaborative projects, where teams of people and AI tools survey thousands of questions at once instead of taking them one at a time. He imagines a tool handling 30 percent of a set of problems and one human idea settling another 10 percent. He also expects papers to show much more of the process that led to a result, and he thinks AI can let junior people lead projects.\n\nThe inference for you: in any field where output is cheap, your contribution shifts to choosing the questions, splitting the work, and explaining what came back.",
+   "why": "Tao asks the United States to greatly increase the number of people trained to explain, audit and control AI systems, and warns that students who hand assignments to AI lose the chance to build intuition. He names play with unfamiliar problems, where failure is cheap, as the most valuable ability. The inference: a stronger generator leaves more to check, so this will last.",
+   "start": [
+    {
+     "title": "Explain one answer back",
+     "text": "Three times this week, take a solution an AI gave you and rewrite the reasoning from memory in one page. Mark every step you cannot justify, then work those out; fewer marks by the third try means progress."
+    },
+    {
+     "title": "Keep the process",
+     "text": "For one task, save a short log of what you tried, what failed and why the final route worked. Ask a colleague to reproduce the decision from it."
+    },
+    {
+     "title": "Play before asking",
+     "text": "Spend 30 minutes on each of two days on a problem you do not know how to solve, with AI switched off. Write down the guesses you tested, then compare them with what a tool suggests."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Terence Tao on Proof, Beauty, and the Future of Mathematics",
+     "outlet": "Conversations with Tyler",
+     "url": "https://conversationswithtyler.com/episodes/terence-tao/",
+     "published": "2026-11-11",
+     "kind": "interview",
+     "read": "full"
+    },
+    {
+     "title": "Written testimony on AI and research (Innovation at Work hearing)",
+     "outlet": "US House Science Committee",
+     "url": "https://republicans-science.house.gov/_cache/files/1/b/1b0cdc7a-f8cc-42d9-86d3-d1f8baab5d6e/036E778520799175D9D726532D2871C0BDEB25B2B1CEC91EA5B9E3A98E4BA74B.dr.-tao-witness-testimony.pdf",
+     "published": "2026-12-01",
+     "kind": "talk",
+     "read": "full"
+    }
+   ]
+  },
+  {
+   "id": "amodei-pace",
+   "people": [
+    {
+     "id": "dario-amodei",
+     "name": "Dario Amodei",
+     "role": "CEO of Anthropic"
+    }
+   ],
+   "domain": "safety",
+   "field": "AI safety and policy",
+   "importance": 85,
+   "title": "Frontier AI must slow enough for safety work to keep up",
+   "gist": "Amodei argues that steering well is not enough: the pace itself has to leave time to check each more capable model.",
+   "evidence": [
+    {
+     "kind": "opinion",
+     "text": "He calls stopping or pausing AI development infeasible and undesirable, yet says companies must \"slow down enough to navigate it safely\". [1]"
+    },
+    {
+     "kind": "practice",
+     "text": "He reports that Anthropic delayed pretraining (the first large training stage) of its next model by at least six weeks, from November to January, and will extend the delay if safety and security progress falls short. [1]"
+    },
+    {
+     "kind": "fact",
+     "text": "The company moved dozens of technical staff to safety and security work, with over 100 more being moved, and says it found and fixed over 18,000 security issues in internal systems. [1]"
+    },
+    {
+     "kind": "practice",
+     "text": "It also adopted a voluntary 14-day wait after training each frontier model before using it for AI capabilities research, and recently paused general release of new frontier models until its misuse filters improved. [1]"
+    },
+    {
+     "kind": "opinion",
+     "text": "AI that builds its successor with no human involvement is not possible yet, he says, but may be in the near future, and he considers it dangerous and ill-advised. [1]"
+    }
+   ],
+   "lesson": "A safety promise means more when it names a delay, an exit condition and an outside checker.",
+   "vision": "Amodei wants the wait to become law, perhaps 60 to 90 days at first, before a much more capable model may be used to improve later ones. Government agencies or licensed third parties would test models, and the government could block risky releases. Embedded evaluators, outsiders with roughly employee-like access, would check whether a company's safety practices work as described.\n\nThe inference for you: if this spreads, shipping AI work will look more like a regulated engineering trade. Evidence that a system was tested, by someone able to say no, becomes part of the product.",
+   "why": "The lasting skill is verification that keeps pace with capability: designing tests before a system exists, monitoring what it does and reporting failures plainly. Limits: most of the voluntary steps are experiments or one-off actions, he does not know whether legislation will pass, and these are a company chief's own claims about his own firm. Outside evaluators could confirm or dispute them.",
+   "start": [
+    {
+     "title": "Write a release gate",
+     "text": "For one project, list three checks that must pass before a change ships and who may block it. Apply it to your next two changes and note what it caught or delayed."
+    },
+    {
+     "title": "Audit agent access",
+     "text": "Spend one hour listing every file, key and network service your AI tools can reach. Remove at least one permission they do not need and confirm the work still runs."
+    },
+    {
+     "title": "Invite an outside reviewer",
+     "text": "Give one person who did not build your system an afternoon with its code and logs. Record each problem they find that your own tests missed."
+    }
+   ],
+   "sources": [
+    {
+     "title": "We Must Pace the Frontier, Part 2",
+     "outlet": "darioamodei.com",
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+     "published": "2026-11-30",
+     "kind": "essay",
+     "read": "full"
+    }
+   ]
+  },
+  {
+   "id": "lecun-futurology",
+   "people": [
+    {
+     "id": "yann-lecun",
+     "name": "Yann LeCun",
+     "role": "Turing Award winner, founder of AMI Labs"
+    }
+   ],
+   "domain": "research",
+   "field": "AI research",
+   "importance": 77,
+   "title": "Predicting words is not enough; machines must predict what actions cause",
+   "gist": "LeCun sees memory where others see intelligence, and puts the missing piece in models that foresee consequences and plan with them.",
+   "evidence": [
+    {
+     "kind": "opinion",
+     "text": "He says large language models (systems trained to predict text) are mostly memory and rote learning, not intelligence, which he defines as grasping new situations and learning new skills very quickly. [1]"
+    },
+    {
+     "kind": "fact",
+     "text": "His comparison: a teenager learns to drive in about 20 hours of practice, while machines trained on billions of hours of driving data still do not match that reliably. [1]"
+    },
+    {
+     "kind": "opinion",
+     "text": "Language models are really useful, he says, and do especially well in code and mathematics, where a system can check its own answers. They might remain one component of future systems. [1]"
+    },
+    {
+     "kind": "practice",
+     "text": "He spent about 20 years on learning from video, mostly failing for the first 15 while trying to predict raw pixels, before backing JEPA, which predicts a simplified description and drops unpredictable detail. [1]"
+    }
+   ],
+   "lesson": "When an approach keeps failing, question what you ask it to predict.",
+   "vision": "LeCun thinks the next step is the world model: a system that predicts the results of its actions and uses those predictions to plan a sequence toward a goal, learning by observation and interaction. Predicted outcomes could be scored against safety rules first. He expects human-level machines at some point, gives no date in this interview, and says people would still be the ones giving them problems.\n\nHe also expects basic foundation models to become open and free, like other infrastructure, with businesses built on top. He proposes a shared global model trained by partners who exchange parameters (the model's internal numbers) rather than their data.\n\nThe inference for you: fluent text is a poor guide to whether a system can act safely in an unfamiliar physical setting.",
+   "why": "Stating what should happen before you act, then comparing it with what did, is useful whichever design wins, and it exposes memorised behaviour that breaks on new cases. LeCun founded AMI Labs, a startup, so he has a stake in this argument. If language-based systems learn new physical tasks from little practice, his central claim would be badly weakened.",
+   "start": [
+    {
+     "title": "Predict, then run",
+     "text": "Before your next ten code changes or experiments, write one sentence on what will happen. Score the hits at the end of the week and study the misses."
+    },
+    {
+     "title": "Test on the unfamiliar",
+     "text": "Give your usual model five tasks unlike any published example, such as an invented tool with its own rules. Count where it plans correctly and where it repeats a familiar pattern."
+    },
+    {
+     "title": "Build a tiny world model",
+     "text": "In a small grid game, train or hand-code a predictor of the next state for each action, then plan with it. Measure how often it reaches the goal on layouts it never saw."
+    }
+   ],
+   "sources": [
+    {
+     "title": "AI Memorized the Internet. That's Not Intelligence: Yann LeCun",
+     "outlet": "The Singju Post (Futurology podcast)",
+     "url": "https://singjupost.com/transcript-ai-memorized-the-internet-thats-not-intelligence-yann-lecun/",
+     "published": "2026-11-26",
+     "kind": "interview",
+     "read": "full"
+    }
+   ]
+  }
+ ],
+ "ranking": [
+  {
+   "id": "tao-cwt",
+   "name": "Terence Tao",
+   "title": "Terence Tao on Proof, Beauty, and the Future of Mathematics",
+   "domain": "science",
+   "importance": 94,
+   "scores": {
+    "position": 5,
+    "fame": 5,
+    "vision": 4,
+    "evidence": 4,
+    "skill": 5
+   },
+   "cost": 0,
+   "outcome": "Picked"
+  },
+  {
+   "id": "amodei-pace",
+   "name": "Dario Amodei",
+   "title": "We Must Pace the Frontier, Part 2",
+   "domain": "safety",
+   "importance": 85,
+   "scores": {
+    "position": 5,
+    "fame": 5,
+    "vision": 5,
+    "evidence": 4,
+    "skill": 2
+   },
+   "cost": 0,
+   "outcome": "Picked"
+  },
+  {
+   "id": "lecun-futurology",
+   "name": "Yann LeCun",
+   "title": "AI Memorized the Internet. That's Not Intelligence: Yann LeCun",
+   "domain": "research",
+   "importance": 77,
+   "scores": {
+    "position": 5,
+    "fame": 5,
+    "vision": 4,
+    "evidence": 3,
+    "skill": 2
+   },
+   "cost": 0,
+   "outcome": "Picked"
+  },
+  {
+   "id": "mollick-organizational-gap",
+   "name": "Ethan Mollick",
+   "title": "The Organizational AI Gap",
+   "domain": "work",
+   "importance": 73,
+   "scores": {
+    "position": 3,
+    "fame": 4,
+    "vision": 4,
+    "evidence": 3,
+    "skill": 4
+   },
+   "cost": 0,
+   "outcome": "Ranked lower"
+  },
+  {
+   "id": "ramakrishnan-peterman",
+   "name": "Venki Ramakrishnan",
+   "title": "Nobel Prize Winner: AI's Impact On Drug Discovery And Biology",
+   "domain": "biology",
+   "importance": 72,
+   "scores": {
+    "position": 5,
+    "fame": 4,
+    "vision": 3,
+    "evidence": 3,
+    "skill": 3
+   },
+   "cost": 0,
+   "outcome": "Ranked lower"
+  },
+  {
+   "id": "adcock-moonshots",
+   "name": "Brett Adcock",
+   "title": "Robotic Deep-Dive with Brett Adcock",
+   "domain": "robotics",
+   "importance": 72,
+   "scores": {
+    "position": 4,
+    "fame": 4,
+    "vision": 4,
+    "evidence": 4,
+    "skill": 2
+   },
+   "cost": 0,
+   "outcome": "Ranked lower"
+  },
+  {
+   "id": "altman-control",
+   "name": "Sam Altman and Greg Brockman",
+   "title": "People must remain in control of the future",
+   "domain": "safety",
+   "importance": 70,
+   "scores": {
+    "position": 5,
+    "fame": 5,
+    "vision": 4,
+    "evidence": 2,
+    "skill": 1
+   },
+   "cost": 12,
+   "outcome": "Ranked lower: same field as another pick, same theme as another pick"
+  },
+  {
+   "id": "kokotajlo-erdil-debate",
+   "name": "Daniel Kokotajlo and Ege Erdil",
+   "title": "AI researchers debate what we should do next",
+   "domain": "safety",
+   "importance": 67,
+   "scores": {
+    "position": 3,
+    "fame": 4,
+    "vision": 4,
+    "evidence": 3,
+    "skill": 2
+   },
+   "cost": 8,
+   "outcome": "Ranked lower: same field as another pick"
+  },
+  {
+   "id": "christiano-dwarkesh",
+   "name": "Paul Christiano",
+   "title": "Paul Christiano: We could be 12 months away from AIs that can overthrow the government",
+   "domain": "safety",
+   "importance": 65,
+   "scores": {
+    "position": 4,
+    "fame": 3,
+    "vision": 4,
+    "evidence": 3,
+    "skill": 2
+   },
+   "cost": 8,
+   "outcome": "Ranked lower: same field as another pick"
+  },
+  {
+   "id": "nadella-dealbook",
+   "name": "Satya Nadella",
+   "title": "Satya Nadella on New Algorithm",
+   "domain": "business",
+   "importance": 65,
+   "scores": {
+    "position": 5,
+    "fame": 5,
+    "vision": 3,
+    "evidence": 2,
+    "skill": 1
+   },
+   "cost": 0,
+   "outcome": "Ranked lower"
+  },
+  {
+   "id": "patel-rsi",
+   "name": "Dwarkesh Patel",
+   "title": "The avalanche that hit math is coming for AI development",
+   "domain": "research",
+   "importance": 61,
+   "scores": {
+    "position": 2,
+    "fame": 4,
+    "vision": 4,
+    "evidence": 3,
+    "skill": 2
+   },
+   "cost": 0,
+   "outcome": "Ranked lower"
+  },
+  {
+   "id": "anthropic-working-with-ai",
+   "name": "Nathan Wilmers",
+   "title": "Working with AI",
+   "domain": "work",
+   "importance": 58,
+   "scores": {
+    "position": 3,
+    "fame": 1,
+    "vision": 3,
+    "evidence": 5,
+    "skill": 3
+   },
+   "cost": 0,
+   "outcome": "Below the bar for fame and position"
+  },
+  {
+   "id": "kosuri-llm-biology",
+   "name": "Sri Kosuri",
+   "title": "Why LLMs May Get the Scientific Method Before They Get Biology",
+   "domain": "biology",
+   "importance": 53,
+   "scores": {
+    "position": 4,
+    "fame": 2,
+    "vision": 3,
+    "evidence": 2,
+    "skill": 2
+   },
+   "cost": 0,
+   "outcome": "Below the bar for importance"
+  }
+ ]
+}
