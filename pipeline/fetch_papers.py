@@ -48,7 +48,7 @@ def log(*a):
 
 # ---------------------------------------------------------------- arXiv listing pages
 def _clean(x):
-    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", x)).split()) if x else ""
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", x)).replace("{\\deg}", "°").split()) if x else ""
 
 
 def parse_entries(block, ldate):
