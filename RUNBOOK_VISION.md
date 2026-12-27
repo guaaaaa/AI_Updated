@@ -6,10 +6,14 @@ You are making the **Vision** edition for Updated (https://guaaaaa.github.io/AI_
 fades; this page is for what lasts. It answers: what do the people at the frontier say and do, where do they think
 things are going, which skills will matter, and how can I start practising them now?
 
+**What the reader wants from it:** the few ideas in the source that change how one should work or think, each said so
+plainly that it is clear at first reading, and each followed to its consequence: what does this make possible, what
+does it replace, what will be hard then? The reader uses the best public tools every day. Not wanted: who the person is,
+stories for their own sake, things any keen user already does, clever phrases, the source in other words.
+
 **An edition:** **one person** (or a few people who spoke together) and all their fresh, complementary sources, in up to
-**1,500 words**: *Evidence* (what they say and do, and what it implies), *Vision* (where it leads), *Why it matters* and
-*Get started* (exactly 3 concrete steps). Depth is the point: a reader who has seen the interview should still learn
-something. Any field counts: AI, robotics, science, biology, hardware, companies.
+**1,500 words**: *Evidence* (what they do and say, and what it implies), *Vision* (where it leads), *Why it matters* and
+*Get started* (exactly 3 concrete steps). Any field counts: AI, robotics, science, biology, hardware, companies.
 
 The rules (weights, bar, window, source pool, people) are in `config/vision.json`. `pipeline/vision.py` does the
 arithmetic. You find, score and write.
@@ -94,59 +98,84 @@ If the pick's main source cannot be read whole (no transcript, a paywall), it is
 ## 3. Read everything, take notes
 **X, for the picked people only, once their main source is read.** Find each person's handle (`x` in
 `config/vision.json`; if it is missing, search for it, check it against a page they or their employer run, and add it),
-then run `python3 pipeline/fetch_vision.py x HANDLE [HANDLE] --date $D --topics "agents, code review, ..."` with 3 to 8
+then run `python3 pipeline/fetch_vision.py x HANDLE [HANDLE] --date $D --topics "word, two words, ..."` with 3 to 8
 words from the themes of your notes. It counts first, which costs a cent, and reads at most 15 posts on those topics
 and the best one's thread; for somebody who has not posted it stops there. Run it once. Leave out updates about their
 life or products. Posts that add a habit, a number or an opinion go into the notes; those you use go into
 `more_sources` with their address, kind `post`, read `full`. If it prints UNAVAILABLE, search for write-ups that quote
 their posts instead (`reported`). Never use X to look for people: steps 1 and 2 do not need it.
 
-Depth comes from this step. The best points of a long conversation are small stories in the middle of it, not its
-quotable lines, and a summary of a summary has lost them. Get the **whole text** of every source of the pick:
+Quality comes from this step. Get the **whole text** of every source of the pick:
 `python3 pipeline/fetch_vision.py read URL ...` saves each page to `work/vision/text/` and shows its last sentences and their line (what follows are links to other
 pages). If it fails, or saves only an introduction, use Parallel `web_fetch` with `full_content: true`; on a YouTube address it returns the video's whole transcript. Compare the end with the page's chapter list or last time stamp: if
 the end is missing, get it another way (the same talk on YouTube, say: then list that page in `more_sources` and cite
 it), and mark the listed page `partial`. Some transcript sites show only the first part of a page. A launch post or methods page is a first-hand
-account too: note who or what proposes, checks and signs off. Then read the file in parts of 400 to 600 lines,
-start to end, and write `work/vision/notes_$D.md` while you read:
+account too. Then read the file in parts of 400 to 600 lines,
+start to end, and write `work/vision/notes_$D.md` in two parts.
 
-- Every concrete **story, habit, set-up, number, prediction, disagreement and doubt**, one line each, with who said it,
-  where (time or section) and the exact words that matter. A three-hour interview gives 40 to 80 lines. Include the
-  asides (a road trip, a tool built for the family, a joke about what went wrong): they show how the person really works.
-- Mark every place where speakers **disagree** and every "I was wrong" or "I don't know": they show where the open
-  question is.
-- Note what the **host** says about their own way of working too. It can be evidence if the text names the host.
-- Mark anything that sets today's change in a **longer history** (what people did ten or fifty years ago, and which step
-  this is in that row).
+**Part 1, notes, while you read.** One line for every concrete practice, set-up, number, prediction, reason,
+disagreement, doubt and change of mind: who said it, where (time or section), and the exact words that matter. A
+three-hour interview gives 40 to 80 lines. Take down with special care what they mention in passing as if it were
+normal: what is ordinary to them and strange to everyone else is often the best evidence, and they will not announce it.
+Note the host's own way of working too, under the host's name.
 
-Then, in the same file, turn the notes into an outline:
-1. **Group** the lines into 6 to 10 themes. Name each by what changes, not by its topic ("Thinking and testing happen at
-   the same time", not "Voice mode").
-2. **Rank** the themes by how much they would change the way the reader works or thinks in five years. A theme with a
-   first-hand story and a large consequence comes first, however briefly it was told.
-3. **Climb** for each theme, one line a step:
-   *what happened* -> *what it replaces* -> *what becomes possible if everyone works so* -> *what becomes scarce next*.
-   Start the last line with "Not in the source:" and make it a claim that a thoughtful reader could argue with.
-4. **Coverage check.** Go back through all the notes and answer each question in the notes with **every** story, habit and
-   exact phrase that bears on it, or "not in the source":
-   - Where and how does thinking happen: on a walk or a trip, aloud, in long recordings, in talk with others, while
-     something runs? How rough may the input be, and who or what picks the useful part out?
-   - At which level of abstraction do they work now? Write the whole row, from the oldest step they mention to the next.
-   - How long does a piece of work run without a person, and what starts it?
-   - Which steps between wanting something and having it no longer need a person?
-   - Who talks to whom: people, their agents, other people's agents? Who may interrupt whom? Where is the bottleneck?
-   - How is the result checked when nobody reads all of it?
-   - Where do memory and context come from? What does the system find by itself?
-   - What did they stop doing, and what did they get wrong?
-
-   For somebody who does not work with agents, read "agent" as whatever does the work for them: a lab, a robot, a team.
-   Then write the plan: for each question that a first-hand story answers, the number of the evidence point that will
-   tell it. **None may be without a number**: join two in one point when they show the same change, and drop a second
-   example of something already shown before you drop a question. The first two questions are the ones that most often
-   get lost, and they are the ones that change how a reader thinks.
-   Last, list the themes you leave out and why. Leave out the weakest (news about the company, one-off feats, general
-   opinions), never one because it is hard to explain. At least one point must come from the last third of the source,
-   and one from a disagreement or doubt if there is any.
+**Part 2, thinking, before you write a word of the edition.** This decides whether the edition is any good; give it more
+time than the writing.
+1. **Compare.** Take each kind of work or question the source is about. Write two rows, how a skilled person
+   elsewhere does it today and how it goes here, with a cell for **every** stage: having the idea, saying what is wanted,
+   finding what is needed, making, checking, handing over, learning from it. For each stage: who or what does it, where
+   and when, what sets it off, what it hands on and to whom, where it waits. No cell stays empty: go back to the notes, or
+   write "not said". The first stages are the ones most easily overlooked, since people hardly notice them. If the source argues rather
+   than works, compare the usual reasoning with theirs, step by step. **Every difference between the rows is a
+   candidate**, also one that no speaker points out: carry each stage where the rows differ over to 2 under its own name,
+   never folded into a neighbour. Then compare the rows as a whole: do stages that used to follow each other now happen at
+   the same time? Can a stage happen at a time or place where it could not before? Is one gone? Does the person come in at
+   other points than before? These are often the largest changes, and they are easy to miss because in the source they look
+   like a mere habit or feature.
+   Then write down the speakers' **own long view** as one row: what came before the present state, step by step, what this
+   step changes, what they expect to come next or to disappear, and why, even if each took them one sentence. This page is about where
+   things lead, so that view is always in the text: as a point of evidence of its own (a kind `opinion`), and followed one
+   step further in the vision part. Give the row itself, step by step up to the one they expect next, and what that next
+   step would do to today's tools; a comparison with some other piece of history does not replace it.
+   Now read part 1 three more times, each time with one question, and write at least **six** candidates for each before you
+   judge any of them:
+   - **The person.** How does one person here think, start, steer and judge work, in which places and with which limits?
+     What do the best do that others do not (in a report: the figures about how people work, not its headline finding)?
+   - **The system.** Leave the people out. How is the thing that does the work built: how do its parts (machines, teams,
+     tools) divide the work, get and pass on what they need to know, keep what was learned, and check each other? When does
+     making it bigger help, and when not? What could be built like this elsewhere?
+   - **The direction.** The long view above; what they expect to disappear, their own tools and products included; what
+     anyone could do or change that only specialists could; questions they ask and do not answer.
+   A remark of one sentence counts as much as a story of ten minutes.
+2. **Collect.** Under each candidate list all notes that show it. Several stories that show one change are one idea. One
+   story that shows two changes belongs to two ideas. Then ask what several remarks take for granted together: that is an
+   idea too. Say each in one plain sentence: "Before, ... Now, ...". A general principle or a method that stands behind a
+   story is a candidate of its own. So is the **reason** they give for something (why it works, why it is not there yet,
+   what caused it): a reason reaches further than the fact it explains.
+3. **Judge.** Give each candidate 0 to 3 for: *new* (would this surprise somebody who uses the best public tools daily?),
+   *large* (if everyone in the field did this in five years, how much else would have to change?), *lasting* (is it still
+   true when today's products are gone?), *personal* (does it change what one person should do or be good at?). Rank by the sum. How good the story is, how long they talked about it, how
+   quotable it is and how easy it is to cite (a written source with figures) do not count: the picked source leads, the
+   others support it, and an idea its speakers only talk through can still be the largest. If an everyday story carries a large idea, keep the idea and give the story one clause.
+4. **Follow** each of the best ten. Write the reason it works, what it replaces and what becomes the hard or scarce part.
+   Then write **three** different consequences and strike out the first, which is nearly always the one everybody would
+   think of. To get past it, ask: where else would the same reason lead to the same change? What could a person or a small
+   group do then that nobody can do today? Which rule, job or product exists only because the old way was slow or dear?
+   What breaks if everyone does this? Keep one that is concrete enough for a thoughtful reader to disagree with.
+5. **Look for gaps.** Go through part 1 again with the ranking beside you. For each line that no idea covers: would a sharp
+   colleague who knows the source say "you missed the point" if it is absent? Then it is a candidate: go back to 3.
+   Check the last third of the source and every disagreement with special care.
+6. **Choose** 10 to 12 ideas for the evidence: at least three each for the person, the system and the direction, the best of
+   the three lists first. Check them with the seven stages of 1: a stage where the rows really differ has a point.
+   Out go: improvements to one product or technique, news about the company, general advice ("ask good questions", "know
+   the basics"; it may go into `why`), and a second point with a similar consequence. Do not choose a thesis first and then
+   the points that suit it: the headline comes last. A change in how people work is not to be left out because it sounds like a
+   small habit: ask first what it does to the order, the time or the place of the work. Never fold one idea into another's
+   sentence: it would lose its label and its consequence. Keep a speaker's hedge ("not yet", "almost makes me think"). Room, with label, `what` and `implies` counted: about 100 words for the two largest, 65 to 80 for the others,
+   at most 950 in all. List what you leave out and why.
+7. **Put it together.** Suppose the largest ideas are all true at once, in one team or one life. What does an ordinary week
+   look like in five years? Which new problem appears that none of the speakers solves? Which question do they leave open,
+   and what is a good first answer? This is the material for the vision part; it must hold something no single point says.
 
 ## 4. Write `work/vision/write_$D.json` (one Write call, up to 1,500 words, usually 1,200 to 1,450)
 ```json
@@ -154,37 +183,64 @@ Then, in the same file, turn the notes into an outline:
  "picks": [{"id": "the pick's id from select",
    "title": "their central claim as a plain sentence (6-14 words)",
    "gist": "one or two sentences (up to 50 words): what this person sees that others miss",
-   "evidence": [{"label": "3-9 words: what this shows", "kind": "practice|fact|opinion",
+   "evidence": [{"label": "6-16 words: the idea as a plain sentence", "kind": "practice|fact|opinion",
                  "what": "What happened or was said, exactly and in context (1-3 sentences). [1]",
                  "implies": "What it means: why it matters and what it changes (1-3 sentences)."}],
-   "vision": [{"title": "4-10 words: a claim about the future", "text": "One or two paragraphs (blank line between)."}],
+   "vision": [{"title": "6-14 words: a claim about the future, as a plain sentence", "text": "One or two paragraphs (blank line between)."}],
    "why": [{"title": "2-6 words: a skill or habit", "text": "2-4 sentences: why it gains value, why it lasts."}],
    "doubt": "2-4 sentences: what is unproven, who gains if we believe it, what would show it is wrong",
    "start": [{"title": "Short command", "text": "2-5 sentences"}, {}, {}],
+   "views": {"person": [1, 2, 4], "system": [3, 5, 8, 9], "direction": [6, 7, 10]},
+   "stages": {"idea": [1], "asking": [2, 3], "finding": "same as elsewhere", "making": [4], "checking": [5],
+              "handing over": "not in the source", "learning": [6], "long view": [7]},
    "read": ["full", "reported"],
    "more_sources": [{"title": "", "outlet": "", "url": "https://...", "published": "2026-12-01", "kind": "report", "read": "full"}]}]}
 ```
-- **Evidence: 6 to 9 points, about half the words.** Each is *description, then implication*. `label` is the implication
-  in a few words. `what` tells the event so that someone who has not seen the source understands it: who, doing what,
-  with which result, in full context. `implies` never repeats `what` in other words: it says what this makes possible,
-  what it replaces or where the bottleneck moves. (The examples here are invented: copy their form, never their content.)
-  - Weak: "She says her lab now runs experiments at night, which saves time." The point is missed.
-  - Right: *label*: "The night shift asks its own questions". *what*: "Her group used to load the robots at six and read
-    the results at nine the next morning. Since May the system picks each next experiment from the last result, and she
-    found it had dropped her plan at 2 a.m. for a side reaction nobody had asked about." *implies*: "A lab's pace was set
-    by how often a person looked. If the loop closes without them, what they add is no longer the next step but the
-    boundary: which detours are worth the material, and which result is strange enough to wake somebody for."
-  - `implies` fails if it could have been written from the label alone, or if the source says the same thing itself (then
-    it belongs in `what`, and `implies` starts one step later). "They expect ..." is still description. Name what is
-    replaced, what becomes scarce or who now decides.
-  - Two points with the same implication are one point. A real disagreement, with a host too, gives both positions.
-- **Vision: 3 or 4 ideas that go beyond the source.** Combine several points of evidence into one claim about how people
-  will work, learn or decide, then follow it further: what does the next product, team or career look like if this is
-  true? Give one concrete scene. Start from what they said, then say where your inference begins ("Taken further, ...").
-  - Obvious: "Labs will be more automated."
-  - A real step: "Taken further, a lab's reputation rests on its refusals. When a thousand results arrive by morning, a
-    group is known by the few it chose to believe, and a student learns the trade by defending why the other 990 were
-    thrown away."
+- **`views`** and `stages` are for the check, not for the page. `views`: each evidence point once, under the question of
+  step 3 it answers (the person, the system, the direction). `stages`: for each stage of step 3 (having the idea, asking for what is wanted,
+  finding what is needed, making, checking, handing over, learning) and for the long view, the numbers of the evidence
+  points that show its change. In place of numbers only "same as elsewhere" or "not in the source" may stand, and only if
+  that is true of your notes. For a source that argues rather than works, use the stages of the work it argues about.
+- **Evidence: 10 to 12 points, more than half of the words, the largest idea first.** Each is the idea in one sentence, then
+  *description, then implication*.
+  - `label` is **the idea itself as a plain, complete sentence of 6 to 16 words**: who or what now does what differently. It
+    must be fully clear to somebody who reads nothing else on the page. A reader who sees only the labels should be able
+    to retell the main ideas of the source. No image, riddle, slogan or play on words, and no name of a product or person
+    unless the idea is about it. Name the subject, and finish each comparison (better *than what*).
+  - `what` starts with the practice or the claim, not with a person or a scene, and says how it works: concretely enough
+    to copy it or to argue with it, with the result or number if there is one. Where a story is the proof, give it one
+    clause. Give the reason if they give one. Do not retell the conversation (who asked, who replied, who joked), do not
+    say who the speakers are (the page shows their roles), and leave out names, places and details that the idea does not
+    need. For an opinion, a surname is enough to say
+    whose it is ("In Lee's view, ..."); for a report by an organisation, use its name.
+  - `implies` first says in plain words why this matters. Then it goes at least one step further than the source: what
+    can be done that could not be done before, what is no longer needed, what becomes the hard part. It ends on that
+    consequence, not on advice (advice belongs in Get started) and not on a general remark: name who can do or must do what that they could not or need not before. It fails if it repeats `what`,
+    or if it could be written without having read the source.
+  - An invented example (copy its form, never its content):
+    *label*, weak: "Ships that sink on paper" (a riddle), "Safety comes first" (says nothing). Right: "Engineers write the
+    accident report before they draw the ship".
+    *what*, weak: "Ann Lee, who has built ships in Oslo for thirty years, remembers a rainy Monday when a colleague ..."
+    Right: "Before any drawing, the team spends two weeks writing reports of accidents that have not happened, each with a
+    cause and a chain of events. A design is accepted only when it rules out every report; on the last ship this moved the
+    fuel line three times. [1]"
+    *implies*, weak: "This makes ships safer and shows how important planning is." Right: "Knowledge about safety used to
+    come from real accidents, so it came late, and only to yards that had had some. If imagined failures teach as much, a
+    new yard can start with the experience of an old one. The hard part is then no longer drawing but imagining a
+    failure that is likely and that nobody has thought of."
+  - In at least half of the points `implies` says what becomes **possible** (what could be built, tried or done by whom), not
+    what people must now define, guard or watch.
+  - Do not make up depth by moving the practice to another profession ("a school could do this too"). Say what changes in
+    the mechanism: which step falls away, what can now happen at the same time, who no longer has to be asked.
+  - Two points with the same implication are one point. In a real disagreement, with a host too, state the two positions
+    and their reasons side by side, and what follows if the one or the other is right.
+- **Vision: 3 or 4 ideas that go beyond the source.** Each joins several points of evidence into one claim about how
+  people will work, learn, build or decide, and follows it: what would the next product, team or career look like? `title`
+  is a plain sentence that states the claim: who will do what. "Rules will matter more" says nothing. The text gives the reasons, then one concrete scene. Start from what they said,
+  then make clear where your inference begins, in different words each time. None may repeat a point of the evidence.
+  - Obvious: "Ship design will become safer."
+  - A real step: "Taken further, a regulator could stop checking drawings and keep a public library of imagined accidents
+    that every new ship must survive. Yards would then compete on the failures they add to it."
 - **Why it matters: 2 or 3 skills** that this future rewards, each with the reason it lasts when tools change.
 - **Doubt.** An honest limit, not a disclaimer.
 - **Get started: exactly 3 steps** that copy the *way of working*, not a feature. Each has a set-up, something to do this
@@ -196,30 +252,47 @@ Then, in the same file, turn the notes into an outline:
   source you really read, in order, `more_sources` included.
 - **People.** Call them by name, and use a pronoun only if a source uses it for them. If a source shows that the `role`
   in `config/vision.json` is out of date, correct it there before you build.
-- **Headline.** Name what is new in this edition. Look at the last headlines in `data/vision/index.json` and do not
+- **Headline.** Written last: the largest idea of the ranking, as a plain sentence in the same style as the labels. Name
+  what is new in this edition. Look at the last headlines in `data/vision/index.json` and do not
   repeat their idea or their form.
-- **Style.** Plain, specific sentences, one idea in each. Explain a technical term in a few words. No hype, no em dashes,
-  no Markdown or HTML. Cut a sentence that would fit any article about AI. Two points that say the same thing become one.
+- **Style.** Write as you would explain it to a clever friend across a table: common words, whole sentences, one idea in each,
+  the subject first. If a sentence sounds clever, replace it with what it means. No images, no aphorisms ("X was the price
+  of Y"), no objects that want, ask or prove things. Say who does what. Explain a technical term in a few words. No hype,
+  no em dashes, no Markdown or HTML. Cut a sentence that would fit any article about AI.
 - **Accuracy.** Each fact and quote comes from a page you read. Keep the source's hedges ("can enable" is not "enables",
   "comparable" is not "matched", "almost always" is not "always"), state a proposed rule as its last version reads, say
   whose account a company's result is, and whether a remark was volunteered or an answer to the host. Quote whole thoughts, in context, only in words you saw
   verbatim. Never turn a hope into a promise or one company's test into a general law. A reader must always be able to
   tell what they said from what you infer.
 
-## 5. Check against the sources, then build
-Go through the text sentence by sentence: is each number, quote and habit in the source, and said by this person?
-Remove or soften what is not. Then read it once more as a critic who knows the source: which `implies` only repeats its
-`what`? Which vision could be guessed without the evidence? Which first-hand story from the coverage check is missing?
-Rewrite those. Last, check these, where runs have gone wrong:
-- For each coverage question, quote the sentence of the finished text that answers it. One without a sentence is a gap.
-  A disagreement between speakers may never be among the themes left out.
-- Read each `implies` against the notes: if the source draws that conclusion itself, move it to `what` with its name and
-  citation, and start one step later.
-- A story whose halves change different things makes two points. The person's own project, with its number, beats a general
-  remark on the same theme.
-- Keep the order of turns in an exchange: who said it first, and what was the answer?
-- Explain every product name and term of art in three to six words at first use, *Claude* and *alignment* included.
-- `doubt` refers only to claims that the text makes.
+## 5. Second reader, check, build
+**The second reader comes first**, because one reading always leaves blind spots, and always in the same places. Start one
+agent with the Agent tool (model `sonnet`, type `general-purpose`) and exactly this prompt, once for the main source:
+"Follow RUNBOOK_VISION_READER.md in this repository. SRC = <path of the saved text>, T = work/vision/write_$D.json,
+OUT = work/vision/second_$D.md". Do not tell it what you think. (No Agent tool: follow that file yourself, step 1 before
+you look at your text again.)
+
+Then revise. Each pick of the second reader that is not already told **with its consequence** goes in, as a point of its
+own or as the leading idea of a joined one; the points it calls weaker give way, but never
+the only point about a stage of the work: that one stays a point of its own, and another gives way. Refuse a pick only if the source does not
+support it, and write the reason in the notes. Where two of your points and a pick are about one larger idea, make one
+strong point that names the larger idea. Take over its plainer wordings and its corrections. Then rewrite the vision
+part if the largest ideas have changed, and set `views` and `stages` again.
+
+Now check. Go through the text sentence by sentence: is each number, quote and habit in the source, and said by this person?
+Remove or soften what is not. Then three more readings, each with its answers written at the end of the notes file:
+1. **The cold reader.** Copy out only the headline, labels and titles (those of the vision part have gone wrong most often:
+   comparisons, sayings, abstract nouns as subjects). Beside each write what somebody who has never heard
+   of the source would take it to mean. If that is vague, or is not the idea, rewrite it. Then do the same for the first
+   sentence of each `what`, and rewrite every sentence that has to be read twice.
+2. **The impatient reader.** For each point: "So what? Don't I do that already?" If `implies` does not answer in its first
+   sentence, rewrite it. Cut each name, place and detail whose loss would change nothing.
+3. **The colleague who knows the source.** Which of the largest ideas in your ranking is missing, or so short that its point
+   is lost? Which point is there because its story is nice? Swap them. A disagreement between speakers may not be lost.
+
+Last: each `implies` that the source itself says moves to `what` with its citation, and `implies` goes one step further. The
+order of turns in an exchange is kept. Product names and terms of art are explained in three to six words at first use.
+`doubt` refers only to claims that the text makes.
 
 `python3 pipeline/vision.py count --date $D` shows the words in each part and the errors (an edition made later for a
 past Sunday has `"backfill": true` beside `headline`). Then:

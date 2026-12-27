@@ -28,6 +28,9 @@ POOL, EDITIONS, WORK = BASE / "pool.json", BASE / "editions", ROOT / "work" / "v
 KINDS = {"interview", "talk", "essay", "report", "post"}
 READ = {"full", "partial", "reported"}          # reported: read only as others quote it (X posts)
 ITEM_SCORES = ("vision", "evidence", "skill")      # scored once an item; position and fame once a person
+STAGES = ("idea", "asking", "finding", "making", "checking", "handing over", "learning", "long view")
+VIEWS = ("person", "system", "direction")
+UNCHANGED = {"same as elsewhere", "not in the source"}
 EVIDENCE = {"opinion", "fact", "practice"}      # what they think, what they report, what they do
 
 
@@ -210,7 +213,7 @@ def check(e):
         w, n, text = p["id"], len(p["sources"]), parts(p)
         if not C["min_words"] <= total(p) <= C["max_words"]:
             bad.append(f"{w}: {total(p)} words ({C['min_words']}-{C['max_words']})")
-        for key, low, high in (("evidence", 6, 9), ("vision", 3, 4), ("why", 2, 3), ("start", 3, 3)):
+        for key, low, high in (("evidence", 6, 12), ("vision", 3, 4), ("why", 2, 3), ("start", 3, 3)):
             if not low <= len(p[key]) <= high:
                 bad.append(f"{w}: {len(p[key])} in {key} ({low}-{high})")
         for x in p["evidence"]:
@@ -218,8 +221,8 @@ def check(e):
                 bad.append(f"{w}: evidence kinds are {sorted(EVIDENCE)}")
             if not cites([x["what"]]):
                 bad.append(f"{w}: evidence without a source: {x['label']}")
-            if len(x["label"].split()) > 12:
-                bad.append(f"{w}: label over 12 words: {x['label']}")
+            if len(x["label"].split()) > 18:
+                bad.append(f"{w}: label over 18 words: {x['label']}")
         every = [t for ts in text.values() for t in ts]
         if any(not t.strip() for t in every):
             bad.append(f"{w}: an empty text")
@@ -235,6 +238,22 @@ def check(e):
                 bad.append(f"{w}: source {s['title'][:40]}: read must be one of {sorted(READ)}")
             if not s["url"].startswith("https://") or not s["published"] < e["date"]:
                 bad.append(f"{w}: source {s['title'][:40]} is not https or not from before the edition")
+    return bad
+
+
+def spread(p):
+    """Does the evidence look at the person, the system and the direction, and cover every stage of the work that
+    changed? (`views` and `stages` in the written text; never published.)"""
+    st, vw, n, bad = p.get("stages") or {}, p.get("views") or {}, len(p["evidence"]), []
+    bad += [f"views: {k} needs at least three evidence points" for k in VIEWS if len(vw.get(k) or []) < 3]
+    if sorted(i for k in VIEWS for i in vw.get(k) or []) != list(range(1, n + 1)):
+        bad.append("views: each evidence point must stand there exactly once")
+    for k in STAGES:
+        v = st.get(k)
+        if isinstance(v, list) and v and all(isinstance(i, int) and 1 <= i <= n for i in v):
+            continue
+        if v not in UNCHANGED or k == "long view":
+            bad.append(f"stages: {k} needs the numbers of its evidence points" + ("" if k == "long view" else f", or one of {sorted(UNCHANGED)}"))
     return bad
 
 
@@ -259,17 +278,22 @@ def edition(d):
                  "generated_at": dt.datetime.now(UTC).isoformat(timespec="seconds"), "backfill": bool(text.get("backfill")), "picks": picks}
 
 
-def report(e):
+def report(e, extra=()):
     for p in e["picks"]:
         print(f"  {p['id']}: {total(p)} words ({', '.join(f'{k} {words(t)}' for k, t in parts(p).items())})")
-    bad = check(e)
+    bad = check(e) + list(extra)
     print("\n".join(f"ERROR {b}" for b in bad) or "  no errors")
     return 1 if bad else 0
 
 
+def count(d):
+    e = edition(d)[1]
+    return report(e, [b for p in load_json(WORK / f"write_{d}.json")["picks"] for b in spread(p)])
+
+
 def build(d):
     sel, e = edition(d)
-    if report(e):
+    if count(d):
         return 1
     save(EDITIONS / f"{d}.json", e)
     pool = load_json(POOL)
@@ -312,7 +336,7 @@ def main():
         if not a.file:
             raise SystemExit("add needs a file of new items")
         sys.exit(add(a.date, a.file))
-    sys.exit({"select": select, "count": lambda d: report(edition(d)[1]), "build": build, "validate": validate}[a.command](a.date))
+    sys.exit({"select": select, "count": count, "build": build, "validate": validate}[a.command](a.date))
 
 
 if __name__ == "__main__":

@@ -81,7 +81,7 @@ The automatic **Week in review** (`pipeline/week_review.py`, no AI usage) is a s
 - Tags and news categories: `config/taxonomy.json`
 - Feeds, search queries, arXiv categories: `config/sources.json`
 - Notable researchers/labs (a tiebreaker signal): `config/notable.json`
-- Selection and writing rules: `RUNBOOK.md` (digests), `RUNBOOK_VISION.md` (Vision)
+- Selection and writing rules: `RUNBOOK.md` (digests), `RUNBOOK_VISION.md` (Vision; its second reader: `RUNBOOK_VISION_READER.md`)
 - Vision's people, sources, weights and freshness window: `config/vision.json`
 
 ## Run locally
