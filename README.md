@@ -11,8 +11,8 @@ Daily digests of the most important news and research, curated and explained by 
 | **Biology** | ≤3 news + ≤3 papers | FDA, WHO, NIH, STAT, medical and science press, NEJM, The Lancet, JAMA, Cell, Nature Medicine/Neuroscience/Genetics/Ecology & Evolution, and the biology papers of Nature, Science, PNAS and Science Advances | [`RUNBOOK_BIOLOGY.md`](RUNBOOK_BIOLOGY.md) |
 | **Tech** (beyond AI) | ≤4 news + ≤1 research | Apple/Microsoft/Google newsrooms, The Verge, Ars Technica, The Register, IEEE Spectrum, security press, SpaceNews, press-covered arXiv systems/security papers | [`RUNBOOK_TECH.md`](RUNBOOK_TECH.md) |
 
-AI also has a **Trends** view (a monthly synthesis grounded in statistics on every new arXiv paper and news story,
-stock-style direction and field pages, an automatic Week in review).
+Above the tabs, the weekly **Vision** page (`#/vision`) takes the long view: up to three people at the frontier, what
+they say and do, where they think things are going, and how to start practising it (see below).
 Domains are listed in `config/domains.json`; each has its own sources and taxonomy in `config/domains/<id>/`
 (AI keeps `config/*.json`) and its own data in `data/<id>/` (AI keeps `data/days/`). Every pipeline script takes
 `--domain <id>` (default `ai`).
@@ -56,42 +56,32 @@ from about 40k to 22k tokens.
 **Windows:** papers announced in the last 72 hours (Saturday: best of the past 7 days); news from the last
 72 hours. Nothing is repeated within 7 days.
 
-## Trends
+## Vision
 
-The Trends dashboard (`#/trends`) is about the **whole field**, not our picks:
-- **Field model** (`pipeline/field_data.py`, `pipeline/field_stats.py`, no AI usage): every new arXiv paper in our
-  categories (monthly listings, 24+ months of history), Hugging Face Daily Papers upvotes (attention) and
-  reputable-outlet AI news stories. 56 research directions (`config/directions.json`) and industry categories and
-  companies (`config/industry.json`) are tracked month by month. A direction counts as **rising** or **fading** only if
-  its 3-month share moved significantly against the previous 3 months, held for 2+ months, spans 15+ teams and is not
-  contradicted by the same period a year earlier.
-- **Monthly summary** (1st of the month, [`RUNBOOK_SUMMARY.md`](RUNBOOK_SUMMARY.md)): Claude interprets the field
-  report in a Research part and an Industry part (350–500 words each). Every trend claim must cite field-level
-  evidence; our digest items may only illustrate. Validated by `pipeline/validate_summary.py`.
-- **Week in review** (`pipeline/week_review.py`, automatic, no AI usage): the week's most-upvoted papers and
-  most-covered stories, with no trend claims. A week is too short to show a direction.
-- **Dashboard views:** the six fields as index tiles (share of new papers over the past year), a leaderboard of all directions (24-month sparklines, 3-month and 1-year change, attention),
-  growth since a year ago (indexed, log scale), a momentum map (size vs growth quadrants), a heat map, emerging
-  terms and industry categories. Each chart is titled with a finding computed from the numbers.
-- **Direction and field pages** (`#/trends/direction/<id>`, `#/trends/field/<slug>`), styled like a stock page: the
-  current value and its change, a chart with 1W / 1M / 3M / 6M / 1Y / 2Y ranges (each point averages 1, 5, 10, 21,
-  42 or 63 announcement days, so longer ranges are smoother; drag across it to read any day), measured as share of
-  new papers, papers per day or share of Hugging Face upvotes, with daily volume bars, key statistics, the field's
-  directions as ticker rows, the most-upvoted papers and our featured items. Changes smaller than chance variation
-  (|z| < 2) are marked "within noise".
-- **Daily field series** (`pipeline/field_daily.py`, `data/state/field_daily/`): new papers per arXiv announcement
-  day for every direction and field, plus Hugging Face upvotes. Each daily run rewrites the last five announcement
-  days from the arXiv pastweek listing (exact days); history comes from the monthly listings, with each paper's day
-  inferred from arXiv API submission times and the announcement schedule (99% on the right day when checked against
-  exact listings; holidays are not modelled, which leaves shares unchanged).
+One edition a week, dated on a Sunday, with up to **3 picks** of under 500 words each: *Evidence* (what they say and do),
+*Vision* (where it leads and why it matters) and *Get started* (three concrete steps). Runbook:
+[`RUNBOOK_VISION.md`](RUNBOOK_VISION.md), written for a Claude Sonnet run.
+
+- **Source pool** (`config/vision.json`): podcasts and talk transcripts, essays, blogs, company research and X posts, with
+  the pages that list them by date. New finds go into `data/vision/pool.json`; an item leaves it after 30 days and is
+  used once.
+- **Selection** (`pipeline/vision.py`, no AI usage): importance out of 100 = fame and position 40, strength of the vision
+  25, lasting skill 20, evidence 15. People need a combined fame and position of at least 6 of 10. Diversity only breaks
+  near ties: repeating a field, a theme or a person costs up to 12 points. Works by the same people on the same subject
+  are merged into one pick.
+- **Editions** are in `data/vision/editions/DATE.json`, each with the full ranking behind its picks. The four editions of
+  December 2026 were back-filled on December 27.
+
+The automatic **Week in review** (`pipeline/week_review.py`, no AI usage) is a separate page in every tab
+(`#/<tab>/week/<id>`).
 
 ## Customize
 
 - Tags and news categories: `config/taxonomy.json`
 - Feeds, search queries, arXiv categories: `config/sources.json`
 - Notable researchers/labs (a tiebreaker signal): `config/notable.json`
-- Selection and writing rules: `RUNBOOK.md` (digests), `RUNBOOK_SUMMARY.md` (trend summaries)
-- Research directions and industry categories for the trend model: `config/directions.json`, `config/industry.json`
+- Selection and writing rules: `RUNBOOK.md` (digests), `RUNBOOK_VISION.md` (Vision)
+- Vision's people, sources, weights and freshness window: `config/vision.json`
 
 ## Run locally
 
@@ -99,7 +89,6 @@ The Trends dashboard (`#/trends`) is about the **whole field**, not our picks:
 pip install beautifulsoup4
 python3 pipeline/fetch_papers.py --date 2026-11-02   # needs ALPHAXIV_API_KEY for the Hot feed
 python3 pipeline/fetch_news.py --date 2026-11-02
-python3 pipeline/field_daily.py --update             # last five announcement days (fetch_papers.py does this too)
-python3 pipeline/build_index.py                      # regenerate index, trends and page data
+python3 pipeline/build_index.py                      # regenerate index and page data
 python3 -m http.server   # then open http://localhost:8000
 ```

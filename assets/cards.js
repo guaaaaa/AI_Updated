@@ -430,7 +430,7 @@
     // a card's lines of text, its buttons, chips and data bars (boxes) and its small images (marks), card-relative:
     // [l, t, w, h]. The art outside keeps clear of all three; the art inside is held back behind lines (as far as
     // each one's ink needs) and data bars (BARS: add new kinds of data marks there).
-    const BARS = ".crit-bar, .expo-bar, .score-bar, .div-bar", BOXES = "button, .chip, " + BARS, MARKS = "a .ico, img", HOVER = "h3 a";
+    const BARS = ".crit-bar, .expo-bar, .score-bar", BOXES = "button, .chip, " + BARS, MARKS = "a .ico, img", HOVER = "h3 a";
     // a data bar is, to limit(), a mark in its fill's colour that keeps 3:1 (x 1.03) on the glass with the art behind
     // it, as a graphic should (its value is also written beside it): only art as dark (night: as bright) as the bar
     // itself gives way. A bar whose fill cannot be read counts as on a fill of its own (WEAK).
@@ -566,7 +566,7 @@
 
     // ---------- the plan: each card's pair from the deck, its border's place, its numbers (the whole page at once)
     // a card that holds a chart, a table or a sparkline stays clean: nothing may sit beside a data mark
-    const skip = (card) => !!card.querySelector("canvas, table, svg:not(.ico), .viz-plot, .stock-plot");
+    const skip = (card) => !!card.querySelector("canvas, table, svg:not(.ico)");
     // a top zone of this card meets a bottom zone of the card above it. A border that runs along the gap between two
     // cards (its style's `gap`) has the whole gap: prev then holds "b*" for any place on the upper card's bottom edge
     const clash = (place, prev, gap) => place.some((z) => z[0] === "t" && (prev.includes("b" + z[1]) || (gap && prev.includes("b*"))));
@@ -582,7 +582,7 @@
       if (gone && s.lin) { s.lin.remove(); s.lout.remove(); s.lin = s.lout = null; card.classList.remove("has-art"); }
       delete card.dataset.art; delete card.dataset.artReady; delete card.dataset.artPlace; delete card.dataset.artCut; delete card.dataset.artLim;
     }
-    let kitId = "", due = false;
+    let kitId = "", due = false, lead = null, salt = 0;
     function decorate() {
       const t0 = performance.now(), kit = plain.matches ? null : kitOf(), dk = dark(), narrow = innerWidth < 600;
       due = false;
@@ -595,7 +595,8 @@
         const s = S.get(c);                              // (a chart was drawn into a card that had art: it goes)
         if (s && s.P) { strip(c, true); s.P = null; s.wait = false; todo.delete(c); }
       }
-      const salt = hashStr((R.dataset.tab || "") + "|" + location.hash.split("/").slice(0, 3).join("/"));
+      // dealt once a page: an address that only names another place on it (a Vision pick) keeps its cards' art
+      if (list[0] !== lead) { lead = list[0]; salt = hashStr((R.dataset.tab || "") + "|" + location.hash.split("/").slice(0, 3).join("/")); }
       let prev = null, prevBot = [];
       list.forEach((card, i) => {
         const pe = card.parentElement;
@@ -603,7 +604,9 @@
         if (pd === undefined) shows.set(pe, pd = pe ? getComputedStyle(pe).display : "");
         const tight = /grid|flex/.test(pd) || card.offsetWidth < 330;
         const [bn, gn] = kit.deck[(i + salt) % kit.deck.length];
-        const bId = FORCE_B ? (FORCE_B === "none" ? null : FORCE_B) : bn, gId = FORCE_G ? (FORCE_G === "none" ? null : FORCE_G) : gn;
+        // (a Vision pick, or the overview above it, is there to read: it has its border, but no background, which would lie behind 450 words and
+        // over their length thin out to specks between the lines)
+        const bId = FORCE_B ? (FORCE_B === "none" ? null : FORCE_B) : bn, gId = card.matches(".v-pick, .v-toc") ? null : FORCE_G ? (FORCE_G === "none" ? null : FORCE_G) : gn;
         const B = bId && kit.borders[bId], G = gId && kit.bgs[gId];
         const pick = (n, s = 0) => hash(i, salt, s) % n;
         let place = [], tries = [];

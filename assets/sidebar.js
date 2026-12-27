@@ -126,11 +126,12 @@
     if (back.width !== w || back.height !== h) { back.width = w; back.height = h; painted = ""; }
     gb = back.getContext("2d"); gb.setTransform(d, 0, 0, d, 0, 0);
   }
-  // the page's sections: where each heading comes up in the scroll (y in px; t: 0 = top, 1 = bottom)
+  // the page's sections: where each heading comes up in the scroll (y in px; t: 0 = top, 1 = bottom). A mark shows the
+  // heading's words, or the shorter name it carries (data-mark: a Vision pick's person)
   function sections() {
     const maxY = Math.max(1, R.scrollHeight - innerHeight), out = [];
     for (const h of document.querySelectorAll("#main h2")) {
-      const label = h.textContent.trim();
+      const label = h.dataset.mark || h.textContent.trim();
       if (!label || label.length > 32 || !h.getClientRects().length) continue;
       const y = clamp(h.getBoundingClientRect().top + scrollY - innerHeight * 0.3, 0, maxY);   // reached once it is in the top third
       out.push({ el: h, label, y, t: y / maxY });
@@ -177,9 +178,10 @@
   const LAT = (40.71 * Math.PI) / 180, LON = -74.006, EPS = (23.439 * Math.PI) / 180, TAU = 2 * Math.PI;
   // The rete's stars, one per nav item in order: where each stands while a page is at its top (its hour angle in
   // degrees: 0 on the meridian, east negative) and its distance from the pole (of the plate's radius). A zigzag
-  // chain that has just risen in the east: each star is up for a long way from there (80 to 156 degrees), and no
-  // two share a circle, so one star's path never runs through another's place.
-  const RETE = [[-74, 0.6], [-58, 0.84], [-44, 0.52], [-30, 0.76], [-17, 0.44], [-4, 0.68]];
+  // chain that has just risen in the east: each star is up for a long way from there (74 to 169 degrees), and no
+  // two share a circle, so one star's path never runs through another's place. The places leave every page star's
+  // name a side that is clear of the other stars (sideOf).
+  const RETE = [[-82, 0.58], [-59, 0.43], [-37, 0.79], [-26, 0.5], [-13, 0.71], [1, 0.36], [8, 0.64]];
   // The rete is geared to the scroll: GEAR degrees clockwise for every px, on every page (a full turn in 7200 px).
   // The same scroll is always the same turn, whatever the page's length, and nothing else ever turns it. The scroll
   // timeline's animation (style.css) runs over SPAN px of scroll, far more than any page has, and ends at --turn-end.
@@ -306,7 +308,7 @@
     }
 
     // ---- the rete: the nav's items as stars on a line in the nav's order
-    const items = [...document.querySelectorAll("#viewNav a")].filter((a) => !a.classList.contains("nav-sub")).slice(0, RETE.length);
+    const items = [...document.querySelectorAll("#viewNav a")].slice(0, RETE.length);
     const stars = items.map((a, i) => {
       const ti = a.querySelector(".tile-ico"), hue = ti && ti.classList.contains("today") ? 45 : parseFloat(ti && getComputedStyle(ti).getPropertyValue("--nh")) || 250;
       const r = RETE[i][1] * Rp, dec = Math.PI / 2 - 2 * Math.atan(r / Req), h = RETE[i][0] * RAD;

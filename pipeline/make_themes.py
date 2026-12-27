@@ -1,17 +1,14 @@
 """Generate assets/themes.css: the site's colour schemes (each a light and a dark mode).
 
 Every colour is defined in OKLCH, a perceptual space, so a scheme's pastels share one lightness and softness and no
-hue jumps out ("mix gently"). Category inks, chart series and the rising/fading pair are derived the same way, then
-checked: text inks >= 4.5:1 on their glass, chart colours through the palette validator (lightness band, chroma,
-adjacent colour-blind separation, contrast) when --validator points at it.
+hue jumps out ("mix gently"). Category inks are derived the same way, then checked: text inks >= 4.5:1 on their glass.
 
-    python3 pipeline/make_themes.py [--validator path/to/validate_palette.js]
+    python3 pipeline/make_themes.py
 
 themes.css loads after style.css, so these tokens override the fallbacks there.
 """
 import json
 import math
-import subprocess
 import sys
 from pathlib import Path
 
@@ -80,15 +77,13 @@ SCHEME = {"id": "garden", "name": "Spring garden · Night sky", "light_name": "S
                               (300, 0.925, 0.050, .62, "98% 58%", "700px 640px"),     # lilac
                               (355, 0.935, 0.045, .70, "-4% 100%", "760px 600px"),    # blossom pink
                               (50, 0.935, 0.045, .62, "88% 104%", "820px 620px"),     # peach
-                              (100, 0.965, 0.040, .45, "50% 50%", "640px 520px")],    # butter cream
-                    "up": (140, 0.62, 0.14), "down": (265, 0.50, 0.13)},
+                              (100, 0.965, 0.040, .45, "50% 50%", "640px 520px")]},   # butter cream
           "dark": {"base": (0.17, 0.055, 278), "accent": 175, "news": 350, "stars": 3,
                    "glows": [(305, 0.42, 0.15, .48, "96% -6%", "980px 760px"),        # violet nebula
                              (262, 0.36, 0.13, .45, "0% 30%", "900px 700px"),         # deep blue
                              (165, 0.57, 0.13, .36, "24% -2%", "1300px 250px"),       # aurora ribbon
                              (345, 0.46, 0.12, .26, "80% 106%", "1000px 620px"),      # dusk rose
-                             (205, 0.45, 0.08, .20, "-6% 100%", "760px 600px")],      # moonlit teal
-                   "up": (160, 0.66, 0.12), "down": (300, 0.56, 0.13)}}
+                             (205, 0.45, 0.08, .20, "-6% 100%", "760px 600px")]}}    # moonlit teal
 SCHEMES = [SCHEME]
 
 # The page backdrop is layered (style.css composes them on body::before when the site sets data-tab):
@@ -168,12 +163,6 @@ def backdrop_css():
     return nl.join(out)
 
 
-SERIES = {   # validated as a set on light and dark chart surfaces (lightness band, chroma, adjacent colour-blind separation)
-    "light": {"ge": "#c4772f", "trust": "#cc4f7c", "cap": "#1b87b8", "sci": "#76901c", "fm": "#8a6ad2", "train": "#1f9168"},
-    "dark": {"ge": "#c4802f", "trust": "#d65d9c", "cap": "#3a98cc", "sci": "#82a02b", "fm": "#9a7ce0", "train": "#2aa17b"}}
-NEWS_L = {"light": 0.50, "dark": 0.55}   # News sits next to Training: a lightness gap keeps the pair apart
-
-
 def stars(n_layers):
     """Tiny tiled star dots for night skies (n_layers tiles of different sizes so the pattern does not repeat visibly)."""
     pts = [(31, 47), (143, 19), (211, 113), (89, 171), (277, 61), (17, 233), (181, 251), (257, 199), (121, 97), (61, 289)]
@@ -246,35 +235,12 @@ def dark_tokens(s):
     return t
 
 
-def viz_tokens(s, mode):
-    m = s[mode]
-    t = {f"--viz-{k}": v for k, v in SERIES[mode].items()}
-    t["--viz-news"] = hexc(s.get("news_L", {}).get(mode, NEWS_L[mode]), 0.14, m["news"])
-    t["--viz-news-solo"] = hexc(0.60 if mode == "light" else 0.66, 0.12, m["news"])
-    (uh, uL, uC), (dh, dL, dC) = m["up"], m["down"]
-    t["--div-warm"], t["--div-cool"] = hexc(uL, uC, uh), hexc(dL, dC, dh)
-    bL, bC, bh = m["base"]
-    if mode == "light":
-        t["--div-mid"] = hexc(0.93, 0.008, bh)
-        t["--up-ink"], t["--down-ink"] = hexc(0.47, 0.11, uh), hexc(0.46, 0.10, dh)
-        sh = hexc(0.40, 0.05, bh)
-        t.update({"--viz-grid": rgba(sh, .10), "--viz-grid-strong": rgba(sh, .22), "--viz-context": rgba(sh, .26),
-                  "--viz-surface": hexc(0.975, 0.008, bh)})
-    else:
-        t["--div-mid"] = hexc(0.30, 0.03, bh)
-        # down ink a step lighter than up: on the translucent dark cards over a bright horizon glow, L 0.80 fell to 4.25:1
-        t["--up-ink"], t["--down-ink"] = hexc(0.82, 0.09, uh), hexc(0.84, 0.08, dh)
-        t.update({"--viz-grid": "rgba(255, 255, 255, .09)", "--viz-grid-strong": "rgba(255, 255, 255, .22)",
-                  "--viz-context": "rgba(255, 255, 255, .26)", "--viz-surface": hexc(0.23, bC * .9, bh)})
-    return t
-
-
 def block(sel, tokens, indent="  "):
     body = "\n".join(f"{indent}  {k}: {v};" for k, v in tokens.items())
     return f"{indent}{sel} {{\n{body}\n{indent}}}"
 
 
-def checks(s, lt, dt, validator):
+def checks(s, lt, dt):
     """Return a list of problems (empty = all good)."""
     bad = []
     # light text on white glass over the strongest glow; dark text on dark glass over the strongest glow
@@ -282,7 +248,7 @@ def checks(s, lt, dt, validator):
     dglass = hexc(0.24, s["dark"]["base"][1] * .9, s["dark"]["base"][2])
     dbg = [mix(dglass, hexc(g[1], g[2], g[0]), min(.3, g[3] * .6)) for g in s["dark"]["glows"]] + [dt["--base"]]
     for mode, tok, bgs in (("light", lt, lbg), ("dark", dt, dbg)):
-        for k in ["--text", "--muted", "--faint", "--accent"] + [f"--{x}-ink" for x in list(SLOTS) + ["coral"]] + ["--up-ink", "--down-ink"]:
+        for k in ["--text", "--muted", "--faint", "--accent"] + [f"--{x}-ink" for x in list(SLOTS) + ["coral"]]:
             worst = min(contrast(tok[k], b) for b in bgs)
             if worst < 4.5:
                 bad.append(f"{mode} {k} {tok[k]} contrast {worst:.2f}")
@@ -310,30 +276,18 @@ def checks(s, lt, dt, validator):
                 w = min(contrast(tok[k], b) for b in bgs)
                 if w < 4.5:
                     bad.append(f"{mode} {k} over sky/tab hue {h}: {w:.2f}")
-    if validator:
-        for mode, tok in (("light", lt), ("dark", dt)):
-            series = ",".join(tok[f"--viz-{k}"] for k in list(SERIES[mode]) + ["news"])
-            pair = f"{tok['--div-warm']},{tok['--div-cool']}"
-            for name, pal in (("series", series), ("rising/fading", pair)):
-                r = subprocess.run(["node", validator, pal, "--mode", mode, "--surface", tok["--viz-surface"]], capture_output=True, text=True)
-                for line in r.stdout.splitlines():
-                    if "[FAIL]" in line or "[WARN]" in line:
-                        bad.append(f"{mode} {name}: {line.strip()}")
     return bad
 
 
 def main():
-    validator = sys.argv[sys.argv.index("--validator") + 1] if "--validator" in sys.argv else None
     s = SCHEME
     lt, dt = light_tokens(s), dark_tokens(s)
-    lt.update(viz_tokens(s, "light"))
-    dt.update(viz_tokens(s, "dark"))
     css = ["/* Generated by pipeline/make_themes.py -- edit the scheme there, not this file. */",
            f"/* {s['name']}: light = {s['light_name']}, dark = {s['dark_name']} */", block(":root", lt, ""),
            "@media (prefers-color-scheme: dark) {", block(':root:not([data-theme="light"])', dt), "}",
            block(':root[data-theme="dark"]', dt, ""), backdrop_css()]
     OUT.write_text("\n".join(css) + "\n", encoding="utf-8")
-    problems = checks(s, lt, dt, validator)
+    problems = checks(s, lt, dt)
     print(f"wrote {OUT.relative_to(ROOT)}: {'all checks pass' if not problems else ''}")
     for x in problems:
         print(f"  {x}")

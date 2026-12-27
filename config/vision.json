@@ -1,0 +1,513 @@
+{
+  "note": "The Vision page (RUNBOOK_VISION.md, pipeline/vision.py): long-term views from people at the frontier, one edition a week, up to 3 picks. Position and fame are scored once per person here; vision, evidence and skill once per item in the pool. All scores are 0-5.",
+  "window_days": 30,
+  "picks": 3,
+  "max_words": 499,
+  "min_words": 250,
+  "bar": 60,
+  "person_floor": 6,
+  "weights": {
+    "position": 4,
+    "fame": 4,
+    "vision": 5,
+    "evidence": 3,
+    "skill": 4
+  },
+  "merge_bonus": {
+    "each": 2,
+    "max": 4
+  },
+  "diversity": {
+    "same_domain": 8,
+    "same_theme": 6,
+    "domain_last_edition": 4,
+    "person_recent": 8,
+    "person_recent_editions": 2,
+    "cap": 12,
+    "one_per_org": true
+  },
+  "rubric": {
+    "position": "5 leads a frontier lab, a major company or a field-defining product, or holds a top prize; 4 founder or CEO of a notable company, or a leading professor; 3 respected professor or senior practitioner; 2 specialist commentator; 1 little public record",
+    "fame": "5 known far beyond the field; 4 known across technology; 3 known within the field; 1-2 known to few",
+    "vision": "5 says where things go over years and why, with a view of its own; 3 a clear opinion on the next year; 1 news of the day",
+    "evidence": "5 first-hand numbers or a described working practice; 3 some first-hand facts; 1 assertion only",
+    "skill": "5 points to a lasting skill anyone can start practising; 3 a skill for specialists; 1 nothing to practise"
+  },
+  "domains": {
+    "agents": "Working with agents",
+    "work": "AI and work",
+    "research": "AI research",
+    "safety": "AI safety and policy",
+    "robotics": "Robotics",
+    "science": "Science and maths",
+    "biology": "Biology and medicine",
+    "hardware": "Chips and hardware",
+    "business": "Building companies"
+  },
+  "sources": [
+    {
+      "name": "The Singju Post, technology (transcripts of talks, TV and podcasts)",
+      "type": "interview",
+      "tier": 1,
+      "find": "https://singjupost.com/category/technology/",
+      "read": "the post is the transcript; 10 posts a page (about two weeks), older ones on /page/2/"
+    },
+    {
+      "name": "Lex Fridman Podcast",
+      "type": "interview",
+      "tier": 1,
+      "find": "https://lexfridman.com/podcast/",
+      "read": "the -transcript link; the date is on podcastrex.com/shows/lex-fridman-podcast"
+    },
+    {
+      "name": "Dwarkesh Podcast",
+      "type": "interview",
+      "tier": 1,
+      "find": "https://www.dwarkesh.com/archive",
+      "read": "the episode page holds the transcript"
+    },
+    {
+      "name": "The Peterman Pod (engineers and scientists)",
+      "type": "interview",
+      "tier": 1,
+      "find": "https://www.developing.dev/archive",
+      "read": "the episode page holds the transcript"
+    },
+    {
+      "name": "Anthropic research and Institute",
+      "type": "report",
+      "tier": 1,
+      "find": "https://www.anthropic.com/research"
+    },
+    {
+      "name": "One Useful Thing (Ethan Mollick)",
+      "type": "essay",
+      "tier": 1,
+      "find": "https://www.oneusefulthing.org/archive"
+    },
+    {
+      "name": "fast.ai",
+      "type": "essay",
+      "tier": 1,
+      "find": "https://www.fast.ai"
+    },
+    {
+      "name": "Terence Tao's blog (his posts list his talks and interviews)",
+      "type": "essay",
+      "tier": 1,
+      "find": "https://terrytao.wordpress.com"
+    },
+    {
+      "name": "Dario Amodei's essays",
+      "type": "essay",
+      "tier": 1,
+      "find": "https://darioamodei.com",
+      "read": "the list has no dates: open the first post under 'Short posts' and under 'Essays' if the pool lacks it"
+    },
+    {
+      "name": "Latent Space",
+      "type": "interview",
+      "tier": 2,
+      "find": "https://podcastrex.com/shows/latent-space-the-ai-engineer-podcast/episodes",
+      "read": "the episode page on latent.space"
+    },
+    {
+      "name": "Conversations with Tyler",
+      "type": "interview",
+      "tier": 2,
+      "find": "https://conversationswithtyler.com/episodes/",
+      "read": "the episode page holds the transcript and the date"
+    },
+    {
+      "name": "OpenAI",
+      "type": "report",
+      "tier": 2,
+      "find": "https://openai.com/news/"
+    },
+    {
+      "name": "Google DeepMind",
+      "type": "report",
+      "tier": 2,
+      "find": "https://deepmind.google/discover/blog/"
+    },
+    {
+      "name": "Andrej Karpathy's blog",
+      "type": "essay",
+      "tier": 2,
+      "find": "https://karpathy.bearblog.dev/blog/"
+    },
+    {
+      "name": "X posts by the people below",
+      "type": "post",
+      "tier": 2,
+      "find": "WebSearch with allowed_domains [\"x.com\"]: <person> <month> <year>",
+      "read": "x.com cannot be opened: take the text from search results and write-ups that quote it, link the post, set read to reported"
+    }
+  ],
+  "people": {
+    "terence-tao": {
+      "name": "Terence Tao",
+      "role": "Mathematician at UCLA, Fields Medalist",
+      "org": "UCLA",
+      "position": 5,
+      "fame": 5
+    },
+    "dario-amodei": {
+      "name": "Dario Amodei",
+      "role": "CEO of Anthropic",
+      "org": "Anthropic",
+      "position": 5,
+      "fame": 5
+    },
+    "ethan-mollick": {
+      "name": "Ethan Mollick",
+      "role": "Wharton professor who studies AI at work",
+      "org": "Wharton",
+      "position": 3,
+      "fame": 4
+    },
+    "yann-lecun": {
+      "name": "Yann LeCun",
+      "role": "Turing Award winner, founder of AMI Labs",
+      "org": "AMI Labs",
+      "position": 5,
+      "fame": 5
+    },
+    "brett-adcock": {
+      "name": "Brett Adcock",
+      "role": "Founder and CEO of Figure",
+      "org": "Figure",
+      "position": 4,
+      "fame": 4
+    },
+    "sam-altman": {
+      "name": "Sam Altman",
+      "role": "CEO of OpenAI",
+      "org": "OpenAI",
+      "position": 5,
+      "fame": 5
+    },
+    "greg-brockman": {
+      "name": "Greg Brockman",
+      "role": "Co-founder of OpenAI",
+      "org": "OpenAI",
+      "position": 5,
+      "fame": 5
+    },
+    "daniel-kokotajlo": {
+      "name": "Daniel Kokotajlo",
+      "role": "AI forecaster, formerly at OpenAI",
+      "org": "Independent",
+      "position": 3,
+      "fame": 4
+    },
+    "ege-erdil": {
+      "name": "Ege Erdil",
+      "role": "AI researcher and forecaster",
+      "org": "Google DeepMind",
+      "position": 3,
+      "fame": 3
+    },
+    "dwarkesh-patel": {
+      "name": "Dwarkesh Patel",
+      "role": "Host of the Dwarkesh Podcast",
+      "org": "Independent",
+      "position": 2,
+      "fame": 4
+    },
+    "demis-hassabis": {
+      "name": "Demis Hassabis",
+      "role": "Chair of Google DeepMind, CEO of Isomorphic Labs, Nobel laureate",
+      "org": "Google DeepMind",
+      "position": 5,
+      "fame": 5
+    },
+    "rachel-thomas": {
+      "name": "Rachel Thomas",
+      "role": "Co-founder of fast.ai",
+      "org": "fast.ai",
+      "position": 3,
+      "fame": 3
+    },
+    "anthropic-institute": {
+      "name": "The Anthropic Institute",
+      "role": "Zhengdong Wang, with Marina Favaro and Jack Clark",
+      "org": "Anthropic",
+      "position": 4,
+      "fame": 4
+    },
+    "mitchell-hashimoto": {
+      "name": "Mitchell Hashimoto",
+      "role": "Co-founder of HashiCorp, creator of Ghostty",
+      "org": "Ghostty",
+      "position": 4,
+      "fame": 4
+    },
+    "mike-cannon-brookes": {
+      "name": "Mike Cannon-Brookes",
+      "role": "Co-founder and CEO of Atlassian",
+      "org": "Atlassian",
+      "position": 4,
+      "fame": 3
+    },
+    "boris-cherny": {
+      "name": "Boris Cherny",
+      "role": "Creator and lead of Claude Code",
+      "org": "Anthropic",
+      "position": 5,
+      "fame": 4
+    },
+    "katelyn-lesse": {
+      "name": "Katelyn Lesse",
+      "role": "Lead of Claude Platform Engineering",
+      "org": "Anthropic",
+      "position": 4,
+      "fame": 3
+    },
+    "sergey-levine": {
+      "name": "Sergey Levine",
+      "role": "Co-founder of Physical Intelligence, UC Berkeley professor",
+      "org": "Physical Intelligence",
+      "position": 5,
+      "fame": 4
+    },
+    "jensen-huang": {
+      "name": "Jensen Huang",
+      "role": "Founder and CEO of NVIDIA",
+      "org": "NVIDIA",
+      "position": 5,
+      "fame": 5
+    },
+    "nathan-wilmers": {
+      "name": "Nathan Wilmers",
+      "role": "Economist, lead author of Anthropic's Working with AI study",
+      "org": "Anthropic",
+      "position": 3,
+      "fame": 1
+    },
+    "jun-shern-chan": {
+      "name": "Jun Shern Chan",
+      "role": "Anthropic researcher",
+      "org": "Anthropic",
+      "position": 4,
+      "fame": 2
+    },
+    "adam-larios": {
+      "name": "Adam Larios",
+      "role": "Mathematician",
+      "org": "University",
+      "position": 2,
+      "fame": 1
+    },
+    "andrej-karpathy": {
+      "name": "Andrej Karpathy",
+      "role": "AI researcher and educator",
+      "org": "Independent",
+      "position": 5,
+      "fame": 5
+    },
+    "fei-fei-li": {
+      "name": "Fei-Fei Li",
+      "role": "Co-founder of World Labs, Stanford professor",
+      "org": "World Labs",
+      "position": 5,
+      "fame": 5
+    },
+    "ilya-sutskever": {
+      "name": "Ilya Sutskever",
+      "role": "Co-founder of Safe Superintelligence",
+      "org": "SSI",
+      "position": 5,
+      "fame": 5
+    },
+    "geoffrey-hinton": {
+      "name": "Geoffrey Hinton",
+      "role": "Nobel laureate, University of Toronto",
+      "org": "University of Toronto",
+      "position": 5,
+      "fame": 5
+    },
+    "satya-nadella": {
+      "name": "Satya Nadella",
+      "role": "CEO of Microsoft",
+      "org": "Microsoft",
+      "position": 5,
+      "fame": 5
+    },
+    "tobi-lutke": {
+      "name": "Tobi Lütke",
+      "role": "Founder and CEO of Shopify",
+      "org": "Shopify",
+      "position": 4,
+      "fame": 4
+    },
+    "chelsea-finn": {
+      "name": "Chelsea Finn",
+      "role": "Co-founder of Physical Intelligence, Stanford professor",
+      "org": "Physical Intelligence",
+      "position": 5,
+      "fame": 4
+    },
+    "jennifer-doudna": {
+      "name": "Jennifer Doudna",
+      "role": "Nobel laureate, UC Berkeley",
+      "org": "UC Berkeley",
+      "position": 5,
+      "fame": 5
+    },
+    "david-baker": {
+      "name": "David Baker",
+      "role": "Nobel laureate, University of Washington",
+      "org": "University of Washington",
+      "position": 5,
+      "fame": 4
+    },
+    "rodney-brooks": {
+      "name": "Rodney Brooks",
+      "role": "Roboticist, co-founder of iRobot",
+      "org": "Independent",
+      "position": 4,
+      "fame": 4
+    },
+    "simon-willison": {
+      "name": "Simon Willison",
+      "role": "Creator of Datasette, writes on coding with AI",
+      "org": "Independent",
+      "position": 3,
+      "fame": 4
+    },
+    "andrew-ng": {
+      "name": "Andrew Ng",
+      "role": "Founder of DeepLearning.AI",
+      "org": "DeepLearning.AI",
+      "position": 4,
+      "fame": 5
+    },
+    "paul-christiano": {
+      "name": "Paul Christiano",
+      "role": "Head of the Alignment Research Center, OpenAI board member",
+      "org": "Alignment Research Center",
+      "position": 4,
+      "fame": 3
+    },
+    "venki-ramakrishnan": {
+      "name": "Venki Ramakrishnan",
+      "role": "Nobel laureate in chemistry, structural biologist at the MRC Laboratory of Molecular Biology",
+      "org": "MRC Laboratory of Molecular Biology",
+      "position": 5,
+      "fame": 4
+    },
+    "charles-jones": {
+      "name": "Charles I. Jones",
+      "role": "Economist, lead author of Anthropic's study of AI capability acceleration",
+      "org": "Anthropic",
+      "position": 4,
+      "fame": 2
+    },
+    "nicole-fitzgerald": {
+      "name": "Nicole Fitzgerald",
+      "role": "Co-founder and CEO of Tacit Labs",
+      "org": "Tacit Labs",
+      "position": 3,
+      "fame": 1
+    },
+    "charlie-oneill": {
+      "name": "Charlie O'Neill",
+      "role": "AI researcher and co-head of model training at Baseten",
+      "org": "Baseten",
+      "position": 3,
+      "fame": 1
+    },
+    "kai-fu-lee": {
+      "name": "Kai-Fu Lee",
+      "role": "Founder of 01.AI, author of AI Native",
+      "org": "01.AI",
+      "position": 4,
+      "fame": 4
+    },
+    "andy-jassy": {
+      "name": "Andy Jassy",
+      "role": "CEO of Amazon",
+      "org": "Amazon",
+      "position": 5,
+      "fame": 4
+    },
+    "russell-legate-yang": {
+      "name": "Russell Legate-Yang",
+      "role": "Lead author, Anthropic Economic Index report",
+      "org": "Anthropic",
+      "position": 3,
+      "fame": 1
+    },
+    "ben-safdi": {
+      "name": "Ben Safdi",
+      "role": "Theoretical physicist, UC Berkeley professor",
+      "org": "UC Berkeley",
+      "position": 3,
+      "fame": 2
+    },
+    "david-jordan": {
+      "name": "David Jordan",
+      "role": "Mathematician at Resolution and the University of Edinburgh",
+      "org": "Resolution",
+      "position": 3,
+      "fame": 1
+    },
+    "vint-cerf": {
+      "name": "Vint Cerf",
+      "role": "Co-creator of TCP/IP",
+      "org": "Tolero",
+      "position": 5,
+      "fame": 4
+    },
+    "daksh-gupta": {
+      "name": "Daksh Gupta",
+      "role": "Co-founder and CEO of Greptile",
+      "org": "Greptile",
+      "position": 3,
+      "fame": 2
+    },
+    "sri-kosuri": {
+      "name": "Sri Kosuri",
+      "role": "Co-founder and CEO of Octant",
+      "org": "Octant",
+      "position": 4,
+      "fame": 2
+    },
+    "fred-parietti": {
+      "name": "Fred Parietti",
+      "role": "Multiply Labs (robotic cell therapy manufacturing)",
+      "org": "Multiply Labs",
+      "position": 4,
+      "fame": 2
+    },
+    "fabian-hedin": {
+      "name": "Fabian Hedin",
+      "role": "Co-founder and CTO of Lovable",
+      "org": "Lovable",
+      "position": 4,
+      "fame": 3
+    },
+    "peter-mccrory": {
+      "name": "Peter McCrory",
+      "role": "Anthropic economist, co-author of the Economic Index report",
+      "org": "Anthropic",
+      "position": 3,
+      "fame": 2
+    },
+    "adrian-veres": {
+      "name": "Adrian Veres",
+      "role": "Dyno Therapeutics",
+      "org": "Dyno Therapeutics",
+      "position": 3,
+      "fame": 1
+    },
+    "sam-sinai": {
+      "name": "Sam Sinai",
+      "role": "Dyno Therapeutics",
+      "org": "Dyno Therapeutics",
+      "position": 3,
+      "fame": 1
+    }
+  }
+}
