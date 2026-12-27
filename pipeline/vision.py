@@ -29,6 +29,7 @@ KINDS = {"interview", "talk", "essay", "report", "post"}
 READ = {"full", "partial", "reported"}          # reported: read only as others quote it (X posts)
 ITEM_SCORES = ("vision", "evidence", "skill")      # scored once an item; position and fame once a person
 STAGES = ("idea", "asking", "finding", "making", "checking", "handing over", "learning", "long view")
+VIEWS = ("person", "system", "direction")
 UNCHANGED = {"same as elsewhere", "not in the source"}
 EVIDENCE = {"opinion", "fact", "practice"}      # what they think, what they report, what they do
 
@@ -212,7 +213,7 @@ def check(e):
         w, n, text = p["id"], len(p["sources"]), parts(p)
         if not C["min_words"] <= total(p) <= C["max_words"]:
             bad.append(f"{w}: {total(p)} words ({C['min_words']}-{C['max_words']})")
-        for key, low, high in (("evidence", 6, 10), ("vision", 3, 4), ("why", 2, 3), ("start", 3, 3)):
+        for key, low, high in (("evidence", 6, 12), ("vision", 3, 4), ("why", 2, 3), ("start", 3, 3)):
             if not low <= len(p[key]) <= high:
                 bad.append(f"{w}: {len(p[key])} in {key} ({low}-{high})")
         for x in p["evidence"]:
@@ -241,14 +242,17 @@ def check(e):
 
 
 def spread(p):
-    """Does the evidence cover every stage of the work that changed? (`stages` in the written text; never published.)"""
-    st, n, bad = p.get("stages") or {}, len(p["evidence"]), []
+    """Does the evidence look at the person, the system and the direction, and cover every stage of the work that
+    changed? (`views` and `stages` in the written text; never published.)"""
+    st, vw, n, bad = p.get("stages") or {}, p.get("views") or {}, len(p["evidence"]), []
+    bad += [f"views: {k} needs at least three evidence points" for k in VIEWS if len(vw.get(k) or []) < 3]
+    if sorted(i for k in VIEWS for i in vw.get(k) or []) != list(range(1, n + 1)):
+        bad.append("views: each evidence point must stand there exactly once")
     for k in STAGES:
         v = st.get(k)
         if isinstance(v, list) and v and all(isinstance(i, int) and 1 <= i <= n for i in v):
-            if len(v) > 3:
-                bad.append(f"stages: more than three points on {k}: join or drop one")
-        elif v not in UNCHANGED or k == "long view":
+            continue
+        if v not in UNCHANGED or k == "long view":
             bad.append(f"stages: {k} needs the numbers of its evidence points" + ("" if k == "long view" else f", or one of {sorted(UNCHANGED)}"))
     return bad
 

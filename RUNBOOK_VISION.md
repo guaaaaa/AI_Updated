@@ -135,14 +135,23 @@ time than the writing.
    Then write down the speakers' **own long view** as one row: what came before the present state, step by step, what this
    step changes, what they expect to come next or to disappear, and why, even if each took them one sentence. This page is about where
    things lead, so that view is always in the text: as a point of evidence of its own (a kind `opinion`), and followed one
-   step further in the vision part.
+   step further in the vision part. Give the row itself, step by step up to the one they expect next, and what that next
+   step would do to today's tools; a comparison with some other piece of history does not replace it.
+   Now read part 1 three more times, each time with one question, and write at least **six** candidates for each before you
+   judge any of them:
+   - **The person.** How does one person here think, start, steer and judge work, in which places and with which limits?
+     What do the best do that others do not (in a report: the figures about how people work, not its headline finding)?
+   - **The system.** Leave the people out. How is the thing that does the work built: how do its parts (machines, teams,
+     tools) divide the work, get and pass on what they need to know, keep what was learned, and check each other? When does
+     making it bigger help, and when not? What could be built like this elsewhere?
+   - **The direction.** The long view above; what they expect to disappear, their own tools and products included; what
+     anyone could do or change that only specialists could; questions they ask and do not answer.
+   A remark of one sentence counts as much as a story of ten minutes.
 2. **Collect.** Under each candidate list all notes that show it. Several stories that show one change are one idea. One
    story that shows two changes belongs to two ideas. Then ask what several remarks take for granted together: that is an
    idea too. Say each in one plain sentence: "Before, ... Now, ...". A general principle or a method that stands behind a
    story is a candidate of its own. So is the **reason** they give for something (why it works, why it is not there yet,
    what caused it): a reason reaches further than the fact it explains.
-   Reports push their own headline finding. Look past it for what the source shows about **single people**: what do the
-   best ones do differently from the average, by how much, and which resource of theirs runs out first?
 3. **Judge.** Give each candidate 0 to 3 for: *new* (would this surprise somebody who uses the best public tools daily?),
    *large* (if everyone in the field did this in five years, how much else would have to change?), *lasting* (is it still
    true when today's products are gone?), *personal* (does it change what one person should do or be good at?). Rank by the sum. How good the story is, how long they talked about it and how
@@ -155,12 +164,14 @@ time than the writing.
 5. **Look for gaps.** Go through part 1 again with the ranking beside you. For each line that no idea covers: would a sharp
    colleague who knows the source say "you missed the point" if it is absent? Then it is a candidate: go back to 3.
    Check the last third of the source and every disagreement with special care.
-6. **Choose** 8 to 10 ideas for the evidence. Go by rank, then check the spread with the seven stages of 1: every stage
-   where the rows really differ has a point of its own, and no stage has more than three points. Make room by joining
-   points that sit under the same stage and by dropping improvements to one product or technique; never by leaving out a
-   change in how people work because it sounds like a small habit: ask first what it does to the order, the time or the
-   place of the work. Room, with label, `what` and `implies` counted: about 100 words for the two or three largest, 70 to 85
-   for the others, at most 900 in all. The result goes into `stages` in the text (step 4). List what you leave out and why.
+6. **Choose** 10 to 12 ideas for the evidence: at least three each for the person, the system and the direction, the best of
+   the three lists first. Check them with the seven stages of 1: a stage where the rows really differ has a point.
+   Out go: improvements to one product or technique, news about the company, general advice ("ask good questions", "know
+   the basics"; it may go into `why`), and a second point with a similar consequence. Do not choose a thesis first and then
+   the points that suit it: the headline comes last. A change in how people work is not to be left out because it sounds like a
+   small habit: ask first what it does to the order, the time or the place of the work. Never fold one idea into another's
+   sentence. Room, with label, `what` and `implies` counted: about 100 words for the two largest, 65 to 80 for the others,
+   at most 950 in all. List what you leave out and why.
 7. **Put it together.** Suppose the largest ideas are all true at once, in one team or one life. What does an ordinary week
    look like in five years? Which new problem appears that none of the speakers solves? Which question do they leave open,
    and what is a good first answer? This is the material for the vision part; it must hold something no single point says.
@@ -178,16 +189,18 @@ time than the writing.
    "why": [{"title": "2-6 words: a skill or habit", "text": "2-4 sentences: why it gains value, why it lasts."}],
    "doubt": "2-4 sentences: what is unproven, who gains if we believe it, what would show it is wrong",
    "start": [{"title": "Short command", "text": "2-5 sentences"}, {}, {}],
+   "views": {"person": [1, 2, 4], "system": [3, 5, 8, 9], "direction": [6, 7, 10]},
    "stages": {"idea": [1], "asking": [2, 3], "finding": "same as elsewhere", "making": [4], "checking": [5],
               "handing over": "not in the source", "learning": [6], "long view": [7]},
    "read": ["full", "reported"],
    "more_sources": [{"title": "", "outlet": "", "url": "https://...", "published": "2026-12-01", "kind": "report", "read": "full"}]}]}
 ```
-- **`stages`** is for the check, not for the page: for each stage of step 3 (having the idea, asking for what is wanted,
+- **`views`** and `stages` are for the check, not for the page. `views`: each evidence point once, under the question of
+  step 3 it answers (the person, the system, the direction). `stages`: for each stage of step 3 (having the idea, asking for what is wanted,
   finding what is needed, making, checking, handing over, learning) and for the long view, the numbers of the evidence
   points that show its change. In place of numbers only "same as elsewhere" or "not in the source" may stand, and only if
   that is true of your notes. For a source that argues rather than works, use the stages of the work it argues about.
-- **Evidence: 8 to 10 points, more than half of the words, the largest idea first.** Each is the idea in one sentence, then
+- **Evidence: 10 to 12 points, more than half of the words, the largest idea first.** Each is the idea in one sentence, then
   *description, then implication*.
   - `label` is **the idea itself as a plain, complete sentence of 6 to 16 words**: who or what now does what differently. It
     must be fully clear to somebody who reads nothing else on the page. A reader who sees only the labels should be able
@@ -214,11 +227,13 @@ time than the writing.
     come from real accidents, so it came late, and only to yards that had had some. If imagined failures teach as much, a
     new yard can start with the experience of an old one. The hard part is then no longer drawing but imagining a
     failure that is likely and that nobody has thought of."
+  - In at least half of the points `implies` says what becomes **possible** (what could be built, tried or done by whom), not
+    what people must now define, guard or watch.
   - Two points with the same implication are one point. In a real disagreement, with a host too, state the two positions
     and their reasons side by side, and what follows if the one or the other is right.
 - **Vision: 3 or 4 ideas that go beyond the source.** Each joins several points of evidence into one claim about how
   people will work, learn, build or decide, and follows it: what would the next product, team or career look like? `title`
-  is a plain sentence that states the claim. The text gives the reasons, then one concrete scene. Start from what they said,
+  is a plain sentence that states the claim: who will do what. "Rules will matter more" says nothing. The text gives the reasons, then one concrete scene. Start from what they said,
   then make clear where your inference begins, in different words each time. None may repeat a point of the evidence.
   - Obvious: "Ship design will become safer."
   - A real step: "Taken further, a regulator could stop checking drawings and keep a public library of imagined accidents
@@ -246,8 +261,21 @@ time than the writing.
   verbatim. Never turn a hope into a promise or one company's test into a general law. A reader must always be able to
   tell what they said from what you infer.
 
-## 5. Check against the sources, then build
-Go through the text sentence by sentence: is each number, quote and habit in the source, and said by this person?
+## 5. Second reader, check, build
+**The second reader comes first**, because one reading always leaves blind spots, and always in the same places. Start one
+agent with the Agent tool (model `sonnet`, type `general-purpose`) and exactly this prompt, once for the main source:
+"Follow RUNBOOK_VISION_READER.md in this repository. SRC = <path of the saved text>, T = work/vision/write_$D.json,
+OUT = work/vision/second_$D.md". Do not tell it what you think. (No Agent tool: follow that file yourself, step 1 before
+you look at your text again.)
+
+Then revise. Each pick of the second reader that is not already told **with its consequence** goes in, as a point of its
+own or as the leading idea of a joined one; the points it calls weaker give way, but never
+the only point about a stage of the work: that one stays a point of its own, and another gives way. Refuse a pick only if the source does not
+support it, and write the reason in the notes. Where two of your points and a pick are about one larger idea, make one
+strong point that names the larger idea. Take over its plainer wordings and its corrections. Then rewrite the vision
+part if the largest ideas have changed, and set `views` and `stages` again.
+
+Now check. Go through the text sentence by sentence: is each number, quote and habit in the source, and said by this person?
 Remove or soften what is not. Then three more readings, each with its answers written at the end of the notes file:
 1. **The cold reader.** Copy out only the headline, labels and titles. Beside each write what somebody who has never heard
    of the source would take it to mean. If that is vague, or is not the idea, rewrite it. Then do the same for the first
