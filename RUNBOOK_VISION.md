@@ -92,12 +92,14 @@ If the pick's main source cannot be read whole (no transcript, a paywall), it is
 `data/vision/pool.json` and select again.
 
 ## 3. Read everything, take notes
-**X, for the picked people only.** Find each person's handle (`x` in `config/vision.json`; if it is missing, search for it,
-check it against a page they or their employer run, and add it), then run
-`python3 pipeline/fetch_vision.py x HANDLE [HANDLE] --date $D`. It saves their own posts of the last 30 days. Posts that
-add a habit, a number or an opinion go into the notes; those you use go into `more_sources` with their address, kind
-`post`, read `full`. If it prints UNAVAILABLE, search for write-ups that quote their posts instead (`reported`). Never
-use X to look for people: every post costs money, and steps 1 and 2 do not need it.
+**X, for the picked people only, once their main source is read.** Find each person's handle (`x` in
+`config/vision.json`; if it is missing, search for it, check it against a page they or their employer run, and add it),
+then run `python3 pipeline/fetch_vision.py x HANDLE [HANDLE] --date $D --topics "agents, code review, ..."` with 3 to 8
+words from the themes of your notes. It counts first, which costs a cent, and reads at most 15 posts on those topics
+and the best one's thread; for somebody who has not posted it stops there. Run it once. Leave out updates about their
+life or products. Posts that add a habit, a number or an opinion go into the notes; those you use go into
+`more_sources` with their address, kind `post`, read `full`. If it prints UNAVAILABLE, search for write-ups that quote
+their posts instead (`reported`). Never use X to look for people: steps 1 and 2 do not need it.
 
 Depth comes from this step. The best points of a long conversation are small stories in the middle of it, not its
 quotable lines, and a summary of a summary has lost them. Get the **whole text** of every source of the pick:
