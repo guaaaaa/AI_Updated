@@ -92,15 +92,16 @@
       "type": "interview",
       "tier": 1,
       "feed": "https://podcast.latent.space/firehose.xml",
-      "find": "https://podcastrex.com/shows/latent-space-the-ai-engineer-podcast/episodes",
-      "read": "the episode page on latent.space"
+      "find": "https://www.latent.space/archive",
+      "read": "the episode page on latent.space links to its transcript: `read` saves both"
     },
     {
       "name": "Conversations with Tyler",
       "type": "interview",
       "tier": 1,
+      "feed": "https://rss.libsyn.com/shows/137081/destinations/850607.xml",
       "find": "https://conversationswithtyler.com/episodes/",
-      "read": "the list has no dates: open its newest two or three episodes; the page holds the date and the transcript"
+      "read": "the transcript is on conversationswithtyler.com/episodes/ under the guest's name (walter-isaacson/); that site's own dates are wrong"
     },
     {
       "name": "Big Technology",
@@ -188,13 +189,17 @@
       "name": "Cheeky Pint (founders)",
       "type": "interview",
       "tier": 2,
-      "find": "https://podwise.ai/podcasts/17400"
+      "feed": "https://cheekypint.substack.com/feed",
+      "find": "https://cheekypint.substack.com/archive",
+      "read": "the episode page holds the transcript"
     },
     {
       "name": "The Builders",
       "type": "interview",
       "tier": 2,
-      "find": "https://podcastrex.com/shows/the-builders/episodes"
+      "feed": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/8adeeef5-b6c0-4cfa-b6cc-b4c0011490b1/51d9281c-e886-4139-b940-b4c0011494bc/podcast.rss",
+      "find": "https://www.iheart.com/podcast/1119-the-builders-347224769",
+      "read": "search for a transcript"
     },
     {
       "name": "Y Combinator (video)",
@@ -336,7 +341,7 @@
       "name": "Sources (Alex Heath)",
       "type": "interview",
       "tier": 2,
-      "feed": "https://www.sources.news/feed",
+      "feed": "https://sources.news/feed",
       "find": "https://sources.news/archive"
     },
     {
@@ -365,6 +370,7 @@
       "name": "Satya Nadella",
       "type": "essay",
       "tier": 2,
+      "feed": "https://snscratchpad.com/index.xml",
       "find": "https://snscratchpad.com"
     }
   ],

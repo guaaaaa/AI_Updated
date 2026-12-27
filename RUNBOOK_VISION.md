@@ -103,8 +103,8 @@ their posts instead (`reported`). Never use X to look for people: steps 1 and 2 
 
 Depth comes from this step. The best points of a long conversation are small stories in the middle of it, not its
 quotable lines, and a summary of a summary has lost them. Get the **whole text** of every source of the pick:
-`python3 pipeline/fetch_vision.py read URL ...` saves each page to `work/vision/text/` and shows how it ends. If it fails,
-use Parallel `web_fetch` with `full_content: true`; on a YouTube address it returns the video's whole transcript. Compare the end with the page's chapter list or last time stamp: if
+`python3 pipeline/fetch_vision.py read URL ...` saves each page to `work/vision/text/` and shows its last sentences and their line (what follows are links to other
+pages). If it fails, or saves only an introduction, use Parallel `web_fetch` with `full_content: true`; on a YouTube address it returns the video's whole transcript. Compare the end with the page's chapter list or last time stamp: if
 the end is missing, get it another way (the same talk on YouTube, say: then list that page in `more_sources` and cite
 it), and mark the listed page `partial`. Some transcript sites show only the first part of a page. A launch post or methods page is a first-hand
 account too: note who or what proposes, checks and signs off. Then read the file in parts of 400 to 600 lines,
