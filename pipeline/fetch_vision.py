@@ -2,13 +2,15 @@
 
     python3 pipeline/fetch_vision.py list --date D [--days 7]     what the sources and the people published before D
     python3 pipeline/fetch_vision.py read URL [URL ...]           whole pages as plain text -> work/vision/text/
-    python3 pipeline/fetch_vision.py x HANDLE [HANDLE ...] --date D     the picked people's own X posts -> work/vision/text/
+    python3 pipeline/fetch_vision.py x HANDLE [HANDLE ...] --date D --topics "a, b c"     a few X posts of the picked people
 
 `list` reads every feed in config/vision.json and, for the best-known people, Google News headlines about interviews,
 talks and essays. It prints one dated line an item, marks what the pool already has, and names what must be opened by
 hand (sources without a feed, feeds that failed). `read` never cuts a page: read the files it writes in parts.
-`x` is for the people already picked, never for finding: X charges for every post read ($0.005) and account ($0.01), so it
-reads at most X_MAX posts a person, and a second call for the same edition reads the saved file. The token is a network
+`x` is for the people already picked, never for finding: X charges $0.005 for every post it returns, but only $0.01 for a
+count of any size. So it first counts the person's own posts of the last 30 days, then those on the topics, and only
+then reads the X_READ most relevant ones and the rest of the best one's thread: about $0.15 a person at most, $0.01 for
+somebody who has not posted. A second call for the same edition and topics reads the saved file. The token is a network
 secret of the cloud environment for api.x.com: it is never in the repo.
 D is the edition's Sunday; the days before it count, D itself does not.
 """
@@ -29,7 +31,7 @@ from fetch_page import pdf_text, readable  # noqa: E402
 C = config("vision")
 TEXT = ROOT / "work" / "vision" / "text"
 KNOWN = 8                    # position + fame from which a person is looked up by name
-X_MAX = 100                  # posts read per person and edition ($0.50 at most)
+X_READ, X_THREAD = 15, 10    # posts read per person and edition, and more of the best one's thread
 WHOLE = 10 ** 9              # (words: no cut)
 
 
@@ -113,36 +115,52 @@ def x_get(path, **query):
     return json.loads(http_get(url, headers={"Authorization": "Bearer network-secret"}, timeout=30, retries=2))
 
 
-def x_posts(handle, d):
-    """The person's own posts and threads of the window, oldest first, without reposts and answers to others."""
-    user = x_get(f"users/by/username/{handle}", **{"user.fields": "description"})["data"]
-    first = d - dt.timedelta(days=C["window_days"])
-    got = x_get(f"users/{user['id']}/tweets", max_results=X_MAX, exclude="retweets", start_time=f"{first}T00:00:00Z", end_time=f"{d}T00:00:00Z",
-                **{"tweet.fields": "created_at,note_tweet,in_reply_to_user_id,public_metrics"}).get("data", [])
-    own = [t for t in got if t.get("in_reply_to_user_id") in (None, user["id"])]
-    lines = [f"@{handle}: {user['name']}. {' '.join(user.get('description', '').split())}",
-             f"{len(own)} own posts from {first} to {d - dt.timedelta(days=1)} (of {len(got)} read{', the newest only' if len(got) >= X_MAX else ''})"]
-    for t in sorted(own, key=lambda t: t["created_at"]):
+def x_posts(handle, d, topics):
+    """The person's own posts of the window that are on the topics, without reposts and answers; counts come first."""
+    span = {"start_time": f"{d - dt.timedelta(days=C['window_days'])}T00:00:00Z", "end_time": f"{d}T00:00:00Z"}
+    own = f"from:{handle} -is:retweet -is:reply"
+    count = lambda q: x_get("tweets/counts/all", query=q, granularity="day", **span)
+    find = lambda q, n: x_get("tweets/search/all", query=q, max_results=n, sort_order="relevancy",
+                              **span, **{"tweet.fields": "created_at,note_tweet,public_metrics,conversation_id"}).get("data", [])
+    got = count(own)
+    total, days = got["meta"]["total_tweet_count"], [b["start"][:10] for b in got["data"] if b["tweet_count"]]
+    spent, posts = 0.01, []
+    note = f"@{handle}: {total} own posts in {C['window_days']} days" + (f", the last on {max(days)}" if days else "")
+    if total:
+        query = f"{own} ({' OR '.join(chr(34) + t + chr(34) if ' ' in t else t for t in topics)})"
+        on_topic = total if total <= X_READ else count(query)["meta"]["total_tweet_count"]
+        spent += 0 if total <= X_READ else 0.01
+        note += f"; {on_topic} on the topics" if total > X_READ else "; few enough to read all"
+        if on_topic:
+            posts = find(own if total <= X_READ else query, X_READ)
+    if posts:
+        best = max(posts, key=lambda t: t["public_metrics"]["like_count"])
+        known = {t["id"] for t in posts}
+        thread = find(f"conversation_id:{best['conversation_id']} from:{handle} to:{handle}", X_THREAD)
+        spent += 0.005 * (len(posts) + len(thread))
+        posts += [t for t in thread if t["id"] not in known]
+    lines = [f"{note}; {len(posts)} read, about ${spent:.2f}"]
+    for t in sorted(posts, key=lambda t: t["created_at"]):
         text = (t.get("note_tweet") or {}).get("text") or t["text"]
         lines.append(f"\n{t['created_at'][:16]} | https://x.com/{handle}/status/{t['id']} | {t['public_metrics']['like_count']} likes\n{text}")
     return "\n".join(lines) + "\n"
 
 
-def x(handles, d):
+def x(handles, d, topics):
     TEXT.mkdir(parents=True, exist_ok=True)
     bad = 0
     for handle in (h.lstrip("@") for h in handles):
-        f = TEXT / f"x-{handle.lower()}-{d}.txt"
+        f = TEXT / f"x-{handle.lower()}-{d}-{re.sub(r'[^a-z0-9]+', '-', ' '.join(topics).lower())[:60]}.txt"
         if not f.exists():
             try:
-                f.write_text(x_posts(handle, d), encoding="utf-8")
+                f.write_text(x_posts(handle, d, topics), encoding="utf-8")
             except Exception as e:  # noqa: BLE001
                 bad += 1
                 why = str(e)[-160:]
                 print(f"UNAVAILABLE @{handle}: {why}\n  " + ("no working X token in this environment" if re.search(r"HTTP Error 40[123]|Tunnel", why) else "X did not answer as expected")
                       + ": use write-ups that quote the posts and set read to reported")
                 continue
-        print(f"{f.relative_to(ROOT)}\n  " + "\n  ".join(f.read_text(encoding="utf-8").split("\n")[:2]))
+        print(f"{f.relative_to(ROOT)}\n  " + "\n  ".join(f.read_text(encoding="utf-8").split("\n")[:1]))
     return 1 if bad else 0
 
 
@@ -156,10 +174,11 @@ def main():
     p = sub.add_parser("x")
     p.add_argument("handles", nargs="+")
     p.add_argument("--date", required=True, type=parse_date)
+    p.add_argument("--topics", required=True, help="3 to 8 words or phrases of the week's themes, separated by commas")
     a = ap.parse_args()
     if a.command == "list":
         sys.exit(listing(a.date, a.days))
-    sys.exit(read(a.urls) if a.command == "read" else x(a.handles, a.date))
+    sys.exit(read(a.urls) if a.command == "read" else x(a.handles, a.date, [t.strip() for t in a.topics.split(',') if t.strip()]))
 
 
 if __name__ == "__main__":
