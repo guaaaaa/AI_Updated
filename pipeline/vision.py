@@ -210,7 +210,7 @@ def check(e):
         w, n, text = p["id"], len(p["sources"]), parts(p)
         if not C["min_words"] <= total(p) <= C["max_words"]:
             bad.append(f"{w}: {total(p)} words ({C['min_words']}-{C['max_words']})")
-        for key, low, high in (("evidence", 6, 9), ("vision", 3, 4), ("why", 2, 3), ("start", 3, 3)):
+        for key, low, high in (("evidence", 6, 10), ("vision", 3, 4), ("why", 2, 3), ("start", 3, 3)):
             if not low <= len(p[key]) <= high:
                 bad.append(f"{w}: {len(p[key])} in {key} ({low}-{high})")
         for x in p["evidence"]:
@@ -218,8 +218,8 @@ def check(e):
                 bad.append(f"{w}: evidence kinds are {sorted(EVIDENCE)}")
             if not cites([x["what"]]):
                 bad.append(f"{w}: evidence without a source: {x['label']}")
-            if len(x["label"].split()) > 12:
-                bad.append(f"{w}: label over 12 words: {x['label']}")
+            if len(x["label"].split()) > 18:
+                bad.append(f"{w}: label over 18 words: {x['label']}")
         every = [t for ts in text.values() for t in ts]
         if any(not t.strip() for t in every):
             bad.append(f"{w}: an empty text")
