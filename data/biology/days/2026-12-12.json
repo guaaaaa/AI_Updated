@@ -1,0 +1,279 @@
+{
+ "date": "2026-12-12",
+ "edition": "weekend",
+ "generated_at": "2026-12-26T20:49:32+00:00",
+ "backfill": true,
+ "summary": "Biology: an antisense drug slows a rare genetic form of ALS in a phase 3 trial, and a small study suggests some people with metastatic HER2-positive breast cancer may be able to stop treatment. Papers show how plants sense carbon dioxide, how a pancreatic cancer blood marker helps tumors spread, and why some H5 bird flu viruses spread so well.",
+ "news": [
+  {
+   "id": "2026-12-12-n1",
+   "story_key": "ulefnersen-fusion-fus-als-phase-3-results",
+   "title": "An antisense drug slows a rare genetic form of ALS and lowers a combined measure of death and severe decline",
+   "category": "Clinical Research",
+   "published": "2026-12-09T12:00:00-05:00",
+   "tldr": "In 73 people with FUS-ALS, ulefnersen lowered the combined risk of death, permanent ventilation and similar outcomes by 72% compared with placebo over about 72 weeks.",
+   "why_selected": "A randomized trial shows a clear benefit in an aggressive, often juvenile form of ALS that has no approved therapy aimed at its cause.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Amyotrophic lateral sclerosis (ALS) destroys the nerve cells that control movement and breathing. In a small share of patients the cause is a fault in the FUS gene, which leads to a harmful protein building up in those cells. FUS variants account for about 0.6% of all ALS but roughly half of the genetic cases that begin in childhood or adolescence. No approved drug targets this cause. Ulefnersen is an antisense drug, a short strand of genetic material that blocks production of the protein. Ionis developed it and licensed it to Otsuka."
+    },
+    {
+     "heading": "What happened",
+     "body": "Detailed results of the phase 3 FUSION trial were presented at the International Symposium on ALS/MND. Participants received the drug or placebo by injection into the spinal fluid, without knowing which. The main analysis covered 73 people. The primary measure, which ranks patients by survival, need for rescue treatment and change in daily function, favored the drug, with a P value of .0005. The combined risk of death, permanent ventilation, rescue or withdrawal because of worsening was 72% lower."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The clinical result is backed by a biological one. Blood levels of neurofilament light, a protein released by damaged nerve cells, were about 50% lower than with placebo. Serious adverse events were also less common on the drug, 28.6% against 53.6%, probably in part because the disease itself causes many of them. The outcome adds to evidence that ALS can be slowed when its genetic cause is known and treated. It says nothing about the great majority of patients, who have no FUS variant."
+    },
+    {
+     "heading": "What to watch",
+     "body": "The companies say they are talking with the FDA about an expedited path, and the drug already has fast track and orphan status. Participants could continue on ulefnersen after the blinded period, which should show how long the benefit lasts. With so few patients, the exact size of the effect remains uncertain."
+    }
+   ],
+   "sources": [
+    {
+     "name": "NeurologyLive",
+     "url": "https://www.neurologylive.com/view/ulefnersen-hits-function-survival-end-points-phase-3-fus-als-trial"
+    },
+    {
+     "name": "Fierce Biotech",
+     "url": "https://www.fiercebiotech.com/biotech/otsuka-ionis-spell-out-data-phase-3-als-win"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-12-n2",
+   "story_key": "stop-her2-treatment-interruption-sabcs-2026",
+   "title": "Some patients with metastatic HER2-positive breast cancer may safely stop therapy after years of control, a small trial suggests",
+   "category": "Clinical Research",
+   "published": "2026-12-11T12:00:00-05:00",
+   "tldr": "One year after stopping HER2-targeted drugs, 88.5% of 52 patients whose cancer had been quiet for at least three years were alive with no progression.",
+   "why_selected": "It tests whether open-ended cancer treatment can end for some patients, a question that drug makers rarely study.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "About a fifth of breast cancers carry too much of a protein called HER2, which drives growth. Drugs such as trastuzumab block it, and some patients whose cancer has spread now remain stable for many years. The standard advice is to continue until the cancer grows. Trastuzumab is usually well tolerated, but it can weaken the heart's pumping and requires an infusion every three weeks, with the cost and travel that involves."
+    },
+    {
+     "heading": "What happened",
+     "body": "The phase 2 STOP-HER2 trial, presented at the San Antonio Breast Cancer Symposium, enrolled people whose disease had not progressed during at least three years of first-line HER2 therapy. Fifty-two stopped and 30 joined a parallel group that continued. The median time since metastatic diagnosis was 6.5 years. After a year, 88.5% of those who stopped were alive with no progression, well above the 68% the researchers had set as their goal. Four patients progressed, and none did so after the first year, with a median follow-up of 20.2 months."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The result supports the idea that a minority of metastatic cancers may be controlled for long periods without continued drugs. A blood test for fragments of tumor DNA may help to find them. None of the patients with a negative test at the start progressed, while both patients with a positive test did. Those numbers are far too small to guide care. The trial was also not randomized, and people who have already done well for years are a select group."
+    },
+    {
+     "heading": "What to watch",
+     "body": "The investigators say longer follow-up is needed before stopping is offered routinely. They plan to follow participants for 10 years and to run a confirmatory study. It is also not yet known how well patients who progress respond when treatment is restarted, or how stopping affected quality of life."
+    }
+   ],
+   "sources": [
+    {
+     "name": "American Association for Cancer Research",
+     "url": "https://aacr.org/about-the-aacr/newsroom/news-releases/patients-with-metastatic-her2-positive-breast-cancer-who-experienced-durable-responses-to-her2-targeted-therapy-may-stop-treatment-after-three-years"
+    },
+    {
+     "name": "Healio",
+     "url": "https://www.healio.com/news/hematology-oncology/20261211/stopher2-select-patients-with-her2positive-breast-cancer-may-pause-treatment-at-3-years"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "doi-10-1126-science-aei5238",
+   "title": "Structural basis of CO2/HCO3- perception by plant protein kinase heterodimer",
+   "authors": [
+    "Toshiaki Hosaka",
+    "Tatsuya Ohyama",
+    "Mritunjay Kasera",
+    "Kota Takeuchi",
+    "Yoshiko Ishizuka-Katsura",
+    "Xinying Shi",
+    "Kaori Ito",
+    "Koki Nakano",
+    "Chiduru Watanabe",
+    "Mutsuko Kukimoto-Niino",
+    "Julian I. Schroeder",
+    "Geoffrey Chang",
+    "Teruki Honma",
+    "Mikako Shirouzu",
+    "Yohei Takahashi"
+   ],
+   "affiliations": [
+    "Nagoya University",
+    "RIKEN"
+   ],
+   "announced": "2026-12-10T00:00:00-05:00",
+   "primary_tag": "Plant biology",
+   "tags": [
+    "Plant biology",
+    "Molecular & cell biology"
+   ],
+   "tldr": "Two plant enzymes lock together around what appears to be one bicarbonate ion when carbon dioxide is high, which shuts off the signal that keeps leaf pores open.",
+   "why_selected": "It gives a structural answer to how plants sense the gas they live on, and backs it with mutant plants.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Leaves exchange gas through stomata, tiny pores that open and close. When carbon dioxide inside the leaf is low they open to let more in, and when it is high they close. Open pores also lose water, so the balance affects both growth and drought tolerance. How plants detect the gas at the molecular level had not been fully explained."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Earlier genetic work had identified two enzymes needed for the response. One, called HT1, keeps stomata open when carbon dioxide is low. The other, MPK4, interacts with HT1 as levels rise. Once dissolved in water, carbon dioxide turns partly into bicarbonate, and either form could have been the actual signal. Without a picture of the two proteins together, it was not clear where the signal binds or how it changes their behavior."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The team used cryo-electron microscopy, which images frozen molecules, to determine the structure of HT1 and MPK4 together under high carbon dioxide and bicarbonate. They then compared by computer how well the two forms of the signal would fit. Finally they altered single building blocks of HT1 at the binding site, and tested the effect in living Arabidopsis plants, a standard laboratory species."
+    },
+    {
+     "heading": "Results",
+     "body": "The two proteins pack together face to back. The map shows a small extra density at the point of contact that is consistent with one bicarbonate ion, and the calculations also favored bicarbonate. Forming the pair switches HT1 off, so the pores close. When carbon dioxide falls, the pair comes apart and HT1 works again. A mutation in one bicarbonate-binding position of HT1 prevented the pair from forming, and the mutant plants kept their stomata open as carbon dioxide rose."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Knowing the exact contact points gives researchers specific places to adjust how strongly plants respond to carbon dioxide. In principle that could help crops save water, but this is untested, since the experiments used Arabidopsis and not crops. The small ion is also inferred from its shape in the map and from supporting tests. This account draws on the abstract and the university's summary."
+    }
+   ],
+   "links": {
+    "paper": "https://www.science.org/doi/10.1126/science.aei5238",
+    "doi": "https://doi.org/10.1126/science.aei5238"
+   },
+   "signals": {
+    "venue": "Science",
+    "tier": "flagship",
+    "press": 1
+   }
+  },
+  {
+   "id": "doi-10-1172-jci207067",
+   "title": "CA19-9 promotes liver metastasis in pancreatic cancer models through E-selectin-mediated endothelial adhesion",
+   "authors": [
+    "Satoshi Ogawa",
+    "Hyemin Song",
+    "Jasper Hsu",
+    "Vasiliki Pantazopoulou",
+    "Victoria Osorio-Vasquez",
+    "Casie S. Kubota",
+    "Jacob R. Tremblay",
+    "Chelsea R. Bottomley",
+    "Kathryn Lande",
+    "Jonathan Zhu",
+    "Kristina L. Peck",
+    "Yongjia Wang",
+    "Kassidy Curtis",
+    "McKenna K. Stamp",
+    "Sophie Keightley",
+    "Ryan Tomita",
+    "Jingjing Zou",
+    "Michael Downes",
+    "Ronald M. Evans",
+    "Alfredo Molinolo",
+    "Sharmeela Kaushal",
+    "Mojgan Hosseini",
+    "Andrew M. Lowy",
+    "Herve Tiriac",
+    "Dannielle D. Engle"
+   ],
+   "affiliations": [
+    "Salk Institute for Biological Studies",
+    "University of California",
+    "San Diego"
+   ],
+   "announced": "2026-12-10T00:00:00-05:00",
+   "primary_tag": "Oncology",
+   "tags": [
+    "Oncology",
+    "Molecular & cell biology"
+   ],
+   "tldr": "The sugar molecule CA19-9, used for decades as a blood marker of pancreatic cancer, helps tumor cells stick to vessel walls and grow in the liver in mice.",
+   "why_selected": "It turns a familiar blood test into a possible drug target for the step that causes most pancreatic cancer deaths.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Pancreatic cancer is among the deadliest cancers, with a five-year survival rate of about 13% in the United States. Most patients die because the disease spreads, often to the liver, and not because of the original tumor. To spread, a cancer cell must travel in the blood, attach to the wall of a vessel in another organ, leave the vessel and begin to grow."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Doctors have long measured a sugar-like molecule called CA19-9 in patients' blood to follow the disease and its response to treatment. It was identified in 1979. High levels were generally read as a sign of how much tumor is present. Whether the molecule itself plays any part in spreading the cancer was not clear."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The team engineered mouse pancreatic cancer cells to produce CA19-9 and compared them with matching cells that did not. Both kinds were introduced into mice in a way that lets cells travel to the liver. The researchers then blocked CA19-9 or its partners at different times. This allowed them to separate two steps, the arrival of cells in the liver and their growth once there."
+    },
+    {
+     "heading": "Results",
+     "body": "Mice given cells with CA19-9 developed more liver metastases. The molecule attached to E-selectin, a protein that appears on the lining of inflamed blood vessels, which helped the cells to stick. Blocking either one reduced the number of metastases. In the liver, CA19-9 also raised the activity of AKT, a signal that supports growth and survival. An antibody against CA19-9 reduced the tumor burden even when given after the cells had settled. In human tumor tissue, CA19-9 levels rose together with AKT activity."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The work suggests that a marker already measured in clinics may also be a target for treatment. Similar effects might occur in other cancers that raise CA19-9, including some of the colon, stomach and ovary, though this was not shown. The main evidence comes from mice, and the summary read for this digest gives no exact effect sizes. It is also unknown how CA19-9 switches on AKT. Trials in patients would be needed to learn whether blocking it slows the disease."
+    }
+   ],
+   "links": {
+    "paper": "https://doi.org/10.1172/jci207067",
+    "doi": "https://doi.org/10.1172/jci207067"
+   },
+   "signals": {
+    "venue": "Journal of Clinical Investigation",
+    "tier": "major",
+    "press": 1
+   }
+  },
+  {
+   "id": "doi-10-1038-s44318-026-00967-x",
+   "title": "Molecular determinants of surface glycoprotein compatibility may explain the emergence of highly pathogenic avian influenza A viruses",
+   "authors": [
+    "Ranjana Nataraj",
+    "Ahmed Kandeil",
+    "Avinash Karkada Ashok",
+    "Konstantin Andreev",
+    "Anantika Chandra",
+    "Richard J. Webby",
+    "Sannula Kesavardhana"
+   ],
+   "affiliations": [
+    "Indian Institute of Science"
+   ],
+   "announced": "2026-11-25T00:00:00-05:00",
+   "primary_tag": "Infectious disease",
+   "tags": [
+    "Infectious disease",
+    "Microbiology"
+   ],
+   "tldr": "The now-dominant H5 bird flu lineage lost one sugar on its entry protein, which lets it pair with a longer partner protein and copy itself better in cells and mice.",
+   "why_selected": "It offers a mechanism for why one branch of H5N1 replaced earlier ones, which helps to decide which mutations to watch.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "H5N1 bird flu has circulated for decades, but one branch, called clade 2.3.4.4b, has spread around the world in recent years and infected many wild birds and mammals. Why it did so much better than its relatives is not fully explained. Understanding this matters for surveillance, because laboratories must decide which of many genetic changes in new samples deserve attention."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Influenza carries two main surface proteins. Hemagglutinin, the H, attaches the virus to a cell. Neuraminidase, the N, cuts new viruses free. The two must be in balance, because strong attachment with weak release traps the virus. Researchers often study changes in hemagglutinin alone, especially those that affect which species it can infect. The match between the two proteins has received less attention."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The study asked which forms of the two proteins work together. Hemagglutinin carries sugar molecules at certain positions, and neuraminidase sits on a stalk that can be long or shortened. The team compared H5 proteins that have six or seven sugar sites with N1 proteins that have either stalk length. They used computer modeling, cell experiments and infections in mice."
+    },
+    {
+     "heading": "Results",
+     "body": "The hemagglutinin of clade 2.3.4.4b, with six sugar sites, worked best with a full-length stalk. Earlier H5 proteins with seven sites preferred the short one. A single change in hemagglutinin, called S/T160A, explains much of the difference, since it removes the sugar at position 158 and shifts the preference toward the long stalk. Viruses with matched proteins multiplied more efficiently in cells and in mice."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The result suggests that a virus's fitness depends on the combination of its surface proteins and not on one mutation by itself. Surveillance could therefore track such pairs. The authors present this as a possible explanation for the rise of the lineage, and other genes and the movements of wild birds may also have contributed. The work includes no human data, so it does not show that these viruses spread more easily among people. The summary read for this digest does not report group sizes."
+    }
+   ],
+   "links": {
+    "paper": "https://www.nature.com/articles/s44318-026-00967-x",
+    "doi": "https://doi.org/10.1038/s44318-026-00967-x"
+   },
+   "signals": {
+    "venue": "The EMBO Journal",
+    "tier": "major",
+    "press": 1
+   }
+  }
+ ]
+}

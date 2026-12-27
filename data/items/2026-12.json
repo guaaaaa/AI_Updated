@@ -1128,6 +1128,102 @@
   "venue": null
  },
  {
+  "id": "2026-12-12-n1",
+  "date": "2026-12-12",
+  "type": "news",
+  "title": "Anthropic raises its automated-research risk rating to \"uncertain\" as an internal model crosses a warning threshold",
+  "tldr": "Anthropic says its pace of progress has more than doubled, plausibly in part because AI now helps with the research, and it is delaying its next large training run until January.",
+  "category": "Safety & Security",
+  "byline": "Anthropic, The Next Web, The Decoder"
+ },
+ {
+  "id": "2026-12-12-n2",
+  "date": "2026-12-12",
+  "type": "news",
+  "title": "UK Court of Appeal rules that Stable Diffusion's weights are not an infringing copy, in a defeat for Getty Images",
+  "tldr": "The judges held that a model's weights contain no copy of the training images, so importing or distributing them does not break this part of UK copyright law.",
+  "category": "Policy & Legal",
+  "byline": "The IPKat, Unite.AI"
+ },
+ {
+  "id": "2612.07853",
+  "date": "2026-12-12",
+  "type": "paper",
+  "title": "Unifying Reasoning and Planning through Energy Minimization",
+  "tldr": "A model that learns one energy score per task solves puzzles and plans by searching for low-energy answers, with far fewer evaluations than an earlier energy-based method.",
+  "primary_tag": "Reasoning",
+  "tags": [
+   "Reasoning",
+   "Generative Models"
+  ],
+  "byline": "Adrian Rodriguez, Angelica Kim, Yunhui Guo et al. · University of Texas at Dallas, Harvard University",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.11711",
+  "date": "2026-12-12",
+  "type": "paper",
+  "title": "Action Decision Models for Computer Use",
+  "tldr": "A small model trained to choose the best of five proposed clicks or keystrokes raises the success of computer-use agents without trying the actions out first.",
+  "primary_tag": "Agents",
+  "tags": [
+   "Agents",
+   "Post-training"
+  ],
+  "byline": "Zixian Ma, Piotr Teterwak, David An et al. · University of Washington, Boston University, University of Southern California",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.15069",
+  "date": "2026-12-12",
+  "type": "paper",
+  "title": "Lend Me Your Hands: Exploring Egocentric-Only Pretraining of World Action Models",
+  "tldr": "Pretraining a robot model only on first-person videos of people recovers most of the benefit of robot data, which is much harder to collect.",
+  "primary_tag": "Robotics",
+  "tags": [
+   "Robotics",
+   "World Models",
+   "Pre-training & Data"
+  ],
+  "byline": "Kaiwen Song, Tenghui Wang, Kerui Ren et al. · Shanghai Artificial Intelligence Laboratory, University of Science and Technology of China, Shanghai Jiao Tong University",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.13504",
+  "date": "2026-12-12",
+  "type": "paper",
+  "title": "What Memory Do World Models Need?",
+  "tldr": "Giving each attention head in a video world model only the kind of memory it needs cuts memory storage by about 75% with no loss in overall quality.",
+  "primary_tag": "World Models",
+  "tags": [
+   "World Models",
+   "Efficiency",
+   "Architectures"
+  ],
+  "byline": "Mingxuan Cui, Shihua Zhang, Haiquan Lu et al. · National University of Singapore",
+  "hf": 15,
+  "venue": null
+ },
+ {
+  "id": "2612.15466",
+  "date": "2026-12-12",
+  "type": "paper",
+  "title": "Proof or Hack? Hacks are Contagious, Intelligence is Less So",
+  "tldr": "A suspicious machine-checked proof can be tested by showing it to weaker models: if they suddenly \"prove\" unrelated hard problems, it probably contains an exploit.",
+  "primary_tag": "Safety & Alignment",
+  "tags": [
+   "Safety & Alignment",
+   "Evaluation & Benchmarks",
+   "AI for Math"
+  ],
+  "byline": "Hongzhou Lin, Mikhail Belkin · Amazon, University of California San Diego",
+  "hf": 5,
+  "venue": null
+ },
+ {
   "id": "2026-12-11-n1",
   "date": "2026-12-11",
   "type": "news",

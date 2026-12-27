@@ -1,0 +1,121 @@
+{
+ "date": "2026-12-12",
+ "edition": "weekend",
+ "generated_at": "2026-12-26T20:49:32+00:00",
+ "backfill": true,
+ "summary": "Tech: Amazon books at least 70 possible launches on a rocket that has not flown yet, a lawmaker says an FBI breach exposed the data of at least 100,000 people, and Fortinet patches a critical flaw in its firewall management software that attackers are already using.",
+ "news": [
+  {
+   "id": "2026-12-12-n1",
+   "story_key": "amazon-leo-relativity-terran-r-70-launches",
+   "title": "Amazon signs up for 28 satellite launches, with an option for 70 or more, on Relativity's unflown Terran R rocket",
+   "category": "Space Industry",
+   "published": "2026-12-10T10:00:31-05:00",
+   "tldr": "Amazon Leo made a firm order for 28 Terran R launches and can expand it to at least 70, with the first missions planned for 2028.",
+   "why_selected": "It shows how scarce rocket capacity has become, since a major buyer is committing to a vehicle that has never flown.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Amazon Leo, formerly Project Kuiper, is Amazon's planned satellite internet network and a rival to SpaceX's Starlink. Satellites in low orbit cover only a small area each, so thousands are needed, and older ones must be replaced. Amazon has built more than 1,000 satellites but has just over 400 in orbit. It recently lost about 40 in a failed launch. Getting them into space is now the bottleneck."
+    },
+    {
+     "heading": "What happened",
+     "body": "Amazon announced a firm order for 28 launches on Terran R, a rocket under development by Relativity Space, with access to at least 70 in total. The agreement enlarges a smaller deal signed in 2024, and the first missions are due in 2028. Terran R is a two-stage, reusable rocket that stands 284 feet tall and should lift more than 20 tonnes to low orbit at first. Its first flight is expected in 2027 from Cape Canaveral. Relativity has fired the second stage on the ground for more than 400 seconds."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Amazon now has more than 200 launches under contract across several providers, including a large order with Blue Origin. Spreading them out reduces its dependence on any one rocket after recent setbacks. The deal also gives Relativity a major customer as it tries to enter a market led by SpaceX. New rockets often arrive late and can fail on early flights, so capacity on paper is not the same as satellites in orbit."
+    },
+    {
+     "heading": "What to watch",
+     "body": "The first Terran R flight in 2027 is the key test. Amazon says its internet service will begin before the end of this year, but it has not published prices. Its plans also keep growing, with a second generation of more than 7,000 satellites and over 5,000 for direct links to phones, all of which will need rockets."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Amazon",
+     "url": "https://www.aboutamazon.com/news/amazon-leo/amazon-leo-relativity-space-terran-r-launches"
+    },
+    {
+     "name": "Light Reading",
+     "url": "https://lightreading.com/satellite/amazon-leo-to-ride-relativity-s-terran-r-rocket-for-70-plus-launches"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-12-n2",
+   "story_key": "fbi-shinyhunters-breach-100000-raskin-letter",
+   "title": "The FBI breach exposed sensitive data on at least 100,000 people, a senior lawmaker says",
+   "category": "Cybersecurity",
+   "published": "2026-12-10T14:39:00-05:00",
+   "tldr": "Representative Jamie Raskin says a September attack on an FBI recruitment system exposed personnel and clearance files, and that tens of thousands of people had not been told.",
+   "why_selected": "It gives the first public figure for the scale of a breach that includes background files on White House staff and judges.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "In September the ShinyHunters extortion group broke into systems of the US Federal Bureau of Investigation. It claimed to have taken two to three terabytes of data. The entry point was the bureau's recruitment portal, FBIJobs.gov, and the attackers then reached a cloud environment managed by the FBI. Background check files are especially sensitive, since they can contain details of finances, family and past conduct."
+    },
+    {
+     "heading": "What happened",
+     "body": "Representative Jamie Raskin described the damage in a letter to FBI Director Kash Patel dated December 9. He wrote that at least 100,000 people were affected and that the real number is probably higher. The files include personnel records and clearance material on White House staff, federal judges and congressional staff. According to the FBI, a platform run by a contractor had not received a security update. Raskin says that Oracle, whose PeopleSoft software was involved, had fixed the flaw in June, and that the US cyber agency had told federal bodies to install the patch within three days."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Files of this kind can help criminals or foreign intelligence services to identify, deceive or blackmail officials, and unlike a password they cannot be changed. The account also points to a familiar weakness: a known flaw, with a fix available, left open on a supplier's system. Raskin says tens of thousands of people had not been notified when the FBI briefed Congress. He also alleges that Patel told staff not to record details in writing. The FBI says that it notified Congress before the deadline."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Raskin wants Patel to testify before the end of the year. The letter also mentions a separate November breach of a national crime database that holds more than 18 million records, with no link to ShinyHunters found so far. The final count of victims and the speed of notification remain open."
+    }
+   ],
+   "sources": [
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/shinyhunters-fbi-breach-exposed-sensitive-data-of-at-least-100-000-people/"
+    },
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/10/fbi-data-breach-exposed-personal-information-of-100000-people-lawmaker-says/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-12-n3",
+   "story_key": "fortinet-fortimanager-cve-2026-147577-exploited",
+   "title": "Fortinet warns that attackers are exploiting a critical flaw in its firewall management software",
+   "category": "Cybersecurity",
+   "published": "2026-12-10T06:32:00-05:00",
+   "tldr": "CVE-2026-147577, rated 9.6 out of 10, affects FortiManager and FortiAnalyzer, and US federal agencies must patch it by December 13.",
+   "why_selected": "The affected product controls many firewalls at once, so one break-in can put a whole network at risk.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "FortiManager lets companies set up and update many Fortinet firewalls from one place, while FortiAnalyzer collects their security logs. Tools like these are attractive targets, because whoever controls them may be able to change the protection of an entire organization. Flaws in Fortinet products have been used in attacks many times before, and administrators are used to patching them quickly."
+    },
+    {
+     "heading": "What happened",
+     "body": "On December 9 Fortinet disclosed CVE-2026-147577, a weakness in how the software checks who is logging in. It has a severity score of 9.6 and affects versions 7.6.8, 8.0.1 and 8.0.2, including the cloud editions. The company said that it is already being exploited. Versions 7.6.9 and 8.0.3 contain the fix. The same release patched 17 flaws in total. Among the others are two rated 9.8, one of them in the FortiWeb product, and one rated 9.1 in FortiAuthenticator."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The US cyber agency CISA added the flaw to its list of vulnerabilities known to be exploited and gave federal agencies until December 13 to act. That is a very short deadline and a sign of how serious it considers the risk. Installing the update closes the hole but does not remove an intruder who is already inside, so organizations that exposed the login page to the internet also need to look for signs of earlier access."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Fortinet found the flaw internally and has not said how many customers were attacked, by whom or since when. Those who cannot update at once are advised to allow administrator access only from trusted addresses, or to switch off web access to the management page. Details of the attacks, and signs that defenders can search for, would be the most useful next step."
+    }
+   ],
+   "sources": [
+    {
+     "name": "SecurityWeek",
+     "url": "https://securityweek.com/fortinet-warns-of-exploited-fortimanager-vulnerability"
+    },
+    {
+     "name": "BleepingComputer",
+     "url": "https://bleepingcomputer.com/news/security/fortinet-warns-of-critical-fortimanager-flaw-exploited-in-attacks"
+    }
+   ]
+  }
+ ],
+ "papers": []
+}
