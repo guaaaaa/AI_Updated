@@ -238,6 +238,10 @@
 :root[data-sky-light="golden"] { --sky-scene: radial-gradient(1100px 520px at 12% 106%, oklch(0.915 0.09 70 / 0.66), transparent 62%), radial-gradient(800px 460px at 90% 102%, oklch(0.925 0.06 20 / 0.45), transparent 62%), linear-gradient(180deg, oklch(0.945 0.03 290), oklch(0.955 0.04 30) 52%, oklch(0.935 0.075 75)); }
 :root[data-sky-light="blue"] { --sky-scene: radial-gradient(600px 480px at 85% -6%, oklch(0.97 0.02 260 / 0.7), transparent 62%), linear-gradient(180deg, oklch(0.925 0.04 265), oklch(0.95 0.025 300) 55%, oklch(0.955 0.025 220)); }
 :root[data-tab]:not([data-tab="today"]) { --accent: oklch(0.47 0.1 var(--th)); }
+@media not (prefers-contrast: more) {
+  :root[data-backdrop="collage"] { --open-2: #45454b; --open-accent: oklch(0.37 0.09 var(--th)); }
+  :root[data-backdrop="collage"][data-style="sakura"] { --open-2: #3b3b41; --open-accent: oklch(0.33 0.085 var(--th)); }
+}
 @media (prefers-color-scheme: dark) {
 :root:not([data-theme="light"]) {
   --tab-scene: radial-gradient(1000px 760px at 96% -6%, oklch(0.42 0.14 calc(var(--th) + 0) / 0.5), transparent 62%), radial-gradient(900px 700px at 0% 18%, oklch(0.34 0.12 calc(var(--th) + 40) / 0.4), transparent 62%);

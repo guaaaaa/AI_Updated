@@ -21,8 +21,8 @@
    Behind text that sits straight on the backdrop (headings, the day's summary, the footer) the stars dim and the paper
    fades, as far as each line's ink needs (keepDay, keepNight: a heading or a summary keeps most of the art, a grey
    label less), so that text keeps its contrast. By day that text is printed on the paper (multiply: ink x paper,
-   .bgx-ink), which darkens it over the art, so the paper there need hardly fade. The fade hugs the letters (a soft
-   halo round each line's letters, never a box), and it has to move with the text. A CSS mask as long as the page
+   .bgx-ink), which darkens it over the art, and the paper pales round each whole block of text in one wide, soft mist
+   (MIST). At night the fade hugs the letters (a soft halo round each line's). Either has to move with the text. A CSS mask as long as the page
    would do it, but a browser that is busy may draw a frame before the mask's tiles are ready, and then the art is
    gone for that frame. So the art is blended instead, each box as a whole, and a "dimmer" lies on top inside each
    box: small canvases of the halos round the open text near the screen, in a holder that slides with the page.
@@ -404,23 +404,23 @@
   // How much of its strength the art keeps behind a line of open text: as much as the line's ink can spare (the line
   // keeps 4.5:1, large text 3:1, x 1.03, with the art at its strongest behind it), at most CAP. By day the paper is
   // laid on the sheet at k of its strength (each encoded channel: sheet + k (paper - sheet)), and the fade is solved
-  // over the scene's darkest papers and sheets (PAPER). Printed lines need far less of it: behind a garden's headings
-  // and summaries the art keeps all of its strength, behind its grey and coloured small print 66-89% (plain: 15-35%);
-  // behind a cherry's lines 46-97% (plain: 7-88%). At night the stars add their light to a sky of up to 0.03, and a
+  // over the scene's darkest papers and sheets (PAPER). Printed lines need far less of it: with the deeper inks of
+  // open small print and links (--open-2, --open-accent) a garden's art could keep all of its strength and a cherry's
+  // 97%. That is what contrast needs; for ease of reading the day's art pales further, evenly (MIST). At night the stars add their light to a sky of up to 0.03, and a
   // bright star's glow over the part of a line's box that counts comes to 0.3; the planet's dawn rim is about three
   // times as bright and has a dimmer of its own, at a third.
   const CAP = { day: 1, night: 0.45 };
   const need = (ink) => (ink.big ? 3 : 4.5) * 1.03;
   // A printed line's ink also keeps SAFE as plain ink with the fade it gets: in a browser whose blend does not reach
-  // the backdrop (only Chromium's is checked) it still reads at 3:1. This costs little: a garden's grey small print
-  // keeps 74% of the art (printed alone: 77%), a cherry's 48% and its links 46-57% (50%, 54-61%).
+  // the backdrop (only Chromium's is checked) it still reads at 3:1. This costs little: a garden's
+  // and a cherry's --open-* inks keep the art to within 3%.
   const SAFE = 3;
   // By day: the art's darkest papers, and the darkest sheets they lie on (encoded sRGB, measured over every hour, tab
   // and width with the text and the fades hidden; re-measure if the art or the sky changes). The papers are the ones
   // that bind some ink: leaves, a lilac and a pink petal, a blue one in the garden; the cherry's boughs.
   const PAPER = {
     garden: { id: "g", sheets: [[250, 236, 218], [234, 238, 228], [221, 238, 225], [216, 238, 228], [232, 239, 239], [237, 238, 244], [241, 237, 242], [243, 237, 240]], papers: [[127, 173, 167], [126, 172, 140], [176, 150, 193], [208, 151, 172], [119, 177, 210]] },
-    sakura: { id: "s", sheets: [[251, 235, 223], [241, 240, 235], [240, 241, 239], [235, 243, 242], [236, 239, 243], [240, 237, 244], [244, 227, 240], [244, 225, 236]], papers: [[148, 121, 114], [138, 118, 115], [150, 114, 103], [136, 117, 118]] },
+    sakura: { id: "s", sheets: [[251, 235, 223], [241, 240, 235], [240, 241, 239], [235, 243, 242], [236, 239, 243], [240, 237, 244], [244, 227, 240], [244, 225, 236]], papers: [[146, 131, 134], [160, 137, 137], [178, 140, 130]] },
   };
   const lum = (r, g, b) => 0.2126 * linC(r) + 0.7152 * linC(g) + 0.0722 * linC(b);
   const keeps = new Map();
@@ -454,7 +454,7 @@
     return Math.min(CAP.day, Math.max(0.06, k));
   };
   const keepNight = (ink, floor) => (ink ? Math.min(CAP.night, Math.max(0.04, ((ink.L + 0.05) / need(ink) - 0.05 - 0.03) / 0.3)) : floor);
-  // The dimmer: the art fades behind a line only round its letters, so no box shows behind the text. Each line's text
+  // The dimmer, at night (by day: MIST, below): the art fades behind a line only round its letters, so no box shows behind the text. Each line's text
   // is drawn into the dimmer as it stands on the page (in its font, stretched to the line's measured width; an icon by
   // its outline; a line whose text would need more than a few % of stretching, or that the canvas cannot draw as the
   // page does, by its box), and the art there takes `ink` (the colour that changes nothing in its group's blend) at
@@ -471,10 +471,50 @@
   // Without a scroll timeline the backdrop is moved from script, a frame after the text: there the fade reaches 8 css
   // px further above and below the letters, so that a line keeps its fade while the page moves (up to 8 px a frame).
   const lagY = () => (TL ? 0 : 8);
-  function clustersOf(items, ry) {                   // the lines whose halos meet, together (ry: their reach up and down)
+  // By day the art thins in a "mist" instead: one soft clearing round a whole block of text, never a strip per line (a
+  // fade that comes and goes with each line cuts bands across a bough, and with none a bough under small print is hard
+  // to read through). Every line's box grows by `grow` css px, so that the lines of a block and its heading run
+  // together, and the shape is blurred (three box blurs of `b` canvas px, close to a Gaussian of 18 css px): the art
+  // pales over some 90 css px, with no edge and no corner. All text gets the same strength, so that nothing steps
+  // inside a block: behind it the art keeps `keep` of its strength (less if an ink needs it).
+  const MIST = { keep: 0.3, grow: 32, b: 4, q: 0.25 }, MIST_REACH = MIST.grow + (3 * MIST.b) / MIST.q;
+  const misty = () => scene === collage;
+  function mistAlpha(items, x0, y0, w, h) {
+    const t0 = performance.now(), n = w * h, D = new Uint16Array(n).fill(60000), S = MIST.q;
+    let a = 0;
+    for (const it of items) {
+      a = Math.max(a, it[6]);
+      const xa = Math.max(0, Math.floor((it[0] - x0) * S)), xb = Math.min(w, Math.ceil((it[0] + it[2] - x0) * S));
+      const ya = Math.max(0, Math.floor((it[1] - y0) * S)), yb = Math.min(h, Math.ceil((it[1] + it[3] - y0) * S));
+      for (let y = ya; y < yb; y++) D.fill(0, y * w + xa, y * w + xb);
+    }
+    chamfer(D, w, h);
+    let P = new Float32Array(n), T = new Float32Array(n);
+    const g3 = 3 * MIST.grow * S, r = MIST.b, k = 1 / (2 * r + 1);
+    for (let i = 0; i < n; i++) P[i] = D[i] <= g3 ? 1 : 0;
+    const blur = (lines, len, step, next) => {        // a running mean along each line (outside the canvas: 0)
+      for (let l = 0; l < lines; l++) {
+        const o = l * next;
+        let s = 0;
+        for (let i = 0; i < r && i < len; i++) s += P[o + i * step];
+        for (let i = 0; i < len; i++) {
+          if (i + r < len) s += P[o + (i + r) * step];
+          if (i - r - 1 >= 0) s -= P[o + (i - r - 1) * step];
+          T[o + i * step] = s * k;
+        }
+      }
+      [P, T] = [T, P];
+    };
+    for (let i = 0; i < 3; i++) { blur(h, w, 1, w); blur(w, h, w, 1); }
+    const A = new Uint8ClampedArray(n);
+    for (let i = 0; i < n; i++) A[i] = 255 * a * P[i];
+    halo.runs++; halo.ms += performance.now() - t0; halo.px += n;
+    return A;
+  }
+  function clustersOf(items, rx, ry) {               // the lines whose halos meet, together (rx, ry: their reach)
     const cl = [];
     for (const it of items.slice().sort((p, q) => p[1] - q[1])) {
-      const x0 = it[0] - REACH, y0 = it[1] - ry, x1 = it[0] + it[2] + REACH, y1 = it[1] + it[3] + ry;
+      const x0 = it[0] - rx, y0 = it[1] - ry, x1 = it[0] + it[2] + rx, y1 = it[1] + it[3] + ry;
       let host = null;
       for (let i = cl.length - 1; i >= 0; i--) {
         const c = cl[i];
@@ -604,19 +644,19 @@
   let fitT = 0, gone = false, lastTop = 0;
   function dimmer(keep, ink, parent, name) {
     const items = [];
-    for (const b of boxes) { const a = Math.round((1 - keep(b[4])) * 100) / 100; if (a > 0) items.push([b[0], b[1], b[2], b[3], b[4], b[5], a]); }
+    for (const b of boxes) { const a = Math.round((1 - (misty() ? Math.min(MIST.keep, keep(b[4])) : keep(b[4]))) * 100) / 100; if (a > 0) items.push([b[0], b[1], b[2], b[3], b[4], b[5], a]); }
     if (!items.length) return;
-    const hold = box(`${name}H`, parent), ly = lagY(), u = 1 / Q, rgb = ink === "#fff" ? 255 : 0;
+    const hold = box(`${name}H`, parent), mist = misty(), ly = mist ? 0 : lagY(), q = mist ? MIST.q : Q, u = 1 / q, rx = mist ? MIST_REACH : REACH, rgb = ink === "#fff" ? 255 : 0;
     drive(hold, [[0, ty(0)], [endY, ty(-endY)]], true);              // also with reduced motion: it belongs to the text
     let d = halos.get(name);
     if (!d) halos.set(name, (d = { slots: [] }));
     d.hold = hold; d.rgb = rgb; d.live = true;
     const dup = new Map();
-    d.cs = clustersOf(items, REACH + ly).map((c) => {
+    d.cs = clustersOf(items, rx, rx + ly).map((c) => {
       const w = Math.ceil((c.x1 - c.x0) / u) * u, h = Math.ceil((c.y1 - c.y0) / u) * u;
-      const what = `${ly}|${w}x${h}|${c.items.map((it) => `${it[6]}:${itemSig(it, c.x0, c.y0)}`).join(";")}`, k = (dup.get(what) || 0) + 1;
+      const what = `${mist ? "mist" : ly}|${w}x${h}|${c.items.map((it) => `${it[6]}:${itemSig(it, c.x0, c.y0)}`).join(";")}`, k = (dup.get(what) || 0) + 1;
       dup.set(what, k);
-      return { x: c.x0, y: c.y0, w, h, ly, items: c.items, what, id: `${rgb}|${what}#${k}`, pin: c.y0 < H || c.y1 > docH - H };
+      return { x: c.x0, y: c.y0, w, h, ly, q, mist, items: c.items, what, id: `${rgb}|${what}#${k}`, pin: c.y0 < H || c.y1 > docH - H };
     }).sort((p, q) => p.y - q.y);
     const byId = new Map(d.cs.map((c) => [c.id, c]));
     for (const sl of d.slots) {                       // a slot keeps its cluster if that is still there (moved, perhaps)
@@ -647,9 +687,9 @@
     if (cur.length !== els.length || els.some((e, i) => cur[i] !== e)) hold.replaceChildren(...els);
   }
   function paintInto(sl, c, rgb, memo) {             // a slot takes a cluster: its halo, where it lies
-    const fw = c.w * Q, fh = c.h * Q, el = sl.el;
+    const fw = c.w * c.q, fh = c.h * c.q, el = sl.el;
     let A = memo.a.get(c.what);
-    if (!A) memo.a.set(c.what, (A = haloAlpha(c.items, c.x, c.y, fw, fh, c.ly, memo.f)));
+    if (!A) memo.a.set(c.what, (A = c.mist ? mistAlpha(c.items, c.x, c.y, fw, fh) : haloAlpha(c.items, c.x, c.y, fw, fh, c.ly, memo.f)));
     el.width = fw; el.height = fh; el.style.width = `${c.w}px`; el.style.height = `${c.h}px`; el.style.left = `${c.x}px`; el.style.top = `${c.y}px`;
     const g = el.getContext("2d"), img = g.createImageData(fw, fh), o = img.data;
     for (let k = 0, j = 0; k < A.length; k++, j += 4) { o[j] = o[j + 1] = o[j + 2] = rgb; o[j + 3] = A[k]; }
@@ -1211,12 +1251,12 @@
     const ang = o.ang ?? -Math.PI / 2, pale = o.pale || 0, deep = o.deep || 0, sh = o.sh || [3, 1.2, 0.14];
     const bx = cx - Math.cos(ang) * fr * 0.55, by = cy - Math.sin(ang) * fr * 0.55;
     for (const d of [0, -0.5, 0.5]) cutPiece(x, notchPts(bx, by, fr * (d ? 1.2 : 1.3), fr * 0.48, ang + d), [(d ? 0.925 : 0.95) + pale * 0.02 - deep * 0.035, (d ? 0.055 : 0.04) * (1 + deep * 0.6) * (1 - pale * 0.45), hue + (d ? 0 : 6)], r, sh, 14);
-    for (const d of [-0.5, 0.5]) cutPiece(x, leafPts(bx, by, ang + d, fr * 0.55, fr * 0.16, 0, 6), [0.68 + pale * 0.12, 0.075 * (1 - pale * 0.4), 28], r, [sh[0] * 0.7, sh[1] * 0.7, sh[2]]);
+    for (const d of [-0.5, 0.5]) cutPiece(x, leafPts(bx, by, ang + d, fr * 0.55, fr * 0.16, 0, 6), [0.77 + pale * 0.08, 0.075 * (1 - pale * 0.4), 28], r, [sh[0] * 0.7, sh[1] * 0.7, sh[2]]);
   }
   function cherryBud(x, bx, by, ang, s, hue, r, o = {}) {   // a round bud in a small red-brown calyx
     const c = Math.cos(ang), sn = Math.sin(ang), pale = o.pale || 0, sh = o.sh || [2.5, 1, 0.13];
     cutPiece(x, ovalPts(bx + c * s * 0.5, by + sn * s * 0.5, s * 0.44, s * 0.36, ang, 20, 0.3), [0.86 + pale * 0.05, 0.085 * (1 - pale * 0.4), hue], r, sh, 14);
-    for (const d of [-0.5, 0.5]) cutPiece(x, leafPts(bx, by, ang + d, s * 0.42, s * 0.13, 0, 6), [0.68 + pale * 0.12, 0.075 * (1 - pale * 0.4), 28], r, sh);
+    for (const d of [-0.5, 0.5]) cutPiece(x, leafPts(bx, by, ang + d, s * 0.42, s * 0.13, 0, 6), [0.77 + pale * 0.08, 0.075 * (1 - pale * 0.4), 28], r, sh);
   }
   function loosePetal(x, cx, cy, s, rot, hue, r, pale = 0) {
     cutPiece(x, notchPts(cx - Math.cos(rot) * s * 0.5, cy - Math.sin(rot) * s * 0.5, s * 1.25, s * 0.66, rot, 6), [0.94 + pale * 0.015, 0.045 * (1 - pale * 0.4), hue], r, [2.5, 1, 0.11], 14);
@@ -1253,9 +1293,9 @@
         const t = i / 10, u = 1 - t, bx = u * u * q.px + 2 * u * t * mx + t * t * q.ex, by = u * u * q.py + 2 * u * t * my + t * t * q.ey, w = w0 * (1 - 0.62 * t);
         one.push([bx - Math.sin(q.a) * w, by + Math.cos(q.a) * w]); two.push([bx + Math.sin(q.a) * w, by - Math.cos(q.a) * w]);
       }
-      cutPiece(g, [...one, ...two.reverse()], [0.66 + lift, 0.045 * fd, 36], r, [sh[0] * 0.6, sh[1] * 0.6, sh[2]]);
+      cutPiece(g, [...one, ...two.reverse()], [0.77 + lift, 0.045 * fd, 36], r, [sh[0] * 0.6, sh[1] * 0.6, sh[2]]);
     }
-    cutPiece(g, [...left, ...right.reverse()], [0.62 + lift, 0.045 * fd, 40], r, [sh[0] * 0.7, sh[1] * 0.7, sh[2]]);
+    cutPiece(g, [...left, ...right.reverse()], [0.74 + lift, 0.045 * fd, 40], r, [sh[0] * 0.7, sh[1] * 0.7, sh[2]]);
     const opt = { sh: [sh[0] * 0.7, sh[1] * 0.6, sh[2]], pale: depth ? 0 : 0.5 };
     nodes.forEach((q, i) => {
       const fr = U * (0.04 + r() * 0.012) * k;
@@ -1488,6 +1528,7 @@
   addEventListener("click", () => { clicked = performance.now(); setTimeout(() => { if (scene && openTextBoxes(false, true) !== boxes.where) plan(); }, 350); }, { passive: true });
   // sidebar.js paints the sidebar's window with the same cut-paper and colour helpers, and sets onFrame to follow the scroll
   const art = window.__bgxArt = { cutPiece, leafPts, ovalPts, wash, ellipsePts, rng, ok, rgbOf, rgba, blob, ss, safe, blossom, cherryBud, loosePetal, PINKS, isSakura, onFrame: null,
+    inks: () => boxes.map((b) => [b[4], scene.keep(b[4]), b[5].s, ...b.slice(0, 4)]),
     info: () => ({ scene: scene && scene.id, maxY, capY, endY, pace, docH, timeline: !!TL, range: RANGE, anims: anims.length, layers: [...pool.keys()], quick: { ...quick },
       halo: Object.assign({ ...halo }, { slots: [...halos.values()].reduce((n, d) => n + d.slots.length, 0), held: [...halos.values()].reduce((n, d) => n + d.slots.filter((sl) => sl.c).length, 0), clusters: [...halos.values()].reduce((n, d) => n + d.cs.length, 0) }) }) };
   build();
