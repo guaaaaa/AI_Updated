@@ -1,0 +1,185 @@
+{
+ "date": "2026-12-28",
+ "edition": "weekday",
+ "generated_at": "2026-12-28T11:47:05+00:00",
+ "summary": "Trump lets the chip export bill become law without his signature, attackers target Chinese companies' links to their banks, Vodafone discloses a customer data breach, and the space station gets a spare cooling pump.",
+ "news": [
+  {
+   "id": "2026-12-28-n1",
+   "story_key": "trump-wont-sign-export-controls-act-becomes-law-unsigned",
+   "title": "Trump reverses again: he will not sign the chip export bill, but will let it become law",
+   "category": "Tech Policy & Antitrust",
+   "published": "2026-12-27T17:03:00-05:00",
+   "tldr": "Three days after promising to sign the Export Controls Modernization Act, Trump called it dangerous and said he would let it take effect without his signature.",
+   "why_selected": "The decision indicates that sweeping chip export controls will become law, but with the president who must carry them out openly opposed.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "The Export Controls Modernization Act gives Congress more control over exports of advanced US chips, requires companies to track chips to prevent smuggling, and tightens limits on chipmaking equipment that US allies sell to China. The Senate passed it by unanimous consent and the House by 331-0. On Thursday, December 24, President Trump told NBC News that the bill could \"cause lots of problems, but I'm going to sign it\"."
+    },
+    {
+     "heading": "What happened",
+     "body": "On Sunday, December 27, Trump wrote on social media that he would not sign the bill, because it \"is not necessary, and does serious damage to our relationship with China\". He did not promise a veto. Instead, he said he would \"allow this misguided Legislation to move forward\" without his signature.\n\nA bill can become law that way if the president neither signs nor vetoes it within 10 days, excluding Sundays. Congress sent this one on December 21, so the deadline is January 1, NBC reports.\n\nIn recent days the White House also told members of Congress, on Trump's behalf, that the controls could trigger \"World War III\", according to a person familiar with the message."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "For chipmakers and their suppliers, the practical result is the same as a signature: the new rules are on course to become law. What changes is the politics. The administration that will have to apply the law now describes it as harmful to national security.\n\nThe dispute also reaches beyond chips. Trump said a Chinese pledge to buy large amounts of US farm products was now \"DEAD\" because of the bill. Days earlier, the two countries had extended their trade deal by six months. Under that deal, Washington agreed not to impose new technology restrictions, while China allowed rare earth exports to the US to resume. China had already promised \"resolute countermeasures\" after Trump first said he would sign."
+    },
+    {
+     "heading": "What to watch",
+     "body": "The January 1 deadline comes first, since Trump could still change his mind. If he did veto the bill, Congress could override him with a two-thirds vote. After that, attention turns to China's response."
+    }
+   ],
+   "sources": [
+    {
+     "name": "NBC News",
+     "url": "https://www.nbcnews.com/politics/white-house/trump-wont-sign-ai-chip-export-bill-unanimously-passed-cong-rcna616142"
+    },
+    {
+     "name": "Yahoo Finance (Reuters)",
+     "url": "https://ca.finance.yahoo.com/news/trump-wont-sign-china-ai-230140585.html"
+    },
+    {
+     "name": "Fox Business",
+     "url": "https://www.foxbusiness.com/politics/trump-says-he-wont-sign-ai-chip-export-bill-cites-damage-farmers-china-ties"
+    },
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-28-n2",
+   "story_key": "china-payment-firms-erp-bank-direct-connection-attacks",
+   "title": "Attackers reportedly used AI tools to send fake bank transfers from companies tied to more than 50 Chinese payment firms",
+   "category": "Cybersecurity",
+   "published": "2026-12-26T12:00:00-05:00",
+   "tldr": "Caixin reports that hackers abused the direct links between companies' accounting software and their banks; one company lost several million yuan, and software vendors issued urgent alerts.",
+   "why_selected": "The attacks reportedly abused an automated route for company payments, and prompted warnings from vendors, banks and China's central bank.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Many companies run their accounts and payments on enterprise resource planning (ERP) software. In China, some connect it straight to their bank, an arrangement called a bank-enterprise direct connection. A payment order created in the software then goes to the bank without an employee logging in to the bank's website. An order that looks valid therefore reaches the bank with one human step fewer."
+    },
+    {
+     "heading": "What happened",
+     "body": "On Saturday, December 26, the Chinese financial outlet Caixin, citing payment industry sources, reported that hackers using AI tools had breached settlement accounts linked to more than 50 third-party payment firms. The latest wave came on the night of December 24.\n\nThe attackers reportedly entered companies' ERP and office systems, altered code and sent unauthorized transfer orders to banks. One company lost several million yuan, or hundreds of thousands of dollars.\n\nMost affected companies used software from Kingdee or Yonyou. Both sent customers urgent alerts on December 25. Kingdee advised suspending direct bank-linked payments until extra checks were in place. China's central bank also issued a warning, Caixin said."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The reported weak point was not the banks but the trusted connection into them. Any business that lets software issue payments automatically faces a similar question: what stops a false order if the software itself is compromised? The recommended safeguards are simple ones, including a second approval, lists of permitted recipients and transfer limits.\n\nMuch is still unconfirmed. The main account rests on unnamed sources, and neither a total loss nor a list of victims has been published. Being targeted does not mean that every firm lost money. It is also unclear which AI tools were used, or whether flaws in the vendors' software played any part."
+    },
+    {
+     "heading": "What to watch",
+     "body": "One industry source told Caixin that an internal team expected another attack over the weekend. Official loss figures, or a finding on how the attackers got in, would show how serious the campaign was."
+    }
+   ],
+   "sources": [
+    {
+     "name": "The Pioneer",
+     "url": "https://dailypioneer.com/business/over-50-chinese-payment-firms-hit-with-ai-powered-cyberattack-caixin-reports"
+    },
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/"
+    },
+    {
+     "name": "Security Affairs",
+     "url": "https://securityaffairs.com/206545/hacking/ai-powered-cyberattacks-hit-more-than-50-chinese-payment-firms.html"
+    },
+    {
+     "name": "Pebblous Blog",
+     "url": "https://blog.pebblous.ai/blog/china-payment-erp-ai-hack-caixin/en/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-28-n3",
+   "story_key": "vodafone-uk-december-customer-data-breach",
+   "title": "Vodafone says an intruder reached data on fewer than 25,000 UK customers, including some bank details",
+   "category": "Cybersecurity",
+   "published": "2026-12-27T10:18:00-05:00",
+   "tldr": "Vodafone found the intrusion on December 22 and has notified affected customers; passwords and PINs were not exposed, but some bank account numbers and sort codes may have been.",
+   "why_selected": "A widely covered breach at one of the UK's largest telecom operators, disclosed the same weekend as a separate one at Canada's Rogers.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Vodafone provides mobile and fixed-line services to about 361 million customers in 15 countries. Its UK business merged with Three in 2025 and serves about 28 million of them. Telecom operators hold contact, billing and account records for their customers, which can help fraudsters pose convincingly as the company."
+    },
+    {
+     "heading": "What happened",
+     "body": "Vodafone confirmed on Sunday, December 27, that \"an unauthorised third party accessed limited information about some customers\". It discovered the access on December 22 and took the affected systems offline. Fewer than 25,000 customers were affected, and what was exposed varies from person to person.\n\nAccording to a customer notice shared on Reddit, the data may include contact details, bank account numbers and sort codes (the codes that identify UK bank branches), partial payment card details and recent device purchases. PINs, passwords and online banking logins were not included. Vodafone says it has informed UK authorities and regulators, and that calls and other communication services were not affected."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The number of people is small, less than 0.1 percent of Vodafone's UK customers, but the mix of data is sensitive. A caller who can quote a real account number and a recent phone purchase is easier to believe, so targeted scams are the main risk.\n\nIt was not the only operator to report a breach. Canada's Rogers said attackers had entered an internal system used to support internet and television customers in Ontario, New Brunswick and Newfoundland. Names, addresses, phone numbers and account numbers were exposed there, but not financial information. Rogers found that intrusion on December 20 and has not said how many people it affects. Nothing public links the two incidents."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Vodafone has not said how the intruder got in, or whether data was copied. It has also not explained why customers were told five days after the discovery. Those affected should be wary of unexpected messages asking for codes or payments."
+    }
+   ],
+   "sources": [
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/"
+    },
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/27/vodafone-says-cyberattack-affected-limited-information-about-some-customers/"
+    },
+    {
+     "name": "TechJuice",
+     "url": "https://www.techjuice.pk/vodafone-data-breach-uk-bank-details/"
+    },
+    {
+     "name": "BleepingComputer (Rogers)",
+     "url": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-28-n4",
+   "story_key": "iss-spare-pump-module-installed-second-spacewalk",
+   "title": "Astronauts bolt a spare cooling pump onto the space station, but need a third spacewalk to connect it",
+   "category": "Space Industry",
+   "published": "2026-12-27T13:23:00-05:00",
+   "tldr": "Anil Menon and Joshua Kutryk removed the failed pump and installed its replacement on Sunday; four fluid lines remain to be connected, no earlier than Tuesday.",
+   "why_selected": "The spare is in place after a stuck part stopped the first attempt, bringing the station closer to regaining a backup for a critical system.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "The International Space Station sheds heat through two external cooling loops that carry ammonia. One of them, Loop B, shut down on December 21 when its pump module failed, leaving the station on Loop A alone. A first spacewalk on December 24 began the replacement, but a clamp on one of the fluid lines would not come free, so the old pump stayed in place."
+    },
+    {
+     "heading": "What happened",
+     "body": "On Sunday, December 27, NASA's Anil Menon and the Canadian Space Agency's Joshua Kutryk went back outside for six hours and nine minutes. Engineers had worked out over Christmas that a handle on the line's connector was holding the clamp in place. The astronauts took the handle apart, and the clamp came off.\n\nThey then disconnected the remaining lines and cables. Riding on the station's robotic arm, Menon moved the 780-pound (354 kg) failed pump to temporary storage and brought over the spare. The pair bolted it down and connected five electrical cables. Ground controllers briefly spun its motors, and the test succeeded."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The station's crew is safe and Loop A is working normally, but a system designed with two loops currently has only one in service. Sunday's work brings the backup closer without yet restoring it: the new pump cannot cool anything until its fluid lines are attached.\n\nThe outing also shows how a small part can hold up a large repair. The stuck clamp stopped the first attempt, and engineers on the ground had two days between spacewalks to find a way around it. According to Space.com, their leading option worked smoothly."
+    },
+    {
+     "heading": "What to watch",
+     "body": "The third spacewalk is planned for no earlier than Tuesday, December 29, at 7:30 a.m. Eastern. Two crew members will connect four fluid lines and move the failed pump to permanent storage. NASA had not named them as of Sunday."
+    }
+   ],
+   "sources": [
+    {
+     "name": "NASA",
+     "url": "https://www.nasa.gov/blogs/spacestation/2026/12/27/spacewalkers-successfully-install-spare-pump-module/"
+    },
+    {
+     "name": "Space.com",
+     "url": "https://www.space.com/space-exploration/international-space-station/watch-2-astronauts-take-a-year-end-spacewalk-to-repair-vital-iss-cooling-system-today"
+    },
+    {
+     "name": "NASA Watch",
+     "url": "https://nasawatch.com/2026/12/27/spare-iss-cooling-pump-installed-spacewalk/"
+    }
+   ]
+  }
+ ],
+ "papers": []
+}
