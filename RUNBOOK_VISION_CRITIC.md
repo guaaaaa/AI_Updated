@@ -11,7 +11,10 @@ else. Do not be polite.
    - *repetition*: says the `what` in other words;
    - *consequence*: follows at once, or merely names what the practice needs to work ("then you must define ..."); the reader would say "of course";
    - *shallow*: goes further, but stays general or stops after one step;
-   - *good*: a prediction about technology, work, companies, the economy or society that the reader had not thought of, with the reasons for it.
+   - *side effect*: clever, but about something else than the main idea of the point (another trade, a market), so that the reader never learns
+     where the main idea itself leads;
+   - *good*: carries the main idea forward to a prediction that the reader had not thought of, with the reasons for it: how people and these systems will work,
+     what comes next, what it means for the reader, or a large effect on companies, the economy or society.
    For each that is not good: which question does it leave unasked, and what would be a better claim (one sentence)?
    Do several make the same claim or have the same build?
 3. **Clarity.** Quote each sentence that you had to read twice, that sounds unnatural, or that does not follow from the one before, with a normal wording.

@@ -140,11 +140,28 @@ touch must have found its place in a group:
 - *The direction:* which steps led here, what do they expect next, and what do they expect to disappear, their own
   products included? What will people do who cannot do it today?
 
-**Part 3. Choose.** Rate each group 0 to 3 for: *large* (how much would have to change if everyone did this?), *lasting* (still
-true when today's products are gone?), *personal* (does it change what the reader should do or learn?). How good a
-story is, how long they talked about it or how easy it is to cite does not count. Take **as few points as cover every
-group that matters**: 8 to 11. First join groups that share one implication, then drop the lowest. Never drop the only
-group under one of the four questions. Under the list write each group left out, and why a reader would not miss it.
+**Part 3. Choose.** This page comes back every week to the same questions, because their answers last longer than any tool.
+Write each question into the notes and, under it, **every different idea** of part 1 that answers it, with the places, the host's
+habits and remarks made in passing included. Mark the strongest two or three under each. "Not in the sources" is an answer, but only after a second look:
+1. How do ideas arise and get tested here? What happens at the same time that used to happen in turn, and what no longer has to
+   happen together?
+2. How does a person say what they want, by which means and where, and what do they no longer have to prepare?
+3. What is handed over, for how long, and with which measure of success?
+4. How does one person direct many helpers, at which level, and what sets the limit? What do the best do that typical users do not (figures)?
+5. How do the helpers divide work and roles, reach each other and other people, share what they know, and learn from past work?
+6. When does adding more helpers pay and when not, why, and how must the work be cut up for it?
+7. How is work checked and trusted without a person looking at all of it?
+8. Who can now do what only specialists could, and to what?
+9. Which steps led here, one after the other, what is the next one, and what will disappear, their own products included? How
+   do they themselves keep up when their own method expires?
+(For a source about something other than AI at work, "helpers" are whatever does the work there: robots, instruments, teams, models.)
+
+The answers that show a real change are the points of the page: usually one for each question, **8 to 10 in all**, the most important first. Two answers
+with the same implication become one point; a large change that no question catches gets a point too. Every idea you marked is in the text: as the
+point itself, or as a clause of its `what` that `implies` takes up. A point is about
+the change itself, never about a figure or an event because it is easy to cite: a habit told in one sentence can be the most
+important point. What happens to companies, prices and jobs is material for implications, not a point. Under the list write
+each group left out, and why a reader would not miss it.
 
 **Part 4. Think ahead.** The reader can find the facts in the source; what they come to this page for is what the
 facts mean. For each point work out, in notes:
@@ -154,13 +171,19 @@ facts mean. For each point work out, in notes:
 2. *What it is a sign of.* Which larger movement is this one case of? What has become cheap, fast or possible that used to
    be dear, slow or impossible, and what was built around that old cost?
 3. *Where it goes.* Suppose it gets ten times better and cheaper, and ordinary people have what only the frontier has
-   today. What happens then, in two years and in ten: to the technology itself, to how one person spends a day, to
-   companies and jobs, to who can compete with whom, to prices, to society? Follow the two or three most important of these,
-   each by its reason.
-4. *What it asks of the reader.* Which ability becomes worth more, and which less?
-Then make a prediction of it: a claim about the future that the source does **not** make, that follows from the facts by
+   today. What does the **main idea of the point** become then, in two years and in ten? Stay on that line: how will people and these systems
+   work together, what will the technology look like, what comes after it? Only then ask what follows for companies, jobs, prices or
+   society, and keep that only if it is large. A clever side effect in some other trade is not where the idea leads.
+4. *What it asks of the reader.* How will their own day look different, and which ability should they build now?
+For whatever only the best have or do today, ask also what follows when it is
+cheap and everybody has it. Take up every idea you marked, not only the first fact of the paragraph.
+Spread the predictions: the technology itself, daily work, companies, the economy, society, what people must learn; at most three about the
+same field. Give each point, each vision and each step a *different* lesson: write all of them in a list, and where two say the same, think one anew.
+Then make **one** prediction of it, carried through, instead of three that are only named: a claim about the future that the source does **not** make, that follows from the facts by
 reasons you can state, and that a thoughtful person could dispute. If you can find it in the source, it belongs to the
 description, and you have to go one step further.
+Check each prediction against the sources: what they report as already true is no forecast, and a cause or a cost trend that
+they do not state is marked as your own guess ("probably", "if costs keep falling"). Use a figure for the point its source makes with it, not only for yours.
 Last, look at all points together: what is the one development that they are all part of? That is the headline.
 
 ## 4. Write `work/vision/write_$D.json` (one Write call, 1,700 to 2,000 words)
@@ -191,7 +214,8 @@ order. Say the thing itself. No slogans, riddles, images, contrasts for effect (
 "she" for a person if a source does; else recast the sentence so that the name does not come twice.
 No em dashes, no Markdown or HTML.
 
-**Titles and labels** say in the simplest words what the paragraph says. Test: somebody who reads only the titles can
+**Titles and labels** say in the simplest words what the paragraph says, and never more than its facts show ("most", "replace",
+"all" need a figure). Test: somebody who reads only the titles can
 tell a friend what the page is about, and what each step under Get started asks them to do.
 - "Ships that sink on paper": a riddle. "Yards give safety an ongoing role": abstract. "Yards test designs against imagined
   accidents before building": right.
@@ -200,7 +224,9 @@ tell a friend what the page is about, and what each step under Get started asks 
 **Evidence.** The most important point first. `what` gives the change and the best fact for it, with a number if there is one: how it
 was before, what they do now, and why it works if that is not plain. One thread, no story, no scene. Join sources where they
 show the same thing. `implies` is the longer half and the reason for the page: the prediction of part 4 with its reasons.
-It starts from the fact, says what it is a sign of, and goes on to what will happen because of it and to whom. Say how
+It starts from the fact, says what it is a sign of, and goes on to what will become of it, and what that means for how the reader will work. Most points stay with how people and
+these systems will work; at most three turn to companies, jobs or society. Give a rough time where you can. Use examples from the reader's
+work (building software, research, running projects) or everyday life, and do not begin them all alike. Say how
 sure you are with ordinary words (will probably, could, I expect). Do not end each one on what people must now do, define or
 decide, and do not build them all alike.
 An invented example (copy the kind of thinking, never the content):
