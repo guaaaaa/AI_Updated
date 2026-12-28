@@ -145,12 +145,12 @@ Live: https://guaaaaa.github.io/AI_Updated/ (`#/ai`, `#/business`, `#/science`, 
   use (about 18k fewer tokens in every request) and keeps large command output inline. Keep `Bash`, `Read`, `Write`,
   `Edit`, `WebSearch` and `ToolSearch` available.
 - **Vision (weekly, Sunday) → follow `RUNBOOK_VISION.md` exactly** (a second reader gets `RUNBOOK_VISION_READER.md`,
-  a newcomer who sees only the text gets `RUNBOOK_VISION_NEWCOMER.md`).
+  a critic who sees only the text gets `RUNBOOK_VISION_CRITIC.md`).
   No runbook may hold hints about one source or person: Sonnet must find the ideas itself. `config/vision.json` holds the source pool, the
   people with their position and fame, the weights and the 30-day window; `pipeline/fetch_vision.py` lists
   and reads the sources (and X, for the picked person only: it costs money); `pipeline/vision.py` (`add`, `select`,
   `count`, `build`, `validate`) keeps `data/vision/pool.json` and picks by importance first, diversity second; the model only
-  finds, scores and writes. Never force a pick: correct a score by the rubric. One pick, up to 1,500 words; the scores never
+  finds, scores and writes. Never force a pick: correct a score by the rubric. One pick, up to 2,000 words; the scores never
   show on the page. The page is
   `assets/vision.js`. It replaced Trends (monthly summaries, field model), which was removed: do not bring it back.
 - Domains: `pipeline/common.py` reads `--domain` (or `AIU_DOMAIN`, exported to child scripts). AI keeps the original

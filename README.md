@@ -58,7 +58,7 @@ from about 40k to 22k tokens.
 
 ## Vision
 
-One edition a week, dated on a Sunday, on **one person** (or a few who spoke together), in up to 1,500 words: *Evidence*
+One edition a week, dated on a Sunday, on **one person** (or a few who spoke together), in up to 2,000 words: *Evidence*
 (each point: what happened, then what it implies), *Vision* (where it leads), *Why it matters*, *Reasons for doubt* and
 *Get started* (three concrete steps). Runbook: [`RUNBOOK_VISION.md`](RUNBOOK_VISION.md), written for a Claude Sonnet run.
 
@@ -81,7 +81,7 @@ The automatic **Week in review** (`pipeline/week_review.py`, no AI usage) is a s
 - Tags and news categories: `config/taxonomy.json`
 - Feeds, search queries, arXiv categories: `config/sources.json`
 - Notable researchers/labs (a tiebreaker signal): `config/notable.json`
-- Selection and writing rules: `RUNBOOK.md` (digests), `RUNBOOK_VISION.md` (Vision; its two test readers: `RUNBOOK_VISION_READER.md`, `RUNBOOK_VISION_NEWCOMER.md`)
+- Selection and writing rules: `RUNBOOK.md` (digests), `RUNBOOK_VISION.md` (Vision; its two test readers: `RUNBOOK_VISION_READER.md`, `RUNBOOK_VISION_CRITIC.md`)
 - Vision's people, sources, weights and freshness window: `config/vision.json`
 
 ## Run locally
