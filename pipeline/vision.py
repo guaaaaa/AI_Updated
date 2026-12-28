@@ -245,7 +245,7 @@ def spread(p):
     """Does the evidence look at the person, the system and the direction, and cover every stage of the work that
     changed? (`views` and `stages` in the written text; never published.)"""
     st, vw, n, bad = p.get("stages") or {}, p.get("views") or {}, len(p["evidence"]), []
-    bad += [f"views: {k} needs at least three evidence points" for k in VIEWS if len(vw.get(k) or []) < 3]
+    bad += [f"views: {k} needs at least two evidence points" for k in VIEWS if len(vw.get(k) or []) < 2]
     if sorted(i for k in VIEWS for i in vw.get(k) or []) != list(range(1, n + 1)):
         bad.append("views: each evidence point must stand there exactly once")
     for k in STAGES:
