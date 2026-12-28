@@ -99,10 +99,12 @@ If the pick's main source cannot be read whole (no transcript, a paywall), it is
 **X, for the picked people only, once their main source is read.** Find each person's handle (`x` in
 `config/vision.json`; if it is missing, search for it, check it against a page they or their employer run, and add it),
 then run `python3 pipeline/fetch_vision.py x HANDLE [HANDLE] --date $D --topics "word, two words, ..."` with 3 to 8
-words from the themes of your notes. It counts first, which costs a cent, and reads at most 15 posts on those topics
-and the best one's thread; for somebody who has not posted it stops there. Run it once. Leave out updates about their
-life or products. Posts that add a habit, a number or an opinion go into the notes; those you use go into
-`more_sources` with their address, kind `post`, read `full`. If it prints UNAVAILABLE, search for write-ups that quote
+words from the themes of your notes. It counts first, which costs a cent, and reads at most 25 posts: up to 15 of their
+own (all of them if they are few, else those on the topics) and the best one's thread; for somebody who has not posted it
+stops there. Run it once. Leave out updates about their life or products. Posts that add a habit, a number or an opinion
+go into the notes; those you use go into `more_sources` with their address, kind `post`, read `full`. When a post links to
+something longer that the person wrote or said in the window (an essay, a talk, an interview), that is often worth more
+than the post: read it whole as below and treat it as a source of its own. If it prints UNAVAILABLE, search for write-ups that quote
 their posts instead (`reported`). Never use X to look for people: steps 1 and 2 do not need it.
 
 Quality comes from this step. Get the **whole text** of every source of the pick:
