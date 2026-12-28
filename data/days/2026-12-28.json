@@ -1,0 +1,83 @@
+{
+ "date": "2026-12-28",
+ "edition": "weekday",
+ "generated_at": "2026-12-28T12:14:51+00:00",
+ "summary": "China's draft AI law reaches its legislature, and Google limits what Gemini will do in cryptanalysis. No papers today: arXiv has announced nothing new since Thursday evening.",
+ "news": [
+  {
+   "id": "2026-12-28-n1",
+   "story_key": "china-ai-law-draft-first-review",
+   "title": "China's draft AI law goes to its top legislature for a first review, with 81 articles and special rules for \"key\" AI",
+   "category": "Policy & Legal",
+   "published": "2026-12-27T21:11:00-05:00",
+   "tldr": "China submitted a draft Artificial Intelligence Law for its first legislative review, proposing graded regulation, special rules for \"key\" AI and legal liability for safety failures.",
+   "why_selected": "A single law covering AI development, safety, liability and international cooperation would go well beyond China's targeted rules so far.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Until now China has regulated AI through targeted rules. Examples are the 2023 interim measures for generative AI services and the 2025 rules on labeling AI-generated content.\n\nA general law would sit above such pieces. On December 21, the leaders of the National People's Congress Standing Committee, the country's top legislature, put a proposal on a draft AI law on the agenda of its December 28 to 31 session in Beijing."
+    },
+    {
+     "heading": "What happened",
+     "body": "The draft was submitted for a first review on December 28, the state news agency Xinhua reported. It has six chapters and 81 articles, and Xinhua calls it a foundational, comprehensive law for the field.\n\nAccording to Xinhua's summary, the draft would set up a national coordination mechanism for AI and a system for preventing safety risks across the whole life cycle of an AI system. Regulation would be sorted by category and level, with general rules on ethics and safety and special provisions for \"key\" AI.\n\nIt also sets legal liability for those who fail to meet safety duties, cause safety risks or serious consequences, or endanger the security of AI itself. Other parts promote research, adoption and industry, and call for assessing AI's effects on society."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The summary describes a law that tries to do two jobs at once: speed up AI development and control its risks. Xinhua says it deliberately leaves room for how AI is used in different industries, which suggests a framework that more detailed rules could fill in later.\n\nFor developers, the graded approach is the part to understand. If duties depend on which category a system falls into, the definitions will matter more than the general principles. The special treatment of \"key\" AI could carry the heaviest obligations, but the summary does not say which systems count.\n\nThe draft also has an outward-facing side. It calls for global AI rules with broad participation by countries."
+    },
+    {
+     "heading": "What to watch",
+     "body": "This is a first review, not adoption, and the text may change. Open questions are how \"key\" AI is defined, how large the penalties are, and what the draft requires of model developers compared with companies that deploy AI."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Xinhua via People's Daily (Chinese)",
+     "url": "https://society.people.com.cn/n1/2026/1228/c1008-40859091.html"
+    },
+    {
+     "name": "People's Daily Online",
+     "url": "https://en.people.cn/n3/2026/1222/c90000-20531601.html"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-28-n2",
+   "story_key": "google-gemini-cryptanalysis-safeguards",
+   "title": "Google starts blocking Gemini from helping to break widely used encryption",
+   "category": "Safety & Security",
+   "published": "2026-12-27T09:50:31-05:00",
+   "tldr": "Google is adding safeguards to its latest Gemini models so they refuse to help break common cryptography, and is making the ban explicit in its usage policy.",
+   "why_selected": "A major lab is now treating cryptanalysis as a restricted capability, with direct effects on security, mathematics and theory researchers who use Gemini.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Cryptanalysis is the study of how to attack encryption and related schemes. Anthropic and OpenAI recently said they had found weaknesses in some of the cryptography that protects the internet, though not an immediate threat to the public.\n\nOn December 2, the National Security Agency and other US government bodies urged a faster move to post-quantum encryption, which is designed to resist quantum computers. Google and other large technology companies pledged to support that shift."
+    },
+    {
+     "heading": "What happened",
+     "body": "Google DeepMind said on December 27 that it has started rolling out dedicated safeguards on its latest Gemini models, currently Carbon and Neon. They are meant to stop three kinds of help: breaking widely used cryptographic schemes, weakening the hardness assumptions those schemes rest on, and narrowing gaps between computational complexity classes in ways that affect cryptography.\n\nGoogle will also update its Generative AI Prohibited Use Policy to make the ban more explicit. It said the decision followed extensive discussions with defenders and engagement with the US government.\n\nSeveral uses stay open, including moving code to post-quantum cryptography, security reviews, textbook study of cryptanalysis, and generating or checking mathematical proofs. Google expects only a limited number of very specific requests to be affected."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Most cryptography relies on problems that are believed, but not proven, to be hard. Google's statement says AI is rapidly accelerating the risk that widely used schemes will be broken, and it places the new limits alongside its existing ones on cyberattacks and on chemical, biological, radiological and nuclear misuse.\n\nThe unusual part is how close the restriction comes to basic research. Hardness assumptions and complexity classes are core topics in theoretical computer science, and the same line of reasoning can serve a proof or an attack. Researchers in these areas may meet refusals on legitimate work, and Google acknowledges that unnecessary refusals can happen.\n\nTechCrunch notes that such limits can be contentious: Anthropic was widely criticized after restricting how Claude can be used for AI research."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Google says it will keep refining the safeguards to reduce false positives. It remains to be seen how often theorists and security researchers are refused."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Google DeepMind",
+     "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+    },
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/"
+    }
+   ]
+  }
+ ],
+ "papers": []
+}
