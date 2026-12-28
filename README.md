@@ -69,8 +69,8 @@ One edition a week, dated on a Sunday, on **one person** (or a few who spoke tog
   25, lasting skill 20, evidence 15. People need a combined fame and position of at least 6 of 10. Diversity only breaks
   near ties: repeating a recent person, field, theme or organisation costs up to 12 points. Several works by one person
   become one candidate. The scores stay out of the page: `select` prints them.
-- **X** is read for the picked people only, after the pick (`fetch_vision.py x HANDLE --date D --topics ...`): it
-  counts first and reads at most 25 posts on the week's topics, about $0.15 a person. It needs a read-only token as a network secret for `api.x.com`; without one, write-ups are used.
+- **X** is read for the picked people only, after the pick (`fetch_vision.py x HANDLE --date D`): it
+  counts first and reads at most the top 5 posts of the last 30 days, at most $0.06 a person ($0.12 for one who posts a lot). It needs a read-only token as a network secret for `api.x.com`; without one, write-ups are used.
 - **Editions** are in `data/vision/editions/DATE.json`. The four of December 2026 were back-filled on December 27.
 
 The automatic **Week in review** (`pipeline/week_review.py`, no AI usage) is a separate page in every tab
