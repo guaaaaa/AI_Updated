@@ -3,20 +3,77 @@
  "start": "2026-12-28",
  "end": "2027-01-02",
  "complete": false,
- "digests": 1,
- "papers": [],
+ "digests": 2,
+ "papers": [
+  {
+   "id": "2612.44721",
+   "title": "LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex",
+   "hf": 42,
+   "org": "inclusionAI",
+   "featured": "2026-12-29"
+  },
+  {
+   "id": "2612.45387",
+   "title": "Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation",
+   "hf": 18,
+   "org": "National Taiwan University",
+   "featured": null
+  },
+  {
+   "id": "2612.42213",
+   "title": "TerraWeld: Persistent 3D Worlds from Imperfect Generated Views",
+   "hf": 15,
+   "org": "Tencent",
+   "featured": null
+  },
+  {
+   "id": "2612.41976",
+   "title": "Real-Time Computer Use Agents with Asymmetric Self-Play",
+   "hf": 13,
+   "org": "Massachusetts Institute of Technology",
+   "featured": null
+  },
+  {
+   "id": "2612.42665",
+   "title": "FileMem: Remembering Personal Files at the Right Level of Detail",
+   "hf": 11,
+   "org": "MMLab@NTU",
+   "featured": null
+  },
+  {
+   "id": "2612.44332",
+   "title": "C2A-Kernel-Bench: Benchmarking Continuous Kernel Evolution for CUDA-to-Ascend Migration",
+   "hf": 7,
+   "org": null,
+   "featured": null
+  },
+  {
+   "id": "2612.41890",
+   "title": "Chronicle: A Unified Data, Post-Training, and Evaluation Framework for Real-Time Dual-Brain Voice Agents",
+   "hf": 6,
+   "org": "Xiamen University",
+   "featured": null
+  },
+  {
+   "id": "2612.44940",
+   "title": "Can Image Models Animate on Cue? A Benchmark and Agentic Workflow for GIF Generation",
+   "hf": 4,
+   "org": "alibaba",
+   "featured": null
+  }
+ ],
  "stories": [
   {
    "title": "Trump says he won’t sign chip export bill, but will allow it to take effect",
-   "outlets": 6,
+   "outlets": 8,
    "date": "2026-12-27",
    "covered": null
   },
   {
-   "title": "Megaspeed Charged by Singapore for Smuggling Nvidia Chips",
-   "outlets": 6,
+   "title": "Singapore prosecutors charge Megaspeed in case linked to Nvidia chips",
+   "outlets": 8,
    "date": "2026-12-28",
-   "covered": null
+   "covered": "2026-12-29-n1"
   },
   {
    "title": "China submits draft AI bill to top legislature for first review, Xinhua reports",
@@ -26,7 +83,7 @@
   }
  ],
  "featured": {
-  "news": 2,
-  "papers": 0
+  "news": 4,
+  "papers": 5
  }
 }

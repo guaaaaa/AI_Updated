@@ -1,5 +1,101 @@
 [
  {
+  "id": "2026-12-29-n1",
+  "date": "2026-12-29",
+  "type": "news",
+  "title": "Singapore charges Megaspeed over the transfer of 576 servers containing Nvidia chips",
+  "tldr": "Singapore prosecutors brought two charges against the cloud firm Megaspeed, alleging it conspired to transfer 576 servers with Nvidia chips, worth over $161 million, that were obtained through criminal conduct.",
+  "category": "Policy & Legal",
+  "byline": "ABC News (Australia), NBC News"
+ },
+ {
+  "id": "2026-12-29-n2",
+  "date": "2026-12-29",
+  "type": "news",
+  "title": "Anthropic withdraws a hidden device check from Claude Desktop after users call it spyware",
+  "tldr": "Anthropic turned off and removed \"Umber Finch\", an undisclosed fraud test that collected device details from under 10% of personal Claude Desktop accounts, and admitted its code was broader than needed.",
+  "category": "Safety & Security",
+  "byline": "Anthropic, The Verge, Tom's Hardware"
+ },
+ {
+  "id": "2612.44397",
+  "date": "2026-12-29",
+  "type": "paper",
+  "title": "ReDAPT: Recurrent Depth Adaptation for Large Reasoning Models",
+  "tldr": "ReDAPT turns finished reasoning models into looped ones that run their middle layers three times per token, raising competition-math accuracy by 13.4 points on average across six models.",
+  "primary_tag": "Reasoning",
+  "tags": [
+   "Reasoning",
+   "Architectures",
+   "Post-training"
+  ],
+  "byline": "Yecheng Wu, Song Han, Han Cai · Massachusetts Institute of Technology, NVIDIA",
+  "hf": 1,
+  "venue": null
+ },
+ {
+  "id": "2612.42955",
+  "date": "2026-12-29",
+  "type": "paper",
+  "title": "The Intelligence Control Plane: Optimizing Intelligence per Joule and per Dollar for Agentic Tasks",
+  "tldr": "Letting a laptop model try every agent task first, and escalating only observed failures, scored 86.3% on TerminalBench V2.1 at $0.078 per task, against 91.4% at $4.15 for Claude Fable 5.1.",
+  "primary_tag": "Efficiency",
+  "tags": [
+   "Efficiency",
+   "Agents"
+  ],
+  "byline": "Jon Saad-Falcon, Avanika Narayan, Catherine Deng et al.",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.44721",
+  "date": "2026-12-29",
+  "type": "paper",
+  "title": "LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex",
+  "tldr": "LLaDA3.0-Live is an open speech-to-speech model that listens while it talks, hands long jobs to background agents, and activates only 1.3B of its language model's 7.9B parameters per token.",
+  "primary_tag": "Multimodal",
+  "tags": [
+   "Multimodal",
+   "Generative Models",
+   "Efficiency"
+  ],
+  "byline": "Haoxing Chen, Kun Chen, Xueyi Chen et al. · Inclusion AI, AntAfu, Venus Team (Ant Group)",
+  "hf": 42,
+  "venue": null
+ },
+ {
+  "id": "2612.44071",
+  "date": "2026-12-29",
+  "type": "paper",
+  "title": "TouchOrPose: Auditing Whether Vision-to-Touch Models See Force or Only Hand Pose",
+  "tldr": "An audit of models that predict touch from video finds much of their apparent skill can be explained by hand pose, and that standard overlap scores hide this.",
+  "primary_tag": "Robotics",
+  "tags": [
+   "Robotics",
+   "Computer Vision"
+  ],
+  "byline": "Zhuoyu Wu, Wenhui Ou, Yixing Zhang et al.",
+  "hf": 1,
+  "venue": null
+ },
+ {
+  "id": "2612.43772",
+  "date": "2026-12-29",
+  "type": "paper",
+  "title": "Relay Forcing: Real-Time Streaming Video Generation at 1.58 NFE",
+  "tldr": "Relay Forcing trains the teacher under the same streaming conditions as its fast student, giving camera-controlled video at 25 to 27 frames per second on one GPU.",
+  "primary_tag": "World Models",
+  "tags": [
+   "World Models",
+   "Generative Models",
+   "Efficiency"
+  ],
+  "byline": "Yanzuo Lu, Ronglai Zuo, Shuiyang Mao et al. · Imperial College London, Video Rebirth",
+  "hf": null,
+  "venue": null
+ },
+ {
   "id": "2026-12-28-n1",
   "date": "2026-12-28",
   "type": "news",

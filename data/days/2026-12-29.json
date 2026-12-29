@@ -1,0 +1,411 @@
+{
+ "date": "2026-12-29",
+ "edition": "weekday",
+ "generated_at": "2026-12-29T12:12:08+00:00",
+ "summary": "Singapore charges Megaspeed over Nvidia servers, Anthropic withdraws a hidden device check, and five papers cover looped reasoning models, live voice, touch prediction, cheap agent systems and streaming video.",
+ "news": [
+  {
+   "id": "2026-12-29-n1",
+   "story_key": "singapore-charges-megaspeed-nvidia-servers",
+   "title": "Singapore charges Megaspeed over the transfer of 576 servers containing Nvidia chips",
+   "category": "Policy & Legal",
+   "published": "2026-12-27T23:26:00-05:00",
+   "tldr": "Singapore prosecutors brought two charges against the cloud firm Megaspeed, alleging it conspired to transfer 576 servers with Nvidia chips, worth over $161 million, that were obtained through criminal conduct.",
+   "why_selected": "The first criminal charges Megaspeed has faced in Singapore, in a case central to how AI chip export controls are enforced, and widely covered.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Megaspeed is a Singapore cloud-computing company and a former major Nvidia customer. Singapore has been investigating it and several other companies since February 2025 over suspected false declarations in server purchases. US authorities have looked at it since 2024 over possible breaches of the export controls that limit China's access to advanced AI chips, and Washington blacklisted the company last month. Megaspeed denies wrongdoing."
+    },
+    {
+     "heading": "What happened",
+     "body": "On Monday, December 28, prosecutors charged Megaspeed with two offences. They allege that between January and May 2024 it conspired with another company, Aperia International, to transfer servers gained through criminal conduct to a third firm, Superphi. The charge sheets list 512 Dell servers worth $142.8 million and 64 Asustek servers worth about $19 million.\n\nThe charges fall under Singapore's law on the benefits of crime, not under US export rules. Police said five people and seven companies, Megaspeed included, have now been charged in connection with the case. Aperia was charged earlier over how the servers were bought, and Superphi in November. Megaspeed's lawyer declined to comment, and the case was adjourned until February 22."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Export controls are written in Washington, but much of the evidence about where servers go sits in other countries. This case shows one of them pursuing a suspected route with its own laws on false declarations and criminal proceeds, which do not depend on proving a breach of US rules.\n\nThe penalty itself may be modest: local media reported a possible fine of up to 1 million Singapore dollars, about $770,000, far below the value of the servers. The larger effect could be on what emerges in court about buyers and middlemen. That matters to Nvidia, which has disclosed US investigations involving the Securities and Exchange Commission and the Commerce Department that cover Megaspeed, its export compliance and chief executive Jensen Huang's relationships."
+    },
+    {
+     "heading": "What to watch",
+     "body": "The February 22 hearing, and whether Megaspeed says how it will plead. Singapore's police say investigations continue, and an inspector is separately examining the company. In the US, a businessman accused of financing server purchases for Megaspeed has been indicted; Megaspeed is not charged there."
+    }
+   ],
+   "sources": [
+    {
+     "name": "ABC News (Australia)",
+     "url": "https://www.abc.net.au/news/2026-12-28/singapore-charges-megaspeed-cloud-firm-nvidia-chip-smuggling/107540558"
+    },
+    {
+     "name": "NBC News",
+     "url": "https://www.nbcnews.com/world/asia/singapore-formally-charges-megaspeed-conspiring-transfer-nvidia-chips-rcna616693"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-29-n2",
+   "story_key": "anthropic-claude-desktop-umber-finch-device-check",
+   "title": "Anthropic withdraws a hidden device check from Claude Desktop after users call it spyware",
+   "category": "Safety & Security",
+   "published": "2026-12-27T12:00:00-05:00",
+   "tldr": "Anthropic turned off and removed \"Umber Finch\", an undisclosed fraud test that collected device details from under 10% of personal Claude Desktop accounts, and admitted its code was broader than needed.",
+   "why_selected": "A leading AI lab ran undisclosed device inspection on users' computers and reversed it after an outcry; it drew wide coverage and the day's biggest developer discussion.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Anthropic says it saw a spike in account abuse in recent months, including efforts to create fake accounts in bulk and resell them to people who are banned or live in unsupported regions. It had earlier used hidden code to detect whether users were based in China, according to Tom's Hardware. Desktop apps make such checks more sensitive, because they can see far more of a computer than a web page can."
+    },
+    {
+     "heading": "What happened",
+     "body": "A developer found an undocumented module, called Umber Finch, inside Claude Desktop. In an offline Windows test it ran 153 system queries and produced a report with 136 fields, including hardware details, security software and a tally of keyboard and mouse actions. That shows what the code could gather, not what was sent from any given user.\n\nAnthropic says the test ran from December 15 to 27 on fewer than 10% of Free, Pro, Max and Ultra accounts using the app, and never on Team, Enterprise or API accounts. It lists hashed device identifiers, hardware, security, network and region settings among the data collected, and says it did not read chats, documents or typing. It has ended the test, is deleting the data and has removed the code from the desktop app."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Anthropic conceded that the code \"was broader than the test required, and could have allowed for access to data that we did not collect\". That gap between what software can do and what a company says it did is hard for outsiders to check, and here users learned of it from a developer, not from a notice.\n\nThe stakes are higher for AI apps than for most software, since people increasingly give them access to files and work tasks. The episode also shows a real tension: checks against fraud work best when abusers do not know about them, while trust depends on users knowing."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Anthropic promises more transparency in similar tests but has not ruled them out. Its iOS and Android apps contained related code, now switched off, that coming updates will remove. Users can update the desktop app to clear the inactive code."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Anthropic",
+     "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+    },
+    {
+     "name": "The Verge",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner"
+    },
+    {
+     "name": "Tom's Hardware",
+     "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropic-disables-hidden-claude-desktop-device-inspection-test-following-spyware-accusations-umber-finch-component-could-tally-keypresses-check-open-ports-and-scan-hardware-to-detect-misuse"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "2612.44397",
+   "title": "ReDAPT: Recurrent Depth Adaptation for Large Reasoning Models",
+   "authors": [
+    "Yecheng Wu",
+    "Song Han",
+    "Han Cai"
+   ],
+   "affiliations": [
+    "Massachusetts Institute of Technology",
+    "NVIDIA"
+   ],
+   "announced": "2026-12-28T20:00:00-05:00",
+   "primary_tag": "Reasoning",
+   "tags": [
+    "Reasoning",
+    "Architectures",
+    "Post-training"
+   ],
+   "tldr": "ReDAPT turns finished reasoning models into looped ones that run their middle layers three times per token, raising competition-math accuracy by 13.4 points on average across six models.",
+   "why_selected": "Near the top of alphaXiv's Hot list, with a consistent result on six models and a clear finding about which training step makes looping work.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Reasoning models get better answers by writing longer chains of thought. A looped Transformer offers another route: it runs the same block of layers several times before producing each token, so it computes more without adding many weights. It has been unclear how to give this ability to a model that is already fully trained."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Looped models are usually trained that way from the start, or made by adding loops to a pretrained base model and then fine-tuning it. Neither route builds on a finished reasoning model, which already solves hard problems without loops."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Think of an experienced editor who is told to read each page three times. At first the extra readings only confuse, because the editor's habits assume one pass. ReDAPT retrains the habit first and polishes the skill second.\n\nThe first and last quarters of the layers run once; the middle half runs three times with shared weights, and small learned vectors decide how each pass mixes its inputs. Stage one is supervised fine-tuning on worked solutions, which teaches the model to use the later passes. Stage two is on-policy distillation: the model writes its own answers, and teacher models give feedback on each token.\n\nThe order is essential. With distillation alone, the looped Qwen3-8B scored 1.46% on competition math; with both stages it reached 80.00%."
+    },
+    {
+     "heading": "Results",
+     "body": "Across six models, from 1.7B parameters to a 30B mixture of experts, average gains over the starting models were 13.4 points on competition math and 19.3 on code. Non-looped models given the same training also lost on all 34 model-benchmark pairs, by 9.1 points on average in math. On AIME 2026, Qwen3-8B rose from 68.44% to 86.35%, against 80.52% without loops."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Teams could upgrade existing open models instead of training looped ones from scratch. The cost is speed: with half the layers run three times, each token needs about twice the layer evaluations. More loops are not always better either, as average accuracy for Qwen3-8B peaked at three passes."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.44397",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.44397",
+    "code": "https://github.com/jet-ai-projects/ReDAPT"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 4,
+    "alphaxiv_hot_days": 1,
+    "hf_upvotes": 1,
+    "notable_authors": [
+     "Song Han"
+    ],
+    "org": "MIT HAN Lab"
+   }
+  },
+  {
+   "id": "2612.42955",
+   "title": "The Intelligence Control Plane: Optimizing Intelligence per Joule and per Dollar for Agentic Tasks",
+   "authors": [
+    "Jon Saad-Falcon",
+    "Avanika Narayan",
+    "Catherine Deng",
+    "Ravenor Davion",
+    "Elliot Slusky",
+    "Amirreza Zeinali",
+    "Matthew Hart",
+    "John Hennessy",
+    "Azalia Mirhoseini",
+    "Christopher Ré"
+   ],
+   "affiliations": [],
+   "announced": "2026-12-28T20:00:00-05:00",
+   "primary_tag": "Efficiency",
+   "tags": [
+    "Efficiency",
+    "Agents"
+   ],
+   "tldr": "Letting a laptop model try every agent task first, and escalating only observed failures, scored 86.3% on TerminalBench V2.1 at $0.078 per task, against 91.4% at $4.15 for Claude Fable 5.1.",
+   "why_selected": "A careful measurement of cost per finished agent task, with a simple practical recipe and an honest account of where it fails.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "AI agents may take hundreds of model calls to finish one task, yet prices and rankings still treat each call separately. That hides the cost of failed attempts. Anyone deploying agents needs to know what a completed task costs in money and energy, and which mix of models and machines is cheapest."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Routers read the prompt and guess which model can handle it. Cascades start cheap and escalate. Other work tunes serving or measures the energy of single queries. According to the authors, these methods had not been compared on completed tasks, with all discarded work charged."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Picture a help desk where a junior colleague tries every ticket, and a senior one steps in only when the attempt has visibly gone wrong. Judging from the attempt is much easier than guessing from the ticket's title.\n\nThe system works this way. A 27B open model, Qwen3.8, runs on a laptop and attempts every task. A signal reads the record of what it actually did and flags likely failures. Those go to GLM-5.3, an open-weight model on the user's own accelerators, and what still fails goes to GPT-6 Astra through a paid service.\n\nSignals that read this evidence separated failed from solved attempts with a score of 0.88, where 0.5 is chance. Those that read only the prompt scored 0.42 to 0.55."
+    },
+    {
+     "heading": "Results",
+     "body": "On TerminalBench V2.1 the laptop kept 75.1% of tasks and only 7.6% reached the paid model. Accuracy was 86.3% at $0.078 per task. GPT-6 Astra alone scored 89.4% at $0.450, making the mix 5.8 times cheaper for 3.1 points less."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Much agent work may not need a frontier model, if failures are easy to see. They often are not: on GAIA, where wrong answers look finished, starting locally trailed starting from GLM-5.3 by 9.9 points. The savings also assume owned hardware; at rental prices, several single models were both cheaper and more accurate."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.42955",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.42955"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 108,
+    "alphaxiv_hot_days": 1,
+    "notable_authors": [
+     "Christopher Ré"
+    ]
+   }
+  },
+  {
+   "id": "2612.44721",
+   "title": "LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex",
+   "authors": [
+    "Haoxing Chen",
+    "Kun Chen",
+    "Xueyi Chen",
+    "Zhiyu Cui",
+    "Jinjie Gu",
+    "Zhangxuan Gu",
+    "Yuge Huang",
+    "Yilei Jiang",
+    "Zhenzhong Lan",
+    "Hao Li",
+    "Jianguo Li",
+    "Yuke Li",
+    "Huabin Liu",
+    "Haoxuan Liu",
+    "Kaiyang Liu",
+    "Jian Liu",
+    "Lin Liu",
+    "Zihang Liu",
+    "Yuxuan Lou",
+    "Yuxin Ma",
+    "Guobin Ma",
+    "Xiusong Sun",
+    "Renhe Sun",
+    "Ye Tao",
+    "Qi Wang",
+    "Huanyu Wang",
+    "Weiqiang Wang",
+    "Lingxiao Wei",
+    "Jincenzi Wu",
+    "Rumeng Wu",
+    "Yipeng Xing",
+    "Chenyi Yan",
+    "Kai Yang",
+    "Yingtao Zhang",
+    "Zhihui Zhang",
+    "Yuan Zhou",
+    "Liwang Zhu",
+    "Pengcheng Zhu"
+   ],
+   "affiliations": [
+    "Inclusion AI",
+    "AntAfu",
+    "Venus Team (Ant Group)"
+   ],
+   "announced": "2026-12-28T20:00:00-05:00",
+   "primary_tag": "Multimodal",
+   "tags": [
+    "Multimodal",
+    "Generative Models",
+    "Efficiency"
+   ],
+   "tldr": "LLaDA3.0-Live is an open speech-to-speech model that listens while it talks, hands long jobs to background agents, and activates only 1.3B of its language model's 7.9B parameters per token.",
+   "why_selected": "The most upvoted paper on today's shortlist: an open model covering full-duplex conversation, background task delegation and fast decoding in one system.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "People talk in full duplex: they listen while speaking, say \"mm-hm\" without taking the turn, pause mid-sentence and interrupt. A voice assistant must tell these apart within fractions of a second. It should also stay in the conversation while a slow job, such as a search, is running."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Most voice systems are half duplex. They detect when speech stops, wait for the turn to end, then answer. A pause can be mistaken for the end of a turn, and tool calls often outlast the exchange that started them."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Think of a live interpreter with a single running transcript, on which everything is written in order: what the user says, what the model says, tasks sent out and results that come back. Because it all shares one timeline, the model decides at each moment whether to keep listening, speak, stop or delegate.\n\nTwo parts do the work. The Thinker, a mixture-of-experts language model, handles understanding and decisions, taking in audio every 400 milliseconds. The Talker turns its text into speech in 80-millisecond frames.\n\nTo keep up, the Thinker drafts several tokens at once in the style of a diffusion model, then checks them with its ordinary one-by-one mode. Both modes share the same network, so no separate draft model is needed."
+    },
+    {
+     "heading": "Results",
+     "body": "It scores 94.3 on the Artificial Analysis Conversational Dynamics benchmark, with 600 ms to react to an interruption and 990 ms to resume. In speech synthesis, its error rate on a 400-case internal robustness set was 1.67%, against 5.31% for GPT-Realtime-2. On the MMAU audio test it reached 78.90, the best of the eight models compared."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The code and weights are public, so researchers can study turn-taking and delegation in a compact model instead of only through commercial voice services. The authors say its small language model may limit reasoning on long, complex tasks. It also trails the non-duplex Ming3.0-Audio-Tiny on some audio understanding tests."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.44721",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.44721",
+    "code": "https://github.com/inclusionAI/LLaDA3.0-Live"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 106,
+    "alphaxiv_hot_days": 1,
+    "hf_upvotes": 42,
+    "org": "inclusionAI"
+   }
+  },
+  {
+   "id": "2612.44071",
+   "title": "TouchOrPose: Auditing Whether Vision-to-Touch Models See Force or Only Hand Pose",
+   "authors": [
+    "Zhuoyu Wu",
+    "Wenhui Ou",
+    "Yixing Zhang",
+    "Dongjun Wu",
+    "Xuhong Qiu",
+    "Jiachi Zhang",
+    "Pei-Sze Tan",
+    "Mingze Sun",
+    "Yu Sen To",
+    "Wenqi Fang",
+    "Dong Liu",
+    "Chuan Qin",
+    "Heshan Li"
+   ],
+   "affiliations": [],
+   "announced": "2026-12-28T20:00:00-05:00",
+   "primary_tag": "Robotics",
+   "tags": [
+    "Robotics",
+    "Computer Vision"
+   ],
+   "tldr": "An audit of models that predict touch from video finds much of their apparent skill can be explained by hand pose, and that standard overlap scores hide this.",
+   "why_selected": "High on alphaXiv's Hot list; a clean example of testing for shortcuts, with a method that applies beyond touch.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "The same grip can hold a paper cup or crush it. Video of people, from which robots increasingly learn, shows the grip but not the force. Some models now predict pressure from first-person video, and their output is already used to train robots. Are they seeing force, or just the shape of the hand?"
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "These models are judged by how well the predicted pressure map overlaps the measured one. But closed hands usually press, so pose alone earns points. On the EgoTouch dataset, one fixed map per hand, which ignores the video entirely, gets 66% of the best model's score."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The remedy resembles a controlled experiment: hold the suspected shortcut constant and see what skill is left. TouchOrPose collects 99,374 pairs of moments in which one hand has nearly the same estimated pose but presses with different force. The model must say which moment presses harder.\n\nTwo references give the answer meaning. One is a model that sees only hand joints. The other is the audited model retrained without images, which shows what the pixels add.\n\nA third check asks whether the pose estimate itself was good enough. Motion-capture gloves supply a more independent measure of hand shape, exposing cases where a model noticed a small change in pose, not force."
+    },
+    {
+     "heading": "Results",
+     "body": "Two recent models, HOPE and TouchAnything, ranked 70% and 75% of pairs correctly, against 55% for pose alone. But on frames with motion capture, simply looking up similar recorded poses scored 0.726, above HOPE's 0.691 and close to TouchAnything's 0.741. When captured poses matched, only TouchAnything clearly beat the look-up, by 0.066."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Robots trained on predicted touch could inherit a guess about pose instead of a sense of force. The authors want models credited only for what they add beyond pose, and release a toolkit to check it. The audit covers two models on one main dataset, and most hands wore gloves."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.44071",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.44071",
+    "code": "https://github.com/ReaganWu/TouchOrPose"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 6,
+    "alphaxiv_hot_days": 1,
+    "hf_upvotes": 1
+   }
+  },
+  {
+   "id": "2612.43772",
+   "title": "Relay Forcing: Real-Time Streaming Video Generation at 1.58 NFE",
+   "authors": [
+    "Yanzuo Lu",
+    "Ronglai Zuo",
+    "Shuiyang Mao",
+    "Wei Liu",
+    "Stefanos Zafeiriou",
+    "Jiankang Deng"
+   ],
+   "affiliations": [
+    "Imperial College London",
+    "Video Rebirth"
+   ],
+   "announced": "2026-12-28T20:00:00-05:00",
+   "primary_tag": "World Models",
+   "tags": [
+    "World Models",
+    "Generative Models",
+    "Efficiency"
+   ],
+   "tldr": "Relay Forcing trains the teacher under the same streaming conditions as its fast student, giving camera-controlled video at 25 to 27 frames per second on one GPU.",
+   "why_selected": "A clear diagnosis of why streaming video distillation goes wrong, with large gains in speed and camera control on two base models and code release.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Interactive video models, such as explorable worlds, must produce frames as the user moves the camera. High-quality video diffusion models instead process a whole clip over dozens of steps, so nothing plays until all of it is done. Making them stream usually costs quality or lets errors build up."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "A common recipe distils a slow offline teacher into a fast student that generates video chunk by chunk. The teacher sees whole clips, while the student sees only a short window and its own imperfect past frames. The student must therefore learn to take fewer steps and work under new conditions at once."
+    },
+    {
+     "heading": "Key idea",
+     "body": "It is easier to learn from a coach who plays the same game. Relay Forcing first trains a teacher that streams as the student will, so distillation can focus on speed.\n\nLike runners passing a baton, each window hands its last few frames to the next. Within a window, the model attends to the opening frame, those relay frames and the new ones in both directions. The teacher also practises on slightly damaged history, so it learns to cope with earlier mistakes.\n\nFor speed, a light add-on network predicts eight denoising steps from one pass of the main model. The total cost equals 1.58 passes per chunk, against 5 to 18 for the methods compared."
+    },
+    {
+     "heading": "Results",
+     "body": "On an H200 GPU, versions built on Wan2.2 (5B) and LTX-2.3 (22B) ran at 27.3 and 25.2 frames per second, with delays of 0.44 and 0.95 seconds. On hard 15-second tests with the 5B model, camera rotation error fell to 1.082, from 2.509 for ReWorld-5B. Human raters preferred it on balance in all 12 comparisons."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Matching the teacher's conditions to the student's is a lesson that may help other streaming generators. Limits remain: the model drops older frames, so a place may change when revisited, and users can steer only the camera, not objects. Quality still declines over a full minute."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.43772",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.43772",
+    "code": "https://github.com/mvp-ai-lab/Relay-Forcing"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 17,
+    "alphaxiv_hot_days": 1
+   }
+  }
+ ]
+}
