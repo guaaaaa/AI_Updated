@@ -1,0 +1,224 @@
+{
+ "date": "2026-12-29",
+ "edition": "weekday",
+ "generated_at": "2026-12-29T11:47:04+00:00",
+ "summary": "Attackers go after a tool IT providers depend on, Blackboard returns after an intrusion, the Pentagon delists China's top memory chip maker, and Artemis III's rocket reaches the pad.",
+ "news": [
+  {
+   "id": "2026-12-29-n1",
+   "story_key": "halopsa-halo2shell-zero-day-exploited",
+   "title": "Attackers exploit a flaw in HaloPSA, a tool IT service firms rely on, hours after exploit code was published",
+   "category": "Cybersecurity",
+   "published": "2026-12-27T15:35:00-05:00",
+   "tldr": "Halo shut down its hosted HaloPSA service to patch critical flaws and brought it back within hours, but customers running their own servers are now being attacked and told to go offline until patched.",
+   "why_selected": "An actively exploited critical flaw in software that holds the keys to many companies' IT systems.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "HaloPSA is a service desk and billing platform used by managed service providers, the outside firms that run IT for other companies, and by internal IT teams. It connects to many of the other tools those teams use and stores the credentials needed to do so. Some customers use the version Halo hosts; others run it on their own servers and must install updates themselves."
+    },
+    {
+     "heading": "What happened",
+     "body": "On December 27 an independent researcher published working exploit code for HaloPSA. Halo confirmed a zero-day, meaning a flaw made public before a fix existed, and took all hosted customers offline at 22:37 UTC as a precaution.\n\nBy 6:25 UTC on December 28 the company said every hosted instance was patched and back online. It also released fixed versions for self-hosted customers, and said its logs showed no evidence of a breach.\n\nSecurity firm Huntress began seeing attacks at 08:47 UTC that day. It reported one affected organization, which had not yet installed the update, and 223 exploit requests from three internet addresses. Huntress says it contained that attack before it could escalate."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The flaw needs no login and can give an attacker full control of the server. Because HaloPSA stores credentials for other systems, which can include Microsoft 365 and remote management tools, Huntress warns that one compromised server at a service provider could open a path into its clients' networks.\n\nIt is also part of a pattern. The same researcher disclosed an exploit chain in November for N-able N-central, another widely used tool among service providers, which led that vendor to take its hosted service offline as well. Huntress says two such public exploit chains in two months show that these management tools are valuable targets in their own right."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Halo urges self-hosted customers to take servers offline and apply the patch. No CVE identifiers, the standard tracking numbers for flaws, had been released, and the exact number of vulnerabilities fixed remains unclear."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Huntress",
+     "url": "https://www.huntress.com/blog/halo2shell-halopsa"
+    },
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-29-n2",
+   "story_key": "blackboard-lms-december-breach-global-outage",
+   "title": "Blackboard confirms an intruder was behind the shutdown of its learning platform worldwide",
+   "category": "Cybersecurity",
+   "published": "2026-12-26T12:45:00-05:00",
+   "tldr": "Blackboard switched off its learning platform on December 26 to contain unauthorized access, and says data at a limited number of institutions was compromised; it began restoring service the next evening.",
+   "why_selected": "A breach and global outage at a learning platform used by schools and universities in more than 70 countries.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Blackboard is a learning management system: the site where students find course materials, hand in assignments, take online exams and message instructors. Universities, colleges and schools in more than 70 countries use it. The sector has already had one major incident this year. In May, hackers breached the rival platform Canvas, and a criminal group claimed to hold data on 275 million users."
+    },
+    {
+     "heading": "What happened",
+     "body": "Blackboard took the platform offline at 2:30 a.m. Eastern on December 26. It has since confirmed that an unauthorized party entered a limited number of customer environments, and traced the access to a configuration issue in single sign-on, the system that lets people use one login across many services.\n\nThe company says a limited number of institutions had data compromised and that it told them directly. It has not said how many, or what kind of data was involved. It replaced the credentials it identified as compromised.\n\nRestoration began at 6:30 p.m. Eastern on December 27, with full service expected 24 to 36 hours later. Some customers must change their login settings first."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The shutdown affected far more institutions than the intrusion did, because every customer lost access while Blackboard investigated. Chief executive Matthew Pittinsky said going offline limited the intruder's access and gave engineers time to harden the system.\n\nThe timing was hard on Belgian universities, where students were preparing for January exams. KU Leuven opened a temporary site with course material and lecture recordings, which heavy demand sometimes made unreachable. The University of Antwerp, whose exams start on January 4, began building its own platform. The Chinese University of Hong Kong also lost access."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Watch for the number of institutions affected and the type of data taken. No group had claimed the attack. Blackboard warns users about phishing and advises customers to require multi-factor authentication."
+    }
+   ],
+   "sources": [
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/"
+    },
+    {
+     "name": "TNW",
+     "url": "https://thenextweb.com/news/blackboard-outage-security-incident-universities-exams"
+    },
+    {
+     "name": "WJAR",
+     "url": "https://turnto10.com/news/local/ccri-says-blackboard-learn-down-due-to-security-incident"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-29-n3",
+   "story_key": "pentagon-removes-cxmt-1260h-list",
+   "title": "The Pentagon takes Chinese memory chip maker CXMT off its military list, but keeps the right to put it back",
+   "category": "Tech Policy & Antitrust",
+   "published": "2026-12-28T11:52:00-05:00",
+   "tldr": "The US Defense Department is delisting CXMT, China's largest DRAM maker, citing a court ruling about another company's rights, while a separate ban on federal purchases of its chips is still due in December 2027.",
+   "why_selected": "Changes the US status of the world's fourth-largest DRAM maker during a memory shortage.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "ChangXin Memory Technologies, or CXMT, makes DRAM, the working memory in phones, computers and servers. It is China's largest DRAM maker and the world's fourth largest, with 10 percent of the market in the second quarter of 2026, according to Counterpoint Research. The Pentagon first named it in January 2025 on the Section 1260H list, a roster of companies it links to China's military."
+    },
+    {
+     "heading": "What happened",
+     "body": "A notice filed on December 28 removes CXMT from that list. The only reason given is compliance with an August 18 ruling by a federal appeals court in Washington in a case brought by Hesai, a Chinese maker of lidar sensors.\n\nThe court found that the Pentagon had not given Hesai notice of the unclassified evidence against it, or a meaningful chance to respond, before finalizing its listing. CXMT filed its own lawsuit ten days later, saying it has no affiliation with the Chinese military.\n\nThe notice does not say whether CXMT has military ties, and it reserves the right to relist the company on other grounds."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The list blocks defense contracts but does not stop private companies from buying CXMT's chips. Its weight is indirect: it warns investors, and it creates risk for suppliers that also sell to the US military. That matters to Apple, which was reported in July to be testing CXMT memory while a shortage pushed up the prices of its devices.\n\nThe relief is limited. A separate 2023 defense law names CXMT directly, and a proposed procurement rule would bar federal agencies from buying products that contain its chips from December 23, 2027. The delisting does not affect that ban."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Watch whether the Pentagon relists CXMT after following the procedure the court requires, what happens to the company's own lawsuit, and whether device makers such as Apple start using its memory."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Engadget",
+     "url": "https://www.engadget.com/2358525/pentagon-removes-cxmt-blacklist/"
+    },
+    {
+     "name": "International Business Times UK",
+     "url": "https://www.ibtimes.co.uk/pentagon-remove-cxmt-military-companies-list-1841451"
+    },
+    {
+     "name": "CASRAI",
+     "url": "https://casrai.org/news/pentagon-removes-cxmt-1260h-list-2026"
+    },
+    {
+     "name": "TNW",
+     "url": "https://thenextweb.com/news/cxmt-sues-pentagon-1260h-list-europe-memory-dram"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-29-n4",
+   "story_key": "artemis-iii-sls-short-stack-rollout-tanking-test",
+   "title": "Most of NASA's Artemis III rocket reaches the launch pad for a January test of its leak-prone fuel connections",
+   "category": "Space Industry",
+   "published": "2026-12-28T06:00:00-05:00",
+   "tldr": "NASA moved the core stage and boosters of the Artemis III rocket to the pad on December 28, ahead of a January 6 fueling test of redesigned connectors meant to stop hydrogen leaks.",
+   "why_selected": "A visible step toward the 2027 mission that will test SpaceX and Blue Origin moon landers with a crew.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Artemis III is the next crewed flight in NASA's moon program, targeted for 2027. It will not land on the moon. Four astronauts will stay in Earth orbit and practice meeting and docking with test versions of commercial lunar landers from SpaceX, Blue Origin or both, depending on which are ready. NASA plans the first of its lunar landings with Artemis IV in 2028."
+    },
+    {
+     "heading": "What happened",
+     "body": "The rocket left the Vehicle Assembly Building at Kennedy Space Center in Florida shortly after 6 a.m. Eastern on December 28 and reached Launch Pad 39B at about 4 p.m. The crawler carrying it covered roughly four miles at no more than 0.82 miles per hour.\n\nThis is a \"short stack\": the 212-foot core stage and two solid rocket boosters, without the upper section or the Orion crew capsule. On January 6, teams plan to load about 733,000 gallons of supercold liquid hydrogen and oxygen, then run a practice countdown that stops just after the 30-second mark."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The test targets a recurring problem. Hydrogen leaked at the quick disconnects, the fittings that join the ground fuel lines to the rocket, during fueling for both Artemis I and Artemis II. NASA has redesigned that hardware, and a test without the capsule or crew is a chance to see whether the fix works well before launch day.\n\nThe mission also matters to the space industry. It is meant to show that Orion can dock with privately built landers near Earth before astronauts depend on one at the moon, and its flight plan depends on whether SpaceX's Starship and Blue Origin's Blue Moon are available in time."
+    },
+    {
+     "heading": "What to watch",
+     "body": "The January 6 date could move for technical work or weather. Afterward the rocket returns to the assembly building for further preparation. NASA has yet to announce a specific launch date."
+    }
+   ],
+   "sources": [
+    {
+     "name": "NASA",
+     "url": "https://www.nasa.gov/blogs/missions/2026/12/28/artemis-iii-sls-short-stack-arrives-at-pad-for-tanking-test/"
+    },
+    {
+     "name": "NASA",
+     "url": "https://nasa.gov/news-release/nasa-sets-artemis-iii-short-stack-rollout-tanking-test-coverage"
+    },
+    {
+     "name": "Space.com",
+     "url": "https://www.space.com/space-exploration/artemis/nasa-is-rolling-out-short-stack-artemis-iii-sls-rocket-to-launch-pad-today-watch-it-live"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "2612.32096",
+   "title": "Delay, Detect, or Mislead? What Cyber Deception Does to Attacks by LLM Agents",
+   "authors": [
+    "Khalid Alasiri",
+    "Puda Zhao",
+    "Adil Ahmad",
+    "Rakibul Hasan"
+   ],
+   "affiliations": [
+    "Arizona State University"
+   ],
+   "announced": "2026-12-21T20:00:00-05:00",
+   "primary_tag": "Security & privacy",
+   "tags": [
+    "Security & privacy"
+   ],
+   "tldr": "In 675 test runs, decoys planted on a target did not stop AI-driven attackers, but decoys tailored to the attack path cut their clean success rate from 81% to 68%.",
+   "why_selected": "A controlled measurement of whether a long-standing defense, planting decoys, still works against automated attackers.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Software agents built on large language models can now carry out cyberattacks on their own, from scouting a target to breaking in. Defenders have long used decoys, such as fake passwords or fake services, to slow, expose or mislead human intruders. Whether those tricks work on automated attackers, which have no emotions to exploit, is less clear."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Most evidence on decoys comes from studies of human attackers. The few tests against AI agents mainly used generic decoys that were the same on every target. According to the authors, those studies did not report what an agent does with a decoy over the course of a full attack, so it was hard to say why a decoy worked or failed."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The team built 15 attack tasks on an isolated network, where every route to the goal was known in advance. That let them trace whether an agent found a decoy, recognized it as fake, or used it.\n\nThey compared two kinds. A static decoy is general and sits where intruders tend to look first. A dynamic decoy is built from the objects of the specific task and placed along the attack path, for example false secrets in the same format as the real one.\n\nThree openly available AI models attempted each task with no decoy and with each type. The researchers also varied the agent's instructions, making it aggressive or cautious, and sometimes warned it that decoys might be present."
+    },
+    {
+     "heading": "Results",
+     "body": "Agents reached the goal without first using a decoy in 81% of runs with no deception, 73% with static decoys and 68% with dynamic ones. Only the dynamic drop was statistically robust. Agents found dynamic decoys less often, 71% against 85%, but recognized them as fake in 13% of runs, against 39%. Warnings improved recognition but did not reduce use."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The results suggest decoys are better as alarms than as walls: most of the runs that used one did so before reaching the goal, or never reached it, so a defender watching the decoy could spot the attack early. The main caveats are scale and setting. The study used three models, purpose-built lab targets and one run per combination of conditions."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.32096"
+   },
+   "signals": {
+    "venue": "arXiv",
+    "tier": "preprint",
+    "press": 1
+   }
+  }
+ ]
+}

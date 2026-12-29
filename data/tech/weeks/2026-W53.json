@@ -3,19 +3,25 @@
  "start": "2026-12-28",
  "end": "2027-01-02",
  "complete": false,
- "digests": 1,
+ "digests": 2,
  "papers": [],
  "stories": [
   {
-   "title": "UK telecommunications company Vodafone says digital business hit by a cyberattack",
+   "title": "Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’",
+   "outlets": 5,
+   "date": "2026-12-27",
+   "covered": "2026-12-28-n1"
+  },
+  {
+   "title": "Vodafone says it was hit by cyberattack before Christmas",
    "outlets": 4,
    "date": "2026-12-27",
    "covered": null
   }
  ],
  "featured": {
-  "news": 4,
-  "papers": 0
+  "news": 8,
+  "papers": 1
  },
  "items": [
   {
@@ -41,6 +47,36 @@
    "date": "2026-12-28",
    "type": "news",
    "title": "Astronauts bolt a spare cooling pump onto the space station, but need a third spacewalk to connect it"
+  },
+  {
+   "id": "2026-12-29-n1",
+   "date": "2026-12-29",
+   "type": "news",
+   "title": "Attackers exploit a flaw in HaloPSA, a tool IT service firms rely on, hours after exploit code was published"
+  },
+  {
+   "id": "2026-12-29-n2",
+   "date": "2026-12-29",
+   "type": "news",
+   "title": "Blackboard confirms an intruder was behind the shutdown of its learning platform worldwide"
+  },
+  {
+   "id": "2026-12-29-n3",
+   "date": "2026-12-29",
+   "type": "news",
+   "title": "The Pentagon takes Chinese memory chip maker CXMT off its military list, but keeps the right to put it back"
+  },
+  {
+   "id": "2026-12-29-n4",
+   "date": "2026-12-29",
+   "type": "news",
+   "title": "Most of NASA's Artemis III rocket reaches the launch pad for a January test of its leak-prone fuel connections"
+  },
+  {
+   "id": "2612.32096",
+   "date": "2026-12-29",
+   "type": "paper",
+   "title": "Delay, Detect, or Mislead? What Cyber Deception Does to Attacks by LLM Agents"
   }
  ]
 }
