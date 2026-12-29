@@ -1,7 +1,14 @@
 {
- "updated": "2026-12-29T13:22:04+00:00",
+ "updated": "2026-12-29T13:54:22+00:00",
  "domain": "biology",
  "days": [
+  {
+   "date": "2026-12-29",
+   "edition": "weekday",
+   "news": 3,
+   "papers": 3,
+   "backfill": false
+  },
   {
    "date": "2026-12-28",
    "edition": "weekday",
@@ -335,7 +342,7 @@
  "item_months": [
   {
    "month": "2026-12",
-   "n": 126
+   "n": 132
   },
   {
    "month": "2026-11",
@@ -373,9 +380,13 @@
   ]
  },
  "tag_counts": {
-  "Oncology": 14,
+  "Cardiovascular": 15,
+  "Epidemiology": 13,
+  "Maternal & child health": 6,
+  "Oncology": 15,
+  "Microbiology": 16,
+  "Metabolic & endocrine": 7,
   "Drug development": 18,
-  "Microbiology": 15,
   "Immunology": 12,
   "Molecular & cell biology": 25,
   "Evolution & ecology": 27,
@@ -383,16 +394,12 @@
   "Infectious disease": 12,
   "Development & aging": 13,
   "Genetics & genomics": 29,
-  "Cardiovascular": 14,
   "Devices & diagnostics": 5,
   "Neurology & mental health": 12,
-  "Epidemiology": 11,
   "Gene & cell therapy": 7,
   "Vaccines": 1,
   "Plant biology": 4,
-  "Maternal & child health": 5,
-  "AI in biology & medicine": 3,
-  "Metabolic & endocrine": 6
+  "AI in biology & medicine": 3
  },
  "news_categories": [
   "Genetics & Genomics",
@@ -408,10 +415,10 @@
   "Global Health"
  ],
  "category_counts": {
+  "Cell & Molecular Biology": 3,
+  "Evolution & Ecology": 14,
+  "Public Health": 18,
   "Microbes & Infectious Disease": 15,
-  "Public Health": 17,
-  "Evolution & Ecology": 13,
-  "Cell & Molecular Biology": 2,
   "Genetics & Genomics": 6,
   "Drugs & Approvals": 30,
   "Clinical Research": 19,

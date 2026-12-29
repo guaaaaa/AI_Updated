@@ -1,0 +1,494 @@
+{
+ "date": "2026-12-29",
+ "edition": "weekday",
+ "generated_at": "2026-12-29T13:54:21+00:00",
+ "summary": "A single-cell map ties small mitochondria to DNA-damage genes in Rett syndrome, an open library of mosquito sounds, England's end-of-year heart peak, and papers on stable heart disease, fertility treatment and a gut-made liver protector.",
+ "news": [
+  {
+   "id": "2026-12-29-n1",
+   "story_key": "morph-map-mitochondria-shape-gene-expression-rett-syndrome-nagoya",
+   "title": "A new method links the shape of a cell's mitochondria to its active genes, and finds a stress signal in Rett syndrome cells",
+   "category": "Cell & Molecular Biology",
+   "published": "2026-12-29T05:00:00-05:00",
+   "tldr": "In lab-grown neural cells from two people with Rett syndrome, cells with smaller mitochondria had more active DNA-damage genes; cells from two healthy donors showed no such link.",
+   "why_selected": "A method that measures structure and gene activity in the same human cell, with an openly stated limit of four donors.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Mitochondria are the compartments that supply a cell with energy, and their size and shape can change when the cell is under stress. Small, fragmented mitochondria are a known feature of Rett syndrome, a rare neurodevelopmental disorder that mainly affects females. It is caused by mutations in MECP2, a gene on the X chromosome that helps regulate other genes. Which genes go along with the shape change has been hard to pin down."
+    },
+    {
+     "heading": "What happened",
+     "body": "Researchers at Nagoya University in Japan described a technique called MORPH-MAP in Communications Biology. They grew neural cells from stem cells made from four people: two healthy donors and two female patients with Rett syndrome. In each cell they recorded which of 5,100 selected genes were in use, and they stained and imaged the outlines of its mitochondria.\n\nMatching the two measurements cell by cell showed that Rett cells with smaller mitochondria had higher activity in a set of genes that respond to damaged DNA. Healthy cells showed no such pattern. Patient cells also made more of CDKN1A, a gene in that pathway tied to cellular stress and aging. A compound that blocks the pathway partly restored the shape of the mitochondria."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Pairing both measurements in the same cell can expose relationships that comparing gene activity alone would miss. In immature dopamine neurons, for example, the overall activity of a gene called BECN1, involved in cellular self-digestion, did not clearly differ between patient and healthy cells. What differed was how its activity tracked with mitochondrial shape.\n\nThe evidence is early. Cells from four people cannot represent everyone with the condition, and neurons grown in a dish may not behave like those in a brain. The partial rescue was seen in cultured cells, so it is a clue about mechanism and not a treatment."
+    },
+    {
+     "heading": "What to watch",
+     "body": "The team plans to apply the method to larger groups of patients and to explore possible treatments aimed at the pathways it found. A key question is whether the DNA-damage link holds in cells from more donors."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Nagoya University",
+     "url": "https://en.nagoya-u.ac.jp/news/articles/pr-new-cell-level-mapping-links-mitochondrial-shape-changes-to-gene-expression/"
+    },
+    {
+     "name": "Phys.org",
+     "url": "https://phys.org/news/2026-12-cell-links-mitochondrial-gene.html"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-29-n2",
+   "story_key": "open-mosquito-sound-library-53-species-mosquituner-hun-ren",
+   "title": "An open library gathers 330,369 sound clips of 53 mosquito species to help machines recognize them by their buzz",
+   "category": "Evolution & Ecology",
+   "published": "2026-12-28T13:20:01-05:00",
+   "tldr": "Hungarian researchers pooled public mosquito recordings and added their own, creating an open dataset of one-second clips from 53 species for training tools that identify mosquitoes by sound.",
+   "why_selected": "A shared resource for tracking disease-carrying insects, published with a frank account of its gaps.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Mosquitoes spread diseases that weigh heavily on people and animals, so health agencies want to know which species live where. One idea is to listen: the pitch of a mosquito's buzz comes from its wingbeat, and each species may have a distinctive sound. Software needs many labeled examples to learn the differences. Large sound archives exist for birds, bats and loud insects, but mosquitoes are faint and hard to record."
+    },
+    {
+     "heading": "What happened",
+     "body": "A team at the HUN-REN Centre for Ecological Research in Budapest gathered the publicly available mosquito recordings that had species labels, from general datasets, specialized ones and the supplements of individual papers. To fill gaps, the researchers also caught underrepresented European species in Hungary and recorded them.\n\nAn automatic detector cut out the one-second sections that contained a mosquito, and people then checked those using spectrograms, which are pictures of sound. The result, described in the journal Scientific Data, is 330,369 clips from 53 species. Where known, clips carry details such as sex, age, origin and temperature. The collection can be browsed on a website called MosquiTuner."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The library could support traps that count and identify their catch and send the results to users, or systems that notice when an invasive species arrives. Better targeting could also mean spraying insecticide only where the species of concern is present.\n\nThe authors are open about the weak points. Some species have many clips and others very few, and coverage of the world is uneven. Records often do not say whether several clips come from the same insect. Without that, it is hard to design fair training and testing conditions for software. Humidity, wind and feeding can also change the wingbeat, and these are rarely noted."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Users can upload recordings, which are checked by hand, and the center is asking people in Hungary to record mosquitoes with a phone app. The real test is how well trained software performs outdoors."
+    }
+   ],
+   "sources": [
+    {
+     "name": "HUN-REN Centre for Ecological Research, via Phys.org",
+     "url": "https://phys.org/news/2026-12-global-library-captures-mosquito-species.html"
+    },
+    {
+     "name": "HUN-REN",
+     "url": "https://hun-ren.hu/research_news/fighting-epidemics-with-a-buzz-researchers-call-on-the-public-to-help-record-hungarys-mosquitoes-110240"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-29-n3",
+   "story_key": "nhs-england-heart-attack-cardiac-arrest-year-end-peak-december-2026",
+   "title": "Heart emergencies in England run about a fifth above normal on the last two days of the year, the NHS says",
+   "category": "Public Health",
+   "published": "2026-12-28T22:21:00-05:00",
+   "tldr": "Hospitals in England averaged 275 daily admissions for heart attacks and cardiac arrests on December 30 and 31 in 2024 and 2025, 19% above the average for the rest of the year.",
+   "why_selected": "A timely public-health figure from national hospital data, covered independently by two outlets.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "A heart attack and a cardiac arrest are different emergencies. In a heart attack, blood flow to part of the heart muscle is suddenly lost. In a cardiac arrest, the heart suddenly stops pumping, and the person collapses and does not breathe normally. Doctors say heart problems are more common in cold weather, when blood vessels narrow to limit heat loss."
+    },
+    {
+     "heading": "What happened",
+     "body": "NHS England released figures on hospital admissions for the two conditions over the end of the year. On December 30 and 31, averaged over 2024 and 2025, there were 275 admissions a day. That is 19% higher than the daily average for the rest of the year, which works out to roughly 230.\n\nRamani Moonesinghe, the deputy national medical director, listed possible reasons: cold weather, changes in routine and added stress. The service also pointed to changes in diet, and flu and other respiratory viruses circulate more in winter. NHS England is urging people to learn the warning signs and to call the emergency number, 999, straight away."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The figures suggest a short peak in emergencies where minutes count, at a time when many people are away from their usual routine. Signs the NHS lists include crushing or squeezing chest pain that may spread to the arm, neck or jaw, along with breathlessness, nausea and sweating. Delay can mean more damage to the heart muscle, the health service says.\n\nThe numbers have limits. They cover four days in total, across two years, and they count admissions, not causes. They cannot show whether cold, infections or stress drives the rise, and the reported explanations are the views of doctors and officials, not findings from these data."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Data for this year's final two days will show whether the pattern holds for a third year. A longer series, set against temperature and flu levels, would help separate the possible causes."
+    }
+   ],
+   "sources": [
+    {
+     "name": "BBC",
+     "url": "https://www.bbc.co.uk/news/articles/c6kgg9vv94jgo"
+    },
+    {
+     "name": "The Guardian",
+     "url": "https://www.theguardian.com/society/2026/dec/29/nhs-heart-attack-cardiac-arrest-symptoms-seasonal-surge"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "doi-10-1001-jama-2026-20375",
+   "title": "Long-Term Survival After Initial Invasive or Conservative Management of Stable Coronary Disease",
+   "authors": [
+    "Judith S. Hochman",
+    "Rebecca Anthopolos",
+    "Harmony R. Reynolds",
+    "Sripal Bangalore",
+    "Yifan Xu",
+    "Sean M. O’Brien",
+    "Stephanie Boumakis",
+    "Michelle Chang",
+    "Yves Rosenberg",
+    "Roxy Senior",
+    "Ann Banfield",
+    "Shaun G. Goodman",
+    "Renato D. Lopes",
+    "Radosław Pracoń",
+    "Jose Lopez-Sendon",
+    "P. Gabriel Steg",
+    "Aldo Pietro Maggioni",
+    "Jonathan D. Newman",
+    "Jeffrey S. Berger",
+    "Mandeep S. Sidhu",
+    "Harvey D. White",
+    "Andrea B. Troxel",
+    "Robert A. Harrington",
+    "William E. Boden",
+    "Gregg W. Stone",
+    "Daniel B. Mark",
+    "John A. Spertus",
+    "David J. Maron",
+    "Luis Guzmán",
+    "Graham Hillis",
+    "John Beltrame",
+    "Herwig Schuchlenz",
+    "Kurt Huber",
+    "Whady Hueb",
+    "Paulo Ricardo Caramori",
+    "Alexandre de Quadros",
+    "Paola Smanio",
+    "Claudio Mesquita",
+    "João Vitola",
+    "José Marin-Neto",
+    "Expedito Ribeiro da Silva",
+    "Rogério Tumelero",
+    "Marianna Andrade",
+    "Alvaro Rabelo Alves Junior",
+    "Carisi Polanczyk",
+    "Estevão Figueiredo",
+    "Andrew Howarth",
+    "Kevin Bainey",
+    "Ariel Diaz",
+    "Pallav Garg",
+    "James Cha",
+    "Paul Galiwango",
+    "Benjamin Chow",
+    "Amar Uxa",
+    "Adnan Hameed",
+    "Jacob Udell",
+    "Marie Hauguel-Moreau",
+    "Pascal Goube",
+    "Michel Slama",
+    "Georg Nickenig",
+    "Raffi Bekeredjian",
+    "P. Christian Schulze",
+    "Bela Merkely",
+    "Geza Fontos",
+    "András Vértes",
+    "Albert Varga",
+    "Purvez Grant",
+    "Cholenahally Manjunath",
+    "Santhosh Satheesh",
+    "Gurpreet Wander",
+    "Johann Christopher",
+    "Abraham Oomman",
+    "Atul Mathur",
+    "Milind Gadkari",
+    "Sudhir Naik",
+    "Eapen Punnoose",
+    "Ranjan Kachru",
+    "Upendra Kaul",
+    "Andrea Montara",
+    "Lorenzo Monti",
+    "Carlo Briguori",
+    "Paolo Calabro",
+    "Shintaro Nakano",
+    "Aleksandras Laucevicius",
+    "Sasko Kedev",
+    "Jorge Escobedo",
+    "Jorik Timmer",
+    "Ralph Stewart",
+    "Walter Mogrovejo Ramos",
+    "Marcin Demkow",
+    "Jarozlaw Drozdz",
+    "Hanna Szwed",
+    "Adam Witkowski",
+    "Nuno Ferreira",
+    "Fausto Pinto",
+    "Ruben Ramos",
+    "Bogdan Popescu",
+    "Calin Pop",
+    "Goran Stankovic",
+    "Svetlana Apostolovic",
+    "Nada Cemerlic Adjic",
+    "Branko Beleslin",
+    "Milica Dekleva",
+    "Goran Davidovic",
+    "Terrance Chua",
+    "David Foo",
+    "Kian Keong Poh",
+    "Mpiko Ntsekhe",
+    "Alessandro Sionis",
+    "Francisco Marin",
+    "Vicente Miro",
+    "Monterrat Gracida Blancas",
+    "José González-Juanatey",
+    "Francisco Fernández-Avilés",
+    "Jesús Peteiro",
+    "Jose Enrique Castillo Luena",
+    "Claes Held",
+    "Johness Aspberg",
+    "Mariagrazia Rossi",
+    "Srun Kuanprasert",
+    "Sukit Yamwong",
+    "Patrick Donnelly",
+    "Mark de Belder",
+    "Kreton Mavromatis",
+    "Todd Miller",
+    "Subhash Banerjee",
+    "Khaled Nour",
+    "Peter Stone",
+    "Aira Contreras",
+    "Shari Esquenazi-Karonika",
+    "Margaret Gilsenan",
+    "Ewelina Gwiszcz",
+    "Patenne D. Mathews",
+    "Samaa Mohamed",
+    "Anna Naumova",
+    "Arline Roberts",
+    "Kerrie VanLoo",
+    "Zhen Huang",
+    "Samuel Broderick",
+    "Leslee J. Shaw",
+    "Lawrence Phillips",
+    "Daniel Berman",
+    "Raymond Y. Kwong",
+    "Michael H. Picard",
+    "Bernard R. Chaitman",
+    "Ziad Ali",
+    "James Min",
+    "Joseph Selvanayagam",
+    "Jean-Michel Juliard",
+    "Matyas Keltai",
+    "Neeraj Parakh",
+    "Shun Kohsaka",
+    "Tali Sharir",
+    "Eugenia Nikolsky",
+    "Jonathon Leipsic",
+    "Suku Thambar",
+    "Joseph Majo",
+    "Irene Lang",
+    "Kaatje Goetschalckx",
+    "Frederico Dall'Orto",
+    "Gilbert Gosselin",
+    "Shamir Mehta",
+    "Graham Wong",
+    "Andy Lam",
+    "Magdy Hamid",
+    "Alain Furber",
+    "Gilles Barone-Rochette",
+    "Christophe Thuaire",
+    "Sivadasanpillai Harikrishnan",
+    "Rajesh G Nair",
+    "Nagaraja Moorthy",
+    "Kumar Nath",
+    "Arthur Kerner",
+    "Giuseppe Tarantini",
+    "Marco Marini",
+    "Emanuela Racca",
+    "Benedetta Thiebat",
+    "Roberto Amati",
+    "Massimo Villella",
+    "Antonio Di Chiara",
+    "Marcello Galvani",
+    "Stefano Provasoli",
+    "Ahmad Khairuddin",
+    "Spencer Heald",
+    "Tomasz Mazurek",
+    "Marija Zdravkovic",
+    "Nicola Johnston",
+    "Andrew Moriarti",
+    "Ahmed Elghamaz",
+    "Sothinathan Gurunathan",
+    "Nikolaos Karogiannis",
+    "Benoy N Shah",
+    "Richard HJ Trimlett",
+    "Michael B Rubens",
+    "Edward D Nicol",
+    "Tarun K Mittal",
+    "Reinette Hampson",
+    "Reto Gamma",
+    "Thuraia Nageh",
+    "Steven Lindsay",
+    "Javier Bermejo-Thomas",
+    "Donato Barile",
+    "Akshay Bagai",
+    "Gregor Simonis",
+    "Sharad Chandra",
+    "Ton Slagboom",
+    "Isabel Antorrena",
+    "Mancini G. B. John"
+   ],
+   "affiliations": [
+    "NYU Langone Health; Stanford University; Duke Clinical Research Institute"
+   ],
+   "announced": "2026-12-22T00:00:00-05:00",
+   "primary_tag": "Cardiovascular",
+   "tags": [
+    "Cardiovascular",
+    "Epidemiology"
+   ],
+   "tldr": "In 5,179 people with stable coronary disease, starting with stents or bypass surgery did not lengthen life: 25.8% had died at 11 years, against 26.9% who started with medicines.",
+   "why_selected": "Long randomized follow-up on a common choice in cardiology, with 1,071 deaths recorded.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "In stable coronary artery disease, fatty buildup narrows the arteries that feed the heart, without the sudden blockage of a heart attack. When a stress test shows that the heart muscle is short of blood, doctors must choose: open the arteries early, or begin with medicines and wait."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Cardiologists have often recommended early stents or bypass surgery, reasoning that this could prevent later catastrophe. The ISCHEMIA trial tested the idea and found better symptom relief but no overall reduction in serious heart events over a median of 3.2 years. An interim follow-up at 5.7 years found no difference in total deaths, leaving open whether a benefit might emerge later."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The researchers kept counting. ISCHEMIA had assigned 5,179 patients at 320 sites in 37 countries, at random, to one of two starting strategies. Everyone received medicines and lifestyle counseling. One group also went early to have the arteries examined and, where suitable, opened or bypassed. The other had procedures only if medical treatment failed.\n\nBecause chance decided the groups, they should have been alike at the start, so a lasting gap in survival could be credited to the strategy. The team used direct contact and national records, and confirmed for 96% of participants whether they were alive or had died."
+    },
+    {
+     "heading": "Results",
+     "body": "Over a median of 9 years, 1,071 people died. At 11 years, mortality was 25.8% with the invasive strategy and 26.9% with the conservative one (hazard ratio 0.97, 95% confidence interval 0.86 to 1.09), not a significant difference. Estimated survival time differed by 14 days. Cardiovascular deaths were 15.8% against 17.1%, and other deaths 9.1% against 8.1%; neither gap was significant."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The result suggests that the main gain from early procedures in such patients is relief of chest pain, not longer life. It does not apply to heart attacks, where procedures save lives, or to excluded groups such as people with significant left main disease. Later nonfatal heart attacks and medicine use were not tracked in detail."
+    }
+   ],
+   "links": {
+    "paper": "https://jamanetwork.com/journals/jama/fullarticle/2856396",
+    "doi": "https://doi.org/10.1001/jama.2026.20375"
+   },
+   "signals": {
+    "venue": "JAMA",
+    "tier": "flagship"
+   }
+  },
+  {
+   "id": "doi-10-1001-jama-2026-18862",
+   "title": "Childhood Cancer Risk After Assisted Reproductive Technology",
+   "authors": [
+    "Katrine Mose",
+    "Susanne K. Kjaer",
+    "Allan Jensen",
+    "Kathrine Grell",
+    "Anton Pottegård",
+    "Marie Hargreave"
+   ],
+   "affiliations": [
+    "Danish Cancer Institute"
+   ],
+   "announced": "2026-12-22T00:00:00-05:00",
+   "primary_tag": "Maternal & child health",
+   "tags": [
+    "Maternal & child health",
+    "Oncology",
+    "Epidemiology"
+   ],
+   "tldr": "Among 1.09 million Danish children, cancer was more common after frozen embryo transfer and sperm injection but not after conventional IVF, and the absolute risk stayed low in every group.",
+   "why_selected": "A nationwide cohort with a median 20 years of follow-up that separates fertility techniques which are often lumped together.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Assisted reproduction, in which eggs are fertilized outside the body, is now widely used. Whether these techniques slightly raise the risk of childhood cancer is hard to study, because such cancers are rare and parents who need treatment may differ from those who do not."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "A 2019 Danish study by members of the same team found a small association between childhood cancer and frozen embryo transfer, and a possible one with sperm injection. The researchers say its numbers were too small to be conclusive or to examine particular cancers, so they extended the follow-up to collect more cases."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The team used national registries to follow 1,086,136 children born in Denmark from 1996 through 2012, including 37,228 conceived with assisted reproduction. The key step was to split that group by technique. In conventional IVF, sperm and egg are combined in a dish. In ICSI, a single sperm is injected into the egg. In frozen embryo transfer, an embryo is frozen, thawed and placed in the uterus later.\n\nA second step tested whether infertility itself could explain the results. The researchers also compared the children with those of women who had a history of infertility, and with children conceived by conventional IVF. If the parents' infertility were the cause, the excess should shrink in these comparisons. It is like checking whether a fault follows the driver or the car."
+    },
+    {
+     "heading": "Results",
+     "body": "Over a median of 20 years, 3,736 cancers occurred. Rates per 100,000 children per year were 23.6 after any assisted reproduction and 18.3 without it (hazard ratio 1.26, 95% confidence interval 1.07 to 1.48). They were 41.1 after frozen transfer (2.18, 1.45 to 3.29), 27.9 after ICSI (1.48, 1.16 to 1.89) and 18.5 after conventional IVF (1.01, 0.79 to 1.28). The alternative comparisons gave similar results."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The pattern points toward something about the procedures and not only infertility, though an observational study cannot prove cause. Estimates for single cancer types rest on few cases, and methods have changed since 2012. Marie Hargreave of the Danish Cancer Institute, who worked on the study, says it is \"not a reason for alarm\"."
+    }
+   ],
+   "links": {
+    "paper": "https://jamanetwork.com/journals/jama/fullarticle/2855689",
+    "doi": "https://doi.org/10.1001/jama.2026.18862"
+   },
+   "signals": {
+    "venue": "JAMA",
+    "tier": "flagship"
+   }
+  },
+  {
+   "id": "doi-10-1016-j-cell-2026-11-007",
+   "title": "An engineered probiotic synthesizes stercobilinogen for MASH therapy",
+   "authors": [
+    "Yingying Zhuo",
+    "Zhiwei Zhang",
+    "Chang Liu",
+    "Sen Yan",
+    "Tianhao Ma",
+    "Yong Ding",
+    "Lan Yang",
+    "Geer Liu",
+    "Chenghao Guo",
+    "Shengkai Ma",
+    "Chaohui Yu",
+    "Yanxing Jia",
+    "Chengfu Xu",
+    "Shuang-Jiang Liu",
+    "Kai Wang",
+    "Jie Qiao",
+    "Changtao Jiang"
+   ],
+   "affiliations": [
+    "Peking University"
+   ],
+   "announced": "2026-11-30T00:00:00-05:00",
+   "primary_tag": "Microbiology",
+   "tags": [
+    "Microbiology",
+    "Metabolic & endocrine"
+   ],
+   "tldr": "Researchers traced how gut bacteria turn a waste pigment into a liver-protecting molecule, then built one E. coli strain that does the whole job and eases fatty liver disease in mice.",
+   "why_selected": "It fills in a long-missing metabolic pathway and tests a use for it, with results so far in mice only.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Metabolic dysfunction-associated steatohepatitis, or MASH, is a severe form of fatty liver disease in which inflammation scars the liver. Existing treatments are often not effective enough. Gut bacteria make substances that can reach the liver through the blood, but which ones protect it is poorly understood."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Sequencing the genes of gut bacteria shows what they could do, not what they are doing. In a companion paper, the same group measured bacterial enzyme activity directly in stool. Samples from 69 patients with fatty liver disease had less capacity to make a molecule called stercobilinogen than samples from 41 healthy people."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Stercobilinogen is the precursor of the pigment that gives stool its brown color. Bacteria make it from bilirubin, a waste product of old red blood cells, but how they do so was unclear. The team screened 480 strains from 144 species and found none that could complete the conversion alone.\n\nBy growing whole communities in gut-like conditions, they isolated an unknown bacterium, which they named Fastidiosymbionella stercobilinogena. It revealed a relay race: different bacteria carry out four steps in turn, each passing its product to the next. The team identified the four enzymes involved, three of them new. Because the new bacterium is hard to grow, they gave the ability to a gut-dwelling strain of E. coli, so that one runner could cover the whole course."
+    },
+    {
+     "heading": "Results",
+     "body": "In two mouse models of MASH, a single oral dose of the engineered strain kept producing stercobilinogen and significantly reduced liver fat, inflammation and scarring, without a significant effect on body weight. The benefit depended on another gut bacterium, Parabacteroides distasonis, which stercobilinogen helps to grow and which strengthens the gut lining. The pages read for this summary did not give effect sizes."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The work suggests that a living microbe could make a useful molecule inside the gut after one dose. It has not been tested in people. Open questions include how stable the strain would be in a human gut and whether it could upset the balance of other microbes."
+    }
+   ],
+   "links": {
+    "paper": "https://www.cell.com/cell/fulltext/S0092-8674(26)01389-9?rss=yes",
+    "doi": "https://doi.org/10.1016/j.cell.2026.11.007"
+   },
+   "signals": {
+    "venue": "Cell",
+    "tier": "flagship"
+   }
+  }
+ ]
+}
