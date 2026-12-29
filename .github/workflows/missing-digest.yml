@@ -2,13 +2,14 @@ name: Missing digest check
 
 # Opens an issue assigned to the owner when a tab has no digest for today.
 # The last daily run (Biology) publishes by about 9:00 New York time; 15:23 UTC is 10:23 there in winter, 11:23 in summer.
+# GitHub can start a scheduled run many hours late, so a run before 10:00 New York time checks the day before.
 on:
   schedule:
     - cron: "23 15 * * 1-6"
   workflow_dispatch:
     inputs:
       date:
-        description: "Day to check, YYYY-MM-DD (empty: today)"
+        description: "Day to check, YYYY-MM-DD (empty: today, or yesterday before 10:00 New York time)"
         required: false
 
 permissions:
@@ -29,7 +30,7 @@ jobs:
           OWNER: ${{ github.repository_owner }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          DAY="${DAY:-$(TZ=America/New_York date +%F)}"
+          DAY="${DAY:-$(TZ=America/New_York date -d '10 hours ago' +%F)}"
           if REPORT=$(python3 pipeline/check_missing.py "$DAY" 2>&1); then
             echo "$REPORT"
             exit 0
