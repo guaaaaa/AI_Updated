@@ -3,9 +3,21 @@
  "start": "2026-12-28",
  "end": "2027-01-02",
  "complete": false,
- "digests": 1,
+ "digests": 2,
  "papers": [],
  "stories": [
+  {
+   "title": "Dollar climbs on chip curbs, Cuba strikes",
+   "outlets": 10,
+   "date": "2026-12-28",
+   "covered": "2026-12-28-n1"
+  },
+  {
+   "title": "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal",
+   "outlets": 4,
+   "date": "2026-12-28",
+   "covered": null
+  },
   {
    "title": "Oil futures stabilize after spike following U.S. strike on Cuba",
    "outlets": 4,
@@ -13,15 +25,21 @@
    "covered": null
   },
   {
-   "title": "Stock Market Today: Stock Futures Drop After U.S. Strikes Cuba",
+   "title": "The wild year in the world’s hottest stock market",
+   "outlets": 3,
+   "date": "2026-12-26",
+   "covered": null
+  },
+  {
+   "title": "Oil Edges Lower With Hormuz Flows and Tanker Attacks in Focus",
    "outlets": 3,
    "date": "2026-12-28",
-   "covered": "2026-12-28-n1"
+   "covered": null
   }
  ],
  "featured": {
-  "news": 3,
-  "papers": 1
+  "news": 7,
+  "papers": 2
  },
  "items": [
   {
@@ -47,6 +65,36 @@
    "date": "2026-12-28",
    "type": "paper",
    "title": "Commodity Prices and Volatility in Response to Anticipated Climate Change"
+  },
+  {
+   "id": "2026-12-29-n1",
+   "date": "2026-12-29",
+   "type": "news",
+   "title": "The US goods trade deficit widens to a record $162.7 billion as companies import equipment for the AI buildout"
+  },
+  {
+   "id": "2026-12-29-n2",
+   "date": "2026-12-29",
+   "type": "news",
+   "title": "Trump calls the Federal Reserve the country's \"most dangerous enemy\" as its own forecasts point to more rate rises"
+  },
+  {
+   "id": "2026-12-29-n3",
+   "date": "2026-12-29",
+   "type": "news",
+   "title": "Oil holds near $90 as two tankers are struck near the Strait of Hormuz and Iran rejects US terms for talks"
+  },
+  {
+   "id": "2026-12-29-n4",
+   "date": "2026-12-29",
+   "type": "news",
+   "title": "British discount chain Poundstretcher files to appoint administrators, putting about 3,000 jobs at risk"
+  },
+  {
+   "id": "nber-w36167",
+   "date": "2026-12-29",
+   "type": "paper",
+   "title": "The Macroeconomic Effects of a Crypto Winter"
   }
  ]
 }
