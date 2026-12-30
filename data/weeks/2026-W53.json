@@ -3,8 +3,36 @@
  "start": "2026-12-28",
  "end": "2027-01-02",
  "complete": false,
- "digests": 2,
+ "digests": 3,
  "papers": [
+  {
+   "id": "2612.44245",
+   "title": "When Agents Can Rewrite Model Weights",
+   "hf": 71,
+   "org": null,
+   "featured": "2026-12-30"
+  },
+  {
+   "id": "2612.45408",
+   "title": "GWM-Elysium-v1: Towards Agent-Driven World Models for Real-Time Omni Streaming Interaction",
+   "hf": 64,
+   "org": "OpenGWM",
+   "featured": null
+  },
+  {
+   "id": "2612.45409",
+   "title": "YiMu: Direct Your Avatar in Real Time with Versatile Control",
+   "hf": 56,
+   "org": "HUAWEI Noah's Ark Lab",
+   "featured": null
+  },
+  {
+   "id": "2612.43788",
+   "title": "Ruler-SI: Noise-Calibrated Adaptive Validation for Agent Self-Improvement",
+   "hf": 43,
+   "org": null,
+   "featured": null
+  },
   {
    "id": "2612.44721",
    "title": "LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex",
@@ -15,75 +43,65 @@
   {
    "id": "2612.45387",
    "title": "Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation",
-   "hf": 18,
+   "hf": 36,
    "org": "National Taiwan University",
+   "featured": null
+  },
+  {
+   "id": "2612.45443",
+   "title": "HandCrafter: Monocular 3D Hand Motion Reconstruction with Multi-View Video Diffusion Priors",
+   "hf": 32,
+   "org": null,
    "featured": null
   },
   {
    "id": "2612.42213",
    "title": "TerraWeld: Persistent 3D Worlds from Imperfect Generated Views",
-   "hf": 15,
+   "hf": 30,
    "org": "Tencent",
-   "featured": null
-  },
-  {
-   "id": "2612.41976",
-   "title": "Real-Time Computer Use Agents with Asymmetric Self-Play",
-   "hf": 13,
-   "org": "Massachusetts Institute of Technology",
-   "featured": null
-  },
-  {
-   "id": "2612.42665",
-   "title": "FileMem: Remembering Personal Files at the Right Level of Detail",
-   "hf": 11,
-   "org": "MMLab@NTU",
-   "featured": null
-  },
-  {
-   "id": "2612.44332",
-   "title": "C2A-Kernel-Bench: Benchmarking Continuous Kernel Evolution for CUDA-to-Ascend Migration",
-   "hf": 7,
-   "org": null,
-   "featured": null
-  },
-  {
-   "id": "2612.41890",
-   "title": "Chronicle: A Unified Data, Post-Training, and Evaluation Framework for Real-Time Dual-Brain Voice Agents",
-   "hf": 6,
-   "org": "Xiamen University",
-   "featured": null
-  },
-  {
-   "id": "2612.44940",
-   "title": "Can Image Models Animate on Cue? A Benchmark and Agentic Workflow for GIF Generation",
-   "hf": 4,
-   "org": "alibaba",
    "featured": null
   }
  ],
  "stories": [
   {
+   "title": "Google says attacker stole code of two Gemini AI models",
+   "outlets": 12,
+   "date": "2026-12-29",
+   "covered": "2026-12-30-n1"
+  },
+  {
    "title": "Trump says he won’t sign chip export bill, but will allow it to take effect",
-   "outlets": 8,
+   "outlets": 9,
    "date": "2026-12-27",
    "covered": null
   },
   {
    "title": "Singapore prosecutors charge Megaspeed in case linked to Nvidia chips",
-   "outlets": 8,
+   "outlets": 9,
    "date": "2026-12-28",
    "covered": "2026-12-29-n1"
+  },
+  {
+   "title": "Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work",
+   "outlets": 4,
+   "date": "2026-12-29",
+   "covered": null
   },
   {
    "title": "China submits draft AI bill to top legislature for first review, Xinhua reports",
    "outlets": 3,
    "date": "2026-12-28",
    "covered": "2026-12-28-n1"
+  },
+  {
+   "title": "Oracle Borrowing Up To $16 Billion to Buy OpenAI’s Jalapeño Chips",
+   "outlets": 3,
+   "date": "2026-12-30",
+   "covered": "2026-12-30-n2"
   }
  ],
  "featured": {
-  "news": 4,
-  "papers": 5
+  "news": 6,
+  "papers": 10
  }
 }

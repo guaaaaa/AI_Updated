@@ -5,8 +5,64 @@
   <link>https://guaaaaa.github.io/AI_Updated/#/ai</link>
   <description>AI research and industry</description>
   <language>en</language>
-  <lastBuildDate>Tue, 29 Dec 2026 12:12:08 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 30 Dec 2026 12:14:24 +0000</lastBuildDate>
   <atom:link href="https://guaaaaa.github.io/AI_Updated/data/feeds/ai.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Google says an attacker stole code from two Gemini 4 models over Christmas</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-30/2026-12-30-n1</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-30/2026-12-30-n1</guid>
+    <pubDate>Wed, 30 Dec 2026 12:14:24 +0000</pubDate>
+    <category>AI / Safety &amp; Security</category>
+    <description>Google says an intruder used a flaw involving an employee credential to copy code from Gemini 4 Hydrogen and Carbon, but has not said whether model weights were taken. (NBC News, The Next Web)</description>
+  </item>
+  <item>
+    <title>Oracle is reportedly borrowing up to $15.7 billion from Broadcom to buy OpenAI's Jalapeño chips</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-30/2026-12-30-n2</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-30/2026-12-30-n2</guid>
+    <pubDate>Wed, 30 Dec 2026 12:14:24 +0000</pubDate>
+    <category>AI / Compute &amp; Infrastructure</category>
+    <description>The Information reports that Broadcom will lend Oracle up to $15.7 billion to buy OpenAI's custom inference chips, which Oracle could own and lease back to OpenAI. (Reuters via AOL, Stocktwits via Yahoo Finance)</description>
+  </item>
+  <item>
+    <title>PixelWorld: Physically Consistent Video Generation with Pixel Programming</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-30/2612.47147</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-30/2612.47147</guid>
+    <pubDate>Wed, 30 Dec 2026 12:14:24 +0000</pubDate>
+    <category>AI / Generative Models</category>
+    <description>PixelWorld has a language model write Python that computes every video frame directly, and with a strong model it beats the compared diffusion systems on nine physics-focused benchmarks. (Siyuan Ma, Ruotian Peng, Yuntian Wang et al.)</description>
+  </item>
+  <item>
+    <title>EvilBench:Benchmarking Autonomous Red-Team Agents on Real-World Business Consequences</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-30/2612.45258</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-30/2612.45258</guid>
+    <pubDate>Wed, 30 Dec 2026 12:14:24 +0000</pubDate>
+    <category>AI / Security</category>
+    <description>EvilBench tests whether attack agents can cause a specific business harm, not just exploit a bug; the best of seven models solves 46.2% of 80 tasks. (Xinping Lei, Kefan Yu, Jiajun Shi et al. · TokenWave AI, Nanjing University, The University of Tokyo)</description>
+  </item>
+  <item>
+    <title>When Agents Can Rewrite Model Weights</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-30/2612.44245</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-30/2612.44245</guid>
+    <pubDate>Wed, 30 Dec 2026 12:14:24 +0000</pubDate>
+    <category>AI / Agents</category>
+    <description>Coding agents can edit a small model's weights without gradients to enforce rules and repair training faults, but the study finds limited evidence that this adds new reasoning ability. (Yutao Sun, Yue Xu, Mingshuai Chen et al. · Zhejiang University, Zhejiang Key Laboratory of Digital-Intelligence Service Technology, MaxLoop AI)</description>
+  </item>
+  <item>
+    <title>ORA: A Controlled Study of Scaffolding and Action Abstraction for Open Robot-Use Agents</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-30/2612.45193</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-30/2612.45193</guid>
+    <pubDate>Wed, 30 Dec 2026 12:14:24 +0000</pubDate>
+    <category>AI / Robotics</category>
+    <description>ORA shows that an open-weight language model can control robot arms by writing short programs, provided the system around it supplies depth and camera calibration. (Yuanbo Yang, Yulun Wu, Shaoxiong Duan et al.)</description>
+  </item>
+  <item>
+    <title>Seele: Towards Efficient and Scalable Lean Formalization</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-30/2612.45759</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-30/2612.45759</guid>
+    <pubDate>Wed, 30 Dec 2026 12:14:24 +0000</pubDate>
+    <category>AI / Efficiency</category>
+    <description>Seele rebuilds the compile pipeline for Lean 4 proofs, cutting a 175,188-module build from about 22 hours to 23 minutes on four servers without touching Lean's trusted kernel. (Zijian Zhang, Changye Li, Ziyang Qin et al.)</description>
+  </item>
   <item>
     <title>Singapore charges Megaspeed over the transfer of 576 servers containing Nvidia chips</title>
     <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-29/2026-12-29-n1</link>
@@ -270,62 +326,6 @@
     <pubDate>Wed, 23 Dec 2026 12:14:27 +0000</pubDate>
     <category>AI / Post-training</category>
     <description>Prime Intellect post-trains an open 284B-parameter model for long agentic tasks, releasing weights and much of the training stack behind it. (Prime Intellect Team, Konstantin Ntounas, Mika Senghaas et al. · Prime Intellect)</description>
-  </item>
-  <item>
-    <title>Decentralized Agent Swarms: How Do Agents Communicate and Coordinate?</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2612.31265</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2612.31265</guid>
-    <pubDate>Wed, 23 Dec 2026 12:14:27 +0000</pubDate>
-    <category>AI / Agents</category>
-    <description>A controlled study of swarms of up to eight coding agents finds that organization, such as workspaces, ownership and stopping rules, often matters more than richer communication. (Haizhou Shi, Srijan Bansal, Zeyu Liu et al. · Salesforce AI Research)</description>
-  </item>
-  <item>
-    <title>StarInfer: Pooling Memory at Rack Scale for Inference in Large Scale-Up Domains</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2612.35240</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2612.35240</guid>
-    <pubDate>Wed, 23 Dec 2026 12:14:27 +0000</pubDate>
-    <category>AI / Efficiency</category>
-    <description>StarInfer lets copies of a model in one GPU rack share cached state and weights over fast links, raising peak throughput up to 6.5 times on long-document questions. (Ziming Mao, Zhongjie Chen, Jiaxiang Yu et al. · UC Berkeley, UC Davis, Microsoft Research)</description>
-  </item>
-  <item>
-    <title>Martel: A Persistent 3D World Generator</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2612.35454</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2612.35454</guid>
-    <pubDate>Wed, 23 Dec 2026 12:14:27 +0000</pubDate>
-    <category>AI / Generative Models</category>
-    <description>Martel turns one image into an explicit 3D world by generating geometry directly in space, so every viewpoint shows the same underlying scene. (Martel Team, Zixuan Huang, Shreya Sharma et al. · World Labs, Mainframe Industries)</description>
-  </item>
-  <item>
-    <title>Anthropic releases Claude Opus 5.6 and Sonnet 5.6 at unchanged prices, with new limits on high-risk requests</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-22/2026-12-22-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-22/2026-12-22-n1</guid>
-    <pubDate>Tue, 22 Dec 2026 12:14:43 +0000</pubDate>
-    <category>AI / Model Release</category>
-    <description>Anthropic's two new models improve on coding, vision and 3D work at the same token prices, but redirect some biology, cybersecurity, cryptography and LLM-pretraining requests to an earlier model. (Anthropic, TechCrunch, Simon Willison)</description>
-  </item>
-  <item>
-    <title>OpenAI opens its unreleased GPT-Ada model to selected partners through a new program called Voyager</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-22/2026-12-22-n2</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-22/2026-12-22-n2</guid>
-    <pubDate>Tue, 22 Dec 2026 12:14:43 +0000</pubDate>
-    <category>AI / Product &amp; Features</category>
-    <description>OpenAI's Voyager gives chosen companies and research groups early access to GPT-Ada, an unreleased frontier model it says can design processor cores and speed up AI serving software. (TechCrunch, Tom's Hardware)</description>
-  </item>
-  <item>
-    <title>Self-Managing Agent Teams Achieve Collective Intelligence</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-22/2612.34628</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-22/2612.34628</guid>
-    <pubDate>Tue, 22 Dec 2026 12:14:43 +0000</pubDate>
-    <category>AI / Agents</category>
-    <description>Letting every agent in a team recruit, pause, wake and retire teammates beats fixed-size and orchestrator-led teams on large coding tasks, and beats pooled independent attempts overall. (Xinglang Zhang, Hang Li, Donglin Bai et al. · Huazhong University of Science and Technology, Microsoft Research Asia, Fudan University)</description>
-  </item>
-  <item>
-    <title>Scaling Embodiments for Robot Manipulation</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-22/2612.31577</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-22/2612.31577</guid>
-    <pubDate>Tue, 22 Dec 2026 12:14:43 +0000</pubDate>
-    <category>AI / Robotics</category>
-    <description>Training on 86,000 simulated robot designs, and telling the policy each robot's physical parameters, lets one manipulation model control real arms it never saw in training. (Bo Ai, Shresth Grover, Darin Djapri et al. · Stanford University, Princeton University)</description>
   </item>
 </channel>
 </rss>

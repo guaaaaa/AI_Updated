@@ -1,7 +1,14 @@
 {
- "updated": "2026-12-30T11:48:02+00:00",
+ "updated": "2026-12-30T12:14:25+00:00",
  "domain": "ai",
  "days": [
+  {
+   "date": "2026-12-30",
+   "edition": "weekday",
+   "news": 2,
+   "papers": 5,
+   "backfill": false
+  },
   {
    "date": "2026-12-29",
    "edition": "weekday",
@@ -552,7 +559,7 @@
  "item_months": [
   {
    "month": "2026-12",
-   "n": 166
+   "n": 173
   },
   {
    "month": "2026-11",
@@ -602,19 +609,20 @@
   ]
  },
  "tag_counts": {
-  "Reasoning": 37,
+  "Generative Models": 62,
+  "Agents": 148,
+  "World Models": 46,
+  "Security": 6,
+  "Evaluation & Benchmarks": 61,
+  "Post-training": 73,
+  "Interpretability": 22,
+  "Robotics": 69,
+  "Efficiency": 101,
+  "Reasoning": 38,
   "Architectures": 54,
-  "Post-training": 72,
-  "Efficiency": 100,
-  "Agents": 144,
   "Multimodal": 43,
-  "Generative Models": 61,
-  "Robotics": 68,
   "Computer Vision": 20,
-  "World Models": 45,
   "RSI": 28,
-  "Evaluation & Benchmarks": 59,
-  "Interpretability": 21,
   "Reinforcement Learning": 75,
   "Optimization": 9,
   "Pre-training & Data": 54,
@@ -623,7 +631,6 @@
   "LLMs": 25,
   "Society & Policy": 3,
   "Safety & Alignment": 19,
-  "Security": 5,
   "AI for Math": 6,
   "Retrieval & Memory": 20
  },
@@ -640,13 +647,13 @@
   "People"
  ],
  "category_counts": {
+  "Safety & Security": 26,
+  "Compute & Infrastructure": 7,
   "Policy & Legal": 20,
-  "Safety & Security": 25,
   "Research": 10,
   "Model Release": 44,
   "Product & Features": 15,
   "Earnings & Markets": 4,
-  "Compute & Infrastructure": 6,
   "Business & Funding": 12,
   "Open Source": 2
  },

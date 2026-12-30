@@ -1,5 +1,102 @@
 [
  {
+  "id": "2026-12-30-n1",
+  "date": "2026-12-30",
+  "type": "news",
+  "title": "Google says an attacker stole code from two Gemini 4 models over Christmas",
+  "tldr": "Google says an intruder used a flaw involving an employee credential to copy code from Gemini 4 Hydrogen and Carbon, but has not said whether model weights were taken.",
+  "category": "Safety & Security",
+  "byline": "NBC News, The Next Web"
+ },
+ {
+  "id": "2026-12-30-n2",
+  "date": "2026-12-30",
+  "type": "news",
+  "title": "Oracle is reportedly borrowing up to $15.7 billion from Broadcom to buy OpenAI's Jalapeño chips",
+  "tldr": "The Information reports that Broadcom will lend Oracle up to $15.7 billion to buy OpenAI's custom inference chips, which Oracle could own and lease back to OpenAI.",
+  "category": "Compute & Infrastructure",
+  "byline": "Reuters via AOL, Stocktwits via Yahoo Finance"
+ },
+ {
+  "id": "2612.47147",
+  "date": "2026-12-30",
+  "type": "paper",
+  "title": "PixelWorld: Physically Consistent Video Generation with Pixel Programming",
+  "tldr": "PixelWorld has a language model write Python that computes every video frame directly, and with a strong model it beats the compared diffusion systems on nine physics-focused benchmarks.",
+  "primary_tag": "Generative Models",
+  "tags": [
+   "Generative Models",
+   "Agents",
+   "World Models"
+  ],
+  "byline": "Siyuan Ma, Ruotian Peng, Yuntian Wang et al.",
+  "hf": 19,
+  "venue": null
+ },
+ {
+  "id": "2612.45258",
+  "date": "2026-12-30",
+  "type": "paper",
+  "title": "EvilBench:Benchmarking Autonomous Red-Team Agents on Real-World Business Consequences",
+  "tldr": "EvilBench tests whether attack agents can cause a specific business harm, not just exploit a bug; the best of seven models solves 46.2% of 80 tasks.",
+  "primary_tag": "Security",
+  "tags": [
+   "Security",
+   "Agents",
+   "Evaluation & Benchmarks"
+  ],
+  "byline": "Xinping Lei, Kefan Yu, Jiajun Shi et al. · TokenWave AI, Nanjing University, The University of Tokyo",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.44245",
+  "date": "2026-12-30",
+  "type": "paper",
+  "title": "When Agents Can Rewrite Model Weights",
+  "tldr": "Coding agents can edit a small model's weights without gradients to enforce rules and repair training faults, but the study finds limited evidence that this adds new reasoning ability.",
+  "primary_tag": "Agents",
+  "tags": [
+   "Agents",
+   "Post-training",
+   "Interpretability"
+  ],
+  "byline": "Yutao Sun, Yue Xu, Mingshuai Chen et al. · Zhejiang University, Zhejiang Key Laboratory of Digital-Intelligence Service Technology, MaxLoop AI",
+  "hf": 71,
+  "venue": null
+ },
+ {
+  "id": "2612.45193",
+  "date": "2026-12-30",
+  "type": "paper",
+  "title": "ORA: A Controlled Study of Scaffolding and Action Abstraction for Open Robot-Use Agents",
+  "tldr": "ORA shows that an open-weight language model can control robot arms by writing short programs, provided the system around it supplies depth and camera calibration.",
+  "primary_tag": "Robotics",
+  "tags": [
+   "Robotics",
+   "Agents",
+   "Evaluation & Benchmarks"
+  ],
+  "byline": "Yuanbo Yang, Yulun Wu, Shaoxiong Duan et al.",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.45759",
+  "date": "2026-12-30",
+  "type": "paper",
+  "title": "Seele: Towards Efficient and Scalable Lean Formalization",
+  "tldr": "Seele rebuilds the compile pipeline for Lean 4 proofs, cutting a 175,188-module build from about 22 hours to 23 minutes on four servers without touching Lean's trusted kernel.",
+  "primary_tag": "Efficiency",
+  "tags": [
+   "Efficiency",
+   "Reasoning"
+  ],
+  "byline": "Zijian Zhang, Changye Li, Ziyang Qin et al.",
+  "hf": null,
+  "venue": null
+ },
+ {
   "id": "2026-12-29-n1",
   "date": "2026-12-29",
   "type": "news",
