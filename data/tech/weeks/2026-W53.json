@@ -3,12 +3,18 @@
  "start": "2026-12-28",
  "end": "2027-01-02",
  "complete": false,
- "digests": 2,
+ "digests": 3,
  "papers": [],
  "stories": [
   {
+   "title": "Google confirms hackers stole Gemini 4 AI model code in breach",
+   "outlets": 8,
+   "date": "2026-12-29",
+   "covered": null
+  },
+  {
    "title": "Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’",
-   "outlets": 5,
+   "outlets": 6,
    "date": "2026-12-27",
    "covered": "2026-12-28-n1"
   },
@@ -17,11 +23,23 @@
    "outlets": 4,
    "date": "2026-12-27",
    "covered": null
+  },
+  {
+   "title": "Apple Loop: iPhone 20 Pro Leaks, iPhone 18 Camera Details, iPhone Duo Demand",
+   "outlets": 3,
+   "date": "2026-12-25",
+   "covered": null
+  },
+  {
+   "title": "Wyoming declares state of emergency after flood of cyberattacks",
+   "outlets": 3,
+   "date": "2026-12-29",
+   "covered": null
   }
  ],
  "featured": {
-  "news": 8,
-  "papers": 1
+  "news": 12,
+  "papers": 2
  },
  "items": [
   {
@@ -77,6 +95,36 @@
    "date": "2026-12-29",
    "type": "paper",
    "title": "Delay, Detect, or Mislead? What Cyber Deception Does to Attacks by LLM Agents"
+  },
+  {
+   "id": "2026-12-30-n1",
+   "date": "2026-12-30",
+   "type": "news",
+   "title": "Citrix says an intruder stole customer data from the cloud service companies use to manage staff phones and laptops"
+  },
+  {
+   "id": "2026-12-30-n2",
+   "date": "2026-12-30",
+   "type": "news",
+   "title": "PaperCut releases emergency fixes for seven flaws in its print software after attacks on internet-facing servers"
+  },
+  {
+   "id": "2026-12-30-n3",
+   "date": "2026-12-30",
+   "type": "news",
+   "title": "Wyoming declares a state of emergency after a month of cyberattacks and confirms personal data was stolen"
+  },
+  {
+   "id": "2026-12-30-n4",
+   "date": "2026-12-30",
+   "type": "news",
+   "title": "SpaceX asks US regulators to approve Lunarlink, a 605-satellite network to connect the Moon with Earth"
+  },
+  {
+   "id": "2612.38476",
+   "date": "2026-12-30",
+   "type": "paper",
+   "title": "End-to-end inverse design of 3D printed micro ion traps for quantum computing"
   }
  ]
 }

@@ -1,0 +1,221 @@
+{
+ "date": "2026-12-30",
+ "edition": "weekday",
+ "generated_at": "2026-12-30T11:48:02+00:00",
+ "summary": "Citrix loses customer device-management credentials to an intruder, PaperCut ships its emergency fixes, Wyoming declares a cyber emergency, and SpaceX asks to build a satellite network around the Moon.",
+ "news": [
+  {
+   "id": "2026-12-30-n1",
+   "story_key": "citrix-endpoint-management-cloud-breach",
+   "title": "Citrix says an intruder stole customer data from the cloud service companies use to manage staff phones and laptops",
+   "category": "Cybersecurity",
+   "published": "2026-12-28T12:00:00-05:00",
+   "tldr": "An attacker broke into Citrix Endpoint Management's cloud service on Christmas Eve, and Citrix is treating every credential and key stored there by affected customers as exposed.",
+   "why_selected": "A breach of a management tool can expose the keys to many other organizations' systems, and customers need to act now.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Citrix Endpoint Management lets an organization control its employees' phones and laptops from the cloud. To do that job, the service holds sensitive material, including the passwords, certificates and digital keys that connect devices to company systems. The sales intelligence firm Enlyft estimates that roughly 1,700 organizations use Citrix's device-management software, among them hospitals, banks, insurers and government bodies."
+    },
+    {
+     "heading": "What happened",
+     "body": "Citrix disclosed the breach on Monday, saying an attacker had entered the cloud service on December 24. The intruder gained control of one server, then reached other parts of the service, including customer databases and backups.\n\nThe potentially exposed data includes staff names, email addresses, mobile numbers and device location histories, as well as credentials, tokens, certificates and keys. \"We are treating every credential and key stored in the service for an affected customer as exposed,\" Citrix said.\n\nThe way in was a known flaw in Apache Axis 1.4, an obsolete and unmaintained component that lets programs exchange data over the web. Citrix says it has rebuilt the service, removed the component and replaced its own affected credentials."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Fixing the service does not cancel secrets that have already been copied. Citrix therefore advises all cloud customers, whether or not they were notified, to replace API keys, tokens and certificates, reset directory credentials, change Wi-Fi and VPN passwords, and look for unusual activity since December 24.\n\nThe timing raises questions too. The US cybersecurity agency CISA listed the flaw as actively exploited on November 18, more than a month before the breach. Citrix has not said when it learned that its cloud service was vulnerable.\n\nOrganizations running XenMobile Server, the version installed on their own machines, were not affected by the cloud breach. But Citrix says attackers have exploited the same flaw on unpatched XenMobile servers, and it urges those customers to install updated versions."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Citrix has not said how many customers were affected, who was responsible or whether stolen credentials have been used. It has found no evidence that other products were accessed. Customers must judge for themselves whether they have to notify regulators."
+    }
+   ],
+   "sources": [
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/citrix-cyberattack-breach-cloud"
+    },
+    {
+     "name": "Citrix",
+     "url": "https://support.citrix.com/external/article/CTX697472"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-30-n2",
+   "story_key": "papercut-ng-mf-26-0-8-patches-released",
+   "title": "PaperCut releases emergency fixes for seven flaws in its print software after attacks on internet-facing servers",
+   "category": "Cybersecurity",
+   "published": "2026-12-28T18:00:00-05:00",
+   "tldr": "PaperCut has released the updates it promised on Christmas Eve, fixing seven flaws that affect every earlier version of its NG and MF print management software.",
+   "why_selected": "The fix that customers were told to wait for is out, it covers all earlier versions, and attacks came before it.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "PaperCut NG and MF are programs that organizations use to manage printing and scanning. On December 24 the company warned customers before a fix was available: attackers were targeting servers reachable from the internet, so public access should be blocked until an update arrived. This digest covered that warning on December 25. The update is now available."
+    },
+    {
+     "heading": "What happened",
+     "body": "PaperCut released versions 26.0.8 and 25.0.15, which address seven vulnerabilities. Two are rated critical, each with a severity score of 9.2 out of 10. The company says attackers combined up to four flaws, in several steps, to run their own code on the central PaperCut server. It did not say which four.\n\nAll earlier versions on Windows, Linux and macOS are affected. Versions 24.x and older will not get a fix, so those customers must move to a newer release. PaperCut Hive, PaperCut Pocket, Mobility Print and Print Deploy are not affected.\n\nPaperCut describes a small number of attacks before the release and says it has not confirmed a further wave since."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Installing the update closes the holes but does not remove an intruder who is already inside. PaperCut asks customers to check every installation for signs of compromise, even after upgrading, such as unfamiliar accounts, changed settings or altered log files. Where a break-in is suspected, it recommends wiping and rebuilding the server.\n\nThe upgrade also takes planning. Some security changes alter how features work, and certain print release stations will stop connecting unless administrators have completed earlier hardening steps. Customers who installed the fixes from a December 10 bulletin must update again.\n\nSome of the flaws were found with help from Anthropic's threat team, which used its Claude AI model, while BleepingComputer reports that the attacks themselves were AI-assisted."
+    },
+    {
+     "heading": "What to watch",
+     "body": "PaperCut says no further release is scheduled, but research into other attack chains continues. It recommends keeping these servers off the internet altogether, and blocking inbound access wherever the upgrade has to wait."
+    }
+   ],
+   "sources": [
+    {
+     "name": "PaperCut",
+     "url": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/"
+    },
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-30-n3",
+   "story_key": "wyoming-cyberattack-state-of-emergency",
+   "title": "Wyoming declares a state of emergency after a month of cyberattacks and confirms personal data was stolen",
+   "category": "Cybersecurity",
+   "published": "2026-12-28T12:00:00-05:00",
+   "tldr": "Wyoming is the fourth US state to declare an emergency over December's wave of AI-assisted intrusions, after attackers took personal information and forced many state services offline.",
+   "why_selected": "It shows how a wave of intrusions across more than two dozen states is disrupting public services and exposing residents' data.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Wyoming's government offers many services online, from business registration to health applications, and some of them share a login system. More than two dozen US states have been hit by AI-assisted cyberattacks in December, The Record reports, as automated tools built for security testing spread. Maryland, Missouri and Kansas had already declared emergencies."
+    },
+    {
+     "heading": "What happened",
+     "body": "Governor Mark Gordon announced Wyoming's declaration on Monday after a series of incidents. On December 8, the software vendor CGI took systems offline after spotting suspicious activity in its data center, which disrupted the state's financial systems. A day later, the security company CrowdStrike warned of a \"mass exploitation event\" affecting state servers. Two more attacks, on December 20 and 25, went after web servers and applications.\n\n\"We can now confirm that some personal information has been taken,\" Gordon said, adding that the investigation is still in its discovery phase. Jeff Clines, who heads the state's technology department, said the two latest attacks were \"very sophisticated\" and assisted by AI."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The declaration lets the state call on the Wyoming National Guard, directs agencies to work with federal partners and seek recovery funding, and orders a security assessment of the state's entire technology infrastructure.\n\nFor residents, the effects are practical. Affected services include business filing portals, healthcare applications, workforce services and shared logins. More than 30 agencies, boards and services are listed as undergoing security checks or repairs. Filing deadlines set by law still apply, with other ways to submit. The unemployment insurance, payroll and retirement portals are not affected.\n\nSome sites were taken down only as a precaution, so an offline page does not by itself mean that a system was breached."
+    },
+    {
+     "heading": "What to watch",
+     "body": "The state has not given a full account of what was taken. Applications are being rebuilt on clean infrastructure and must pass a security review before returning. Residents are advised to watch their accounts and be wary of phishing messages."
+    }
+   ],
+   "sources": [
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/wyoming-state-government-cyberattacks"
+    },
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-30-n4",
+   "story_key": "spacex-lunarlink-fcc-application",
+   "title": "SpaceX asks US regulators to approve Lunarlink, a 605-satellite network to connect the Moon with Earth",
+   "category": "Space Industry",
+   "published": "2026-12-29T11:51:00-05:00",
+   "tldr": "SpaceX wants to put 288 satellites around the Moon and 317 more between it and Earth, extending Starlink, but its filing gives no cost or launch schedule.",
+   "why_selected": "It is a large commercial proposal for lunar communications, made before countries have agreed on radio bands for the Moon.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Spacecraft lose contact with Earth when they pass behind the Moon. April's Artemis II mission went silent for about 40 minutes. Most Moon missions also depend on NASA's Deep Space Network, which serves deep space missions as well and has limited capacity. NASA and SpaceX are aiming to land people on the Moon in 2028 at the earliest."
+    },
+    {
+     "heading": "What happened",
+     "body": "SpaceX applied to the Federal Communications Commission (FCC) for permission to launch and operate Lunarlink, and announced it publicly on Tuesday. The plan has two parts. A group of 288 satellites would circle the Moon and serve its surface. Another 317 would work in cislunar space, the region between Earth and the Moon, to connect crews on Starship and other vehicles.\n\nMost traffic would travel by laser to SpaceX's existing Starlink satellites, with radio used for control signals and some user service. The network would also provide positioning and timing, much as GPS does on Earth, and up to 10 satellites would photograph the lunar surface."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "A shared network could spare each mission from arranging its own link home. SpaceX says a university team could use it to communicate with and navigate a lunar rover.\n\nIt would also give one company a large role in the basic infrastructure of lunar exploration. SpaceX already holds NASA contracts worth more than $4.3 billion to turn Starship into a Moon lander.\n\nThe rules are still being written. An international radio conference in Shanghai in late 2027 is expected to consider dedicated lunar frequency bands for the first time. Astronomers also value the Moon's far side for its radio silence, which electronics on passing spacecraft can disturb."
+    },
+    {
+     "heading": "What to watch",
+     "body": "The application is pending, and SpaceX is asking the FCC to waive several rules written for satellites that orbit Earth. Each satellite is designed to last five years, so the network would need regular replacements. The filing gives no costs or launch dates."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Quartz",
+     "url": "https://qz.com/spacex-fcc-lunarlink-moon-satellite-network-122926"
+    },
+    {
+     "name": "New Atlas",
+     "url": "https://newatlas.com/space-systems/spacex-lunarlink-605-satellite-system-fcc-application"
+    },
+    {
+     "name": "Lynnwood Times",
+     "url": "https://lynnwoodtimes.com/2026/12/29/spacex-lunarlink/"
+    },
+    {
+     "name": "IEEE Spectrum",
+     "url": "https://spectrum.ieee.org/moon-radio-spectrum"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "2612.38476",
+   "title": "End-to-end inverse design of 3D printed micro ion traps for quantum computing",
+   "authors": [
+    "Nathaniel Morrison",
+    "Kento Taniguchi",
+    "Abhinav Parakh",
+    "Xujia He",
+    "Nathaniel Q. Burdick",
+    "Xiaoxing Xia",
+    "Hartmut Häffner",
+    "Eric Y. Ma"
+   ],
+   "affiliations": [
+    "University of California",
+    "Berkeley; Lawrence Livermore National Laboratory; Quantinuum; Lawrence Berkeley National Laboratory"
+   ],
+   "announced": "2026-12-23T20:00:00-05:00",
+   "primary_tag": "Quantum computing",
+   "tags": [
+    "Quantum computing"
+   ],
+   "tldr": "Researchers let software reshape 3D-printed ion traps to minimize predicted quantum gate errors, cutting them 5.1 to 8.2 times in simulation, and printed the resulting designs.",
+   "why_selected": "It joins hardware shape and gate control in one optimization and produces printable devices, though the error reductions are not yet measured.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Trapped-ion quantum computers hold charged atoms in electric fields and use lasers to perform operations, called gates, on them. Every gate has a small chance of error. The shape of the trap's electrodes affects that error, but the number of possible three-dimensional shapes is too large to explore by hand."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Leading machines use flat surface traps, which scale well but hold ions less firmly and suffer more noise than larger 3D traps. Tiny 3D-printed traps aim to combine the strengths of both. But conventional design methods, such as sweeping through a handful of dimensions, can explore only a small part of the possible shapes."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The team worked backward from the goal. Instead of choosing a shape and then checking how well it performs, their software starts with a conventional printed trap and asks how each small change would affect the error of a two-qubit gate, the operation that links two quantum bits.\n\nA physics model adds up ten sources of error, including electrical noise, laser noise and heating of the ions. Because the model can be differentiated, meaning it shows which direction of change lowers the error, the software can adjust more than 1,000 shape variables together with the timing of the laser pulses. Limits built into the process keep the design printable and leave clear paths for the laser beams."
+    },
+    {
+     "heading": "Results",
+     "body": "At 12 kelvin, predicted gate error fell from 3.19 in 10,000 to 0.387 in 10,000, a factor of 8.2. At room temperature it fell 5.1 times, to 2.27 in 10,000. Most of the gain came within 40 of 200 steps, and a full run takes about six hours. The team then printed both designs, and microscope images closely matched the computer models."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The method could be adapted to other ion traps by changing its assumptions. The main caveat is that the improvements are predictions: noise values come from the literature rather than from the printed traps, and the model covers one gate on four ions. Experiments must now test them."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.38476"
+   },
+   "signals": {
+    "venue": "arXiv",
+    "tier": "preprint",
+    "press": 3
+   }
+  }
+ ]
+}
