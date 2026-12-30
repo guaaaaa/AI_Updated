@@ -1,7 +1,14 @@
 {
- "updated": "2026-12-30T13:23:13+00:00",
+ "updated": "2026-12-30T13:53:15+00:00",
  "domain": "biology",
  "days": [
+  {
+   "date": "2026-12-30",
+   "edition": "weekday",
+   "news": 3,
+   "papers": 3,
+   "backfill": false
+  },
   {
    "date": "2026-12-29",
    "edition": "weekday",
@@ -342,7 +349,7 @@
  "item_months": [
   {
    "month": "2026-12",
-   "n": 132
+   "n": 138
   },
   {
    "month": "2026-11",
@@ -380,17 +387,17 @@
   ]
  },
  "tag_counts": {
+  "Neuroscience": 26,
+  "Oncology": 16,
+  "Immunology": 13,
+  "Microbiology": 17,
+  "Molecular & cell biology": 26,
   "Cardiovascular": 15,
   "Epidemiology": 13,
   "Maternal & child health": 6,
-  "Oncology": 15,
-  "Microbiology": 16,
   "Metabolic & endocrine": 7,
   "Drug development": 18,
-  "Immunology": 12,
-  "Molecular & cell biology": 25,
   "Evolution & ecology": 27,
-  "Neuroscience": 25,
   "Infectious disease": 12,
   "Development & aging": 13,
   "Genetics & genomics": 29,
@@ -415,10 +422,10 @@
   "Global Health"
  ],
  "category_counts": {
+  "Microbes & Infectious Disease": 16,
+  "Evolution & Ecology": 16,
   "Cell & Molecular Biology": 3,
-  "Evolution & Ecology": 14,
   "Public Health": 18,
-  "Microbes & Infectious Disease": 15,
   "Genetics & Genomics": 6,
   "Drugs & Approvals": 30,
   "Clinical Research": 19,
