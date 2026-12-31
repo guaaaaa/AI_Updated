@@ -5,8 +5,64 @@
   <link>https://guaaaaa.github.io/AI_Updated/#/ai</link>
   <description>AI research and industry</description>
   <language>en</language>
-  <lastBuildDate>Wed, 30 Dec 2026 12:14:24 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 31 Dec 2026 12:13:46 +0000</lastBuildDate>
   <atom:link href="https://guaaaaa.github.io/AI_Updated/data/feeds/ai.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>SpaceX engineers covertly used Anthropic's models to train Grok, the New York Times reports; Musk disputes the account</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-31/2026-12-31-n1</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-31/2026-12-31-n1</guid>
+    <pubDate>Thu, 31 Dec 2026 12:13:46 +0000</pubDate>
+    <category>AI / Business &amp; Funding</category>
+    <description>The New York Times reports that SpaceX engineers secretly trained Grok on Anthropic model outputs until complaints ended the practice last month; Elon Musk says the amount was negligible. (Reuters via Virginia Business, Yahoo Finance)</description>
+  </item>
+  <item>
+    <title>Moore Threads unveils the S6000, a Chinese-made chip for training large models, days before new US export controls</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-31/2026-12-31-n2</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-31/2026-12-31-n2</guid>
+    <pubDate>Thu, 31 Dec 2026 12:13:46 +0000</pubDate>
+    <category>AI / Compute &amp; Infrastructure</category>
+    <description>Moore Threads says its domestically made MTT S6000 triples its predecessor's AI computing power and will train large models, but it gave no production timeline. (Fortune, South China Morning Post, Nikkei Asia)</description>
+  </item>
+  <item>
+    <title>Pedagogical RL: Teaching Models to Teach Themselves with Privileged Information</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-31/2612.47284</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-31/2612.47284</guid>
+    <pubDate>Thu, 31 Dec 2026 12:13:46 +0000</pubDate>
+    <category>AI / Reinforcement Learning</category>
+    <description>Pedagogical RL trains a copy of a model that sees the answer to write solutions the original could have found itself, then teaches the original from them. (Souradip Chakraborty, Noah Ziems, Furong Huang et al. · MIT, Laude Institute, University of Notre Dame)</description>
+  </item>
+  <item>
+    <title>Does Looping Really Reduce Chain-of-Thought Length in Reasoning LLMs?</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-31/2612.45939</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-31/2612.45939</guid>
+    <pubDate>Thu, 31 Dec 2026 12:13:46 +0000</pubDate>
+    <category>AI / Architectures</category>
+    <description>Controlled tests on six models find that looping's accuracy gains and shorter reasoning come from extra computation per token, not from reusing the same weights. (Xiaoyang Chen, Zefeng He, Xinyu Zhang et al. · Shanghai Artificial Intelligence Laboratory, University of Science and Technology of China, Shanghai Jiao Tong University)</description>
+  </item>
+  <item>
+    <title>WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-31/2612.47164</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-31/2612.47164</guid>
+    <pubDate>Thu, 31 Dec 2026 12:13:46 +0000</pubDate>
+    <category>AI / Robotics</category>
+    <description>WoRV-0, an open 9B vision-language model trained on simulated demonstrations that record what the expert knew and when, matches a frontier model on a robot memory benchmark. (Suhwan Choi, Jaeyoon Jung, Seonghu Jeon et al. · WoRV)</description>
+  </item>
+  <item>
+    <title>Learning the dynamics of clinical trajectories during hospitalization</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-31/2612.47620</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-31/2612.47620</guid>
+    <pubDate>Thu, 31 Dec 2026 12:13:46 +0000</pubDate>
+    <category>AI / AI for Science &amp; Health</category>
+    <description>LYNIC learns to predict the next event in a hospital stay from 2.09 million stays, and its frozen representations support 606 prediction and retrieval tasks. (LYNIC Project Team · Ant Group, Fudan University, Shanghai Innovation Institute)</description>
+  </item>
+  <item>
+    <title>Robota-PD: Compressing Reasoning and Accelerating Training in Robot-Use Agents via Privileged Distillation</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-31/2612.46308</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-31/2612.46308</guid>
+    <pubDate>Thu, 31 Dec 2026 12:13:46 +0000</pubDate>
+    <category>AI / Robotics</category>
+    <description>Robota-PD trains robot-controlling vision-language models against a frozen teacher with an unfair advantage, cutting reasoning length or training compute while keeping most of the performance. (Peiran Wu, Yunze Liu, Jing Wang et al. · NVIDIA)</description>
+  </item>
   <item>
     <title>Google says an attacker stole code from two Gemini 4 models over Christmas</title>
     <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-30/2026-12-30-n1</link>
@@ -270,62 +326,6 @@
     <pubDate>Thu, 24 Dec 2026 12:14:48 +0000</pubDate>
     <category>AI / Efficiency</category>
     <description>Kernel Design Agents wraps general coding agents in strict task contracts, an isolated judge and fresh-session loops, producing GPU kernels that speed up LLM serving and 53 merged open-source pull requests. (Dongyun Zou, Yixin Dong, Junxian Guo et al. · NVIDIA, Carnegie Mellon University, MIT)</description>
-  </item>
-  <item>
-    <title>Senior SWE-bench: Evaluating Coding Agents as Senior Software Engineers</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-24/2612.35119</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-24/2612.35119</guid>
-    <pubDate>Thu, 24 Dec 2026 12:14:48 +0000</pubDate>
-    <category>AI / Evaluation &amp; Benchmarks</category>
-    <description>Senior SWE-bench gives coding agents short, underspecified engineering requests and grades both behavior and code quality; the best configuration scores 34.6% overall, even though correctness alone reaches 60.7%. (Henry R. Ehrenberg, Vincent Sunn Chen, Austin W. Hanjie et al. · Snorkel AI, Princeton University, University of Wisconsin–Madison)</description>
-  </item>
-  <item>
-    <title>AlienLab: Discovering Counterfactual Scientific Laws through Visually Grounded Experimentation</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-24/2612.37602</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-24/2612.37602</guid>
-    <pubDate>Thu, 24 Dec 2026 12:14:48 +0000</pubDate>
-    <category>AI / AI for Science &amp; Health</category>
-    <description>AlienLab secretly changes the laws of nature in 116 simulated labs and asks agents to find what changed by experiment; the best model completes 80.2% of instances, the best open-weight model 14.7%. (Wangyu Feng, Ziyu Chen, Zheyuan Yang et al. · Yale University, University of Chicago, New York University)</description>
-  </item>
-  <item>
-    <title>Imagining: Text-Only Training for Streaming Omni-Modal Interaction</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-24/2612.38500</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-24/2612.38500</guid>
-    <pubDate>Thu, 24 Dec 2026 12:14:48 +0000</pubDate>
-    <category>AI / Multimodal</category>
-    <description>Fine-tuning only the language part of Qwen3-Omni on 36,000 written, second-by-second scene descriptions teaches it when to speak or stay silent on live video and audio. (Haolin He, Zheqi Dai, Yuan Feng et al. · The Chinese University of Hong Kong, Alibaba Token Hub, Fudan University)</description>
-  </item>
-  <item>
-    <title>Moonshot launches Kimi K3.2 Flash, its first small, fast model, and promises open weights within weeks</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2026-12-23-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2026-12-23-n1</guid>
-    <pubDate>Wed, 23 Dec 2026 12:14:27 +0000</pubDate>
-    <category>AI / Model Release</category>
-    <description>Moonshot's Kimi K3.2 Flash handles text, images and video with a 1-million-token context at $0.30 per million input tokens, but the API and weights are not out yet. (Moonshot AI, International Business Times UK, FOSS Post)</description>
-  </item>
-  <item>
-    <title>OpenAI releases GPT-6.2 Cyber to vetted security teams and loosens limits on its other models for defenders</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2026-12-23-n2</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2026-12-23-n2</guid>
-    <pubDate>Wed, 23 Dec 2026 12:14:27 +0000</pubDate>
-    <category>AI / Model Release</category>
-    <description>OpenAI's new restricted cybersecurity model targets vulnerability research and binary reverse engineering, while more security professionals get access to its general models with fewer refusals. (OpenAI, TechCrunch, The New Stack)</description>
-  </item>
-  <item>
-    <title>Do as SIMON Says: Agentic Self-Improving Motion Synthesis for Humanoid Robots</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2612.35514</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2612.35514</guid>
-    <pubDate>Wed, 23 Dec 2026 12:14:27 +0000</pubDate>
-    <category>AI / Robotics</category>
-    <description>Coding agents write, test and revise whole-body motion programs for a humanoid robot, storing what they learn as text and code without updating their own weights. (Runpei Dong, Xialin He, Saurabh Gupta et al. · University of Illinois Urbana-Champaign, Stanford University, Amazon FAR)</description>
-  </item>
-  <item>
-    <title>Intellect-4</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2612.35428</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-23/2612.35428</guid>
-    <pubDate>Wed, 23 Dec 2026 12:14:27 +0000</pubDate>
-    <category>AI / Post-training</category>
-    <description>Prime Intellect post-trains an open 284B-parameter model for long agentic tasks, releasing weights and much of the training stack behind it. (Prime Intellect Team, Konstantin Ntounas, Mika Senghaas et al. · Prime Intellect)</description>
   </item>
 </channel>
 </rss>

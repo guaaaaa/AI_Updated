@@ -3,8 +3,43 @@
  "start": "2026-12-28",
  "end": "2027-01-02",
  "complete": false,
- "digests": 3,
+ "digests": 4,
  "papers": [
+  {
+   "id": "2612.45408",
+   "title": "GWM-Elysium-v1: Towards Agent-Driven World Models for Real-Time Omni Streaming Interaction",
+   "hf": 341,
+   "org": "OpenGWM",
+   "featured": null
+  },
+  {
+   "id": "2612.45409",
+   "title": "YiMu: Direct Your Avatar in Real Time with Versatile Control",
+   "hf": 111,
+   "org": "HUAWEI Noah's Ark Lab",
+   "featured": null
+  },
+  {
+   "id": "2612.47164",
+   "title": "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations",
+   "hf": 97,
+   "org": "worv-ai",
+   "featured": "2026-12-31"
+  },
+  {
+   "id": "2612.48994",
+   "title": "Omni Agents' Last Exam",
+   "hf": 75,
+   "org": "NJU-LINK Lab",
+   "featured": null
+  },
+  {
+   "id": "2612.45391",
+   "title": "Reelvolve: Recursively Self-Evolving Code-Video Agents",
+   "hf": 72,
+   "org": "Tencent",
+   "featured": null
+  },
   {
    "id": "2612.44245",
    "title": "When Agents Can Rewrite Model Weights",
@@ -13,61 +48,32 @@
    "featured": "2026-12-30"
   },
   {
-   "id": "2612.45408",
-   "title": "GWM-Elysium-v1: Towards Agent-Driven World Models for Real-Time Omni Streaming Interaction",
-   "hf": 64,
-   "org": "OpenGWM",
-   "featured": null
-  },
-  {
-   "id": "2612.45409",
-   "title": "YiMu: Direct Your Avatar in Real Time with Versatile Control",
-   "hf": 56,
-   "org": "HUAWEI Noah's Ark Lab",
-   "featured": null
+   "id": "2612.47620",
+   "title": "Learning the dynamics of clinical trajectories during hospitalization",
+   "hf": 61,
+   "org": null,
+   "featured": "2026-12-31"
   },
   {
    "id": "2612.43788",
    "title": "Ruler-SI: Noise-Calibrated Adaptive Validation for Agent Self-Improvement",
-   "hf": 43,
+   "hf": 48,
    "org": null,
-   "featured": null
-  },
-  {
-   "id": "2612.44721",
-   "title": "LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex",
-   "hf": 42,
-   "org": "inclusionAI",
-   "featured": "2026-12-29"
-  },
-  {
-   "id": "2612.45387",
-   "title": "Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation",
-   "hf": 36,
-   "org": "National Taiwan University",
-   "featured": null
-  },
-  {
-   "id": "2612.45443",
-   "title": "HandCrafter: Monocular 3D Hand Motion Reconstruction with Multi-View Video Diffusion Priors",
-   "hf": 32,
-   "org": null,
-   "featured": null
-  },
-  {
-   "id": "2612.42213",
-   "title": "TerraWeld: Persistent 3D Worlds from Imperfect Generated Views",
-   "hf": 30,
-   "org": "Tencent",
    "featured": null
   }
  ],
  "stories": [
   {
    "title": "Google says attacker stole code of two Gemini AI models",
-   "outlets": 12,
+   "outlets": 15,
    "date": "2026-12-29",
    "covered": "2026-12-30-n1"
+  },
+  {
+   "title": "Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work",
+   "outlets": 10,
+   "date": "2026-12-29",
+   "covered": null
   },
   {
    "title": "Trump says he won’t sign chip export bill, but will allow it to take effect",
@@ -82,9 +88,9 @@
    "covered": "2026-12-29-n1"
   },
   {
-   "title": "Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work",
+   "title": "Musk Says SpaceX’s Anthropic Access Restored After Dispute",
    "outlets": 4,
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "covered": null
   },
   {
@@ -101,7 +107,7 @@
   }
  ],
  "featured": {
-  "news": 6,
-  "papers": 10
+  "news": 8,
+  "papers": 15
  }
 }

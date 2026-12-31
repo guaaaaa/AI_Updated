@@ -5,8 +5,64 @@
   <link>https://guaaaaa.github.io/AI_Updated/</link>
   <description>Daily news and research, explained: every tab</description>
   <language>en</language>
-  <lastBuildDate>Thu, 31 Dec 2026 11:46:34 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 31 Dec 2026 12:13:46 +0000</lastBuildDate>
   <atom:link href="https://guaaaaa.github.io/AI_Updated/data/feeds/all.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>SpaceX engineers covertly used Anthropic's models to train Grok, the New York Times reports; Musk disputes the account</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-31/2026-12-31-n1</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-31/2026-12-31-n1</guid>
+    <pubDate>Thu, 31 Dec 2026 12:13:46 +0000</pubDate>
+    <category>AI / Business &amp; Funding</category>
+    <description>The New York Times reports that SpaceX engineers secretly trained Grok on Anthropic model outputs until complaints ended the practice last month; Elon Musk says the amount was negligible. (Reuters via Virginia Business, Yahoo Finance)</description>
+  </item>
+  <item>
+    <title>Moore Threads unveils the S6000, a Chinese-made chip for training large models, days before new US export controls</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-31/2026-12-31-n2</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-31/2026-12-31-n2</guid>
+    <pubDate>Thu, 31 Dec 2026 12:13:46 +0000</pubDate>
+    <category>AI / Compute &amp; Infrastructure</category>
+    <description>Moore Threads says its domestically made MTT S6000 triples its predecessor's AI computing power and will train large models, but it gave no production timeline. (Fortune, South China Morning Post, Nikkei Asia)</description>
+  </item>
+  <item>
+    <title>Pedagogical RL: Teaching Models to Teach Themselves with Privileged Information</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-31/2612.47284</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-31/2612.47284</guid>
+    <pubDate>Thu, 31 Dec 2026 12:13:46 +0000</pubDate>
+    <category>AI / Reinforcement Learning</category>
+    <description>Pedagogical RL trains a copy of a model that sees the answer to write solutions the original could have found itself, then teaches the original from them. (Souradip Chakraborty, Noah Ziems, Furong Huang et al. · MIT, Laude Institute, University of Notre Dame)</description>
+  </item>
+  <item>
+    <title>Does Looping Really Reduce Chain-of-Thought Length in Reasoning LLMs?</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-31/2612.45939</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-31/2612.45939</guid>
+    <pubDate>Thu, 31 Dec 2026 12:13:46 +0000</pubDate>
+    <category>AI / Architectures</category>
+    <description>Controlled tests on six models find that looping's accuracy gains and shorter reasoning come from extra computation per token, not from reusing the same weights. (Xiaoyang Chen, Zefeng He, Xinyu Zhang et al. · Shanghai Artificial Intelligence Laboratory, University of Science and Technology of China, Shanghai Jiao Tong University)</description>
+  </item>
+  <item>
+    <title>WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-31/2612.47164</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-31/2612.47164</guid>
+    <pubDate>Thu, 31 Dec 2026 12:13:46 +0000</pubDate>
+    <category>AI / Robotics</category>
+    <description>WoRV-0, an open 9B vision-language model trained on simulated demonstrations that record what the expert knew and when, matches a frontier model on a robot memory benchmark. (Suhwan Choi, Jaeyoon Jung, Seonghu Jeon et al. · WoRV)</description>
+  </item>
+  <item>
+    <title>Learning the dynamics of clinical trajectories during hospitalization</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-31/2612.47620</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-31/2612.47620</guid>
+    <pubDate>Thu, 31 Dec 2026 12:13:46 +0000</pubDate>
+    <category>AI / AI for Science &amp; Health</category>
+    <description>LYNIC learns to predict the next event in a hospital stay from 2.09 million stays, and its frozen representations support 606 prediction and retrieval tasks. (LYNIC Project Team · Ant Group, Fudan University, Shanghai Innovation Institute)</description>
+  </item>
+  <item>
+    <title>Robota-PD: Compressing Reasoning and Accelerating Training in Robot-Use Agents via Privileged Distillation</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-31/2612.46308</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-31/2612.46308</guid>
+    <pubDate>Thu, 31 Dec 2026 12:13:46 +0000</pubDate>
+    <category>AI / Robotics</category>
+    <description>Robota-PD trains robot-controlling vision-language models against a frozen teacher with an unfair advantage, cutting reasoning length or training compute while keeping most of the performance. (Peiran Wu, Yunze Liu, Jing Wang et al. · NVIDIA)</description>
+  </item>
   <item>
     <title>US agencies name the encryption to replace first, and NIST sets a 2027 cutoff for the widely used P-256 and Ed25519</title>
     <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-31/2026-12-31-n1</link>
@@ -430,62 +486,6 @@
     <pubDate>Tue, 29 Dec 2026 12:12:08 +0000</pubDate>
     <category>AI / Safety &amp; Security</category>
     <description>Anthropic turned off and removed "Umber Finch", an undisclosed fraud test that collected device details from under 10% of personal Claude Desktop accounts, and admitted its code was broader than needed. (Anthropic, The Verge, Tom's Hardware)</description>
-  </item>
-  <item>
-    <title>ReDAPT: Recurrent Depth Adaptation for Large Reasoning Models</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-29/2612.44397</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-29/2612.44397</guid>
-    <pubDate>Tue, 29 Dec 2026 12:12:08 +0000</pubDate>
-    <category>AI / Reasoning</category>
-    <description>ReDAPT turns finished reasoning models into looped ones that run their middle layers three times per token, raising competition-math accuracy by 13.4 points on average across six models. (Yecheng Wu, Song Han, Han Cai · Massachusetts Institute of Technology, NVIDIA)</description>
-  </item>
-  <item>
-    <title>The Intelligence Control Plane: Optimizing Intelligence per Joule and per Dollar for Agentic Tasks</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-29/2612.42955</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-29/2612.42955</guid>
-    <pubDate>Tue, 29 Dec 2026 12:12:08 +0000</pubDate>
-    <category>AI / Efficiency</category>
-    <description>Letting a laptop model try every agent task first, and escalating only observed failures, scored 86.3% on TerminalBench V2.1 at $0.078 per task, against 91.4% at $4.15 for Claude Fable 5.1. (Jon Saad-Falcon, Avanika Narayan, Catherine Deng et al.)</description>
-  </item>
-  <item>
-    <title>LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-29/2612.44721</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-29/2612.44721</guid>
-    <pubDate>Tue, 29 Dec 2026 12:12:08 +0000</pubDate>
-    <category>AI / Multimodal</category>
-    <description>LLaDA3.0-Live is an open speech-to-speech model that listens while it talks, hands long jobs to background agents, and activates only 1.3B of its language model's 7.9B parameters per token. (Haoxing Chen, Kun Chen, Xueyi Chen et al. · Inclusion AI, AntAfu, Venus Team (Ant Group))</description>
-  </item>
-  <item>
-    <title>TouchOrPose: Auditing Whether Vision-to-Touch Models See Force or Only Hand Pose</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-29/2612.44071</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-29/2612.44071</guid>
-    <pubDate>Tue, 29 Dec 2026 12:12:08 +0000</pubDate>
-    <category>AI / Robotics</category>
-    <description>An audit of models that predict touch from video finds much of their apparent skill can be explained by hand pose, and that standard overlap scores hide this. (Zhuoyu Wu, Wenhui Ou, Yixing Zhang et al.)</description>
-  </item>
-  <item>
-    <title>Relay Forcing: Real-Time Streaming Video Generation at 1.58 NFE</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-29/2612.43772</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-29/2612.43772</guid>
-    <pubDate>Tue, 29 Dec 2026 12:12:08 +0000</pubDate>
-    <category>AI / World Models</category>
-    <description>Relay Forcing trains the teacher under the same streaming conditions as its fast student, giving camera-controlled video at 25 to 27 frames per second on one GPU. (Yanzuo Lu, Ronglai Zuo, Shuiyang Mao et al. · Imperial College London, Video Rebirth)</description>
-  </item>
-  <item>
-    <title>Attackers exploit a flaw in HaloPSA, a tool IT service firms rely on, hours after exploit code was published</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-29/2026-12-29-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-29/2026-12-29-n1</guid>
-    <pubDate>Tue, 29 Dec 2026 11:47:04 +0000</pubDate>
-    <category>Tech / Cybersecurity</category>
-    <description>Halo shut down its hosted HaloPSA service to patch critical flaws and brought it back within hours, but customers running their own servers are now being attacked and told to go offline until patched. (Huntress, BleepingComputer)</description>
-  </item>
-  <item>
-    <title>Blackboard confirms an intruder was behind the shutdown of its learning platform worldwide</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-29/2026-12-29-n2</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/tech/day/2026-12-29/2026-12-29-n2</guid>
-    <pubDate>Tue, 29 Dec 2026 11:47:04 +0000</pubDate>
-    <category>Tech / Cybersecurity</category>
-    <description>Blackboard switched off its learning platform on December 26 to contain unauthorized access, and says data at a limited number of institutions was compromised; it began restoring service the next evening. (BleepingComputer, TNW, WJAR)</description>
   </item>
 </channel>
 </rss>

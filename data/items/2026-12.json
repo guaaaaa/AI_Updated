@@ -1,5 +1,104 @@
 [
  {
+  "id": "2026-12-31-n1",
+  "date": "2026-12-31",
+  "type": "news",
+  "title": "SpaceX engineers covertly used Anthropic's models to train Grok, the New York Times reports; Musk disputes the account",
+  "tldr": "The New York Times reports that SpaceX engineers secretly trained Grok on Anthropic model outputs until complaints ended the practice last month; Elon Musk says the amount was negligible.",
+  "category": "Business & Funding",
+  "byline": "Reuters via Virginia Business, Yahoo Finance"
+ },
+ {
+  "id": "2026-12-31-n2",
+  "date": "2026-12-31",
+  "type": "news",
+  "title": "Moore Threads unveils the S6000, a Chinese-made chip for training large models, days before new US export controls",
+  "tldr": "Moore Threads says its domestically made MTT S6000 triples its predecessor's AI computing power and will train large models, but it gave no production timeline.",
+  "category": "Compute & Infrastructure",
+  "byline": "Fortune, South China Morning Post, Nikkei Asia"
+ },
+ {
+  "id": "2612.47284",
+  "date": "2026-12-31",
+  "type": "paper",
+  "title": "Pedagogical RL: Teaching Models to Teach Themselves with Privileged Information",
+  "tldr": "Pedagogical RL trains a copy of a model that sees the answer to write solutions the original could have found itself, then teaches the original from them.",
+  "primary_tag": "Reinforcement Learning",
+  "tags": [
+   "Reinforcement Learning",
+   "Post-training",
+   "Reasoning"
+  ],
+  "byline": "Souradip Chakraborty, Noah Ziems, Furong Huang et al. · MIT, Laude Institute, University of Notre Dame",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.45939",
+  "date": "2026-12-31",
+  "type": "paper",
+  "title": "Does Looping Really Reduce Chain-of-Thought Length in Reasoning LLMs?",
+  "tldr": "Controlled tests on six models find that looping's accuracy gains and shorter reasoning come from extra computation per token, not from reusing the same weights.",
+  "primary_tag": "Architectures",
+  "tags": [
+   "Architectures",
+   "Reasoning",
+   "Efficiency"
+  ],
+  "byline": "Xiaoyang Chen, Zefeng He, Xinyu Zhang et al. · Shanghai Artificial Intelligence Laboratory, University of Science and Technology of China, Shanghai Jiao Tong University",
+  "hf": 16,
+  "venue": null
+ },
+ {
+  "id": "2612.47164",
+  "date": "2026-12-31",
+  "type": "paper",
+  "title": "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations",
+  "tldr": "WoRV-0, an open 9B vision-language model trained on simulated demonstrations that record what the expert knew and when, matches a frontier model on a robot memory benchmark.",
+  "primary_tag": "Robotics",
+  "tags": [
+   "Robotics",
+   "Multimodal",
+   "Retrieval & Memory",
+   "Reasoning"
+  ],
+  "byline": "Suhwan Choi, Jaeyoon Jung, Seonghu Jeon et al. · WoRV",
+  "hf": 97,
+  "venue": null
+ },
+ {
+  "id": "2612.47620",
+  "date": "2026-12-31",
+  "type": "paper",
+  "title": "Learning the dynamics of clinical trajectories during hospitalization",
+  "tldr": "LYNIC learns to predict the next event in a hospital stay from 2.09 million stays, and its frozen representations support 606 prediction and retrieval tasks.",
+  "primary_tag": "AI for Science & Health",
+  "tags": [
+   "AI for Science & Health",
+   "World Models"
+  ],
+  "byline": "LYNIC Project Team · Ant Group, Fudan University, Shanghai Innovation Institute",
+  "hf": 61,
+  "venue": null
+ },
+ {
+  "id": "2612.46308",
+  "date": "2026-12-31",
+  "type": "paper",
+  "title": "Robota-PD: Compressing Reasoning and Accelerating Training in Robot-Use Agents via Privileged Distillation",
+  "tldr": "Robota-PD trains robot-controlling vision-language models against a frozen teacher with an unfair advantage, cutting reasoning length or training compute while keeping most of the performance.",
+  "primary_tag": "Robotics",
+  "tags": [
+   "Robotics",
+   "Reinforcement Learning",
+   "Efficiency",
+   "Reasoning"
+  ],
+  "byline": "Peiran Wu, Yunze Liu, Jing Wang et al. · NVIDIA",
+  "hf": 6,
+  "venue": null
+ },
+ {
   "id": "2026-12-30-n1",
   "date": "2026-12-30",
   "type": "news",

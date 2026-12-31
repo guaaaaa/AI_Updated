@@ -1,0 +1,402 @@
+{
+ "date": "2026-12-31",
+ "edition": "weekday",
+ "generated_at": "2026-12-31T12:13:46+00:00",
+ "summary": "A distillation dispute between SpaceX and Anthropic becomes public, Moore Threads shows a domestic training chip, and five papers cover self-teaching models, looped transformers, robot control and hospital records.",
+ "news": [
+  {
+   "id": "2026-12-31-n1",
+   "story_key": "spacex-anthropic-grok-distillation-dispute",
+   "title": "SpaceX engineers covertly used Anthropic's models to train Grok, the New York Times reports; Musk disputes the account",
+   "category": "Business & Funding",
+   "published": "2026-12-30T10:27:00-05:00",
+   "tldr": "The New York Times reports that SpaceX engineers secretly trained Grok on Anthropic model outputs until complaints ended the practice last month; Elon Musk says the amount was negligible.",
+   "why_selected": "A detailed public account of distillation between two leading US AI companies that are also major business partners.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Distillation means using one AI model's answers to train another. Reuters, summarizing the New York Times report, calls it widespread, though the terms of service of Anthropic and most other companies prohibit it. SpaceX, which makes the Grok chatbot, is both a rival and a supplier to Anthropic: in May, Anthropic agreed to use the full computing power of SpaceX's Colossus 1 facility in Memphis, which houses more than 220,000 Nvidia processors."
+    },
+    {
+     "heading": "What happened",
+     "body": "The Times reported on Wednesday, citing current and former employees, that SpaceX engineers covertly used Anthropic's models to train Grok. After an earlier cutoff in January, some reportedly kept access through personal accounts and third-party services such as Blackbox AI.\n\nLast month, after complaints from senior Anthropic leaders, SpaceX and Tesla staff were told that access was \"disabled, effective immediately\", and projects involving hundreds of workers were shut down. Tesla employees and some SpaceX engineers later regained access, but those training Grok were permanently cut off, the report said. Anthropic also gained the right to audit SpaceX's use of its models.\n\nMusk accused the Times of \"half-truths and outright lies\". He said he had briefly suspended access himself over a data ownership dispute, and that a \"microscopic number\" of Anthropic coding examples was irrelevant beside roughly 130 trillion training tokens. He did not explicitly deny the use, Yahoo Finance noted."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The account suggests that terms of service and account blocks are weak barriers when a determined customer can go through personal accounts or resellers. An audit right, if it works as reported, is a stronger tool.\n\nIt also shows how entangled the leading labs are. Anthropic's IPO filings say it could pay SpaceX up to $120.5 billion through 2029 for computing capacity, which gives both sides a reason to settle disputes. Musk called the relationship \"very positive\" and said Tesla signed a long-term deal last week to use Anthropic's AI."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Whether Anthropic comments publicly, how the reported audits work in practice, and whether other labs tighten access. In April, Musk also testified that xAI had \"partly\" used distillation on OpenAI's models."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Reuters via Virginia Business",
+     "url": "https://virginiabusiness.com/spacex-engineers-covertly-used-anthropic-ai-to-train-grok-nyt/"
+    },
+    {
+     "name": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/technology/article/spacex-stopped-using-anthropics-ai-to-train-grok-after-getting-caught-nyt-reports-164029343.html"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-31-n2",
+   "story_key": "moore-threads-mtt-s6000-training-chip",
+   "title": "Moore Threads unveils the S6000, a Chinese-made chip for training large models, days before new US export controls",
+   "category": "Compute & Infrastructure",
+   "published": "2026-12-29T19:30:25+08:00",
+   "tldr": "Moore Threads says its domestically made MTT S6000 triples its predecessor's AI computing power and will train large models, but it gave no production timeline.",
+   "why_selected": "A new domestic training chip and supernode system arrive just as US limits on advanced chip sales to China become law.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Moore Threads is one of several Chinese companies trying to build homegrown graphics processing units (GPUs), the chips used to train and run AI models. The pressure to do so is rising. On December 21, the US Congress unanimously passed the Export Controls Modernization Act, which codifies bans on selling advanced processors to China and tightens limits on chipmaking equipment. The new controls take effect on January 1."
+    },
+    {
+     "heading": "What happened",
+     "body": "At its developer conference in Beijing on Tuesday, Moore Threads introduced the MTT S6000. The company says the chip is made domestically and offers three times the AI computing power of its predecessor, the S5000. Chief executive Zhang Jianzhong called it the company's \"first major milestone as a fully domestic product designed for training large-scale models\".\n\nThe company also showed the S6000H server, which pairs two of the chips in one module. It claims a fivefold gain in large-model training performance over the previous generation. A 256-chip \"supernode\" system is designed for training models with 10 trillion parameters.\n\nZhang gave no production timeline for the S6000. The company's shares jumped about 10% after the announcement, then settled with a gain of 0.2%."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The S6000 is aimed at training large models, not only at running finished ones. A credible domestic option would weaken the main lever of US export policy. Chinese developers are already moving: DeepSeek said it trained its V4.1 Flash model on both Nvidia and Huawei chips.\n\nThe caution is that the performance figures are the company's own claims, measured against its own earlier products rather than against Nvidia's. Zhang himself said China's computing power trails that of the US by seven to one.\n\nThe company does have some commercial footing. It reported third-quarter revenue of 1.6 billion yuan ($240 million) and a profit of 49.3 million yuan. Bloomberg reported earlier this month that it had delivered 20,000 GPUs for a single computing cluster."
+    },
+    {
+     "heading": "What to watch",
+     "body": "A production date, independent benchmarks, and a large model trained mainly on the chip. Beijing's response matters too: it has warned of \"resolute countermeasures\", and Reuters reported that it is weighing broader limits on rare-earth exports."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Fortune",
+     "url": "https://fortune.com/2026/12/30/one-of-chinas-budding-nvidia-challengers-debuts-a-new-ai-training-chip-just-days-before-new-export-controls-take-effect/"
+    },
+    {
+     "name": "South China Morning Post",
+     "url": "https://www.scmp.com/tech/tech-war/article/3379696/moore-threads-targets-us-china-computing-gap-new-256-chip-ai-system"
+    },
+    {
+     "name": "Nikkei Asia",
+     "url": "https://asia.nikkei.com/business/china-tech/china-s-moore-threads-unveil-new-chips-for-ai-model-training"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "2612.47284",
+   "title": "Pedagogical RL: Teaching Models to Teach Themselves with Privileged Information",
+   "authors": [
+    "Souradip Chakraborty",
+    "Noah Ziems",
+    "Furong Huang",
+    "Meng Jiang",
+    "Amrit Singh Bedi",
+    "Omar Khattab"
+   ],
+   "affiliations": [
+    "MIT",
+    "Laude Institute",
+    "University of Notre Dame",
+    "University of Maryland",
+    "University of Central Florida"
+   ],
+   "announced": "2026-12-30T20:00:00-05:00",
+   "primary_tag": "Reinforcement Learning",
+   "tags": [
+    "Reinforcement Learning",
+    "Post-training",
+    "Reasoning"
+   ],
+   "tldr": "Pedagogical RL trains a copy of a model that sees the answer to write solutions the original could have found itself, then teaches the original from them.",
+   "why_selected": "A simple, general answer to RL's worst failure case, tasks the model almost never solves, with large gains over standard baselines on five tasks.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Reinforcement learning (RL) for language models learns from the model's own attempts. When a task is so hard that nearly every attempt fails, there is almost nothing to learn from, and training burns compute waiting for a lucky success."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Training usually has access to privileged information, such as the final answer or unit tests, but uses it only to grade attempts. On-policy self-distillation lets a teacher copy see the answer, yet it can only comment on the student's own, often poor, attempts. Researchers often fill the gap by curating example solutions by hand."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Pedagogical RL uses the answer to find good attempts, not only to grade them. Think of a teacher with the answer key: reading out the answer is useless, while a derivation whose every step the student could have taken is valuable.\n\nThe teacher is a copy of the same model that also sees the privileged information. Left alone, it cheats by jumping to conclusions. It is therefore trained with RL on a reward that multiplies correctness by reachability, meaning how plausible each step looks to the student without the answer. Isolated spikes of surprise, where a hidden hint leaks in, are penalized heavily. The teacher may also think privately about how to teach before writing its demonstration. The student is then fine-tuned to imitate the successful demonstrations, and the cycle can repeat."
+    },
+    {
+     "heading": "Results",
+     "body": "On four hard math benchmarks, Qwen3-4B-Thinking reaches a mean of 57.8% (at least one correct answer in four tries), against 39.4% for the standard RL method GRPO and 40.7% for self-distillation. On molecule generation, a 14B model scores 11.05% on the first try versus 3.00% for GRPO. Fine-tuning on an untrained teacher reaches 43.9% in math, but 60% of its outputs refer to hints the student never received; the new method cuts that to 3%."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The recipe needs only the model and its training environment, so it could replace some hand-curated data for hard tasks. The main caveats are scale and scope: the tests use models of 3B to 14B parameters, and the method requires privileged information that constrains the solution."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.47284",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.47284"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 9,
+    "alphaxiv_hot_days": 1
+   }
+  },
+  {
+   "id": "2612.45939",
+   "title": "Does Looping Really Reduce Chain-of-Thought Length in Reasoning LLMs?",
+   "authors": [
+    "Xiaoyang Chen",
+    "Zefeng He",
+    "Xinyu Zhang",
+    "Yunkai Chai",
+    "Dehong Zheng",
+    "Jingyi Yang",
+    "Tong Zhu",
+    "Yafu Li",
+    "Yun Luo",
+    "Yu Cheng"
+   ],
+   "affiliations": [
+    "Shanghai Artificial Intelligence Laboratory",
+    "University of Science and Technology of China",
+    "Shanghai Jiao Tong University",
+    "Fudan University",
+    "Nanyang Technological University"
+   ],
+   "announced": "2026-12-29T20:00:00-05:00",
+   "primary_tag": "Architectures",
+   "tags": [
+    "Architectures",
+    "Reasoning",
+    "Efficiency"
+   ],
+   "tldr": "Controlled tests on six models find that looping's accuracy gains and shorter reasoning come from extra computation per token, not from reusing the same weights.",
+   "why_selected": "A clean controlled experiment that corrects a popular explanation for why looped transformers reason better and write less.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Looped transformers run the same block of layers several times for each token. Recent models that do this, including GLM-5.4 and MiMiMo, report better accuracy and shorter chains of thought, the written reasoning before an answer. Many concluded that reusing weights moves reasoning inside the model. Prior studies had not isolated that effect."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Earlier comparisons mix several changes at once. Adding a loop to a normal model both ties weights and increases depth and computation. Comparing different model families mixes in different training data. Small from-scratch studies avoid this but rely on synthetic or short tasks rather than long, realistic reasoning."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The trick is to unroll the loop. If a model runs one block twice, build a twin in which the second pass has its own copy of the block. Before fine-tuning, the twins give identical outputs and use the same computation per token. The only difference is whether later training must keep the copies equal. Any gap that appears afterwards is therefore the effect of sharing weights.\n\nThe authors do this for four pretrained looped models. For two standard models, they compare three versions: the original, one with a loop added, and one with the extra passes untied. All versions of a model get the same long-reasoning fine-tuning data and settings."
+    },
+    {
+     "heading": "Results",
+     "body": "With computation matched, the untied version is more accurate in all seven pairs, by 1.91 to 7.19 points averaged over six benchmarks, and its responses are shorter by 36 to 1,005 tokens. Loops still beat the unlooped original: adding one to Qwen3-4B raises average accuracy from 23.42% to 30.20%, while the untied version reaches 37.39%. Between 61.8% and 91.9% of the length reduction comes from answers changing correctness, mostly long failed attempts becoming shorter correct ones."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Looping remains useful when memory is tight, since it buys depth with under 0.5% more parameters. But the benefit is extra compute, not a special form of latent reasoning, and average length alone can mislead when accuracy changes too. The study covers fine-tuning of existing checkpoints; RL and large-scale pretraining from scratch remain untested."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.45939",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.45939",
+    "code": "https://github.com/Lankshdj/Loop"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 18,
+    "alphaxiv_hot_days": 2,
+    "hf_upvotes": 16
+   }
+  },
+  {
+   "id": "2612.47164",
+   "title": "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations",
+   "authors": [
+    "Suhwan Choi",
+    "Jaeyoon Jung",
+    "Seonghu Jeon",
+    "Woojin Cheong",
+    "MinSeo Kim",
+    "Tongmin Kim",
+    "Jin Hyeon Kim",
+    "Junsu Kim",
+    "Kyochul Jang",
+    "Junhyeok Choi",
+    "Hyunkoo Lee",
+    "Seungryong Kim",
+    "Youngjae Yu",
+    "Sunghwan Hong",
+    "Yunsung Lee"
+   ],
+   "affiliations": [
+    "WoRV"
+   ],
+   "announced": "2026-12-29T20:00:00-05:00",
+   "primary_tag": "Robotics",
+   "tags": [
+    "Robotics",
+    "Multimodal",
+    "Retrieval & Memory",
+    "Reasoning"
+   ],
+   "tldr": "WoRV-0, an open 9B vision-language model trained on simulated demonstrations that record what the expert knew and when, matches a frontier model on a robot memory benchmark.",
+   "why_selected": "Shows that memory and reasoning for robot control can be taught cheaply to a small open model by changing what demonstrations record.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Robots often need facts that are no longer visible: which cup hides the cube, or how many blocks were already placed. Large proprietary models can handle this through plain text commands. GPT-6 Astra solves 92.1% of the RoboMME memory benchmark without training on it, while three open robot-control models tested the same way reach only 2.6% to 18.5%."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Most robot learning teaches motion: given an image, imitate the action. Some systems add memory modules or a separate controller. Open vision-language models trained for control, such as PEAR, adapt well to new scenes but struggle to track their own progress; none of the three tested exceeds 5% on counting tasks."
+    },
+    {
+     "heading": "Key idea",
+     "body": "A normal demonstration is like a video of an expert at work. WoRV-0's demonstrations add the expert's notebook: what it noticed, when it noticed it, and why it chose the next move.\n\nScripted experts act in simulation, and at every decision the system records their memory updates, reasoning and motion, using only evidence available up to that moment. The 9B model, built on Qwen3.5-9B, learns to write all of this as text. A second piece, Adaptive Keypose, lets one response specify several timed gripper poses plus a deadline for looking again, so the model can plan a grasp and a lift together and then check whether the grasp held."
+    },
+    {
+     "heading": "Results",
+     "body": "One checkpoint, trained on 26,000 demonstrations in 401 H200 GPU-hours, reaches 93.1% on RoboMME. The best listed specialist, LTM-π, scores 87.5% with a similar number of demonstrations. On LIBERO-PRO, which varies objects, positions and instructions, WoRV-0 scores 71.5%, 9.4 points above PEAR, with about 1/82 of PEAR's reported robot-training compute."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The result suggests that much of the gap to frontier models lies in what demonstrations record, not only in model size. Weights, code and data are released. The caveats are real: all tests are in simulation, in domains that also appear in training, and the score drops to 17.7 out of 100 on tasks that combine reasoning with precise action."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.47164",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.47164",
+    "code": "https://github.com/worv-ai/WoRV-0"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 39,
+    "alphaxiv_hot_days": 1,
+    "hf_upvotes": 97,
+    "org": "worv-ai"
+   }
+  },
+  {
+   "id": "2612.47620",
+   "title": "Learning the dynamics of clinical trajectories during hospitalization",
+   "authors": [
+    "LYNIC Project Team"
+   ],
+   "affiliations": [
+    "Ant Group",
+    "Fudan University",
+    "Shanghai Innovation Institute",
+    "Peking University",
+    "Shanghai Jiao Tong University"
+   ],
+   "announced": "2026-12-30T20:00:00-05:00",
+   "primary_tag": "AI for Science & Health",
+   "tags": [
+    "AI for Science & Health",
+    "World Models"
+   ],
+   "tldr": "LYNIC learns to predict the next event in a hospital stay from 2.09 million stays, and its frozen representations support 606 prediction and retrieval tasks.",
+   "why_selected": "Applies the world-model idea to hospital records at large scale, with an external cohort and candid results where it does not win.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "A hospital stay is a stream of notes, lab results, drug orders and procedures arriving at irregular times. Anticipating a patient's course, such as kidney injury or a long stay, requires reading that stream as a whole. Most clinical models see only part of it."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Text encoders compress all notes into one vector, which blurs timing as notes pile up. Models of structured records follow sequences of medical codes but miss what is written in free text, and do poorly early in a stay when few codes exist. Many predictors also map a summary directly to an outcome without modeling the events in between."
+    },
+    {
+     "heading": "Key idea",
+     "body": "LYNIC treats a stay as a timeline and learns to guess what comes next. It resembles a language model whose \"words\" are clinical events, except that it predicts the meaning of the next event as a vector, not its exact text.\n\nAn encoder turns each event, whether a note or a lab panel, into a point in one shared space. A second network reads the history, estimates the time until the next event, then predicts that event's vector. This approach is called a joint-embedding predictive architecture. At test time the model can feed its own predictions back in and roll several steps ahead. Simple predictors then use both the observed history and the imagined future."
+    },
+    {
+     "heading": "Results",
+     "body": "Across two cohorts, LYNIC averages an AUROC (ranking quality, where 0.5 is chance) of 0.865 for acute kidney injury and sepsis after the first day, against 0.805 for the structured model EHRMamba and 0.788 for an OpenAI text embedding. For stays over seven days it scores 0.804 against 0.696 and 0.603. On in-hospital death, tested in one cohort, it only matches the text embedding, 0.934 versus 0.938."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "One frozen model serving many tasks could reduce the need for a separate system per prediction. The evidence is retrospective, and the authors say prospective studies are needed to show better decisions. The model also learns patterns of care, not causes, so it cannot say which treatment would work better."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.47620",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.47620"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 77,
+    "alphaxiv_hot_days": 1,
+    "hf_upvotes": 61
+   }
+  },
+  {
+   "id": "2612.46308",
+   "title": "Robota-PD: Compressing Reasoning and Accelerating Training in Robot-Use Agents via Privileged Distillation",
+   "authors": [
+    "Peiran Wu",
+    "Yunze Liu",
+    "Jing Wang",
+    "Haonan Ge",
+    "Yuchao Gu",
+    "Jin Cao",
+    "Yunong Liu",
+    "Zhuoyang Zhang",
+    "Wenkun He",
+    "Yecheng Wu",
+    "Dantong Niu",
+    "Zhen Dong",
+    "Yuke Zhu",
+    "Linxi Fan",
+    "Song Han",
+    "Han Cai"
+   ],
+   "affiliations": [
+    "NVIDIA"
+   ],
+   "announced": "2026-12-29T20:00:00-05:00",
+   "primary_tag": "Robotics",
+   "tags": [
+    "Robotics",
+    "Reinforcement Learning",
+    "Efficiency",
+    "Reasoning"
+   ],
+   "tldr": "Robota-PD trains robot-controlling vision-language models against a frozen teacher with an unfair advantage, cutting reasoning length or training compute while keeping most of the performance.",
+   "why_selected": "Top of alphaXiv's Hot list for work on the two main costs of language-model robot agents: slow thinking and expensive training.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Robot-use agents put a vision-language model directly in the control loop: it looks, reasons in text, then moves. Two costs hold them back. Long reasoning slows every step, and success collapses when reasoning is shortened. Training by reinforcement learning (RL) can also take more than ten thousand GPU-hours."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "One route copies successful runs from proprietary models, which is expensive to collect and limits the student to its teacher. The other is RL in simulation, as in PEAR, an open agent. But a plain success-or-failure signal teaches slowly, and says nothing about whether the model judged 3D positions correctly."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Robota-PD pairs the student with a frozen teacher from the same model family that has a privilege the student lacks. Both start from the same scene, like two players dealt the same hand, one of whom can see the cards.\n\nThe student never copies the teacher's words. Only outcomes are compared. If the teacher succeeds and the student fails, the student earns partial credit for moving the objects along a similar path. If the student wins where the teacher fails, that attempt counts extra, so the teacher does not become a ceiling. In the Fast version the privilege is longer reasoning. In the Lite version it is exact simulator coordinates, and the student is also scored on its own 3D estimates."
+    },
+    {
+     "heading": "Results",
+     "body": "At low reasoning effort, Fast raises PEAR's success from 13.3% to 46.3% on the LIBERO benchmark, with 2.5 times fewer thinking tokens per turn. On RoboDojo, which uses a robot it never trained on, success goes from 17.7% to 29.3%. Lite reaches 71.3% across four LIBERO suites in just over 6,000 GPU-hours, against 74.4% for PEAR in over 20,000."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Comparing outcomes against a privileged twin is a general way to enrich a sparse reward, and could apply to other agents trained in simulators. The savings are not free, since the best PEAR model still scores higher overall. Training was entirely in simulation; the real-image test covers 3D localization, not a physical robot completing tasks."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.46308",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.46308"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 1,
+    "alphaxiv_hot_days": 2,
+    "hf_upvotes": 6,
+    "notable_authors": [
+     "Yuke Zhu",
+     "Linxi Fan",
+     "Song Han"
+    ],
+    "org": "NVIDIA"
+   }
+  }
+ ]
+}
