@@ -3,18 +3,18 @@
  "start": "2026-12-28",
  "end": "2027-01-02",
  "complete": false,
- "digests": 3,
+ "digests": 4,
  "papers": [],
  "stories": [
   {
    "title": "Google confirms hackers stole Gemini 4 AI model code in breach",
-   "outlets": 8,
+   "outlets": 10,
    "date": "2026-12-29",
    "covered": null
   },
   {
    "title": "Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’",
-   "outlets": 6,
+   "outlets": 7,
    "date": "2026-12-27",
    "covered": "2026-12-28-n1"
   },
@@ -23,6 +23,12 @@
    "outlets": 4,
    "date": "2026-12-27",
    "covered": null
+  },
+  {
+   "title": "SpaceX seeks US approval for Lunarlink satellite network around moon",
+   "outlets": 4,
+   "date": "2026-12-29",
+   "covered": "2026-12-30-n4"
   },
   {
    "title": "Apple Loop: iPhone 20 Pro Leaks, iPhone 18 Camera Details, iPhone Duo Demand",
@@ -38,8 +44,8 @@
   }
  ],
  "featured": {
-  "news": 12,
-  "papers": 2
+  "news": 16,
+  "papers": 3
  },
  "items": [
   {
@@ -125,6 +131,36 @@
    "date": "2026-12-30",
    "type": "paper",
    "title": "End-to-end inverse design of 3D printed micro ion traps for quantum computing"
+  },
+  {
+   "id": "2026-12-31-n1",
+   "date": "2026-12-31",
+   "type": "news",
+   "title": "US agencies name the encryption to replace first, and NIST sets a 2027 cutoff for the widely used P-256 and Ed25519"
+  },
+  {
+   "id": "2026-12-31-n2",
+   "date": "2026-12-31",
+   "type": "news",
+   "title": "Italy counts 1,422 confirmed cyber incidents in three months, ten times last year's figure, as banks across Europe restrict online services"
+  },
+  {
+   "id": "2026-12-31-n3",
+   "date": "2026-12-31",
+   "type": "news",
+   "title": "Woolworths says cyberattacks cost it about A$1 billion in sales in 23 days, with online orders due back by the end of January"
+  },
+  {
+   "id": "2026-12-31-n4",
+   "date": "2026-12-31",
+   "type": "news",
+   "title": "Snap agrees to pay $350 million and set a 90-minute default daily limit for teens in a deal with 39 attorneys general"
+  },
+  {
+   "id": "2612.40155",
+   "date": "2026-12-31",
+   "type": "paper",
+   "title": "Operational Environment Boundary Testing for Infrastructure as Code"
   }
  ]
 }

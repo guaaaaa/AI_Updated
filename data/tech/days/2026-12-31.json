@@ -1,0 +1,226 @@
+{
+ "date": "2026-12-31",
+ "edition": "weekday",
+ "generated_at": "2026-12-31T11:46:34+00:00",
+ "summary": "US agencies name the encryption to replace first, Italy counts a tenfold rise in cyber incidents, Woolworths puts lost sales at A$1 billion, and Snap settles with 39 attorneys general.",
+ "news": [
+  {
+   "id": "2026-12-31-n1",
+   "story_key": "us-agencies-name-vulnerable-algorithms-nist-2027-cutoff",
+   "title": "US agencies name the encryption to replace first, and NIST sets a 2027 cutoff for the widely used P-256 and Ed25519",
+   "category": "Cybersecurity",
+   "published": "2026-12-30T17:00:00-05:00",
+   "tldr": "Five US agencies listed four groups of public-key algorithms to replace first, and NIST will disallow P-256 and Ed25519 for new signatures and keys from January 2028.",
+   "why_selected": "It turns a general warning into named algorithms and dates for encryption used across web traffic, remote logins and software signing.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Public-key cryptography protects web connections, remote logins and software updates. It relies on mathematical problems that are easy to compute one way and very hard to reverse without a private key. On December 2, US agencies urged a faster move to post-quantum cryptography, newer methods built to resist quantum computers. Anthropic and OpenAI have confirmed that they independently found weaknesses in existing methods while testing unreleased AI models."
+    },
+    {
+     "heading": "What happened",
+     "body": "On Wednesday the NSA, CISA, NIST and the offices of the Director of National Intelligence and the National Cyber Director named four groups to replace. Three are \"the most vulnerable\" and need immediate action: the Digital Signature Algorithm, deprecated Diffie-Hellman groups and pairing-based cryptography. The fourth covers prime-field elliptic curves other than P-384 and P-521, which includes P-256 and Ed25519.\n\nNIST also published a new schedule. P-256 and Ed25519 are deprecated now and disallowed for new signatures and keys from January 2028. RSA, P-384 and P-521 are deprecated from January 2029, and NIST plans to disallow all quantum-vulnerable public-key methods from January 2033."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The elliptic curves have the widest reach: P-256 underpins many secure web connections and certificates, while Ed25519 is common in remote-login keys and software signing. The earlier NIST plan used 2030 and 2035 as its milestones, so organizations using these curves lose years of preparation time.\n\nThe agencies did not explain the weaknesses, say how practical an attack would be or report any exploitation. Officials told reporters that the notice does not reflect a worsening situation. They are concerned about old systems in critical sectors, where AI could enable a \"low-resource attack\". Deprecated does not mean switched off: existing signatures can still be verified, and software makers change their products on their own schedules."
+    },
+    {
+     "heading": "What to watch",
+     "body": "CISA and NIST are expected to give more guidance in the coming days. Chrome will start blocking website certificates that depend on a P-256 certificate authority key on March 15, 2027, an early test of how quickly the web can move."
+    }
+   ],
+   "sources": [
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades"
+    },
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/"
+    },
+    {
+     "name": "CyberInsider",
+     "url": "https://cyberinsider.com/nist-accelerates-post-quantum-cryptography-transition/"
+    },
+    {
+     "name": "Engadget",
+     "url": "https://www.engadget.com/2360813/us-lists-cybersecurity-standards-ai-risk/"
+    },
+    {
+     "name": "Secria",
+     "url": "https://secria.me/blog/nist-deprecated-algorithms/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-31-n2",
+   "story_key": "italy-1422-cyber-incidents-european-banks-restrict-services",
+   "title": "Italy counts 1,422 confirmed cyber incidents in three months, ten times last year's figure, as banks across Europe restrict online services",
+   "category": "Cybersecurity",
+   "published": "2026-12-30T10:39:00-05:00",
+   "tldr": "Italy's government held an emergency security meeting after confirmed cyber incidents rose from 137 to 1,422, while at least 18 banks in six European countries have limited online services.",
+   "why_selected": "The disruption reaches millions of bank customers in several countries, and the Italian government has published figures showing how sharply attacks have risen.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Banks rely on shared technology suppliers, so one attack can reach many of them at once. A senior European Central Bank supervisor said on December 9 that about 40% of major incidents reported by significant banks originated with third-party providers. Banks reported 90 cyber incidents to the ECB in 2026, twice the number in the same period last year."
+    },
+    {
+     "heading": "What happened",
+     "body": "Undersecretary Alfredo Mantovano chaired a meeting on Wednesday in Rome with the heads of the National Cybersecurity Agency and the intelligence services. The government said Italy recorded 1,422 incidents with confirmed impact between October 1 and December 28, against 137 a year earlier. From December 23 to 28 there were 101, compared with six.\n\nCSE, a consortium that runs IT systems for 223 Italian banks, confirmed an attack over Christmas that blocked about five million customers from various online services. Its chief executive said neither data nor money was stolen. Across six European countries, The Record counted at least 18 banks that restricted online services in the past two weeks, some after breaches and others as a precaution."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The effects go beyond inconvenience. BNG Bank, which handles allowance payments for about 95% of Dutch municipalities, confirmed a security incident and its portal is offline. In Wageningen, 116 residents did not receive their weekly allowance, and some councils handed out cash.\n\nItaly says attackers now mostly exploit software vulnerabilities, a method that rose from 7.1% to 60.6% of cases. It attributes part of the change to AI agents that can find weak points in seconds, faster than people can respond. That is the government's assessment, and the published statement gives no technical evidence for it. No authority has linked the disruptions in different countries, and the Dutch cyber security centre said it was not clear whether the incidents at Dutch banks were connected."
+    },
+    {
+     "heading": "What to watch",
+     "body": "La Repubblica reported that CSE planned to keep online services suspended until January 4. BNG said its portal would stay unavailable until at least December 31. Italy says a permanent war room is keeping its government updated on the situation."
+    }
+   ],
+   "sources": [
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/european-banks-shut-online-services-amid-ai-fears"
+    },
+    {
+     "name": "Italpress",
+     "url": "https://www.italpress.com/cybersicurezza-palazzo-chigi-in-italia-1-422-attacchi-da-ottobre-al-28-dicembre/"
+    },
+    {
+     "name": "Quotidiano Nazionale",
+     "url": "https://www.quotidiano.net/cronaca/l-italia-sotto-attacco-cyber-banche-ab95909f"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-31-n3",
+   "story_key": "woolworths-one-billion-lost-sales-online-return-january",
+   "title": "Woolworths says cyberattacks cost it about A$1 billion in sales in 23 days, with online orders due back by the end of January",
+   "category": "Cybersecurity",
+   "published": "2026-12-30T18:38:00-05:00",
+   "tldr": "Australia's largest supermarket chain said sales fell by about A$1 billion between December 8 and 30, and that online ordering should return by the end of January.",
+   "why_selected": "It puts a public figure on what a long systems outage costs a national retailer, a materially new development in a breach affecting up to 14 million customers.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Woolworths, Australia's biggest supermarket chain, disclosed on December 4 that intruders had reached its systems and that data on as many as 14 million customers may have been stolen. After a second incident on December 8 it shut down online shopping. Its distribution centres were also badly affected, and warehouse staff had to check stock by hand."
+    },
+    {
+     "heading": "What happened",
+     "body": "In a statement to the Australian stock exchange on Thursday, the company said sales between December 8 and 30 were reduced by approximately A$1.0 billion. About A$860 million of that was in Australian food, NZ$90 million in New Zealand food and A$80 million at the Big W department stores.\n\nThe largest effect came in the week before Christmas, when demand peaked and stock was most limited. The daily impact has since \"moderated slightly\" as availability improves. Customers can again browse products and prices on the website, and grocery delivery through the Milkrun app has begun to return. Online shopping and core retail systems are expected to be operational by the end of January."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The figure shows that losing the systems that move goods can hurt a retailer well beyond its website. When products are missing from shelves, customers go elsewhere. Shares of rival Coles have risen 12.5% since the first disclosure, as it gained shoppers over the Christmas period.\n\nThe A$1 billion is lost sales, not lost profit, and the company has not yet given the full financial damage. UBS analysts forecast in December that annual profit could fall by 11.7%. Details of the intrusion may stay limited, because the investigation is subject to broad non-publication orders from the Supreme Court of New South Wales."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Woolworths expects to update investors with its half-year results in February. It says the effect on the following half will depend on when systems are restored and how well it wins customers back."
+    }
+   ],
+   "sources": [
+    {
+     "name": "ABC News (Australia)",
+     "url": "https://www.abc.net.au/news/2026-12-31/impact-woolworths-cyber-attack-1-billion-dollars/107547270"
+    },
+    {
+     "name": "The Nightly",
+     "url": "https://thenightly.com.au/business/woolworths-says-online-shopping-back-by-end-of-january-c-23354772"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-31-n4",
+   "story_key": "snap-350-million-attorneys-general-child-safety-settlement",
+   "title": "Snap agrees to pay $350 million and set a 90-minute default daily limit for teens in a deal with 39 attorneys general",
+   "category": "Tech Policy & Antitrust",
+   "published": "2026-12-30T10:23:00-05:00",
+   "tldr": "Snapchat's owner will pay $350 million over eight years and add time limits, overnight blocks and age checks for minors, if a court approves the proposed settlement.",
+   "why_selected": "It changes default settings for under-18 users of a major platform and extends the terms Meta accepted in August to a second company.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "US states have sued several social media companies, arguing that they designed products to be addictive for children and misled the public about safety. In August, Meta agreed to a settlement of about $17 billion that included a two-hour daily limit for teens across Instagram and Facebook. State attorneys general are suing TikTok and YouTube separately."
+    },
+    {
+     "heading": "What happened",
+     "body": "Snap announced a proposed settlement on Wednesday with 39 state and territory attorneys general. It will pay $350 million over eight years, a sum that could reach $500 million if more states join.\n\nUsers under 18 will get a default limit of 90 minutes a day and a default block from midnight to 6 a.m. Notifications will be off by default overnight and during school hours. Snap will also stop showing minors likes and reactions, block filters that imitate cosmetic procedures, offer a feed that is not personalized, strengthen its age checks and let an independent auditor test compliance. Messaging is exempt from the time limits."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Default settings affect far more people than optional ones, so the deal could change how many American teenagers use the app. It also builds pressure on rivals. Snap and Meta will impose tighter limits if TikTok and YouTube accept similar terms, and $5.3 billion of Meta's payment depends on those two companies doing so.\n\nThe attorneys general said Snapchat made it easy for adults to connect with minors and exposed minors' locations to adults. Critics say the remedy is too weak. Josh Golin, a child safety advocate, called the proposal \"disappointing\" and unlikely to change young people's experience significantly. Some advocates object that most of the changes rely on teens and parents rather than automatic blocks."
+    },
+    {
+     "heading": "What to watch",
+     "body": "A court must approve the deal, which is expected before its planned start on February 1. Snap says the safeguards will arrive in phases in participating states and territories. The next question is whether TikTok and YouTube settle on similar terms."
+    }
+   ],
+   "sources": [
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/snapchat-state-attorney-generals-lawsuit-proposed-settlement"
+    },
+    {
+     "name": "The Verge",
+     "url": "https://www.theverge.com/tech/1063552/snapchat-child-safety-lawsuit-settlement"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "2612.40155",
+   "title": "Operational Environment Boundary Testing for Infrastructure as Code",
+   "authors": [
+    "Junhee Lee",
+    "Yong-Jun Shin",
+    "Sungjoo Kang",
+    "In-Young Ko"
+   ],
+   "affiliations": [
+    "ETRI",
+    "KAIST"
+   ],
+   "announced": "2026-12-24T20:00:00-05:00",
+   "primary_tag": "Software engineering",
+   "tags": [
+    "Software engineering",
+    "Distributed systems & cloud"
+   ],
+   "tldr": "EnvScout finds pairs of nearly identical environments where a deployment script passes in one and fails in the other, needing about 31 test runs on average.",
+   "why_selected": "It addresses a common cause of failed deployments with repeated runs on public scripts, several baselines and three fixes accepted by outside maintainers.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Companies often set up servers with scripts, an approach called infrastructure as code. A script may quietly assume a certain operating system, network rule or installed package, so it works in one place and fails in another. A single failure log rarely shows whether the script, the platform or leftover state on the machine is to blame."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Combinatorial test suites try to cover many combinations of settings, but their cases usually differ in several settings at once. Earlier adaptive methods such as Skoll explore around configurations that failed. Neither is designed to produce two runs that differ in one setting and have opposite results. Testing everything is impractical because each run is slow."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The authors look for what they call an operational environment boundary: one environment where the script passes and another where it fails, with exactly one recorded setting changed between them. That setting tells the developer where to look first.\n\nTheir search method, EnvScout, starts with simple environments that are likely to work. Once a script passes, it treats that environment as a base and changes one setting at a time, such as the network mode, the version of the automation tool or a running service. Because the starting point is known to work, any failure in a direct neighbor immediately forms a useful pair. Each environment is a container in which the whole script runs."
+    },
+    {
+     "heading": "Results",
+     "body": "On 13 public Ansible scripts, with five repetitions each, EnvScout needed an average of 30.8 runs to reach the first boundary, counting unsuccessful searches as 100. Five other search methods averaged between 48.7 and 100. It found a boundary within 100 runs in 50 of 65 attempts, against 48 for the closest alternative. When 156 pairs were run again, both outcomes recurred every time."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Developers can turn a boundary into a quick check before deployment. Maintainers of public projects merged three patches that the authors proposed after observing failures. The main caveats are the small sample and narrower variety: over 300 runs, the other methods together found 191 distinct boundaries and EnvScout 70. Time saved for developers was not measured."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.40155"
+   },
+   "signals": {
+    "venue": "arXiv",
+    "tier": "preprint",
+    "press": 1
+   }
+  }
+ ]
+}
