@@ -1,7 +1,14 @@
 {
- "updated": "2027-01-01T13:20:55+00:00",
+ "updated": "2027-01-01T13:56:38+00:00",
  "domain": "biology",
  "days": [
+  {
+   "date": "2027-01-01",
+   "edition": "weekday",
+   "news": 2,
+   "papers": 3,
+   "backfill": false
+  },
   {
    "date": "2026-12-31",
    "edition": "weekday",
@@ -355,6 +362,10 @@
  ],
  "item_months": [
   {
+   "month": "2027-01",
+   "n": 5
+  },
+  {
    "month": "2026-12",
    "n": 144
   },
@@ -394,21 +405,21 @@
   ]
  },
  "tag_counts": {
+  "Oncology": 17,
+  "Drug development": 19,
+  "Genetics & genomics": 30,
+  "Evolution & ecology": 28,
+  "Molecular & cell biology": 28,
+  "Neuroscience": 29,
+  "Development & aging": 14,
   "Cardiovascular": 16,
-  "Molecular & cell biology": 27,
-  "Neuroscience": 28,
   "Neurology & mental health": 13,
-  "Oncology": 16,
   "Immunology": 13,
   "Microbiology": 17,
   "Epidemiology": 13,
   "Maternal & child health": 6,
   "Metabolic & endocrine": 7,
-  "Drug development": 18,
-  "Evolution & ecology": 27,
   "Infectious disease": 12,
-  "Development & aging": 13,
-  "Genetics & genomics": 29,
   "Devices & diagnostics": 5,
   "Gene & cell therapy": 7,
   "Vaccines": 1,
@@ -429,10 +440,10 @@
   "Global Health"
  ],
  "category_counts": {
+  "Evolution & Ecology": 17,
+  "Microbes & Infectious Disease": 18,
   "Clinical Research": 20,
-  "Microbes & Infectious Disease": 17,
   "Cell & Molecular Biology": 4,
-  "Evolution & Ecology": 16,
   "Public Health": 18,
   "Genetics & Genomics": 6,
   "Drugs & Approvals": 30,
