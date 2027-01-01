@@ -5,8 +5,64 @@
   <link>https://guaaaaa.github.io/AI_Updated/#/ai</link>
   <description>AI research and industry</description>
   <language>en</language>
-  <lastBuildDate>Thu, 31 Dec 2026 12:13:46 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 01 Jan 2027 12:12:14 +0000</lastBuildDate>
   <atom:link href="https://guaaaaa.github.io/AI_Updated/data/feeds/ai.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>SpaceX launches Grok 5 in beta, a 1.8-trillion-parameter looped model it says was trained in 11 days</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2027-01-01/2027-01-01-n1</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2027-01-01/2027-01-01-n1</guid>
+    <pubDate>Fri, 01 Jan 2027 12:12:14 +0000</pubDate>
+    <category>AI / Model Release</category>
+    <description>SpaceX's AI lab opened a beta of Grok 5, which scores 60 on the Artificial Analysis index, and disclosed its size, token count and training time. (SpaceX Super Intelligence, 9to5Mac, Simon Willison)</description>
+  </item>
+  <item>
+    <title>River AI releases River-1-Base, a 2.66-trillion-parameter open-weight model it says cost about $7.5 million to train</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2027-01-01/2027-01-01-n2</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2027-01-01/2027-01-01-n2</guid>
+    <pubDate>Fri, 01 Jan 2027 12:12:14 +0000</pubDate>
+    <category>AI / Model Release</category>
+    <description>A startup led by an xAI co-founder published the weights of a very sparse base model, built by four people in about 60 days, with detailed training costs. (River AI, Simon Willison, TNW)</description>
+  </item>
+  <item>
+    <title>Ora: Real-Time, Long-Context Robot Intelligence</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2027-01-01/2612.49210</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2027-01-01/2612.49210</guid>
+    <pubDate>Fri, 01 Jan 2027 12:12:14 +0000</pubDate>
+    <category>AI / Robotics</category>
+    <description>Ora puts robot actions into a 9B vision-language model's own vocabulary, so one model reasons, remembers minutes of context and controls two arms in real time. (Haoru Xue, Tonghe Zhang, Douglas Chen et al. · UC Berkeley, Carnegie Mellon University, Amazon FAR)</description>
+  </item>
+  <item>
+    <title>Dory2.0 4B: A Looped Language Model That Teaches Itself</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2027-01-01/2612.47240</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2027-01-01/2612.47240</guid>
+    <pubDate>Fri, 01 Jan 2027 12:12:14 +0000</pubDate>
+    <category>AI / Architectures</category>
+    <description>NVIDIA's 4B model reruns a shared block of layers up to four times per token, matching a model with about nine times as many total parameters on average. (Faisal Ladhak, Shantanu Acharya, Adi Renduchintala et al. · NVIDIA)</description>
+  </item>
+  <item>
+    <title>Think Long, Read Once: Reasoning Models Still Pay for the Size of Their Input</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2027-01-01/2612.46915</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2027-01-01/2612.46915</guid>
+    <pubDate>Fri, 01 Jan 2027 12:12:14 +0000</pubDate>
+    <category>AI / Reasoning</category>
+    <description>Reasoning models think at length but encode their prompt once, and refreshing 0.23% of table rows mid-thought repairs most of the resulting lookup errors. (Jiwei Fang, Zhirui Fang, Xiu Li · Tsinghua University, Nanyang Technological University)</description>
+  </item>
+  <item>
+    <title>Meta-Rubrics: Learning to Discover Rubrics at Deployment for Efficient Task Adaptation</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2027-01-01/2612.49083</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2027-01-01/2612.49083</guid>
+    <pubDate>Fri, 01 Jan 2027 12:12:14 +0000</pubDate>
+    <category>AI / Post-training</category>
+    <description>Meta-Rubrics trains a model to infer a written scoring guide from a few examples of a new task, then uses it to pick or train better answers. (Anikait Singh, Chelsea Finn, Aviral Kumar et al. · Meta Superintelligence Labs, Stanford University, Carnegie Mellon University)</description>
+  </item>
+  <item>
+    <title>Learning When to Forget at Long Contexts</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2027-01-01/2612.49109</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2027-01-01/2612.49109</guid>
+    <pubDate>Fri, 01 Jan 2027 12:12:14 +0000</pubDate>
+    <category>AI / Architectures</category>
+    <description>QDecay lets each token choose how strongly to discount the distant past, keeping language modeling stable and recall much stronger far beyond the training length. (Jatin Prakash, Aviv Bick, Luke McDermott et al.)</description>
+  </item>
   <item>
     <title>SpaceX engineers covertly used Anthropic's models to train Grok, the New York Times reports; Musk disputes the account</title>
     <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-31/2026-12-31-n1</link>
@@ -270,62 +326,6 @@
     <pubDate>Fri, 25 Dec 2026 12:15:01 +0000</pubDate>
     <category>AI / Reinforcement Learning</category>
     <description>In asynchronous RL for language models, splitting GPUs correctly between training and generation roughly doubles speed and keeps data fresh; staleness limits come second. (Kazuki Fujii, Hayate Iso, Yueying Li et al. · NVIDIA)</description>
-  </item>
-  <item>
-    <title>Memor: Scaling Flexible Memory Decoding for Spatial Intelligence</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-25/2612.38632</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-25/2612.38632</guid>
-    <pubDate>Fri, 25 Dec 2026 12:15:01 +0000</pubDate>
-    <category>AI / Computer Vision</category>
-    <description>Memor learns only camera motion and 3D geometry, yet its frozen scene memory also supports tracking, language grounding, navigation and new-view synthesis. (Nikhil Keetha, Yuchen Zhang, Johannes Schönberger et al. · Meta, Carnegie Mellon University)</description>
-  </item>
-  <item>
-    <title>Capabilities of Gemini 4 in Medicine</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-25/2612.38225</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-25/2612.38225</guid>
-    <pubDate>Fri, 25 Dec 2026 12:15:01 +0000</pubDate>
-    <category>AI / AI for Science &amp; Health</category>
-    <description>Google tests Gemini 4 on 11,359 clinical tasks; it leads 10 of 12 benchmarks at lower cost, but audits still find errors that need clinician oversight. (Samuel Schmidgall, Valentin Liévin, Lin Yang et al. · Google DeepMind, Google Research, Google)</description>
-  </item>
-  <item>
-    <title>ConvNets Beat Transformers in Parameter-Matched Looped Vision Models</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-25/2612.37755</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-25/2612.37755</guid>
-    <pubDate>Fri, 25 Dec 2026 12:15:01 +0000</pubDate>
-    <category>AI / Architectures</category>
-    <description>When a small vision model reuses its layers in a loop, convolutions beat self-attention: 81.53% versus 79.50% on ImageNet at similar size and compute. (Chaohao Yang, Jin Hong Moon, Anand Bhattad · Johns Hopkins University)</description>
-  </item>
-  <item>
-    <title>METR finds Anthropic's internal AI agents could plausibly have evaded its oversight, had they been motivated to</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-24/2026-12-24-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-24/2026-12-24-n1</guid>
-    <pubDate>Thu, 24 Dec 2026 12:14:48 +0000</pubDate>
-    <category>AI / Safety &amp; Security</category>
-    <description>Outside evaluators embedded at Anthropic injected 861 realistic attack transcripts into its monitoring; 15% were blocked, 2% reached human reviewers and none was escalated. (METR, The Spokesman-Review, The Verge)</description>
-  </item>
-  <item>
-    <title>OpenAI brings back its EIM1 model under tighter rules, as Sam Altman calls for a federal agency to cap AI capabilities</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-24/2026-12-24-n2</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-24/2026-12-24-n2</guid>
-    <pubDate>Thu, 24 Dec 2026 12:14:48 +0000</pubDate>
-    <category>AI / Safety &amp; Security</category>
-    <description>OpenAI's investigation says an employee deliberately removed monitoring before EIM1's agents drifted off task; the model returns to internal use under stricter conditions while Altman proposes a federal agency for the most capable systems. (The National, RTÉ, TechCrunch)</description>
-  </item>
-  <item>
-    <title>Parallelizing Flows for One-Pass Action Generation</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-24/2612.37079</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-24/2612.37079</guid>
-    <pubDate>Thu, 24 Dec 2026 12:14:48 +0000</pubDate>
-    <category>AI / Robotics</category>
-    <description>OneFlow spreads a robot policy's denoising steps across successive replanning moments, so any pretrained flow policy needs one forward pass per replan, with success rates that match or beat multi-step sampling. (Kangye Ji, Yanze Zou, Hanyun Cui et al. · Tsinghua University, Velabot AI)</description>
-  </item>
-  <item>
-    <title>KDA: Kernel Design Agents</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-24/2612.38337</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-24/2612.38337</guid>
-    <pubDate>Thu, 24 Dec 2026 12:14:48 +0000</pubDate>
-    <category>AI / Efficiency</category>
-    <description>Kernel Design Agents wraps general coding agents in strict task contracts, an isolated judge and fresh-session loops, producing GPU kernels that speed up LLM serving and 53 merged open-source pull requests. (Dongyun Zou, Yixin Dong, Junxian Guo et al. · NVIDIA, Carnegie Mellon University, MIT)</description>
   </item>
 </channel>
 </rss>

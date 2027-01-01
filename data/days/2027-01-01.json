@@ -1,0 +1,388 @@
+{
+ "date": "2027-01-01",
+ "edition": "weekday",
+ "generated_at": "2027-01-01T12:12:14+00:00",
+ "summary": "Two labs released large models on New Year's Eve, one closed and one open-weight, while new papers put robot control inside a language model and examine how models loop, forget and reread.",
+ "news": [
+  {
+   "id": "2027-01-01-n1",
+   "story_key": "spacex-grok-5-beta-launch",
+   "title": "SpaceX launches Grok 5 in beta, a 1.8-trillion-parameter looped model it says was trained in 11 days",
+   "category": "Model Release",
+   "published": "2026-12-31T15:43:00-05:00",
+   "tldr": "SpaceX's AI lab opened a beta of Grok 5, which scores 60 on the Artificial Analysis index, and disclosed its size, token count and training time.",
+   "why_selected": "A frontier model release with a large jump over its predecessor and unusually detailed disclosure about how it was trained.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "SpaceX Super Intelligence is the lab behind Grok. Its previous model, Grok 4.7, was introduced in September and scored 34 on the Artificial Analysis Intelligence Index, a composite of model tests, according to 9to5Mac. Closed labs rarely say how large their models are or how they were trained, so outsiders usually have to guess how much of a gain comes from scale and how much from design."
+    },
+    {
+     "heading": "What happened",
+     "body": "On December 31 the company released Grok 5 in beta to subscribers of its $200-a-month Ultra plan and to invited testers. It reports a score of 60 on the same index, close to Google's Gemini 4 Neon and one point behind OpenAI's GPT-6.3 Astra; Anthropic's Claude Opus 5.6 scores 65.\n\nSpaceX describes a looped transformer, which runs layers repeatedly for each token, with 1.8 trillion parameters. It was trained on 100 trillion tokens using 220,000 Nvidia GPUs in 11 days. The listed price is $2 per million input tokens and $6 per million output tokens, halved during the beta."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Looping adds computation per token without adding parameters. SpaceX says it works at very large scale, and describes what it took: its usual reinforcement learning recipe would have been slow because noisy gradients interact badly with the extra effective depth, and it wrote a new inference engine because small overheads add up when each token passes through more layers.\n\nCost is the other part of the pitch. SpaceX says Grok 5 leads GPT-6.3 Astra on one test of professional knowledge work at 55% lower cost.\n\nMany of the headline results come from SpaceX itself. Its rocket-guidance and Tesla engineering tests are internal, so outsiders cannot easily check the claim that Grok 5 beats all publicly available models on them."
+    },
+    {
+     "heading": "What to watch",
+     "body": "SpaceX has promised a model card with more detail on its safety evaluations. Independent tests of coding and long-running agent work, and the date of a full release, will show how well the beta results hold up."
+    }
+   ],
+   "sources": [
+    {
+     "name": "SpaceX Super Intelligence",
+     "url": "https://spacexsi.com/news/grok-5"
+    },
+    {
+     "name": "9to5Mac",
+     "url": "https://9to5mac.com/2026/12/31/grok-5-beta-access/"
+    },
+    {
+     "name": "Simon Willison",
+     "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-01-n2",
+   "story_key": "river-ai-river-1-base-open-weights",
+   "title": "River AI releases River-1-Base, a 2.66-trillion-parameter open-weight model it says cost about $7.5 million to train",
+   "category": "Model Release",
+   "published": "2026-12-31T12:00:00-05:00",
+   "tldr": "A startup led by an xAI co-founder published the weights of a very sparse base model, built by four people in about 60 days, with detailed training costs.",
+   "why_selected": "A very large US open-weight release, with rare detail on the cost and engineering of pretraining.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "River AI was founded by Igor Babuschkin, a co-founder of xAI, and raised $1.1 billion in August in a round led by General Catalyst and AMP PBC. Its first business was an API for fine-tuning other groups' open-weight models. The pitch is that companies should own the models they use instead of renting them, which requires strong models whose weights anyone can download."
+    },
+    {
+     "heading": "What happened",
+     "body": "On December 31 River released River-1-Base, a base model, meaning it has not yet been tuned to follow instructions. It is a mixture-of-experts model: of 2.66 trillion parameters, only 52.8 billion are active for each token. It supports a context of 1 million tokens.\n\nRiver says four people built it in roughly 60 days, training on 15.42 trillion tokens with 2,304 Nvidia GB300 GPUs. The run used about 1.38 million GPU-hours, or about $7.5 million at an example rental rate. The license allows commercial use but requires derivative models to carry \"River\" in their name."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The central claim is about efficiency. Very sparse models usually leave GPUs underused, because small expert computations are swamped by communication. River reports sustaining 57% of the hardware's theoretical peak, against the 20% to 35% it says is typical at high sparsity, after writing its own training engine and communication library.\n\nIt also says the model beats DeepSeek-V4-Pro-Base on held-out code and scientific text with half the pretraining compute. If others confirm this, pretraining a large model is within reach of smaller teams, although the cost figure is an estimate of GPU time for the run at an example market rate.\n\nThe comparisons are River's own. The company says the model trails DeepSeek's on closed-book trivia and on broad non-English recall."
+    },
+    {
+     "heading": "What to watch",
+     "body": "An instruction-tuned version would show whether low pretraining loss becomes useful behavior. Independent evaluations matter too, as does whether many teams can serve a checkpoint of about 5 terabytes."
+    }
+   ],
+   "sources": [
+    {
+     "name": "River AI",
+     "url": "https://river.ai/river-1-base"
+    },
+    {
+     "name": "Simon Willison",
+     "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/"
+    },
+    {
+     "name": "TNW",
+     "url": "https://thenextweb.com/news/river-ai-1-1-billion-babuschkin-general-catalyst-open-weights"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "2612.49210",
+   "title": "Ora: Real-Time, Long-Context Robot Intelligence",
+   "authors": [
+    "Haoru Xue",
+    "Tonghe Zhang",
+    "Douglas Chen",
+    "Wenli Xiao",
+    "Chaoyi Pan",
+    "Ziqi Pang",
+    "Toru Lin",
+    "Sumedh Sontakke",
+    "Max Fu",
+    "Ken Goldberg",
+    "Pieter Abbeel",
+    "Rocky Duan",
+    "Peter Chen",
+    "Max Simchowitz",
+    "Shankar Sastry",
+    "Guanya Shi"
+   ],
+   "affiliations": [
+    "UC Berkeley",
+    "Carnegie Mellon University",
+    "Amazon FAR"
+   ],
+   "announced": "2026-12-31T20:00:00-05:00",
+   "primary_tag": "Robotics",
+   "tags": [
+    "Robotics",
+    "Multimodal",
+    "Reinforcement Learning"
+   ],
+   "tldr": "Ora puts robot actions into a 9B vision-language model's own vocabulary, so one model reasons, remembers minutes of context and controls two arms in real time.",
+   "why_selected": "A simple, general recipe for robot control with open weights and independent real-world tests.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Robots need to understand a scene, plan, remember what happened minutes ago and still move quickly. Models specialized for robot control move well but generalize less broadly than the vision-language models they are built from. General models reason well but struggle with fast, dexterous motion."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Most vision-language-action models attach a separate action module to a language model, often with a slow planner feeding a fast controller. Each call typically sees only the current observation and a fixed instruction, so anything said or seen earlier must be passed back in by an outside system."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Treat a robot episode as one long chat. Six times a second, a \"user\" turn delivers camera images and the robot's state, and the model replies either with words or with movement. Its first output token decides which.\n\nMovement is just more vocabulary. The authors add 4,096 action tokens to Qwen3.5-9B, and a small frozen decoder turns five of them into five steps of motion for both arms. There is no separate action expert or planner.\n\nTo keep a 5 to 10 minute episode in context, details of routine control steps are evicted from the attention cache, while reasoning turns and the observations that triggered them stay exact. Because actions are ordinary tokens, standard language-model reinforcement learning tools apply directly."
+    },
+    {
+     "heading": "Results",
+     "body": "In third-party tests on physical two-armed robots, with no task-specific tuning, Ora scored 53.5% on RoboCurve's six tasks in 32 seconds on average. It was the fastest of 19 systems and the best open-weights robot model; MolmoAct2 scored 19.5%. In simulation, reinforcement learning raised success from 45.3% to 72.6% across 29 tasks, and from 10.5% to 36.2% on 75 tabletop reasoning tasks."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "If control can live inside a standard language model, robotics inherits that field's training and serving tools. The fusion has a cost: average accuracy on nine vision-language benchmarks fell from 70.3% to 65.5%, with a 19.4-point drop on RoboSpatial. Hard dexterity remains unsolved, with about 26% on capping a pen."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.49210",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.49210"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 7,
+    "alphaxiv_hot_days": 1,
+    "notable_authors": [
+     "Ken Goldberg",
+     "Pieter Abbeel"
+    ]
+   }
+  },
+  {
+   "id": "2612.47240",
+   "title": "Dory2.0 4B: A Looped Language Model That Teaches Itself",
+   "authors": [
+    "Faisal Ladhak",
+    "Shantanu Acharya",
+    "Adi Renduchintala",
+    "Brian Chmiel",
+    "Santiago Akle Serano",
+    "Simeng Sun",
+    "Krishna C Puvvada",
+    "Boris Ginsburg"
+   ],
+   "affiliations": [
+    "NVIDIA"
+   ],
+   "announced": "2026-12-30T20:00:00-05:00",
+   "primary_tag": "Architectures",
+   "tags": [
+    "Architectures",
+    "Efficiency",
+    "Post-training"
+   ],
+   "tldr": "NVIDIA's 4B model reruns a shared block of layers up to four times per token, matching a model with about nine times as many total parameters on average.",
+   "why_selected": "Open weights and careful measurements for looped models, a design SpaceX has just reported using in Grok 5.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Reasoning models usually get better answers by writing longer chains of thought, which adds delay and memory with every token. It would be useful to have another dial: more computation for each token, without a larger model or a longer output."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Looped models reuse the same layers several times per token. But training one model to work at several loop counts tends to hurt its single-loop accuracy, and every extra loop normally needs its own attention cache, so memory grows with depth."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Think of an editor revising a draft. Dory2.0 runs an opening block once, passes the result through a shared middle block one to four times, then runs a closing block. Four loops take the effective depth from 52 to 124 layers with no added parameters. A learned gate decides how far each token's state moves in each pass, so settled tokens change little, and the model is told which pass it is on and how many were requested.\n\nThe model then teaches itself. In \"depth distillation\", the version running more loops acts as the teacher for the same weights running fewer, so no external teacher is needed. Shallow passes learn to approximate what deeper passes would have said."
+    },
+    {
+     "heading": "Results",
+     "body": "Across 13 benchmarks, the average score rises from 43.3 at one loop to 55.0 at two and 58.6 at four, against 58.4 for Qwen3.6 35B-A3B. Output is 44% shorter at four loops than at one. Depth distillation lifts the one-loop score from 38.5 to 43.3. Drafting with one loop and checking with four gives up to 1.78 times the decoding speed of plain four-loop generation."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "One downloadable checkpoint can serve several compute budgets, with the loop count set for each request. Most of the benefit arrives with the second loop, where estimated cost per solved task also falls on 10 of 13 benchmarks. Looping helps less with stored knowledge than with math, code and long contexts, and the recipe is untested here on larger models."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.47240",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.47240"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 126,
+    "alphaxiv_hot_days": 2,
+    "hf_upvotes": 12,
+    "org": "NVIDIA"
+   }
+  },
+  {
+   "id": "2612.46915",
+   "title": "Think Long, Read Once: Reasoning Models Still Pay for the Size of Their Input",
+   "authors": [
+    "Jiwei Fang",
+    "Zhirui Fang",
+    "Xiu Li"
+   ],
+   "affiliations": [
+    "Tsinghua University",
+    "Nanyang Technological University"
+   ],
+   "announced": "2026-12-29T20:00:00-05:00",
+   "primary_tag": "Reasoning",
+   "tags": [
+    "Reasoning",
+    "Interpretability",
+    "Efficiency"
+   ],
+   "tldr": "Reasoning models think at length but encode their prompt once, and refreshing 0.23% of table rows mid-thought repairs most of the resulting lookup errors.",
+   "why_selected": "A clear causal diagnosis of a failure that longer thinking does not fix, with controls that separate clutter from length.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Reasoning models can think for thousands of tokens, yet they still misread facts in long prompts. For questions that chain several lookups, it is unclear whether the cause is the prompt's length, where the answer sits, or something else."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Earlier work blames length, position or confusing distractors, and proposes rescaling attention or rereading the prompt. Those studies left open why lookups fail even at matched length and position, and how much of the prompt would have to be reread to fix them."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Imagine taking notes on a phone book before knowing whose number you need. A model encodes its prompt into a cache of keys and values once, before reasoning starts. In a chain from A to B to C, it learns only midway that B matters, but B's entry was encoded without that knowledge.\n\nThe authors show that many individually weak, irrelevant rows together drain attention from the right one. They prove that uniformly sharpening attention cannot help once a wrong row is ahead. What does help is re-encoding the few rows the model has mentioned, given its reasoning so far, across all layers, then replaying the reasoning over the updated cache."
+    },
+    {
+     "heading": "Results",
+     "body": "Going from 60 facts to 1,000 or 2,000 cut accuracy by 10.4 to 24.0 points across four open models. With length and target position held fixed, using only 60 distinct facts recovered 9.4 to 15.9 points, so the number of candidates matters, not length alone. In 97 frozen errors, refreshing 0.23% of rows repaired 86.6%. Updating only the early or only the late layers repaired 23.7% and 11.3%."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Anyone building question answering over long documents should count distinct candidates, not just tokens. The repair is a diagnosis rather than a product: on Qwen3-8B, the authors' online version was beaten by simple majority voting on both accuracy and compute. They argue that refreshing should be built into decoding itself. The causal tests cover four models of 8B to 32B parameters."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.46915",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.46915",
+    "code": "https://github.com/Frevor/think-long-read-once"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 16,
+    "alphaxiv_hot_days": 2,
+    "hf_upvotes": 2
+   }
+  },
+  {
+   "id": "2612.49083",
+   "title": "Meta-Rubrics: Learning to Discover Rubrics at Deployment for Efficient Task Adaptation",
+   "authors": [
+    "Anikait Singh",
+    "Chelsea Finn",
+    "Aviral Kumar",
+    "Rémi Munos"
+   ],
+   "affiliations": [
+    "Meta Superintelligence Labs",
+    "Stanford University",
+    "Carnegie Mellon University"
+   ],
+   "announced": "2026-12-30T20:00:00-05:00",
+   "primary_tag": "Post-training",
+   "tags": [
+    "Post-training",
+    "Reinforcement Learning",
+    "Agents"
+   ],
+   "tldr": "Meta-Rubrics trains a model to infer a written scoring guide from a few examples of a new task, then uses it to pick or train better answers.",
+   "why_selected": "Top of alphaXiv's Hot list, and it tackles a basic limit of reinforcement learning: tasks with no checker.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Reinforcement learning works well in math and coding because checking an answer is easier than producing one. Many real tasks, such as writing in a particular person's style, come with no checker and no clear statement of what counts as good."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "In-context learning shows the model a few examples, but gains can be small when examples are scarce. Evolutionary search revises answers using feedback, but is only as good as that feedback. Both adjust the model's behavior while treating the goal as already known."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Learn the goal first. Given a few past examples, a good human ghostwriter would work out a checklist: short sentences, dry humor, always mentions price. Meta-Rubrics trains a model to write such a checklist, or rubric, for a new task and then to score candidate answers against it.\n\nThe training signal is whether those scores rank held-out answers in the same order as the true reward, which is available during training but not at deployment. Practicing over many tasks teaches the general skill of inferring what matters. At deployment the rubric can select the best of several samples, or act as the reward for a short, regularized round of fine-tuning."
+    },
+    {
+     "heading": "Results",
+     "body": "On Amazon reviews written in the style of unseen users, choosing from 32 samples raised normalized similarity from 0.35 to 0.43, against 0.39 for the best baseline, an untrained rubric judge. On selecting training data for an unseen target task, it reached 0.92, against 0.79 for the same judge and 1.00 for an oracle that sees the true reward."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "It suggests a route for extending reward-driven improvement to tasks where success is personal or hard to define. The evidence is still narrow: two domains, with review quality scored by a language-model judge. The authors warn that an inferred reward may become unreliable as the model's answers drift away from the examples it was based on."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.49083",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.49083"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 1,
+    "alphaxiv_hot_days": 2,
+    "notable_authors": [
+     "Chelsea Finn",
+     "Aviral Kumar",
+     "Rémi Munos"
+    ]
+   }
+  },
+  {
+   "id": "2612.49109",
+   "title": "Learning When to Forget at Long Contexts",
+   "authors": [
+    "Jatin Prakash",
+    "Aviv Bick",
+    "Luke McDermott",
+    "Rajesh Ranganath",
+    "Albert Gu",
+    "Nimit Sohoni"
+   ],
+   "affiliations": [],
+   "announced": "2026-12-30T20:00:00-05:00",
+   "primary_tag": "Architectures",
+   "tags": [
+    "Architectures",
+    "Efficiency"
+   ],
+   "tldr": "QDecay lets each token choose how strongly to discount the distant past, keeping language modeling stable and recall much stronger far beyond the training length.",
+   "why_selected": "A small, easily adopted change to attention with large gains in long-context recall and released kernels.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Language models are often run on text longer than they were trained on. They need to focus on recent words to write fluently, yet still find a fact from far back. Position encodings, which tell attention how far apart tokens are, tend to serve one need at the expense of the other."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "RoPE, the standard choice, works within the training length but breaks beyond it. ALiBi and FoX penalize distant tokens, which keeps long text stable but makes old facts unreachable. Using no position encoding keeps everything reachable but weakens language modeling."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Let the reader decide, not the writer. In a long document that ends with a question, most tokens need only their neighbors, while the question must reach far back. Existing decay methods apply their discount regardless of who is asking.\n\nQDecay adds a tiny controller to each attention head. From the current token, it predicts a multiplier for the distance penalty. A large value acts like a sliding window over recent text; exactly zero removes the penalty, so every past token competes equally. The next token can choose differently, because nothing has been discarded from the cache. Reaching exactly zero matters: a version that only approached zero recalled less."
+    },
+    {
+     "heading": "Results",
+     "body": "The authors trained models of up to 800M parameters on 4K-token contexts. Perplexity stayed stable through 64K tokens, 16 times the training length, while every other tested encoding degraded. On RULER recall tasks at 32K and 64K, QDecay beat every baseline by at least 17 points. At 16K, it scored 50.8 against 0.0 for RoPE. It adds under 0.1% more parameters."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Many open models mix attention types by hand-chosen layer patterns. Here the choice is learned for each token, and the method works with fast attention kernels. The main caveat is scale: the largest model has 800M parameters, so whether the gains hold in frontier-size models, or against heavily tuned RoPE extensions there, remains open."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.49109",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.49109",
+    "code": "https://github.com/bicycleman15/qdecay"
+   },
+   "signals": {
+    "alphaxiv_hot_rank": 25,
+    "alphaxiv_hot_days": 2,
+    "notable_authors": [
+     "Albert Gu"
+    ]
+   }
+  }
+ ]
+}

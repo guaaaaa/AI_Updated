@@ -1,0 +1,99 @@
+[
+ {
+  "id": "2027-01-01-n1",
+  "date": "2027-01-01",
+  "type": "news",
+  "title": "SpaceX launches Grok 5 in beta, a 1.8-trillion-parameter looped model it says was trained in 11 days",
+  "tldr": "SpaceX's AI lab opened a beta of Grok 5, which scores 60 on the Artificial Analysis index, and disclosed its size, token count and training time.",
+  "category": "Model Release",
+  "byline": "SpaceX Super Intelligence, 9to5Mac, Simon Willison"
+ },
+ {
+  "id": "2027-01-01-n2",
+  "date": "2027-01-01",
+  "type": "news",
+  "title": "River AI releases River-1-Base, a 2.66-trillion-parameter open-weight model it says cost about $7.5 million to train",
+  "tldr": "A startup led by an xAI co-founder published the weights of a very sparse base model, built by four people in about 60 days, with detailed training costs.",
+  "category": "Model Release",
+  "byline": "River AI, Simon Willison, TNW"
+ },
+ {
+  "id": "2612.49210",
+  "date": "2027-01-01",
+  "type": "paper",
+  "title": "Ora: Real-Time, Long-Context Robot Intelligence",
+  "tldr": "Ora puts robot actions into a 9B vision-language model's own vocabulary, so one model reasons, remembers minutes of context and controls two arms in real time.",
+  "primary_tag": "Robotics",
+  "tags": [
+   "Robotics",
+   "Multimodal",
+   "Reinforcement Learning"
+  ],
+  "byline": "Haoru Xue, Tonghe Zhang, Douglas Chen et al. · UC Berkeley, Carnegie Mellon University, Amazon FAR",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.47240",
+  "date": "2027-01-01",
+  "type": "paper",
+  "title": "Dory2.0 4B: A Looped Language Model That Teaches Itself",
+  "tldr": "NVIDIA's 4B model reruns a shared block of layers up to four times per token, matching a model with about nine times as many total parameters on average.",
+  "primary_tag": "Architectures",
+  "tags": [
+   "Architectures",
+   "Efficiency",
+   "Post-training"
+  ],
+  "byline": "Faisal Ladhak, Shantanu Acharya, Adi Renduchintala et al. · NVIDIA",
+  "hf": 12,
+  "venue": null
+ },
+ {
+  "id": "2612.46915",
+  "date": "2027-01-01",
+  "type": "paper",
+  "title": "Think Long, Read Once: Reasoning Models Still Pay for the Size of Their Input",
+  "tldr": "Reasoning models think at length but encode their prompt once, and refreshing 0.23% of table rows mid-thought repairs most of the resulting lookup errors.",
+  "primary_tag": "Reasoning",
+  "tags": [
+   "Reasoning",
+   "Interpretability",
+   "Efficiency"
+  ],
+  "byline": "Jiwei Fang, Zhirui Fang, Xiu Li · Tsinghua University, Nanyang Technological University",
+  "hf": 2,
+  "venue": null
+ },
+ {
+  "id": "2612.49083",
+  "date": "2027-01-01",
+  "type": "paper",
+  "title": "Meta-Rubrics: Learning to Discover Rubrics at Deployment for Efficient Task Adaptation",
+  "tldr": "Meta-Rubrics trains a model to infer a written scoring guide from a few examples of a new task, then uses it to pick or train better answers.",
+  "primary_tag": "Post-training",
+  "tags": [
+   "Post-training",
+   "Reinforcement Learning",
+   "Agents"
+  ],
+  "byline": "Anikait Singh, Chelsea Finn, Aviral Kumar et al. · Meta Superintelligence Labs, Stanford University, Carnegie Mellon University",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.49109",
+  "date": "2027-01-01",
+  "type": "paper",
+  "title": "Learning When to Forget at Long Contexts",
+  "tldr": "QDecay lets each token choose how strongly to discount the distant past, keeping language modeling stable and recall much stronger far beyond the training length.",
+  "primary_tag": "Architectures",
+  "tags": [
+   "Architectures",
+   "Efficiency"
+  ],
+  "byline": "Jatin Prakash, Aviv Bick, Luke McDermott et al.",
+  "hf": null,
+  "venue": null
+ }
+]
