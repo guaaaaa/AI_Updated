@@ -3,7 +3,7 @@
  "start": "2026-12-28",
  "end": "2027-01-02",
  "complete": false,
- "digests": 4,
+ "digests": 5,
  "papers": [],
  "stories": [
   {
@@ -25,6 +25,12 @@
    "covered": null
   },
   {
+   "title": "Wyoming declares state of emergency after flood of cyberattacks",
+   "outlets": 4,
+   "date": "2026-12-29",
+   "covered": "2026-12-30-n3"
+  },
+  {
    "title": "SpaceX seeks US approval for Lunarlink satellite network around moon",
    "outlets": 4,
    "date": "2026-12-29",
@@ -37,15 +43,21 @@
    "covered": null
   },
   {
-   "title": "Wyoming declares state of emergency after flood of cyberattacks",
+   "title": "Maybank Singapore restricts web banking after cyberattack",
    "outlets": 3,
-   "date": "2026-12-29",
+   "date": "2026-12-28",
+   "covered": null
+  },
+  {
+   "title": "Your AirPods Pro 3 Might Be Eating Your iPhone's Storage",
+   "outlets": 3,
+   "date": "2026-12-28",
    "covered": null
   }
  ],
  "featured": {
-  "news": 16,
-  "papers": 3
+  "news": 20,
+  "papers": 4
  },
  "items": [
   {
@@ -161,6 +173,36 @@
    "date": "2026-12-31",
    "type": "paper",
    "title": "Operational Environment Boundary Testing for Infrastructure as Code"
+  },
+  {
+   "id": "2027-01-01-n1",
+   "date": "2027-01-01",
+   "type": "news",
+   "title": "Attackers are building an iPhone exploit kit on live websites, and updating to iOS 27.3.1 blocks it"
+  },
+  {
+   "id": "2027-01-01-n2",
+   "date": "2027-01-01",
+   "type": "news",
+   "title": "France takes its tax site and identity document services offline after a breach at the agency that issues passports"
+  },
+  {
+   "id": "2027-01-01-n3",
+   "date": "2027-01-01",
+   "type": "news",
+   "title": "California's ban on personalized feeds and autoplay for under-16s takes effect after a judge refuses to block it"
+  },
+  {
+   "id": "2027-01-01-n4",
+   "date": "2027-01-01",
+   "type": "news",
+   "title": "US regulators approve Starcloud's plan for 88,000 data center satellites, the second such network cleared in six weeks"
+  },
+  {
+   "id": "2612.43791",
+   "date": "2027-01-01",
+   "type": "paper",
+   "title": "Online Logical-Ambiguity Estimation and Postselection for Fault-Tolerant Quantum Computing"
   }
  ]
 }

@@ -1,0 +1,229 @@
+{
+ "date": "2027-01-01",
+ "edition": "weekday",
+ "generated_at": "2027-01-01T11:46:48+00:00",
+ "summary": "Attackers build an iPhone exploit kit on live websites, France takes tax and identity services offline, California's under-16 feed law takes effect, and the FCC clears a second orbital data center network.",
+ "news": [
+  {
+   "id": "2027-01-01-n1",
+   "story_key": "d0wnp0ur-ios-27-safari-exploit-kit",
+   "title": "Attackers are building an iPhone exploit kit on live websites, and updating to iOS 27.3.1 blocks it",
+   "category": "Cybersecurity",
+   "published": "2026-12-31T12:00:00-05:00",
+   "tldr": "Security firms found an unreliable but fast-changing kit that targets iPhones on iOS 27.0 to 27.2.1 through websites, about 14 hours after code for a patched Safari flaw was published.",
+   "why_selected": "The affected iOS versions ran on roughly a third of iPhones in November, and a fix is already available.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "An exploit kit is a package of attack code that runs when someone visits a web page that loads it. Apple fixed a flaw in its Safari browser, CVE-2026-132519, in iOS 27.3 on December 14. A fix protects only the phones that have installed it, and iVerify notes that Apple's automatic updates can take one to four weeks to start reaching devices."
+    },
+    {
+     "heading": "What happened",
+     "body": "On December 27 a researcher published exploit code for the Safari flaw. About 14 hours later, attackers were using it on live websites, the mobile security company iVerify reported on December 31. It calls the kit d0wnp0ur.\n\nSecurity firm Report URI identified the kit on December 28 and captured each version. By the evening of December 30 the attackers had changed it at least 449 times, including 40 times in one hour.\n\nThe kit targets iOS 27.0 through 27.2.1. In iVerify's tests on a virtual iPhone, it read and uploaded a harmless system file in 3 of 21 attempts. It also read the file on a physical iPhone 17 Pro. iVerify says it told Apple within a day of the first sighting."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Visiting a page that loads the kit can be enough, with nothing to download or approve. Its code tries to take Safari cookies, the small files that keep people signed in to websites. Someone who holds them may be able to enter an account without the password or a second login step.\n\niVerify has not seen that theft succeed in the wild. Its own team obtained cookies from a virtual iPhone after a minor change to the code, and it expects the kit to become more reliable.\n\nThe company estimates that about 36% of iPhones ran the targeted versions in November. That was before iOS 27.3 came out, so fewer are exposed today. So far the kit has appeared on a small number of sites."
+    },
+    {
+     "heading": "What to watch",
+     "body": "iVerify advises updating iPhones and iPads on version 27 to 27.3.1 or later, and iPads staying on iPadOS 26 to at least 26.7.4. The main question is whether attackers make the kit dependable and find a wider way to deliver it."
+    }
+   ],
+   "sources": [
+    {
+     "name": "iVerify",
+     "url": "https://www.iverify.com/blog/attackers-build-d0wnp0ur-ios-27-exploit-kit"
+    },
+    {
+     "name": "Digital Trends",
+     "url": "https://www.digitaltrends.com/phones/hackers-are-beta-testing-an-iphone-hack-on-real-people-and-passwords-and-2fa-wont-save-you-if-it-works/"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-01-n2",
+   "story_key": "france-titres-december-breach-tax-site-offline",
+   "title": "France takes its tax site and identity document services offline after a breach at the agency that issues passports",
+   "category": "Cybersecurity",
+   "published": "2026-12-31T09:15:00-05:00",
+   "tldr": "France suspended online passport, identity card, driver's license and tax services after data was stolen from France Titres; the tax authority calls its own closure, until January 4, a precaution.",
+   "why_selected": "A national government is switching off core public services to contain a run of intrusions.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "France Titres, also known as ANTS, handles passports, identity cards and driver's licenses. A breach there in April affected about 12 million accounts. In recent days attackers have also hit the National Assembly's website and the online land registry, where the tax authority says account details and property records were compromised."
+    },
+    {
+     "heading": "What happened",
+     "body": "On Wednesday evening the government suspended driver's license applications after an intrusion at France Titres. The agency's site went into maintenance on Thursday, and the Interior Ministry later confirmed a data breach. That evening the ministry said it was suspending all its public websites for three days.\n\nThe tax authority separately closed impots.gouv.fr until the morning of January 4. Its notice describes this as a precaution, and promises leniency for filings and payments caught by the closure.\n\nA hacker claims to have taken 120.4 million rows from the license system and to hold 70,000 scans of identity documents. Authorities had not verified those claims, and a row is not the same as a person."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The closures show a government choosing to interrupt services rather than risk an attack spreading. Prime Minister Sébastien Lecornu said people would have to accept such interruptions because \"they prevent far greater damage.\"\n\nThe cost falls on anyone who needs a license, a passport or a tax form while the sites are down.\n\nLecornu described a wave of attacks \"of unprecedented scale and intensity\" and said artificial intelligence lets attackers work on an industrial scale. That does not establish that AI was used against France Titres. Paris prosecutors have combined several of the cases in one investigation and say the same attacker may be behind them."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Lecornu is due to chair a crisis meeting on Monday, January 4, the day the tax site is expected back. The Interior Ministry says its own sites will reopen gradually, once security conditions are met."
+    }
+   ],
+   "sources": [
+    {
+     "name": "France 24",
+     "url": "https://www.france24.com/fr/info-en-continu/20261231-sites-suspendus-donn%C3%A9es-vol%C3%A9es-les-services-publics-sous-une-vague-de-cyberattaques"
+    },
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/france-cyberattacks-website-offline"
+    },
+    {
+     "name": "French tax authority (impots.gouv.fr)",
+     "url": "https://www.impots.gouv.fr/"
+    },
+    {
+     "name": "Cyber Security News",
+     "url": "https://cybersecuritynews.com/france-passport-and-tax-website-shutdown/"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-01-n3",
+   "story_key": "california-ab-1709-injunction-denied-takes-effect",
+   "title": "California's ban on personalized feeds and autoplay for under-16s takes effect after a judge refuses to block it",
+   "category": "Tech Policy & Antitrust",
+   "published": "2026-12-30T12:00:00-05:00",
+   "tldr": "A federal judge denied requests by Google, Meta and TikTok to pause Assembly Bill 1709, which bars platforms from giving under-16s personalized feeds or autoplay from January 1.",
+   "why_selected": "It changes how the largest social platforms may work for teenagers in California and tests whether feeds count as protected speech.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Assembly Bill 1709, signed in September, targets design features that California says can lead to compulsive use. It does not ban under-16s from social media: they may keep accounts that have no personalized feed or autoplay. Google, Meta and TikTok sued in November. In August the same judge had declined to block an earlier California law that requires parental consent for such feeds."
+    },
+    {
+     "heading": "What happened",
+     "body": "On Wednesday, US District Judge Edward Davila denied the three companies' requests for a preliminary injunction, an order that would have paused the law while their lawsuits continue. It took effect on Friday, January 1.\n\nThe companies argued that the law violates free speech rights and conflicts with Section 230, the federal law that shields platforms from liability for what users post. Davila found they were unlikely to win on either point. He wrote that their algorithms operate \"only as a kind of mirror\" of users' preferences.\n\nA knowing violation can cost up to $50,000 per affected minor, and a negligent one up to $25,000. Google and Meta plan to appeal."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The law regulates how posts reach young people, not which posts are allowed. Parents cannot consent to an exception, and a platform that still offers these features to an under-16 must delete the account and its personal data.\n\nIt may affect adults too. Platforms must check a user's age before offering the features, relying first on age signals from operating systems. The judge did not rule on that requirement, because the companies did not challenge it in these motions.\n\nOpinion is divided. Common Sense Media sponsored the bill, while the Electronic Frontier Foundation urged a veto over privacy and free speech. The order is preliminary and does not settle whether the law is constitutional."
+    },
+    {
+     "heading": "What to watch",
+     "body": "The Ninth Circuit appeals court is due to hear the companies' challenge to the earlier California law on February 8. That law defines addictive feeds in nearly identical terms, so the hearing may signal how this one will fare."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Engadget",
+     "url": "https://www.engadget.com/2360828/google-meta-and-tiktok-fail-to-block-california-social-media-law-intended-to-protect-kids/"
+    },
+    {
+     "name": "Digital Watch Observatory",
+     "url": "https://dig.watch/updates/california-ab-1709-under-16-feed-ban-ruling"
+    },
+    {
+     "name": "StockAnalysis",
+     "url": "https://stockanalysis.com/news/judge-refuses-block-california-ab-1709/"
+    },
+    {
+     "name": "Devdiscourse",
+     "url": "https://www.devdiscourse.com/article/international/4027263-judge-rejects-google-meta-tiktok-bid-to-block-california-youth-social-media-law"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-01-n4",
+   "story_key": "fcc-approves-starcloud-88000-satellites",
+   "title": "US regulators approve Starcloud's plan for 88,000 data center satellites, the second such network cleared in six weeks",
+   "category": "Space Industry",
+   "published": "2026-12-31T14:09:00-05:00",
+   "tldr": "The Federal Communications Commission authorized Starcloud to launch up to 88,000 computing satellites by December 2040, weeks after clearing SpaceX to launch as many as one million.",
+   "why_selected": "The approval covers several times more satellites than now orbit Earth, for an industry that has barely begun flying hardware.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Orbital data centers are satellites that carry computer chips and run on solar power, so they would not draw on power grids or water supplies on the ground. In late November the Federal Communications Commission (FCC) approved the first such network, SpaceX's Starmind, with up to one million satellites. Starcloud, founded in 2024, launched a test satellite carrying one Nvidia H100 chip in November 2025."
+    },
+    {
+     "heading": "What happened",
+     "body": "On December 31 the FCC announced that it had authorized Starcloud to deploy up to 88,000 satellites. They would fly in five groups of orbits between 600 and 850 kilometers up.\n\nThe order sets deadlines. The first satellite must launch by December 30, 2033, a tenth of the network must be in place by the end of 2035, half by the end of 2038 and all of it by December 30, 2040. The license runs for 15 years once the first satellite is launched and certified.\n\nFCC Chairman Brendan Carr said the decision advances \"America's leadership in space and super intelligence.\""
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The scale is far beyond anything flying today. Starlink, the largest constellation, has roughly 11,150 satellites, and about 14,500 satellites orbit Earth in total.\n\nPermission is not proof that the idea works. Heat is hard to shed in a vacuum, chips need protection from radiation, and broken hardware cannot easily be serviced.\n\nCritics also warn of collisions, debris and light pollution. Secure World Foundation called for approval and deployment in phases. The FCC said it denied petitions asking for environmental conditions that its rules do not authorize. After the SpaceX decision, the American Astronomical Society said it was \"disheartened and dismayed.\""
+    },
+    {
+     "heading": "What to watch",
+     "body": "Starcloud plans to launch its second satellite in 2027, with about ten times the computing capacity of the first, and its next-generation design in 2028. Blue Origin's application for 51,600 satellites still awaits an FCC decision."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Via Satellite",
+     "url": "https://www.satellitetoday.com/connectivity/2026/12/31/fcc-approves-starclouds-data-center-in-space-constellation-of-88000-satellites/"
+    },
+    {
+     "name": "SiliconANGLE",
+     "url": "https://siliconangle.com/2026/12/31/the-fcc-just-approved-starclouds-plan-to-put-88000-ai-data-center-satellites-into-orbit/"
+    },
+    {
+     "name": "Engadget",
+     "url": "https://www.engadget.com/2361524/fcc-grants-second-approval-orbital-ai-data-center/"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "2612.43791",
+   "title": "Online Logical-Ambiguity Estimation and Postselection for Fault-Tolerant Quantum Computing",
+   "authors": [
+    "Jubo Xu",
+    "Zhenyu Cai",
+    "Hongxiang Fan"
+   ],
+   "affiliations": [
+    "Imperial College London",
+    "Quantum Motion"
+   ],
+   "announced": "2026-12-28T20:00:00-05:00",
+   "primary_tag": "Quantum computing",
+   "tags": [
+    "Quantum computing",
+    "Computer architecture & chips"
+   ],
+   "tldr": "A method called PGE spots unreliable quantum computing runs while they are still in progress, cutting errors 39-fold in one simulated test by discarding 15% of runs.",
+   "why_selected": "It addresses a practical cost of error-corrected quantum computing and includes a hardware design checked against timing limits.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Quantum computers make frequent errors, so error-corrected designs spread one logical qubit across many physical ones and check them repeatedly. Some runs still end in a wrong answer. Discarding suspicious runs, called post-selection, lowers the error rate, but every discarded run must be repeated, and a late decision wastes more time."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "Current ways to judge a run's reliability rely on a decoder, the classical software that works out which errors occurred, or on a trained model. Decoding can delay the decision, and models may need adapting when the setup changes. Simpler rules reject a run whenever certain checks fire, which also throws away usable runs."
+    },
+    {
+     "heading": "Key idea",
+     "body": "The checks in an error-corrected computer produce a pattern of signals called a syndrome. Different sets of faults can produce the same syndrome. Often that does not matter, because they lead to the same answer. The danger is when two explanations fit the evidence equally but imply different answers.\n\nPGE looks for exactly that ambiguity. As each round of signals arrives, it explores likely faults near the places where checks fired and tests whether a competing explanation would change the result. It updates earlier calculations instead of starting again, and needs neither a decoder nor training.\n\nUsers can set how far it searches: a wider search generally lowers the error rate but rejects more runs. The authors also designed dedicated hardware to keep pace with the incoming signals."
+    },
+    {
+     "heading": "Results",
+     "body": "In simulations of a small color code, one type of error-correcting code, PGE cut the error rate of accepted runs 39.3 times while rejecting 15.0%. A small surface code improved 15.1 times with 10.2% rejected. Replacing a fixed rejection rule in one protocol reduced rejections by 14.8 percentage points at nearly the same error rate."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "Fewer wasted runs would make error-corrected machines faster to use. The main caveat is that the results come from simulated noise, not a quantum processor. Gains generally shrink for larger codes, and only some smaller cases met the one-microsecond timing relevant to superconducting machines."
+    }
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2612.43791"
+   },
+   "signals": {
+    "venue": "arXiv",
+    "tier": "preprint",
+    "press": 2
+   }
+  }
+ ]
+}
