@@ -1,7 +1,14 @@
 {
- "updated": "2027-01-02T12:15:09+00:00",
+ "updated": "2027-01-02T12:44:51+00:00",
  "domain": "business",
  "days": [
+  {
+   "date": "2027-01-02",
+   "edition": "weekend",
+   "news": 4,
+   "papers": 1,
+   "backfill": false
+  },
   {
    "date": "2027-01-01",
    "edition": "weekday",
@@ -363,7 +370,7 @@
  "item_months": [
   {
    "month": "2027-01",
-   "n": 5
+   "n": 10
   },
   {
    "month": "2026-12",
@@ -403,21 +410,21 @@
   ]
  },
  "tag_counts": {
+  "Corporate finance": 6,
+  "Innovation & technology": 15,
+  "Industrial organization": 7,
   "Regulation": 5,
   "Asset pricing": 7,
-  "Innovation & technology": 14,
   "Management & organizations": 4,
   "Inflation": 7,
   "Banking & credit": 5,
   "Energy & environment": 1,
   "International trade": 4,
   "Labor markets": 11,
-  "Industrial organization": 6,
   "Inequality & mobility": 7,
   "Growth & productivity": 6,
   "Public finance": 5,
   "Households & housing": 5,
-  "Corporate finance": 5,
   "Monetary policy": 7
  },
  "news_categories": [
@@ -436,13 +443,13 @@
   "Real Estate"
  ],
  "category_counts": {
+  "Energy & Commodities": 12,
+  "Markets": 15,
+  "Earnings & Companies": 20,
   "Trade & Policy": 27,
   "Real Estate": 5,
   "Deals & M&A": 25,
   "Central Banks & Rates": 22,
-  "Energy & Commodities": 10,
-  "Earnings & Companies": 19,
-  "Markets": 14,
   "Banking & Finance": 14,
   "Economy & Data": 45,
   "Consumer & Retail": 13,
@@ -455,7 +462,7 @@
    "id": "2026-W53",
    "start": "2026-12-28",
    "end": "2027-01-02",
-   "complete": false
+   "complete": true
   },
   {
    "id": "2026-W52",
