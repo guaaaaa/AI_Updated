@@ -2,8 +2,8 @@
  "week": "2026-W53",
  "start": "2026-12-28",
  "end": "2027-01-02",
- "complete": false,
- "digests": 5,
+ "complete": true,
+ "digests": 6,
  "papers": [],
  "stories": [
   {
@@ -19,6 +19,12 @@
    "covered": "2026-12-28-n1"
   },
   {
+   "title": "SpaceX seeks US approval for Lunarlink satellite network around moon",
+   "outlets": 5,
+   "date": "2026-12-29",
+   "covered": "2026-12-30-n4"
+  },
+  {
    "title": "Vodafone says it was hit by cyberattack before Christmas",
    "outlets": 4,
    "date": "2026-12-27",
@@ -29,12 +35,6 @@
    "outlets": 4,
    "date": "2026-12-29",
    "covered": "2026-12-30-n3"
-  },
-  {
-   "title": "SpaceX seeks US approval for Lunarlink satellite network around moon",
-   "outlets": 4,
-   "date": "2026-12-29",
-   "covered": "2026-12-30-n4"
   },
   {
    "title": "Apple Loop: iPhone 20 Pro Leaks, iPhone 18 Camera Details, iPhone Duo Demand",
@@ -56,7 +56,7 @@
   }
  ],
  "featured": {
-  "news": 20,
+  "news": 24,
   "papers": 4
  },
  "items": [
@@ -203,6 +203,30 @@
    "date": "2027-01-01",
    "type": "paper",
    "title": "Online Logical-Ambiguity Estimation and Postselection for Fault-Tolerant Quantum Computing"
+  },
+  {
+   "id": "2027-01-02-n1",
+   "date": "2027-01-02",
+   "type": "news",
+   "title": "Virginia declares a state of emergency over cyberattacks, the fifth US state to do so in a month"
+  },
+  {
+   "id": "2027-01-02-n2",
+   "date": "2027-01-02",
+   "type": "news",
+   "title": "The US chip export law takes effect without Trump's signature, and China has promised countermeasures"
+  },
+  {
+   "id": "2027-01-02-n3",
+   "date": "2027-01-02",
+   "type": "news",
+   "title": "Plaud says an intruder accessed customers' recordings, transcripts and AI summaries"
+  },
+  {
+   "id": "2027-01-02-n4",
+   "date": "2027-01-02",
+   "type": "news",
+   "title": "Google raises US prices of the Pixel 11 by up to $350, four months after launch"
   }
  ]
 }

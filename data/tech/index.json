@@ -1,7 +1,14 @@
 {
- "updated": "2027-01-01T13:56:39+00:00",
+ "updated": "2027-01-02T11:47:34+00:00",
  "domain": "tech",
  "days": [
+  {
+   "date": "2027-01-02",
+   "edition": "weekend",
+   "news": 4,
+   "papers": 0,
+   "backfill": false
+  },
   {
    "date": "2027-01-01",
    "edition": "weekday",
@@ -363,7 +370,7 @@
  "item_months": [
   {
    "month": "2027-01",
-   "n": 5
+   "n": 9
   },
   {
    "month": "2026-12",
@@ -415,13 +422,13 @@
   "Tech Business"
  ],
  "category_counts": {
-  "Cybersecurity": 102,
-  "Tech Policy & Antitrust": 28,
+  "Cybersecurity": 104,
+  "Tech Policy & Antitrust": 29,
+  "Consumer Tech & Devices": 3,
   "Space Industry": 16,
   "Chips & Hardware": 17,
   "Telecom & Internet": 8,
   "Software & Platforms": 9,
-  "Consumer Tech & Devices": 2,
   "Tech Business": 3,
   "Quantum Computing": 2
  },
@@ -430,7 +437,7 @@
    "id": "2026-W53",
    "start": "2026-12-28",
    "end": "2027-01-02",
-   "complete": false
+   "complete": true
   },
   {
    "id": "2026-W52",

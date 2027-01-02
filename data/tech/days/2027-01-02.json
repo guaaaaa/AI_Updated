@@ -1,0 +1,161 @@
+{
+ "date": "2027-01-02",
+ "edition": "weekend",
+ "generated_at": "2027-01-02T11:47:33+00:00",
+ "summary": "Virginia becomes the fifth US state in a month to declare a cyber emergency, the chip export law takes effect unsigned, Plaud says customer recordings were accessed, and Google raises Pixel 11 prices.",
+ "news": [
+  {
+   "id": "2027-01-02-n1",
+   "story_key": "virginia-cyberattack-state-of-emergency-eo-27",
+   "title": "Virginia declares a state of emergency over cyberattacks, the fifth US state to do so in a month",
+   "category": "Cybersecurity",
+   "published": "2026-12-31T13:13:00-05:00",
+   "tldr": "After attacks on social services and wildlife systems over Christmas, Governor Abigail Spanberger authorized up to $12 million and put National Guard members on cybersecurity duty for 45 days.",
+   "why_selected": "A fifth state emergency in one month shows that the December wave of automated attacks on US state governments is still spreading.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Since early December, US state governments have faced a run of cyberattacks in which intruders use AI agents, software that carries out the steps of a break-in with little human input. Maryland, Missouri, Kansas and Wyoming declared states of emergency earlier in the month. Virginia disclosed two incidents on December 15: one targeted its unemployment insurance system without a breach, and the other temporarily affected eight systems across four state agencies and an outside vendor."
+    },
+    {
+     "heading": "What happened",
+     "body": "On Thursday, December 31, Governor Abigail Spanberger declared a state of emergency through Executive Order 27. The order identifies further attacks on December 24 and 25. They affected several Department of Social Services systems, including CommonHelp and the Virginia Case Management System. The Department of Wildlife Resources is responding to an attack on Brandt Information Services, the vendor that hosts its Go Outdoors Virginia website. The agencies are still assessing the impact on residents.\n\nThe order authorizes up to $12 million in emergency funding, including $2 million for the Department of Military Affairs, and places members of the Virginia National Guard on state active duty to help with cybersecurity operations. Agencies may skip normal procurement procedures to buy security services faster, and Virginia can request help from other states. Every state agency must report incidents to the state's cyber center. The order lasts 45 days unless it is amended or rescinded."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The order says that AI is increasing the speed, scale and effectiveness of attacks to the point where the state's existing response capabilities are not enough, BleepingComputer reports. That matches warnings elsewhere. In November the FBI said some intrusions using an automated attack framework called ARTEX went from first targeting to privileged access in under three hours. Cloudflare reported a 3,000% rise in calls to its incident response unit since December 1. According to the Virginia Mercury, attacks have targeted unemployment insurance systems in at least 17 states."
+    },
+    {
+     "heading": "What to watch",
+     "body": "The agencies' assessments of what the Christmas attacks exposed are still to come. The General Assembly convenes in less than two weeks and will consider a proposal from Spanberger that would let a governor restrict computing power for dangerous AI models during a declared emergency."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Virginia Mercury",
+     "url": "https://virginiamercury.com/2026/12/31/spanberger-cites-cyberattacks-at-2-more-state-agencies-declares-emergency-over-escalating-digital-threats-in-virginia/"
+    },
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-02-n2",
+   "story_key": "chip-export-law-takes-effect-unsigned",
+   "title": "The US chip export law takes effect without Trump's signature, and China has promised countermeasures",
+   "category": "Tech Policy & Antitrust",
+   "published": "2027-01-02T00:49:00-05:00",
+   "tldr": "Trump neither signed nor vetoed the bill by the January 1 deadline, so rules on chip tracking and on allies' sales of chipmaking equipment to China are now US law.",
+   "why_selected": "After two weeks of reversals by the president, sweeping new US chip export controls are now in force, with Chinese retaliation threatened.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "In December, Congress unanimously passed a bill that tightens curbs on Chinese access to advanced US chip technology. It followed a scandal at Nvidia, the leading maker of AI chips. President Trump changed his position several times. Asked by The Wall Street Journal whether he would sign, he said \"we'll see\". He later said he would sign it. On December 27 he said he would instead let it become law without his signature."
+    },
+    {
+     "heading": "What happened",
+     "body": "Trump neither signed nor vetoed the legislation before the January 1 deadline. It therefore became law on Saturday, January 2, Reuters reports.\n\nThe law requires companies to track chips in order to prevent smuggling. It also tightens restrictions on exports of chipmaking equipment to China by US allies.\n\nBeijing has warned that it will take countermeasures and said the legislation will \"severely undermine bilateral relations\". Reuters reported earlier that the Chinese government was considering broad new restrictions on exports of rare earths, including a possible outright ban, if the bill became law."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The effects reach across the semiconductor industry. According to Reuters, the law could hurt sales at Advanced Micro Devices, Broadcom and ASML. A Reuters review of corporate records found that Chinese chipmakers rely heavily on foreign machinery and technical expertise, a weak point in Beijing's drive for self-sufficiency in semiconductors.\n\nThe law also puts a fragile trade arrangement at risk. The administration has tried to avoid a new trade war so that the US keeps its access to rare earths, which are crucial to advanced manufacturing, and so that US farm exports keep flowing. On December 23, Washington said it had agreed to extend its trade truce with China by six months. A senior official said that extension was narrow and did not cover export controls. On Friday, China also threatened retaliation over a separate US law that bars Chinese cars from the American market until at least 2042."
+    },
+    {
+     "heading": "What to watch",
+     "body": "China's response comes first, above all any move on rare earth exports. After that, the question is how an administration whose president declined to sign the law will apply it."
+    }
+   ],
+   "sources": [
+    {
+     "name": "KELO (Reuters)",
+     "url": "https://kelo.com/2027/01/01/us-chip-curbs-on-china-set-to-become-law-risking-renewed-trade-tensions/"
+    },
+    {
+     "name": "Rappler (Reuters)",
+     "url": "https://www.rappler.com/technology/us-restrict-china-access-ai-chips-nvidia-scandal/"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-02-n3",
+   "story_key": "plaud-december-breach-recordings-accessed",
+   "title": "Plaud says an intruder accessed customers' recordings, transcripts and AI summaries",
+   "category": "Cybersecurity",
+   "published": "2027-01-01T10:31:00-05:00",
+   "tldr": "The maker of AI voice recorders says part of its cloud storage was accessed in an incident detected on December 15, and it will not say how many customers are affected.",
+   "why_selected": "The stolen material is the content of private conversations, including the words of people who never chose to use the product.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Plaud is one of the most popular makers of standalone AI voice recorders and notetakers. It sells AI pins, recorders shaped like a credit card and recording earbuds. The devices capture conversations, and the service turns them into transcripts and AI-written summaries. The company says it has more than 3 million users worldwide."
+    },
+    {
+     "heading": "What happened",
+     "body": "Plaud has published a security notice about what it calls a cybersecurity incident, which it detected on December 15. An unauthorized actor accessed \"certain recordings, transcriptions, and AI summaries belonging to a subset of our customers\". The incident affected \"a limited portion\" of the company's storage on Amazon Web Services, the cloud provider.\n\nPlaud says it has shut down the access, notified law enforcement and hired independent security experts, who confirmed that the problem has been fixed. Affected customers are being contacted directly. The company says the information involved varies from person to person and that it has no evidence so far that the data has been misused. It has not yet told customers which of their files were accessed, and says it expects to provide that inside its app. Affected workspaces get 90 days of membership free.\n\nA spokesperson declined to tell The Verge how many customers are affected."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "This breach concerns what people said. Recordings of meetings and conversations can hold confidential material, and they include the voices of people other than the device's owner.\n\nThat second group has no way to find out. As The Verge points out, Plaud's notifications go to its customers, not to the people those customers recorded, and nobody can opt out of being recorded by such a device.\n\nThe notice also leaves basic questions open: how many customers and files were involved, how long the intruder had access before Plaud noticed, and what may have been done with the files."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Plaud says it will update its notice as it learns more. The list of affected files it has promised in the app would be the first measure of the breach's scale."
+    }
+   ],
+   "sources": [
+    {
+     "name": "The Verge",
+     "url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder"
+    },
+    {
+     "name": "Engadget",
+     "url": "https://www.engadget.com/2361670/plaud-users-recordings-transcriptions-and-ai-summaries-were-accessed-in-cybersecurity-incident/"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-02-n4",
+   "story_key": "google-pixel-11-us-price-increase-january",
+   "title": "Google raises US prices of the Pixel 11 by up to $350, four months after launch",
+   "category": "Consumer Tech & Devices",
+   "published": "2027-01-01T11:27:00-05:00",
+   "tldr": "The increases took effect on January 1 and fall mainly on models with more storage; the 1TB Pixel 11 Pro now costs $1,799 instead of $1,449.",
+   "why_selected": "A flagship phone becoming more expensive months after launch shows how far the memory and storage squeeze has reached into consumer devices.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Google's Pixel 11 phones launched in August, already at higher starting prices than the Pixel 10. Over the past year prices have risen across the tech industry, because demand from AI has strained the markets for memory and storage chips. In December, 9to5Google reported that Google had told retailers in India of a Pixel 11 price rise from January 1."
+    },
+    {
+     "heading": "What happened",
+     "body": "On January 1, Google raised prices in its US store as well, effective immediately. The cheapest Pixel 11, with 256GB of storage, stays at $899, and the 256GB Pixel 11 Pro XL stays at $1,299. Most other versions cost more.\n\nThe 512GB Pixel 11 goes from $1,019 to $1,099. The Pixel 11 Pro now starts at $1,199 instead of $1,099; its 512GB version rises from $1,219 to $1,399 and its 1TB version from $1,449 to $1,799. The Pixel 11 Pro XL with 1TB goes from $1,649 to $1,899. The Pixel 11 Pro Fold starts at $1,999 instead of $1,899, and its 1TB version rises from $2,249 to $2,599.\n\nGoogle did not immediately respond to The Verge's request for comment."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The Pixel 11 had already launched at higher prices, and 9to5Google called this second US rise a surprise. The pattern of the increases points to the cause. They range from $80 to $350 and grow with storage: the two largest, $350 each, apply to the 1TB Pro and the 1TB Fold. For the 1TB Pro that is an increase of about 24%.\n\nBuyers who want more than the base storage therefore pay a much larger premium than they did in December. Google's other products, including the Pixel 10a and the Pixel Watch 5, are unchanged for now."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Google has not yet explained the move. Other sellers are adjusting: Amazon's prices were changing on January 1, though not yet for every version. 9to5Google notes that Samsung has raised prices in India several times over the past year, and that some of those increases later spread to other markets."
+    }
+   ],
+   "sources": [
+    {
+     "name": "The Verge",
+     "url": "https://www.theverge.com/tech/1063999/google-pixel-11-price-hike"
+    },
+    {
+     "name": "9to5Google",
+     "url": "https://9to5google.com/2027/01/01/google-raises-pixel-11-prices-to-start-2027/"
+    },
+    {
+     "name": "9to5Google (India)",
+     "url": "https://9to5google.com/2026/12/22/googles-pixel-11-series-is-getting-a-price-hike-in-2027-but-not-for-everyone/"
+    }
+   ]
+  }
+ ],
+ "papers": []
+}
