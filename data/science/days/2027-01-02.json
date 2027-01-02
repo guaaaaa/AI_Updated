@@ -1,0 +1,217 @@
+{
+ "date": "2027-01-02",
+ "edition": "weekend",
+ "generated_at": "2027-01-02T13:21:29+00:00",
+ "summary": "CMS establishes a family of four-charm-quark particles, a dark matter detector catches solar neutrinos being absorbed by argon, and Webb finds a star-forming ring in a giant early galaxy; plus soap films that ripple like quantum fluids and a sulfur surge after Antarctic ice broke up.",
+ "news": [
+  {
+   "id": "2027-01-02-n1",
+   "story_key": "cms-all-charm-tetraquark-family-science-advances",
+   "title": "CMS establishes a family of three exotic particles made only of charm quarks",
+   "category": "Physics",
+   "published": "2026-12-30T10:10:01-05:00",
+   "tldr": "With nearly four times more data, the CMS experiment at CERN confirms three particles built from two charm quarks and two charm antiquarks, and shows that they behave as one family.",
+   "why_selected": "A peer-reviewed result from a major collider experiment that turns three hints into established particles and narrows how four quarks can bind together.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Quarks are the building blocks of protons and neutrons, and the strong force binds them into composite particles called hadrons. Ordinary hadrons hold either three quarks, as the proton does, or a quark and an antiquark, as in the J/psi, which pairs a charm quark with a charm antiquark. Theory also allows \"exotic\" hadrons with more constituents, such as tetraquarks, which hold two quarks and two antiquarks. In 2024 the CMS experiment at CERN's Large Hadron Collider reported three bumps in the mass spectrum of J/psi pairs, hinting at tetraquarks made only of charm quarks and antiquarks, but the data could not pin down their properties."
+    },
+    {
+     "heading": "What happened",
+     "body": "In a study published in Science Advances, CMS analysed proton collision data containing almost four times as many J/psi pairs as before. Three structures, named X(6600), X(6900) and X(7100), each now stand out with a statistical significance above five standard deviations, the usual threshold for claiming an observation. The three also interfere with one another, a quantum effect that is possible only if they share the same spin and symmetry properties. Uncertainties on their masses and lifetimes shrank by factors of two to three. Their squared masses rise in regular steps, and the heavier states live longer. The directions of the decay products favour a total spin of 2 for all three. In a second decay route, to a J/psi and a heavier psi(2S), X(6900) appears with a significance above eight standard deviations and X(7100) above four."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The pattern looks like the ladder of excited states of an atom: one four-quark system in three internal states. That gives a clearer picture of how the strong force can bind four quarks. The CMS paper says the pattern fits two tightly bound quark pairs and disfavours other readings."
+    },
+    {
+     "heading": "What to watch",
+     "body": "The internal arrangement is still not settled: the CERN authors note the states could also be molecules of two ordinary hadrons. Larger datasets and other decay channels are needed, including to confirm the hinted interference in the second channel."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Phys.org",
+     "url": "https://phys.org/news/2026-12-family-exotic-particles-charm-quarks.html"
+    },
+    {
+     "name": "CMS Collaboration (CERN)",
+     "url": "https://cms-results.web.cern.ch/cms-results/public-results/publications/BPH-24-003/index.html"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-02-n2",
+   "story_key": "deap-3600-solar-neutrino-absorption-argon",
+   "title": "A dark matter detector finds the first evidence of solar neutrinos being absorbed by argon",
+   "category": "Physics",
+   "published": "2026-12-31T09:40:01-05:00",
+   "tldr": "The DEAP-3600 experiment found six events where a solar neutrino appears to have turned an argon nucleus into potassium, with fewer than one background event expected.",
+   "why_selected": "A first observation of a reaction proposed in 1986, published in Physical Review Letters, that gives liquid-argon detectors a new way to see low-energy neutrinos.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Neutrinos are particles with no electric charge that interact very weakly with matter. Fusion in the Sun makes them in vast numbers, yet detecting them takes highly sensitive instruments. One way to catch one is absorption: an electron neutrino is taken up by an atomic nucleus, which changes into a different element and emits an electron. In 1986 the physicist R.S. Raghavan proposed using this reaction on argon-40 to study low-energy neutrinos."
+    },
+    {
+     "heading": "What happened",
+     "body": "The DEAP Collaboration reports the first evidence in Physical Review Letters. DEAP-3600 is a liquid-argon detector built to search for dark matter at SNOLAB, under 2 kilometres of rock. When a neutrino is absorbed, argon-40 becomes an excited potassium-40 nucleus plus an electron; the potassium then relaxes by emitting gamma rays, and together these light up the detector with an energy tied to the neutrino's energy. The team analysed more than 800 days of data taken between 2016 and 2020, looking at events that deposited 10.5 to 13.0 MeV, a range where neutrino events should outnumber backgrounds. The main backgrounds are gamma rays released when detector materials and surrounding rock capture neutrons, and particles produced by cosmic-ray muons that reach the cavern. The team expected fewer than one background event and found six."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "This is the first evidence of this kind of neutrino interaction in a dark matter detector, and it shows a new way to detect relatively low-energy neutrinos, such as those from the Sun and from supernovae. The measured probability of the reaction, for neutrinos of 12.0 to 14.5 MeV, came out at 2.4 times the value predicted by the team's reference model."
+    },
+    {
+     "heading": "What to watch",
+     "body": "Six events give a large uncertainty, so the gap between measurement and theory needs confirmation with more data before it is read as a real disagreement."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Phys.org",
+     "url": "https://phys.org/news/2026-12-evidence-solar-neutrino-absorption-argon.html"
+    },
+    {
+     "name": "arXiv (DEAP Collaboration)",
+     "url": "https://arxiv.org/abs/2605.12769"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-02-n3",
+   "story_key": "rubies-166691-leviathan-galactic-ring-z4",
+   "title": "Webb finds a giant early galaxy forming most of its stars in a ring 15 kiloparsecs across",
+   "category": "Space & Astronomy",
+   "published": "2026-12-31T07:20:01-05:00",
+   "tldr": "A massive dusty galaxy seen 1.5 billion years after the Big Bang makes about 90% of its new stars in a ring around its core, possibly the most distant galactic ring yet.",
+   "why_selected": "An unexpected structure in an early massive galaxy that bears on how such galaxies grow and later stop forming stars; a preprint, so treated with care.",
+   "sections": [
+    {
+     "heading": "Context",
+     "body": "Submillimeter galaxies are very bright, dust-shrouded galaxies that form stars at rates of hundreds to thousands of solar masses per year. Their dust absorbs visible and ultraviolet starlight and re-emits it at longer wavelengths. They are thought to be possible ancestors of massive galaxies that later stopped forming stars. An open question is whether they grow mainly by colliding with other galaxies or by calmer internal processes, such as gas flowing inward along bars and spiral arms."
+    },
+    {
+     "heading": "What happened",
+     "body": "A team led by Olivia Cooper of the University of Colorado studied one such galaxy, RUBIES-166691, nicknamed \"Leviathan\", in a preprint posted to arXiv on December 18. It lies at redshift 4.05, so it is seen when the universe was about 1.5 billion years old. The team combined images and spectra from the James Webb Space Telescope with far-infrared and submillimeter data, including from the ALMA array. The images show a bright core surrounded by a clumpy, ring-like structure about 15 kiloparsecs across at its widest. Most of the galaxy's stellar mass sits in the core, but the core hosts only about 8% of current star formation. About 44% takes place in the inner part of the ring and about 46% in the outer ring and its blue clumps."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "If confirmed, this could be the highest-redshift galactic ring observed. Rings can form in a collision with another galaxy, or gradually through a rotating bar or spiral arms. A companion lies about 23 kiloparsecs away on the sky, but it has only 4% of the main galaxy's mass, below the usual 10% for collisional rings. Disturbed gas motion in one clump leans toward a collision; no clear bar is seen. The team calls the collision evidence tentative."
+    },
+    {
+     "heading": "What to watch",
+     "body": "The work is so far a preprint. The authors predict the galaxy will stop forming stars by a redshift of about 3. Most \"dead\" galaxies seen at that time are smaller, so it would either stay a large disk or need a major merger to become compact."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Phys.org",
+     "url": "https://phys.org/news/2026-12-giant-galaxy-cosmic-dawn-stars.html"
+    },
+    {
+     "name": "arXiv",
+     "url": "https://arxiv.org/abs/2612.30053"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "doi-10-1126-sciadv-aeh2657",
+   "title": "Quantum fluid wave patterns in soap-film flows",
+   "authors": [
+    "Yu Zhao and Haitao Xu"
+   ],
+   "affiliations": [
+    "Tsinghua University"
+   ],
+   "announced": "2027-01-01T00:00:00-05:00",
+   "primary_tag": "Condensed matter & materials",
+   "tags": [
+    "Condensed matter & materials",
+    "Quantum physics"
+   ],
+   "tldr": "A flowing film of soapy water shows the same wake pattern and slanted \"dark solitons\" as quantum fluids, giving a cheap tabletop stand-in for systems that are hard to watch.",
+   "why_selected": "A simple classical experiment reproduces wave patterns thought to belong to quantum fluids and yields a testable prediction about how quantum vortices form.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "In a quantum fluid, such as a Bose-Einstein condensate (a gas cooled until its atoms share one quantum state), huge numbers of particles behave as one and flow without friction. Most such fluids exist only near absolute zero, their waves are typically micrometers across, and events in them are very brief."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "In a quantum fluid long waves behave like sound, all at one speed, while short waves travel faster the shorter they are. An object moving faster than that sound speed therefore leaves a hybrid wake: a straight-sided cone behind it and curved ripples fanning out ahead. This Bogoliubov-Cerenkov pattern has been seen in ultracold atoms and was long considered absent from ordinary fluids."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Yu Zhao and Haitao Xu let soap solution drain between two vertical nylon wires 7.4 millimeters apart, forming a thin film that flows steadily downward. A focused green laser heats one spot and thins the film there. Because the film streams past the fixed laser, this acts like dragging an obstacle through still fluid. Two forces make the film imitate a quantum fluid. Detergent molecules on its surfaces make the film elastic, which carries long waves at a single speed. Surface tension itself drives short waves, faster the shorter they are. The equation for small waves then nearly matches the quantum one, apart from viscosity."
+    },
+    {
+     "heading": "Results",
+     "body": "In one run the film was 40 micrometers thick and fell at nearly two meters per second. High-speed images showed a curved front, two straight tails downstream and fainter ripples upstream, matching theory. With two percent detergent and a slower flow, a pair of slanted, stationary grooves appeared: dark solitons, which the authors say had not been seen in classical fluids. Over one second the grooves lengthened, snaked and shed whirlpools at regular intervals."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The whirlpools arose from the grooves interacting with the surrounding waves, which has not been reported in quantum fluids; the authors predict it should occur there. The caveat: soap film is not quantum, so any lesson must be confirmed in a real quantum fluid."
+    }
+   ],
+   "links": {
+    "paper": "https://www.science.org/doi/abs/10.1126/sciadv.aeh2657",
+    "doi": "https://doi.org/10.1126/sciadv.aeh2657"
+   },
+   "signals": {
+    "venue": "Science Advances",
+    "tier": "major"
+   }
+  },
+  {
+   "id": "doi-10-1126-sciadv-aek2635",
+   "title": "Antarctic fast-ice disintegration triggers extreme biogenic sulfur emissions",
+   "authors": [
+    "Eunho Jang",
+    "Ki-Tae Park",
+    "Young Jun Yoon"
+   ],
+   "affiliations": [],
+   "announced": "2027-01-01T00:00:00-05:00",
+   "primary_tag": "Climate science",
+   "tags": [
+    "Climate science",
+    "Earth science"
+   ],
+   "tldr": "When coastal sea ice in Antarctica's Larsen B embayment broke up in the 2021/2022 summer, a plankton bloom followed and a climate-relevant sulfur gas in the air reached more than three times earlier summers' levels.",
+   "why_selected": "A rare direct observation linking the loss of coastal Antarctic ice to ocean biology and to a gas that helps form clouds.",
+   "sections": [
+    {
+     "heading": "Problem",
+     "body": "Dimethyl sulfide, or DMS, is a sulfur gas that comes from ocean phytoplankton, which produce its precursor chemical. In the air DMS oxidizes into sulfur particles that can seed clouds, so it connects ocean life to climate. The ocean around Antarctica is a hub for these emissions. How they respond when the ice cover changes abruptly had not been quantified for an event like this one."
+    },
+    {
+     "heading": "Existing approaches",
+     "body": "One kind of ice cover is fast ice: sea ice that stays fastened to the land rather than drifting. What was missing was a measured case that ties a specific break-up of such ice to a response in the plankton and then to the sulfur gas in the air above."
+    },
+    {
+     "heading": "Key idea",
+     "body": "Eunho Jang, Ki-Tae Park and Young Jun Yoon used a natural experiment. Fast ice in the Larsen B embayment, on the eastern side of the Antarctic Peninsula, broke up abruptly during the austral summer of 2021/2022. The team compared atmospheric DMS measured during that summer with two earlier summers, 2018/2019 and 2019/2020, and combined those readings with phytoplankton datasets and satellite observations. The chain they propose runs from ice to biology to air: once the ice was gone, surface water was exposed to sunlight, a layer of fresh meltwater kept the upper ocean stable, and melting ice released iron and other nutrients, all of which favour a bloom."
+    },
+    {
+     "heading": "Results",
+     "body": "Atmospheric DMS exceeded 2 parts per billion by volume, more than three times the levels recorded in the two earlier summers, with the surge culminating between January 18 and 23, 2022. The authors attribute it to increased emissions from the eastern side of the peninsula. Satellite data showed the biomass of haptophytes, a group of sulfur-producing phytoplankton, more than doubling after the break-up."
+    },
+    {
+     "heading": "Why it matters",
+     "body": "The study shows that a local change in ice cover can alter sulfur cycling, a link that could recur as Antarctic coastal ice changes. The main caveats: this is a single event, the bloom mechanism is inferred rather than measured at sea, and any cooling from the extra cloud-seeding particles is regional and unresolved."
+    }
+   ],
+   "links": {
+    "paper": "https://www.science.org/doi/abs/10.1126/sciadv.aek2635",
+    "doi": "https://doi.org/10.1126/sciadv.aek2635"
+   },
+   "signals": {
+    "venue": "Science Advances",
+    "tier": "major"
+   }
+  }
+ ]
+}
