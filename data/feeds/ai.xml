@@ -5,8 +5,64 @@
   <link>https://guaaaaa.github.io/AI_Updated/#/ai</link>
   <description>AI research and industry</description>
   <language>en</language>
-  <lastBuildDate>Fri, 01 Jan 2027 12:12:14 +0000</lastBuildDate>
+  <lastBuildDate>Sat, 02 Jan 2027 12:15:02 +0000</lastBuildDate>
   <atom:link href="https://guaaaaa.github.io/AI_Updated/data/feeds/ai.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Anthropic says Claude apps sent chat titles and some location data to fraud vendor Sift for more than two years</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2027-01-02/2027-01-02-n1</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2027-01-02/2027-01-02-n1</guid>
+    <pubDate>Sat, 02 Jan 2027 12:15:02 +0000</pubDate>
+    <category>AI / Safety &amp; Security</category>
+    <description>Anthropic says Claude's web and desktop apps unintentionally sent chat, project and artifact titles to its fraud-detection vendor Sift from June 2024 to December 2026, and is auditing what it shares with other vendors. (The Verge, Engadget)</description>
+  </item>
+  <item>
+    <title>New York's RAISE Act takes effect, giving large frontier AI developers 72 hours to report critical safety incidents</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2027-01-02/2027-01-02-n2</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2027-01-02/2027-01-02-n2</guid>
+    <pubDate>Sat, 02 Jan 2027 12:15:02 +0000</pubDate>
+    <category>AI / Policy &amp; Legal</category>
+    <description>New York's Responsible AI Safety and Education Act took effect on January 1, requiring large frontier model developers to publish safety frameworks and report critical safety incidents within 72 hours. (The Verge, Wiley Rein)</description>
+  </item>
+  <item>
+    <title>Evolving Physics Simulators via Next-Frame Prediction with Agent Swarms</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2027-01-02/2612.51061</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2027-01-02/2612.51061</guid>
+    <pubDate>Sat, 02 Jan 2027 12:15:02 +0000</pubDate>
+    <category>AI / World Models</category>
+    <description>Swarms of coding agents rewrote a physics simulator's source code to reduce next-frame prediction error on real robot videos, and the result predicts held-out videos better than the 64B Cosmos 3 video model. (Lunjun Zhang, Jimmy Ba · University of Toronto)</description>
+  </item>
+  <item>
+    <title>MEMI: Reverse-Engineering What Robots Should Remember</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2027-01-02/2612.48606</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2027-01-02/2612.48606</guid>
+    <pubDate>Sat, 02 Jan 2027 12:15:02 +0000</pubDate>
+    <category>AI / Robotics</category>
+    <description>MEMI infers what a robot should remember by working backward from demonstrated actions, refining the memory annotations and the policy prompt together, and nearly solves the RoboMME memory benchmark. (Sooyoung Ryu, Yinpei Dai, Yilun Du et al. · Seoul National University, University of Michigan, Harvard University)</description>
+  </item>
+  <item>
+    <title>The Canonical Subspace Hypothesis: A Persistent Low-Rank Geometry for LLM Generation</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2027-01-02/2612.46713</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2027-01-02/2612.46713</guid>
+    <pubDate>Sat, 02 Jan 2027 12:15:02 +0000</pubDate>
+    <category>AI / Theory</category>
+    <description>A spectral analysis of next-token probabilities finds that 10 to 24 percent of token-space directions carry 99.9 percent of how two LLMs' predictions vary with context, and that fine-tuning largely keeps that subspace. (Firas Laakom, Haobo Chen, Jürgen Schmidhuber et al. · King Abdullah University of Science and Technology (KAUST), University of California, Santa Barbara)</description>
+  </item>
+  <item>
+    <title>R-DiT: Recursive Diffusion Transformers</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2027-01-02/2612.48479</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2027-01-02/2612.48479</guid>
+    <pubDate>Sat, 02 Jan 2027 12:15:02 +0000</pubDate>
+    <category>AI / Generative Models</category>
+    <description>R-DiT reuses the same transformer blocks several times inside each denoising step, and a single shared block reaches an FID of 2.25 on ImageNet 256x256. (Hojung Jung, Youngrok Park, Sihyun Yu et al. · KAIST)</description>
+  </item>
+  <item>
+    <title>Looped-RSI: When the Consolidated Whole is Greater Than The Sum of Its parts</title>
+    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2027-01-02/2612.47265</link>
+    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2027-01-02/2612.47265</guid>
+    <pubDate>Sat, 02 Jan 2027 12:15:02 +0000</pubDate>
+    <category>AI / RSI</category>
+    <description>Looped-RSI periodically merges what a whole population of self-modified agents has learned into one successor, recovering working agents from populations in which every member scored zero. (Firas Laakom, Li Nanbo, Piotr Piękos et al. · King Abdullah University of Science and Technology (KAUST))</description>
+  </item>
   <item>
     <title>SpaceX launches Grok 5 in beta, a 1.8-trillion-parameter looped model it says was trained in 11 days</title>
     <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2027-01-01/2027-01-01-n1</link>
@@ -270,62 +326,6 @@
     <pubDate>Sat, 26 Dec 2026 12:15:23 +0000</pubDate>
     <category>AI / RSI</category>
     <description>RSIBench lets agents rewrite their own harness for five rounds, then tests on unseen tasks: all seven models gain overall, from 0.55 to 8.33 points, but unevenly. (Yuxuan Zhang, Haoxiang Cao, Weicheng Gu et al. · University of British Columbia, Vector Institute, University of Waterloo)</description>
-  </item>
-  <item>
-    <title>Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-26/2612.41432</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-26/2612.41432</guid>
-    <pubDate>Sat, 26 Dec 2026 12:15:23 +0000</pubDate>
-    <category>AI / Reasoning</category>
-    <description>An LLM writes one step of an algorithm directly into a small transformer's weights; looping that block solves every test maze, while training the same architecture solves none. (Abdelrahman Elsayed, Ahmed Heakl, Abdelrahman Shaker et al. · Mohamed bin Zayed University of Artificial Intelligence)</description>
-  </item>
-  <item>
-    <title>Nesterov Policy Optimization</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-26/2612.41057</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-26/2612.41057</guid>
-    <pubDate>Sat, 26 Dec 2026 12:15:23 +0000</pubDate>
-    <category>AI / Reinforcement Learning</category>
-    <description>Nesterov Policy Optimization ties an LLM's reinforcement learning updates to a slowly moving reference model, avoiding the collapse or decline seen in five baselines when training data is stale and quantized. (Yuzhong Zhao, Lingjie Jiang, Yilin Jia et al. · Microsoft Research)</description>
-  </item>
-  <item>
-    <title>MimicNow: Full-Coverage, Large-Scale Motion Tracking in Minutes via World-Model Curricula</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-26/2612.39768</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-26/2612.39768</guid>
-    <pubDate>Sat, 26 Dec 2026 12:15:23 +0000</pubDate>
-    <category>AI / Robotics</category>
-    <description>MimicNow trains a humanoid controller in 15 minutes on one consumer GPU that tracks all 129,514 clips of a motion library in simulation without a failure. (Yen-Jen Wang, Shuying Deng, Haozhe Jiang et al. · University of California, Berkeley, University of Chicago)</description>
-  </item>
-  <item>
-    <title>Learning to Trade Efficiently with Financial World Models</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-26/2612.41421</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-26/2612.41421</guid>
-    <pubDate>Sat, 26 Dec 2026 12:15:23 +0000</pubDate>
-    <category>AI / World Models</category>
-    <description>In a ten-year stock trading backtest, learning to predict the market first and then training a small trading policy beat optimizing trading profit directly, using less compute. (Humzah Merchant, Bradford Levy, Randall Balestriero · Brown University, University of Chicago)</description>
-  </item>
-  <item>
-    <title>Mistral launches Discovery, a small research team that promises open models, data and methods for scientists</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-25/2026-12-25-n1</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-25/2026-12-25-n1</guid>
-    <pubDate>Fri, 25 Dec 2026 12:15:01 +0000</pubDate>
-    <category>AI / Research</category>
-    <description>Mistral has formed a team of about a dozen scientists to build open models and simulation tools for research, with partners including CNRS, INRIA and CERN. (Mistral AI, eWeek)</description>
-  </item>
-  <item>
-    <title>WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-25/2612.39766</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-25/2612.39766</guid>
-    <pubDate>Fri, 25 Dec 2026 12:15:01 +0000</pubDate>
-    <category>AI / Agents</category>
-    <description>Given 16 hours and only a browser, the best of eight AI agents rebuilds websites well enough to pass just 26.1% of hidden tests. (Yuxuan Zhang, Yiwen Xie, Haoxiang Cao et al. · University of British Columbia, Vector Institute, University of Waterloo)</description>
-  </item>
-  <item>
-    <title>Asynchronous RL Done Right: Balance the Nodes Before Bounding Staleness</title>
-    <link>https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-25/2612.39594</link>
-    <guid isPermaLink="true">https://guaaaaa.github.io/AI_Updated/#/ai/day/2026-12-25/2612.39594</guid>
-    <pubDate>Fri, 25 Dec 2026 12:15:01 +0000</pubDate>
-    <category>AI / Reinforcement Learning</category>
-    <description>In asynchronous RL for language models, splitting GPUs correctly between training and generation roughly doubles speed and keeps data fresh; staleness limits come second. (Kazuki Fujii, Hayate Iso, Yueying Li et al. · NVIDIA)</description>
   </item>
 </channel>
 </rss>

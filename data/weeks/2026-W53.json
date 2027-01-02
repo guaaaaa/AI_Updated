@@ -2,21 +2,35 @@
  "week": "2026-W53",
  "start": "2026-12-28",
  "end": "2027-01-02",
- "complete": false,
- "digests": 5,
+ "complete": true,
+ "digests": 6,
  "papers": [
   {
    "id": "2612.45408",
    "title": "GWM-Elysium-v1: Towards Agent-Driven World Models for Real-Time Omni Streaming Interaction",
-   "hf": 341,
+   "hf": 342,
    "org": "OpenGWM",
    "featured": null
   },
   {
    "id": "2612.45409",
    "title": "YiMu: Direct Your Avatar in Real Time with Versatile Control",
-   "hf": 112,
+   "hf": 119,
    "org": "HUAWEI Noah's Ark Lab",
+   "featured": null
+  },
+  {
+   "id": "2612.48994",
+   "title": "Omni Agents' Last Exam",
+   "hf": 107,
+   "org": "NJU-LINK Lab",
+   "featured": null
+  },
+  {
+   "id": "2612.48821",
+   "title": "SkyCUA: Towards Real-Time Computer-Use Agents",
+   "hf": 106,
+   "org": "Accio",
    "featured": null
   },
   {
@@ -27,16 +41,9 @@
    "featured": "2026-12-31"
   },
   {
-   "id": "2612.48994",
-   "title": "Omni Agents' Last Exam",
-   "hf": 94,
-   "org": "NJU-LINK Lab",
-   "featured": null
-  },
-  {
    "id": "2612.45391",
    "title": "Reelvolve: Recursively Self-Evolving Code-Video Agents",
-   "hf": 72,
+   "hf": 77,
    "org": "Tencent",
    "featured": null
   },
@@ -53,13 +60,6 @@
    "hf": 61,
    "org": null,
    "featured": "2026-12-31"
-  },
-  {
-   "id": "2612.48821",
-   "title": "SkyCUA: Towards Real-Time Computer-Use Agents",
-   "hf": 52,
-   "org": "Accio",
-   "featured": null
   }
  ],
  "stories": [
@@ -94,20 +94,26 @@
    "covered": null
   },
   {
+   "title": "Anthropic Says It Sent Chat Titles, Other Data To Fraud Vendor Sift",
+   "outlets": 4,
+   "date": "2027-01-01",
+   "covered": "2027-01-02-n1"
+  },
+  {
    "title": "China submits draft AI bill to top legislature for first review, Xinhua reports",
    "outlets": 3,
    "date": "2026-12-28",
    "covered": "2026-12-28-n1"
   },
   {
-   "title": "Oracle Borrowing Up To $16 Billion to Buy OpenAI’s Jalapeño Chips",
+   "title": "Anthropic disables hidden Claude Desktop device-inspection test following 'spyware' accusations — 'Umber Finch' component could tally keypresses, check open ports, and scan hardware to detect misuse",
    "outlets": 3,
-   "date": "2026-12-30",
-   "covered": "2026-12-30-n2"
+   "date": "2026-12-28",
+   "covered": "2026-12-29-n2"
   }
  ],
  "featured": {
-  "news": 10,
-  "papers": 20
+  "news": 12,
+  "papers": 25
  }
 }

@@ -1,5 +1,102 @@
 [
  {
+  "id": "2027-01-02-n1",
+  "date": "2027-01-02",
+  "type": "news",
+  "title": "Anthropic says Claude apps sent chat titles and some location data to fraud vendor Sift for more than two years",
+  "tldr": "Anthropic says Claude's web and desktop apps unintentionally sent chat, project and artifact titles to its fraud-detection vendor Sift from June 2024 to December 2026, and is auditing what it shares with other vendors.",
+  "category": "Safety & Security",
+  "byline": "The Verge, Engadget"
+ },
+ {
+  "id": "2027-01-02-n2",
+  "date": "2027-01-02",
+  "type": "news",
+  "title": "New York's RAISE Act takes effect, giving large frontier AI developers 72 hours to report critical safety incidents",
+  "tldr": "New York's Responsible AI Safety and Education Act took effect on January 1, requiring large frontier model developers to publish safety frameworks and report critical safety incidents within 72 hours.",
+  "category": "Policy & Legal",
+  "byline": "The Verge, Wiley Rein"
+ },
+ {
+  "id": "2612.51061",
+  "date": "2027-01-02",
+  "type": "paper",
+  "title": "Evolving Physics Simulators via Next-Frame Prediction with Agent Swarms",
+  "tldr": "Swarms of coding agents rewrote a physics simulator's source code to reduce next-frame prediction error on real robot videos, and the result predicts held-out videos better than the 64B Cosmos 3 video model.",
+  "primary_tag": "World Models",
+  "tags": [
+   "World Models",
+   "Agents",
+   "Robotics"
+  ],
+  "byline": "Lunjun Zhang, Jimmy Ba · University of Toronto",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.48606",
+  "date": "2027-01-02",
+  "type": "paper",
+  "title": "MEMI: Reverse-Engineering What Robots Should Remember",
+  "tldr": "MEMI infers what a robot should remember by working backward from demonstrated actions, refining the memory annotations and the policy prompt together, and nearly solves the RoboMME memory benchmark.",
+  "primary_tag": "Robotics",
+  "tags": [
+   "Robotics",
+   "Retrieval & Memory",
+   "Agents"
+  ],
+  "byline": "Sooyoung Ryu, Yinpei Dai, Yilun Du et al. · Seoul National University, University of Michigan, Harvard University",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.46713",
+  "date": "2027-01-02",
+  "type": "paper",
+  "title": "The Canonical Subspace Hypothesis: A Persistent Low-Rank Geometry for LLM Generation",
+  "tldr": "A spectral analysis of next-token probabilities finds that 10 to 24 percent of token-space directions carry 99.9 percent of how two LLMs' predictions vary with context, and that fine-tuning largely keeps that subspace.",
+  "primary_tag": "Theory",
+  "tags": [
+   "Theory",
+   "LLMs",
+   "Post-training"
+  ],
+  "byline": "Firas Laakom, Haobo Chen, Jürgen Schmidhuber et al. · King Abdullah University of Science and Technology (KAUST), University of California, Santa Barbara",
+  "hf": null,
+  "venue": null
+ },
+ {
+  "id": "2612.48479",
+  "date": "2027-01-02",
+  "type": "paper",
+  "title": "R-DiT: Recursive Diffusion Transformers",
+  "tldr": "R-DiT reuses the same transformer blocks several times inside each denoising step, and a single shared block reaches an FID of 2.25 on ImageNet 256x256.",
+  "primary_tag": "Generative Models",
+  "tags": [
+   "Generative Models",
+   "Architectures",
+   "Efficiency"
+  ],
+  "byline": "Hojung Jung, Youngrok Park, Sihyun Yu et al. · KAIST",
+  "hf": 28,
+  "venue": null
+ },
+ {
+  "id": "2612.47265",
+  "date": "2027-01-02",
+  "type": "paper",
+  "title": "Looped-RSI: When the Consolidated Whole is Greater Than The Sum of Its parts",
+  "tldr": "Looped-RSI periodically merges what a whole population of self-modified agents has learned into one successor, recovering working agents from populations in which every member scored zero.",
+  "primary_tag": "RSI",
+  "tags": [
+   "RSI",
+   "Agents"
+  ],
+  "byline": "Firas Laakom, Li Nanbo, Piotr Piękos et al. · King Abdullah University of Science and Technology (KAUST)",
+  "hf": null,
+  "venue": null
+ },
+ {
   "id": "2027-01-01-n1",
   "date": "2027-01-01",
   "type": "news",
